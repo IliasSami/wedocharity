@@ -2,19 +2,13 @@ import Link from "next/link";
 import { ArrowRight, Globe, Users, Heart } from "lucide-react";
 import * as motion from "framer-motion/client";
 import { siteData } from "@/data/siteData";
-
-import fs from "fs";
-import path from "path";
+import { schemaData } from "@/data/schemaData";
 
 export default function Home() {
-  const structuredDataString = fs.readFileSync(path.join(process.cwd(), "..", "structured-data.json"), "utf-8");
-  const cleanedString = structuredDataString.replace('<script type="application/ld+json">', "").replace("</script>", "").trim();
-  const structuredData = JSON.parse(cleanedString);
-  
   // Extract only WebSite and WebPage schema for Home
   const homeSchema = {
     "@context": "https://schema.org",
-    "@graph": structuredData["@graph"].filter((g: any) => g["@type"] === "WebSite" || g["@type"] === "Organization")
+    "@graph": schemaData["@graph"].filter((g: any) => g["@type"] === "WebSite" || g["@type"] === "Organization")
   };
 
   return (

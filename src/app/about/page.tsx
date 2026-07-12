@@ -1,8 +1,7 @@
 import { siteData } from "@/data/siteData";
+import { schemaData } from "@/data/schemaData";
 import { Users, Target, Heart, ArrowRight } from "lucide-react";
 import Link from "next/link";
-import fs from "fs";
-import path from "path";
 import Image from "next/image";
 
 export const metadata = {
@@ -11,15 +10,11 @@ export const metadata = {
 };
 
 export default function AboutPage() {
-  const structuredDataString = fs.readFileSync(path.join(process.cwd(), "..", "structured-data.json"), "utf-8");
-  const cleanedString = structuredDataString.replace('<script type="application/ld+json">', "").replace("</script>", "").trim();
-  const structuredData = JSON.parse(cleanedString);
-
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
       />
       <div className="flex flex-col min-h-screen">
         {/* Hero Section */}
