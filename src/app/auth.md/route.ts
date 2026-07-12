@@ -1,6 +1,6 @@
 
 export async function GET() {
-  const authMarkdown = `# We Do Charity Agent Authentication
+  const authMarkdown = `# auth.md - We Do Charity Agent Authentication
 
 We Do Charity is a transparent community-funded mutual aid collective. We currently do not have protected user accounts or agentic commercial APIs. All database metrics are open, read-only, and fully transparent.
 
