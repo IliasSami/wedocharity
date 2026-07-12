@@ -122,14 +122,14 @@ export default function Home() {
                   ) : (
                     <div className="absolute inset-0 flex items-center justify-center text-gray-400">No Image</div>
                   )}
-                  <div className="absolute top-4 left-4 bg-black text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                    {project.location}
+                  <div className="absolute top-4 left-4 bg-black text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider max-w-[80%] truncate">
+                    {project.geography}
                   </div>
                 </div>
                 <div className="p-8 flex-1 flex flex-col">
                   <h3 className="text-2xl font-bold mb-3 line-clamp-2">{project.name}</h3>
                   <p className="text-gray-600 dark:text-gray-400 mb-6 flex-1 line-clamp-3">
-                    {project.description}
+                    {project.outcome || project.need || "Providing vital community aid in Bangladesh."}
                   </p>
                   <Link 
                     href={`/projects/${project.id}`} 

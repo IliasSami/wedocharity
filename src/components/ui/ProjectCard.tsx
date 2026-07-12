@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Image as ImageIcon } from "lucide-react";
 import { motion } from "framer-motion";
-import { Project } from "@/data/siteData";
+import { Project } from "@/types/project";
 
 interface ProjectCardProps {
   project: Project;
@@ -46,24 +46,24 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       <div className="p-6 flex flex-col flex-grow">
         <div className="flex justify-between items-start mb-4">
           <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
-            {project.startDate}
+            {project.date_range}
           </p>
-          {project.location !== "N/A" && (
-            <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
-              {project.location}
+          {project.geography && (
+            <p className="text-xs font-semibold uppercase tracking-wider text-gray-500 line-clamp-1 max-w-[50%] text-right">
+              {project.geography}
             </p>
           )}
         </div>
         <h3 className="text-xl font-bold mb-3 line-clamp-2">{project.name}</h3>
         <p className="text-gray-600 dark:text-gray-400 mb-6 line-clamp-3">
-          {project.description}
+          {project.outcome || project.need || "Providing essential aid to vulnerable communities."}
         </p>
         
         <div className="flex items-center justify-between mt-auto pt-4 border-t border-gray-100 dark:border-gray-900">
-          {project.raisedAmount !== "N/A" ? (
-            <span className="font-bold text-lg">{project.raisedAmount}</span>
+          {project.raised_bdt ? (
+            <span className="font-bold text-lg">{project.raised_bdt.toLocaleString()} BDT</span>
           ) : (
-            <span className="text-gray-500">Fully Funded</span>
+            <span className="text-gray-500 text-sm font-semibold uppercase">{project.status}</span>
           )}
           <Link
             href={`/projects/${project.id}`}

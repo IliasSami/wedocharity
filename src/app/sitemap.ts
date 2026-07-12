@@ -23,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const projectRoutes = projects.map((project) => ({
     url: `${baseUrl}/projects/${project.id}`,
-    lastModified: new Date(project.startDate),
+    lastModified: new Date(project.date_range.split(" ")[0] || new Date()),
     changeFrequency: 'monthly' as const,
     priority: 0.7,
   }));
