@@ -1,13 +1,13 @@
-import { siteData } from "@/data/siteData";
+import { projects } from "@/data/siteData";
 import { Camera } from "lucide-react";
 
 export const metadata = {
-  title: "Media Gallery | We Do Charity Foundation",
+  title: "Media Gallery | We Do Charity",
   description: "View the media gallery and impact photos from our projects across Bangladesh.",
 };
 
 export default function GalleryPage() {
-  const allMedia = siteData.projects.flatMap((project) => 
+  const allMedia = projects.flatMap((project) => 
     project.images.map((img) => ({
       src: img,
       projectName: project.name,
@@ -33,7 +33,7 @@ export default function GalleryPage() {
           <div className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
             {allMedia.map((media, idx) => (
               <div key={idx} className="break-inside-avoid relative rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 group">
-                {media.src.match(/\\.(mp4|mov)$/i) ? (
+                {media.src.match(/\.(mp4|mov)$/i) ? (
                   <video src={media.src} autoPlay muted loop playsInline className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500" />
                 ) : (
                   <img src={media.src} alt={media.projectName} className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500" />

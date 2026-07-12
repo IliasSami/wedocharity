@@ -61,14 +61,35 @@ export default function TeamPage() {
 
       <section className="py-24 px-4 bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800">
         <div className="container mx-auto max-w-6xl">
-           <div className="relative aspect-video md:aspect-[21/9] rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-800 shadow-xl border border-gray-200 dark:border-gray-800">
-              <Image
-                src="/founders/team_combined.jpg"
-                alt="We Do Charity Combined Team"
-                fill
-                className="object-cover"
+          <h2 className="text-2xl font-bold uppercase tracking-tight mb-8">Our Team in the Field</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="relative aspect-video rounded-3xl overflow-hidden bg-black shadow-xl border border-gray-200 dark:border-gray-800">
+              <video
+                src="/projects/project-15/1904179383745649.mp4"
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="w-full h-full object-cover opacity-80"
               />
+              <div className="absolute bottom-4 left-4 bg-black/60 backdrop-blur-sm text-white text-xs font-bold px-3 py-1.5 rounded-full">
+                Active Project: Madrasa Loudspeaker Install
+              </div>
             </div>
+            <div className="relative aspect-video rounded-3xl overflow-hidden bg-black shadow-xl border border-gray-200 dark:border-gray-800">
+              <video
+                src="/projects/project-3/1245509093244578.mp4"
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="w-full h-full object-cover opacity-80"
+              />
+              <div className="absolute bottom-4 left-4 bg-black/60 backdrop-blur-sm text-white text-xs font-bold px-3 py-1.5 rounded-full">
+                Active Project: Dukhuni Family Support Visit
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </div>

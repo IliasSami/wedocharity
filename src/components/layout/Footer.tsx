@@ -7,9 +7,9 @@ export default function Footer() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="col-span-1 md:col-span-2">
-            <Link href="/">
-              <span className="text-2xl font-bold tracking-tighter uppercase">
-                {siteData.organizationName}
+            <Link href="/" className="group">
+              <span className="text-2xl font-extrabold tracking-tight uppercase bg-gradient-to-r from-black via-gray-700 to-black dark:from-white dark:via-gray-300 dark:to-white bg-clip-text text-transparent transition-all duration-300 group-hover:opacity-75">
+                We Do Charity
               </span>
             </Link>
             <p className="mt-4 text-sm text-gray-600 dark:text-gray-400 max-w-md">
@@ -36,6 +36,7 @@ export default function Footer() {
             <ul className="space-y-3">
               <li><Link href="/about" className="text-sm text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white">About Us</Link></li>
               <li><Link href="/projects" className="text-sm text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white">Completed Projects</Link></li>
+              <li><Link href="/gallery" className="text-sm text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white">Media Gallery</Link></li>
               <li><Link href="/dashboard" className="text-sm text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white">Transparency Dashboard</Link></li>
               <li><Link href="/sitemap.html" className="text-sm text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white">HTML Sitemap</Link></li>
             </ul>

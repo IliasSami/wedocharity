@@ -11,6 +11,19 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          {
+            key: 'Link',
+            value: '</.well-known/api-catalog>; rel="api-catalog", </auth.md>; rel="service-doc", </.well-known/agent-skills/index.json>; rel="agent-skills"',
+          },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

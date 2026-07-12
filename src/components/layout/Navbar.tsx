@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -9,10 +9,33 @@ import { siteData } from "@/data/siteData";
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
+  useEffect(() => {
+    if (typeof window !== "undefined" && "modelContext" in navigator) {
+      try {
+        (navigator as any).modelContext.provideContext({
+          tools: [
+            {
+              name: "get_transparency_report",
+              description: "Fetch We Do Charity's live financial transparency ledger.",
+              inputSchema: { type: "object", properties: {} },
+              execute: async () => {
+                const res = await fetch("/api/markdown?originalPath=/dashboard");
+                return { content: await res.text() };
+              }
+            }
+          ]
+        });
+      } catch (err) {
+        console.error("WebMCP registration error:", err);
+      }
+    }
+  }, []);
+
   const links = [
     { name: "Home", href: "/" },
     { name: "About Us", href: "/about" },
     { name: "Projects", href: "/projects" },
+    { name: "Gallery", href: "/gallery" },
     { name: "Dashboard", href: "/dashboard" },
   ];
 
@@ -21,9 +44,9 @@ export default function Navbar() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           <div className="flex items-center">
-            <Link href="/" className="flex-shrink-0">
-              <span className="text-xl font-bold tracking-tighter uppercase">
-                {siteData.organizationName}
+            <Link href="/" className="flex-shrink-0 group">
+              <span className="text-xl font-extrabold tracking-tight uppercase bg-gradient-to-r from-black via-gray-700 to-black dark:from-white dark:via-gray-300 dark:to-white bg-clip-text text-transparent transition-all duration-300 group-hover:opacity-75">
+                We Do Charity
               </span>
             </Link>
           </div>

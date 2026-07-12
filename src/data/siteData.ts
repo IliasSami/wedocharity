@@ -87,9 +87,9 @@ export const founders: Founder[] = [
 
 
 export const siteData: SiteData = {
-  organizationName: "We Do Charity Foundation",
+  organizationName: "We Do Charity",
   tagline: "Charity does not decrease wealth",
-  mission: "Poverty alleviation, education, and community support through Islamic-inspired initiatives.",
+  mission: "A transparent, youth-led mutual aid collective in Bangladesh providing zero-overhead winter relief, local education grants, and home rehabilitation.",
   vision: "Building a thriving society in Bangladesh by promoting generosity.",
   contact: {
     phone: "+880-1726-021267",

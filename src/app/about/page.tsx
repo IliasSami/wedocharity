@@ -70,14 +70,32 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="flex flex-col justify-center">
-              <div className="relative aspect-video rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-800 shadow-xl border border-gray-200 dark:border-gray-800">
-                <Image
-                  src="/founders/team_combined.jpg"
-                  alt="We Do Charity Combined Team"
-                  fill
-                  className="object-cover"
+            <div className="flex flex-col gap-6 justify-center">
+              <div className="relative aspect-video rounded-3xl overflow-hidden bg-black shadow-xl border border-gray-200 dark:border-gray-800">
+                <video
+                  src="/projects/project-12/1081258893908602.mp4"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  className="w-full h-full object-cover opacity-80"
                 />
+                <div className="absolute bottom-4 left-4 bg-black/60 backdrop-blur-sm text-white text-xs font-bold px-3 py-1.5 rounded-full">
+                  Fieldwork Video: Project Mira Rehabilitation
+                </div>
+              </div>
+              <div className="relative aspect-video rounded-3xl overflow-hidden bg-black shadow-xl border border-gray-200 dark:border-gray-800">
+                <video
+                  src="/projects/project-3/1245509093244578.mp4"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  className="w-full h-full object-cover opacity-80"
+                />
+                <div className="absolute bottom-4 left-4 bg-black/60 backdrop-blur-sm text-white text-xs font-bold px-3 py-1.5 rounded-full">
+                  Fieldwork Video: Dukhuni Support Initiative
+                </div>
               </div>
             </div>
           </div>

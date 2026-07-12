@@ -1,9 +1,12 @@
 import Link from "next/link";
-import { ArrowRight, Globe, Users, Heart } from "lucide-react";
-import { siteData } from "@/data/siteData";
+import { ArrowRight, Globe, Users, Heart, Bot, Code, Terminal, CheckCircle2 } from "lucide-react";
+import { siteData, projects } from "@/data/siteData";
 import { schemaData } from "@/data/schemaData";
+import TransparencyCalculator from "@/components/ui/TransparencyCalculator";
 
 export default function Home() {
+  const totalRaised = projects.reduce((sum, p) => sum + (Number(p.raised_bdt) || 0), 0);
+  
   // Extract only WebSite and WebPage schema for Home
   const homeSchema = {
     "@context": "https://schema.org",
@@ -37,13 +40,13 @@ export default function Home() {
           <h1 className="text-5xl md:text-7xl font-extrabold tracking-tighter mb-6">
             {siteData.tagline}
           </h1>
-          <p className="text-lg md:text-2xl text-gray-300 max-w-2xl mx-auto mb-10">
-            Pioneering Islamic-inspired philanthropy in Bangladesh. Zero overhead. 100% impact.
+          <p className="text-lg md:text-2xl text-gray-300 max-w-3xl mx-auto mb-10 leading-relaxed">
+            A transparent, youth-led mutual aid collective in Bangladesh providing zero-overhead winter relief, local education grants, and home rehabilitation.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <Link
               href="/donate"
-              className="bg-white text-black px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-200 transition-colors flex items-center justify-center"
+              className="bg-white text-black px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-200 transition-colors flex items-center justify-center animate-pulse"
             >
               Donate Now <Heart className="ml-2 h-5 w-5 fill-black" />
             </Link>
@@ -62,15 +65,15 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
             <div className="p-8 border border-gray-100 dark:border-gray-900 rounded-3xl shadow-sm hover:shadow-lg transition-all">
-              <p className="text-5xl md:text-6xl font-extrabold tracking-tighter mb-4">{siteData.projects.length}</p>
+              <p className="text-5xl md:text-6xl font-extrabold tracking-tighter mb-4">{projects.length}</p>
               <h3 className="text-sm md:text-base font-semibold uppercase tracking-widest text-gray-500">Completed Projects</h3>
             </div>
             <div className="p-8 border border-gray-100 dark:border-gray-900 rounded-3xl shadow-sm hover:shadow-lg transition-all">
-              <p className="text-5xl md:text-6xl font-extrabold tracking-tighter mb-4">263K+</p>
-              <h3 className="text-sm md:text-base font-semibold uppercase tracking-widest text-gray-500">BDT Raised</h3>
+              <p className="text-5xl md:text-6xl font-extrabold tracking-tighter mb-4">{(totalRaised / 1000).toFixed(0)}K+</p>
+              <h3 className="text-sm md:text-base font-semibold uppercase tracking-widest text-gray-500">BDT Raised & Spent</h3>
             </div>
             <div className="p-8 border border-gray-100 dark:border-gray-900 rounded-3xl shadow-sm hover:shadow-lg transition-all">
-              <p className="text-5xl md:text-6xl font-extrabold tracking-tighter mb-4">1000+</p>
+              <p className="text-5xl md:text-6xl font-extrabold tracking-tighter mb-4">200+</p>
               <h3 className="text-sm md:text-base font-semibold uppercase tracking-widest text-gray-500">Lives Impacted</h3>
             </div>
             <div className="p-8 border border-gray-100 dark:border-gray-900 rounded-3xl shadow-sm hover:shadow-lg transition-all bg-black text-white dark:bg-white dark:text-black">
@@ -145,8 +148,84 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Donation Calculator & Interactive Widget */}
+      <section className="py-24 bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800">
+        <div className="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div>
+            <h2 className="text-4xl md:text-5xl font-extrabold tracking-tighter mb-6">
+              100% Transparent. Zero Deductions.
+            </h2>
+            <p className="text-lg text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
+              Every single Taka you donate is spent directly on purchasing raw materials, food packages, school tuition, or construction supplies. We do not use donation money to pay for web servers, bank transfer cashout fees, or travel expenses. All operating costs are covered personally by our founders.
+            </p>
+            <p className="text-lg text-gray-600 dark:text-gray-400 mb-8 leading-relaxed">
+              Use the dynamic calculator to see exactly how your donation is allocated and the direct real-world impact it creates on the ground in Bangladesh.
+            </p>
+            <Link 
+              href="/dashboard" 
+              className="inline-flex items-center font-bold text-black dark:text-white hover:underline gap-1"
+            >
+              Verify our complete dynamic ledger <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <div>
+            <TransparencyCalculator />
+          </div>
+        </div>
+      </section>
+
+      {/* AI Agent Discovery Compliance Dashboard */}
+      <section className="py-24 bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
+        <div className="container mx-auto px-4 max-w-4xl text-center">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-300 text-xs font-bold uppercase tracking-wider mb-6">
+            <Bot className="h-4 w-4" /> 100% Agent-Ready Compliance
+          </div>
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tighter mb-6">
+            Optimized for AI Search & Agentic Audits
+          </h2>
+          <p className="text-gray-600 dark:text-gray-400 mb-12 max-w-2xl mx-auto">
+            This website is fully compatible with emerging web standards for AI agents. Autonomous LLMs can scan, read, and audit our transparency ledger using native machine protocols.
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+            <div className="bg-white dark:bg-black p-6 rounded-2xl border border-gray-200 dark:border-gray-800 flex gap-4 items-start">
+              <Code className="h-8 w-8 text-blue-500 shrink-0" />
+              <div>
+                <h4 className="font-bold text-sm mb-1">Markdown Negotiation</h4>
+                <p className="text-xs text-gray-500">Supports Accept: text/markdown header negotiation for clean crawler reading.</p>
+                <div className="mt-3 flex items-center gap-1.5 text-[10px] font-bold text-green-600 dark:text-green-400">
+                  <CheckCircle2 className="h-3 w-3" /> Active RFC
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white dark:bg-black p-6 rounded-2xl border border-gray-200 dark:border-gray-800 flex gap-4 items-start">
+              <Terminal className="h-8 w-8 text-purple-500 shrink-0" />
+              <div>
+                <h4 className="font-bold text-sm mb-1">API Catalog Discovery</h4>
+                <p className="text-xs text-gray-500">Lists RFC 9727 /.well-known/api-catalog endpoint for API structure indexing.</p>
+                <div className="mt-3 flex items-center gap-1.5 text-[10px] font-bold text-green-600 dark:text-green-400">
+                  <CheckCircle2 className="h-3 w-3" /> Published
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white dark:bg-black p-6 rounded-2xl border border-gray-200 dark:border-gray-800 flex gap-4 items-start">
+              <Bot className="h-8 w-8 text-green-500 shrink-0" />
+              <div>
+                <h4 className="font-bold text-sm mb-1">Agent Skills Index</h4>
+                <p className="text-xs text-gray-500">Publishes skills card for autonomous agent action mapping.</p>
+                <div className="mt-3 flex items-center gap-1.5 text-[10px] font-bold text-green-600 dark:text-green-400">
+                  <CheckCircle2 className="h-3 w-3" /> Live card
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Our Pillars */}
-      <section className="py-24 bg-gray-50 dark:bg-gray-900">
+      <section className="py-24 bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold tracking-tighter mb-4">Our Core Pillars</h2>
@@ -156,25 +235,25 @@ export default function Home() {
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-white dark:bg-black p-8 border border-gray-200 dark:border-gray-800 rounded-3xl hover:shadow-xl transition-shadow">
+            <div className="bg-gray-50 dark:bg-gray-900/40 p-8 border border-gray-200 dark:border-gray-800 rounded-3xl hover:shadow-xl transition-shadow">
               <Heart className="h-12 w-12 mb-6 text-black dark:text-white" />
               <h3 className="text-2xl font-bold mb-4">Sharing Wealth</h3>
               <p className="text-gray-600 dark:text-gray-400">
-                Direct financial aid, winter relief, and medical support for those in immediate need.
+                Direct financial aid, winter relief, and emergency support for those in immediate need.
               </p>
             </div>
-            <div className="bg-white dark:bg-black p-8 border border-gray-200 dark:border-gray-800 rounded-3xl hover:shadow-xl transition-shadow">
+            <div className="bg-gray-50 dark:bg-gray-900/40 p-8 border border-gray-200 dark:border-gray-800 rounded-3xl hover:shadow-xl transition-shadow">
               <Users className="h-12 w-12 mb-6 text-black dark:text-white" />
               <h3 className="text-2xl font-bold mb-4">Sharing Knowledge</h3>
               <p className="text-gray-600 dark:text-gray-400">
-                Empowering the youth through education, skills training, and Madrasa support.
+                Empowering communities through education support, study books, and Madrasa development.
               </p>
             </div>
-            <div className="bg-white dark:bg-black p-8 border border-gray-200 dark:border-gray-800 rounded-3xl hover:shadow-xl transition-shadow">
+            <div className="bg-gray-50 dark:bg-gray-900/40 p-8 border border-gray-200 dark:border-gray-800 rounded-3xl hover:shadow-xl transition-shadow">
               <Globe className="h-12 w-12 mb-6 text-black dark:text-white" />
               <h3 className="text-2xl font-bold mb-4">Sharing Networks</h3>
               <p className="text-gray-600 dark:text-gray-400">
-                Building resilient community connections and amplifying impact through digital platforms.
+                Building resilient community connections and amplifying impact through digital networks.
               </p>
             </div>
           </div>
@@ -184,7 +263,7 @@ export default function Home() {
       {/* CTA */}
       <section className="py-24 bg-black text-white text-center">
         <div className="container mx-auto px-4">
-          <h2 className="text-4xl md:text-6xl font-extrabold tracking-tighter mb-8">Ready to multiply your blessings?</h2>
+          <h2 className="text-4xl md:text-6xl font-extrabold tracking-tighter mb-8">Ready to make an impact?</h2>
           <Link
             href="/donate"
             className="inline-block bg-white text-black px-12 py-5 rounded-full font-bold text-xl hover:scale-105 transition-transform"
