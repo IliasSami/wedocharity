@@ -17,7 +17,6 @@ import { project16 } from "./project-16";
 import { project17 } from "./project-17";
 import { project18 } from "./project-18";
 import { project19 } from "./project-19";
-import { project20 } from "./project-20";
 
 import { Project } from "@/types/project";
 
@@ -40,7 +39,6 @@ export { project16 } from "./project-16";
 export { project17 } from "./project-17";
 export { project18 } from "./project-18";
 export { project19 } from "./project-19";
-export { project20 } from "./project-20";
 
 export const allProjects: Project[] = [
   project1,
@@ -61,6 +59,5 @@ export const allProjects: Project[] = [
   project16,
   project17,
   project18,
-  project19,
-  project20
+  project19
 ];

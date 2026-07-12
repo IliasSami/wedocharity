@@ -16,7 +16,15 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
     notFound();
   }
 
-  const heroImage = project.images && project.images.length > 0 ? project.images[0] : null;
+  // Logic: Pick a video first if available, otherwise select an image based on the project number
+  const getHeroMedia = (p: Project) => {
+    if (!p.images || p.images.length === 0) return null;
+    const video = p.images.find(img => img.match(/\.(mp4|mov)$/i));
+    if (video) return video;
+    return p.images[p.project_number % p.images.length];
+  };
+
+  const heroImage = getHeroMedia(project);
 
   return (
     <div className="min-h-screen bg-white dark:bg-black">
@@ -67,7 +75,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
               
               {/* Deep SEO Story Content */}
               {project.full_story_html && (
-                <div className="mb-16 prose prose-lg dark:prose-invert max-w-none text-gray-800 dark:text-gray-200 font-serif leading-loose" 
+                <div className="mb-16 prose prose-lg dark:prose-invert max-w-none text-gray-800 dark:text-gray-200 font-serif leading-loose prose-h2:text-3xl prose-h2:font-extrabold prose-h2:tracking-tight prose-h2:text-black dark:prose-h2:text-white prose-h2:border-b prose-h2:border-gray-200 dark:prose-h2:border-gray-800 prose-h2:pb-3 prose-h2:mt-12 prose-h3:text-2xl prose-h3:font-bold prose-h3:tracking-tight prose-h3:text-gray-900 dark:prose-h3:text-gray-100 prose-h3:mt-8 prose-strong:text-black dark:prose-strong:text-white prose-strong:font-bold prose-ul:list-disc prose-ul:pl-6 prose-li:text-gray-700 dark:prose-li:text-gray-300" 
                      dangerouslySetInnerHTML={{ __html: project.full_story_html }} 
                 />
               )}

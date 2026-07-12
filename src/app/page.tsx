@@ -104,11 +104,22 @@ export default function Home() {
               >
                 <div className="h-64 bg-gray-200 dark:bg-gray-800 relative overflow-hidden">
                   {project.images && project.images.length > 0 ? (
-                    <img 
-                      src={project.images[0]} 
-                      alt={project.name} 
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
+                    project.images[0].match(/\.(mp4|mov)$/i) ? (
+                      <video
+                        src={project.images[0]}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    ) : (
+                      <img 
+                        src={project.images[0]} 
+                        alt={project.name} 
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    )
                   ) : (
                     <div className="absolute inset-0 flex items-center justify-center text-gray-400">No Image</div>
                   )}
