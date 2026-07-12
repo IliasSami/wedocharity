@@ -21,6 +21,7 @@ interface LocalDonation {
   projectId: string;
   projectName: string;
   timestamp: string;
+  status?: string;
 }
 
 export default function DashboardClient({ initialProjects }: { initialProjects: ProjectItem[] }) {
@@ -29,45 +30,66 @@ export default function DashboardClient({ initialProjects }: { initialProjects: 
   const [totals, setTotals] = useState({ raised: 0, spent: 0 });
 
   useEffect(() => {
-    // Load local storage donations
-    const stored = localStorage.getItem("wdc_donations");
-    if (stored) {
+    const fetchDonations = async () => {
+      let approvedList: LocalDonation[] = [];
       try {
-        const donations: LocalDonation[] = JSON.parse(stored);
-        setUserDonations(donations);
-
-        // Adjust project totals dynamically
-        const updatedProjects = initialProjects.map(p => {
-          const projectDonations = donations.filter(d => d.projectId === p.id);
-          const totalProjectDonated = projectDonations.reduce((sum, d) => sum + d.amount, 0);
-          return {
-            ...p,
-            raised_bdt: p.raised_bdt + totalProjectDonated,
-            spent_bdt: p.spent_bdt + totalProjectDonated
-          };
-        });
-        setProjectsList(updatedProjects);
-
-        // Calculate totals including general donations
-        const totalProjectAmount = updatedProjects.reduce((sum, p) => sum + p.raised_bdt, 0);
-        const generalAmount = donations
-          .filter(d => d.projectId === "general" || !d.projectId)
-          .reduce((sum, d) => sum + d.amount, 0);
-
-        setTotals({
-          raised: totalProjectAmount + generalAmount,
-          spent: totalProjectAmount + generalAmount
-        });
-      } catch (e) {
-        console.error("Error parsing local donations:", e);
+        const res = await fetch("/api/donations/submit");
+        if (res.ok) {
+          const data = await res.json();
+          approvedList = data.donations || [];
+        }
+      } catch (err) {
+        console.error("Failed loading approved donations:", err);
       }
-    } else {
-      const totalInitialRaised = initialProjects.reduce((sum, p) => sum + p.raised_bdt, 0);
-      setTotals({
-        raised: totalInitialRaised,
-        spent: totalInitialRaised
+
+      // Check if we also have local storage items to show pending state for the current browser
+      const stored = localStorage.getItem("wdc_donations");
+      let allList = [...approvedList];
+      if (stored) {
+        try {
+          const localList: LocalDonation[] = JSON.parse(stored);
+          // Show local contributions that are not yet in the approved list
+          localList.forEach(local => {
+            const alreadyApproved = approvedList.some(app => app.trxId === local.trxId);
+            if (!alreadyApproved) {
+              allList.push({
+                ...local,
+                status: "pending" as any
+              });
+            }
+          });
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      setUserDonations(allList);
+
+      // Adjust project totals dynamically using only APPROVED donations
+      const updatedProjects = initialProjects.map(p => {
+        const projectDonations = approvedList.filter(d => d.projectId === p.id);
+        const totalProjectDonated = projectDonations.reduce((sum, d) => sum + d.amount, 0);
+        return {
+          ...p,
+          raised_bdt: p.raised_bdt + totalProjectDonated,
+          spent_bdt: p.spent_bdt + totalProjectDonated
+        };
       });
-    }
+      setProjectsList(updatedProjects);
+
+      // Calculate totals including approved general donations
+      const totalProjectAmount = updatedProjects.reduce((sum, p) => sum + p.raised_bdt, 0);
+      const generalAmount = approvedList
+        .filter(d => d.projectId === "general" || !d.projectId)
+        .reduce((sum, d) => sum + d.amount, 0);
+
+      setTotals({
+        raised: totalProjectAmount + generalAmount,
+        spent: totalProjectAmount + generalAmount
+      });
+    };
+
+    fetchDonations();
   }, [initialProjects]);
 
   return (

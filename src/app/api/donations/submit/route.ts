@@ -1,0 +1,56 @@
+import { NextResponse } from "next/server";
+import { getDonations, saveDonations, Donation } from "@/lib/donationsDb";
+import { projects } from "@/data/siteData";
+
+export async function POST(req: Request) {
+  try {
+    const { name, email, phone, amount, projectId, paymentMethod, transactionId } = await req.json();
+
+    if (!name || !email || !phone || !amount || amount <= 0 || !paymentMethod || !transactionId) {
+      return NextResponse.json({ error: "Missing or invalid payment parameters" }, { status: 400 });
+    }
+
+    const donations = getDonations();
+
+    // Verify if this transaction ID is already registered to avoid duplication
+    const duplicate = donations.some(d => d.transactionId.trim() === transactionId.trim());
+    if (duplicate) {
+      return NextResponse.json({ error: "This transaction ID has already been submitted." }, { status: 400 });
+    }
+
+    const matchProject = projects.find(p => p.id === projectId);
+    const projectName = matchProject ? matchProject.name : "General Support Fund";
+
+    const newDonation: Donation = {
+      id: "DON-" + Math.random().toString(36).substring(2, 10).toUpperCase(),
+      name,
+      email,
+      phone,
+      amount: Number(amount),
+      projectId: projectId || "general",
+      projectName,
+      paymentMethod,
+      transactionId: transactionId.trim(),
+      status: "pending",
+      timestamp: new Date().toISOString()
+    };
+
+    donations.push(newDonation);
+    const saved = saveDonations(donations);
+
+    if (!saved) {
+      return NextResponse.json({ error: "Database write failure" }, { status: 500 });
+    }
+
+    return NextResponse.json({ success: true, donation: newDonation });
+  } catch (error) {
+    console.error("Error submitting manual donation:", error);
+    return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
+  }
+}
+export async function GET() {
+  // Let public client read aggregate dynamic donations
+  const donations = getDonations();
+  const approvedOnly = donations.filter(d => d.status === "approved");
+  return NextResponse.json({ donations: approvedOnly });
+}

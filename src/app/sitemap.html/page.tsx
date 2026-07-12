@@ -28,6 +28,13 @@ export default function SitemapPage() {
         { name: "Terms of Service", href: "/terms" },
         { name: "Return & Refund Policy", href: "/refund" },
       ]
+    },
+
+    {
+      title: "Founders",
+      links: [
+        { name: "Admin Audit Console", href: "/admin" },
+      ]
     }
   ];
 
