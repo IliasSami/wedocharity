@@ -75,7 +75,11 @@ export default function ProjectPage({ params }: { params: { id: string } }) {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {project.images.map((img, idx) => (
                       <div key={idx} className="relative aspect-video rounded-2xl overflow-hidden bg-gray-100 dark:bg-gray-900 border border-gray-200 dark:border-gray-800">
-                        <img src={img} alt={`${project.name} - Gallery Image ${idx + 1}`} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+                        {img.match(/\.(mp4|mov)$/i) ? (
+                          <video src={img} autoPlay muted loop playsInline controls className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+                        ) : (
+                          <img src={img} alt={`${project.name} - Gallery Media ${idx + 1}`} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+                        )}
                       </div>
                     ))}
                   </div>

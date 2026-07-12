@@ -179,7 +179,8 @@ export const projects: Project[] = [
     "purpose": "Educational Support",
     "fullDescription": "Education is one of the core pillars of We Do Charity. In this project, we provided critical educational resources, including Islamic texts and learning materials, to Al Madrasatul Arabiyatu located in Kushtia. This initiative empowered students and teachers with the necessary tools to continue their Islamic and general studies effectively.",
     "images": [
-      "/projects/project-2/122144429300572098.jpg"
+      "/projects/project-2/122144429300572098.jpg",
+      "/projects/project-2/923198503329445.mp4"
     ]
   },
   {
@@ -196,7 +197,8 @@ export const projects: Project[] = [
     "images": [
       "/projects/project-3/122103745184572098.jpg",
       "/projects/project-3/122103813668572098.jpg",
-      "/projects/project-3/122103813764572098.jpg"
+      "/projects/project-3/122103813764572098.jpg",
+      "/projects/project-3/1245509093244578.mp4"
     ]
   },
   {
@@ -276,7 +278,10 @@ export const projects: Project[] = [
     "beneficiaries": "Madrasa students & teachers",
     "purpose": "Educational Infrastructure",
     "fullDescription": "Proper infrastructure is essential for effective learning. We Do Charity identified a local Madrasa struggling with disorganized and damaged educational materials due to a lack of storage. We funded and installed custom bookshelves and racks, safely organizing the institution's books and creating a better learning environment for all students.",
-    "images": []
+    "images": [
+      "/projects/project-8/1904179383745649.mp4",
+      "/projects/project-8/2925545064305884.mp4"
+    ]
   },
   {
     "id": "project-9",
@@ -290,7 +295,8 @@ export const projects: Project[] = [
     "purpose": "Emergency Financial Aid",
     "fullDescription": "When an extremely vulnerable family faced a sudden crisis leaving them entirely helpless, We Do Charity stepped in to provide an emergency safety net. Our donors quickly rallied to raise approximately 20,000 BDT, which was handed over directly to the family to cover their immediate survival needs, medical costs, and food security.",
     "images": [
-      "/projects/project-9/122142093020572098.jpg"
+      "/projects/project-9/122142093020572098.jpg",
+      "/projects/project-9/3813154972268662.mp4"
     ]
   },
   {
@@ -413,7 +419,8 @@ export const projects: Project[] = [
       "/projects/project-10/122178520298572098.jpg",
       "/projects/project-10/122178520340572098.jpg",
       "/projects/project-10/122178520382572098.jpg",
-      "/projects/project-10/122178636794572098.jpg"
+      "/projects/project-10/122178636794572098.jpg",
+      "/projects/project-10/1539252619982855.mp4"
     ]
   },
   {
@@ -427,7 +434,11 @@ export const projects: Project[] = [
     "beneficiaries": "1 Elderly Widow",
     "purpose": "Housing & Sanitation",
     "fullDescription": "Tara Banu, an elderly widow, was living in unsanitary and dangerous housing conditions. Recognizing her critical need, We Do Charity executed a comprehensive home repair project. We not only repaired the structural integrity of her home but also constructed entirely new sanitary facilities, ensuring she could live her remaining years with safety and dignity.",
-    "images": []
+    "images": [
+      "/projects/project-11/1175092374360007.mp4",
+      "/projects/project-11/627578110276015.mp4",
+      "/projects/project-11/712996828176765.mp4"
+    ]
   },
   {
     "id": "project-12",
@@ -440,7 +451,10 @@ export const projects: Project[] = [
     "beneficiaries": "1 Elderly Man (Mira)",
     "purpose": "Elderly Care & Livelihood Support",
     "fullDescription": "Mira, a 70-year-old man, was struggling to survive without a steady source of income or family support. We Do Charity initiated Project Mira to provide him with sustainable financial aid and livelihood support. This intervention alleviated his daily struggles for food and medicine, demonstrating our commitment to elderly care.",
-    "images": []
+    "images": [
+      "/projects/project-12/1081258893908602.mp4",
+      "/projects/project-12/1627674621284387.mp4"
+    ]
   },
   {
     "id": "project-13",
@@ -453,7 +467,9 @@ export const projects: Project[] = [
     "beneficiaries": "Palestinian Refugees",
     "purpose": "International Emergency Relief",
     "fullDescription": "In an expression of global Islamic solidarity and humanitarian compassion, We Do Charity extended its reach beyond Bangladesh. We launched an emergency fundraising campaign for Palestinian families, successfully raising 34,680 BDT. These funds were securely channeled to provide critical medical, food, and survival aid to those affected by the crisis.",
-    "images": []
+    "images": [
+      "/projects/project-13/1399681207725395.mp4"
+    ]
   },
   {
     "id": "project-14",
@@ -466,7 +482,9 @@ export const projects: Project[] = [
     "beneficiaries": "Madrasa Students",
     "purpose": "Educational Infrastructure (Lighting)",
     "fullDescription": "Students at a local family Madrasa were struggling to study during frequent power outages and in dimly lit rooms. The 'Light for Learning' project addressed this by funding and installing reliable lighting systems and backup power. This simple yet profound infrastructure upgrade significantly improved the students' ability to study safely and effectively.",
-    "images": []
+    "images": [
+      "/projects/project-14/1827259561395790.mp4"
+    ]
   },
   {
     "id": "project-15",

@@ -19,16 +19,27 @@ export default function ProjectCard({ project }: ProjectCardProps) {
     >
       <div className="relative h-48 w-full bg-gray-100 dark:bg-gray-900 flex items-center justify-center overflow-hidden">
         {project.images && project.images.length > 0 ? (
-          <Image
-            src={project.images[0]}
-            alt={project.name}
-            fill
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
-          />
+          project.images[0].match(/\\.(mp4|mov)$/i) ? (
+            <video
+              src={project.images[0]}
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          ) : (
+            <Image
+              src={project.images[0]}
+              alt={project.name}
+              fill
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          )
         ) : (
           <div className="text-gray-400 flex flex-col items-center justify-center opacity-50">
             <ImageIcon className="h-12 w-12 mb-2" />
-            <span className="text-xs uppercase font-semibold tracking-wider">No Image</span>
+            <span className="text-xs uppercase font-semibold tracking-wider">No Media</span>
           </div>
         )}
       </div>

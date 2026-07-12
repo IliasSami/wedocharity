@@ -3,14 +3,42 @@ import { ArrowRight, Globe, Users, Heart } from "lucide-react";
 import * as motion from "framer-motion/client";
 import { siteData } from "@/data/siteData";
 
+import fs from "fs";
+import path from "path";
+
 export default function Home() {
+  const structuredDataString = fs.readFileSync(path.join(process.cwd(), "..", "structured-data.json"), "utf-8");
+  const cleanedString = structuredDataString.replace('<script type="application/ld+json">', "").replace("</script>", "").trim();
+  const structuredData = JSON.parse(cleanedString);
+  
+  // Extract only WebSite and WebPage schema for Home
+  const homeSchema = {
+    "@context": "https://schema.org",
+    "@graph": structuredData["@graph"].filter((g: any) => g["@type"] === "WebSite" || g["@type"] === "Organization")
+  };
+
   return (
-    <div className="flex flex-col min-h-screen">
-      {/* Hero Section */}
-      <section className="relative w-full h-[80vh] min-h-[600px] flex items-center justify-center bg-black text-white overflow-hidden">
-        {/* Placeholder for video/image background with overlay */}
-        <div className="absolute inset-0 z-0 opacity-40 bg-[url('https://wedocharity.com/wp-content/uploads/2025/09/Project-6-FI.jpg')] bg-cover bg-center" />
-        <div className="absolute inset-0 z-10 bg-gradient-to-t from-black via-black/50 to-transparent" />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeSchema) }}
+      />
+      <div className="flex flex-col min-h-screen">
+        {/* Hero Section */}
+        <section className="relative w-full h-[80vh] min-h-[600px] flex items-center justify-center bg-black text-white overflow-hidden">
+          {/* Video Background */}
+          <div className="absolute inset-0 z-0">
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="w-full h-full object-cover opacity-40 grayscale"
+            >
+              <source src="/projects/project-12/1627674621284387.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div className="absolute inset-0 z-10 bg-gradient-to-t from-black via-black/60 to-black/20" />
         
         <div className="relative z-20 container mx-auto px-4 text-center">
           <h1 className="text-5xl md:text-7xl font-extrabold tracking-tighter mb-6">
@@ -171,5 +199,6 @@ export default function Home() {
         </div>
       </section>
     </div>
+    </>
   );
 }
