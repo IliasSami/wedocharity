@@ -4,7 +4,7 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Completed Projects | We Do Charity",
-  description: "Browse our 15+ completed humanitarian projects across Bangladesh, including winter relief, educational support, and home repairs.",
+  description: "Browse our 20 completed humanitarian projects across Bangladesh, including winter relief, educational support, and home repairs.",
 };
 
 export default function ProjectsPage() {
@@ -15,7 +15,7 @@ export default function ProjectsPage() {
           Our Impact
         </h1>
         <p className="text-lg text-gray-600 dark:text-gray-400">
-          Since 2024, we have completed over 15 projects focused on poverty alleviation, education, and community empowerment. Explore our past initiatives below.
+          Since 2024, we have completed 20 projects focused on poverty alleviation, education, and community empowerment. Explore our past initiatives below.
         </p>
       </div>
 
