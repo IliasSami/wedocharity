@@ -18,7 +18,7 @@ function getMediaForProject(projectId) {
   if (!fs.existsSync(dir)) return [];
   const files = fs.readdirSync(dir);
   return files
-    .filter(f => f.match(/\\.(jpg|jpeg|png|mp4|mov)$/i))
+    .filter(f => f.match(/\.(jpg|jpeg|png|mp4|mov)$/i))
     .map(f => `/projects/project-${projectId}/${f}`);
 }
 

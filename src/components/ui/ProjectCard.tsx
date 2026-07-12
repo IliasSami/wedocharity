@@ -1,9 +1,6 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Image as ImageIcon } from "lucide-react";
-import { motion } from "framer-motion";
 import { Project } from "@/types/project";
 
 interface ProjectCardProps {
@@ -12,10 +9,8 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <motion.div 
-      whileHover={{ y: -5 }}
-      transition={{ duration: 0.2 }}
-      className="group border border-gray-200 dark:border-gray-800 rounded-3xl overflow-hidden bg-white dark:bg-black hover:shadow-2xl h-full flex flex-col"
+    <div 
+      className="group border border-gray-200 dark:border-gray-800 rounded-3xl overflow-hidden bg-white dark:bg-black hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 h-full flex flex-col"
     >
       <div className="relative h-48 w-full bg-gray-100 dark:bg-gray-900 flex items-center justify-center overflow-hidden">
         {project.images && project.images.length > 0 ? (
@@ -73,6 +68,6 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           </Link>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }

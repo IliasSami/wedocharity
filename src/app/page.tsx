@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowRight, Globe, Users, Heart } from "lucide-react";
-import * as motion from "framer-motion/client";
 import { siteData } from "@/data/siteData";
 import { schemaData } from "@/data/schemaData";
 
@@ -61,12 +60,7 @@ export default function Home() {
       {/* Impact in Numbers */}
       <section className="py-24 bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800">
         <div className="container mx-auto px-4">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center"
-          >
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
             <div className="p-8 border border-gray-100 dark:border-gray-900 rounded-3xl shadow-sm hover:shadow-lg transition-all">
               <p className="text-5xl md:text-6xl font-extrabold tracking-tighter mb-4">{siteData.projects.length}</p>
               <h3 className="text-sm md:text-base font-semibold uppercase tracking-widest text-gray-500">Completed Projects</h3>
@@ -83,7 +77,7 @@ export default function Home() {
               <p className="text-5xl md:text-6xl font-extrabold tracking-tighter mb-4">100%</p>
               <h3 className="text-sm md:text-base font-semibold uppercase tracking-widest opacity-80">Donation Policy</h3>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -104,12 +98,8 @@ export default function Home() {
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {siteData.projects.slice().reverse().slice(0, 3).map((project, index) => (
-              <motion.div
+              <div
                 key={project.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
                 className="group bg-white dark:bg-black rounded-3xl overflow-hidden border border-gray-200 dark:border-gray-800 hover:shadow-2xl transition-all flex flex-col"
               >
                 <div className="h-64 bg-gray-200 dark:bg-gray-800 relative overflow-hidden">
@@ -138,7 +128,7 @@ export default function Home() {
                     Read the Story
                   </Link>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

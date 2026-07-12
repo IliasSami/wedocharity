@@ -1,9 +1,7 @@
 import { notFound } from "next/navigation";
-import { siteData } from "@/data/siteData";
 import { allProjects } from "@/data/projects";
 import Link from "next/link";
-import { ArrowLeft, Calendar, MapPin, Users, Heart, Target, CheckCircle, Quote } from "lucide-react";
-import * as motion from "framer-motion/client";
+import { ArrowLeft, Calendar, MapPin, Users, Heart, Target, CheckCircle, Quote, Info } from "lucide-react";
 import { Project } from "@/types/project";
 
 export async function generateStaticParams() {
@@ -44,7 +42,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
           <Link href="/projects" className="inline-flex items-center text-gray-300 hover:text-white mb-6 transition-colors font-semibold tracking-wide">
             <ArrowLeft className="mr-2 h-4 w-4" /> Back to Projects
           </Link>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+          <div>
             <span className={`inline-block px-3 py-1 text-xs font-bold uppercase tracking-widest rounded-full mb-4 ${
               project.status === 'COMPLETED' ? 'bg-green-500/20 text-green-400' : 'bg-amber-500/20 text-amber-400'
             }`}>
@@ -56,7 +54,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
             {project.alias && (
               <p className="text-xl text-gray-400 font-medium tracking-wide">Also known as: {project.alias}</p>
             )}
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -67,13 +65,15 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
             {/* Main Content */}
             <div className="lg:w-2/3">
               
+              {/* Deep SEO Story Content */}
+              {project.full_story_html && (
+                <div className="mb-16 prose prose-lg dark:prose-invert max-w-none text-gray-800 dark:text-gray-200 font-serif leading-loose" 
+                     dangerouslySetInnerHTML={{ __html: project.full_story_html }} 
+                />
+              )}
+
               {/* Need & Outcome */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 }}
-                className="mb-16"
-              >
+              <div className="mb-16">
                 {project.need && (
                   <div className="mb-8">
                     <h2 className="text-2xl font-bold tracking-tighter mb-4 text-red-600 dark:text-red-400 flex items-center">
@@ -95,16 +95,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
                     </p>
                   </div>
                 )}
-              </motion.div>
+              </div>
 
               {/* Stories / Beneficiary Spotlight */}
               {project.stories && project.stories.length > 0 && (
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  className="mb-16 bg-gray-50 dark:bg-gray-900 p-8 md:p-12 rounded-3xl border border-gray-100 dark:border-gray-800"
-                >
+                <div className="mb-16 bg-gray-50 dark:bg-gray-900 p-8 md:p-12 rounded-3xl border border-gray-100 dark:border-gray-800">
                   <h3 className="text-2xl font-bold tracking-tighter mb-8">Beneficiary Spotlight</h3>
                   {project.stories.map((story, idx) => (
                     <div key={idx} className="relative mb-8 last:mb-0">
@@ -119,17 +114,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
                       </div>
                     </div>
                   ))}
-                </motion.div>
+                </div>
               )}
 
               {/* Financial Transparency */}
               {project.expense_breakdown && Object.keys(project.expense_breakdown).length > 0 && (
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  className="mb-16"
-                >
+                <div className="mb-16">
                   <h3 className="text-3xl font-bold tracking-tighter mb-8">Financial Transparency</h3>
                   <div className="bg-white dark:bg-black border border-gray-200 dark:border-gray-800 rounded-2xl overflow-hidden shadow-sm">
                     <table className="w-full text-left border-collapse">
@@ -163,17 +153,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
                       )}
                     </table>
                   </div>
-                </motion.div>
+                </div>
               )}
 
               {/* Sub Projects (if any) */}
               {project.sub_projects && Object.keys(project.sub_projects).length > 0 && (
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  className="mb-16"
-                >
+                <div className="mb-16">
                   <h3 className="text-3xl font-bold tracking-tighter mb-8">Sub-Initiatives</h3>
                   <div className="grid gap-6">
                     {Object.entries(project.sub_projects).map(([key, sub], idx) => (
@@ -196,25 +181,22 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
                       </div>
                     ))}
                   </div>
-                </motion.div>
+                </div>
               )}
 
               {/* Notes */}
               {project.notes && (
                 <div className="mb-16 p-6 bg-amber-50 dark:bg-amber-900/10 border-l-4 border-amber-500 rounded-r-2xl">
-                  <h4 className="font-bold text-amber-800 dark:text-amber-500 mb-2">Project Notes</h4>
+                  <h4 className="font-bold text-amber-800 dark:text-amber-500 mb-2 flex items-center">
+                    <Info className="h-5 w-5 mr-2" /> Project Notes
+                  </h4>
                   <p className="text-amber-900 dark:text-amber-400">{project.notes}</p>
                 </div>
               )}
 
               {/* Image Gallery */}
               {project.images && project.images.length > 0 && (
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  className="mt-16"
-                >
+                <div className="mt-16">
                   <h3 className="text-3xl font-bold tracking-tighter mb-8">Media Gallery</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {project.images.map((img, idx) => (
@@ -227,18 +209,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
                       </div>
                     ))}
                   </div>
-                </motion.div>
+                </div>
               )}
             </div>
 
             {/* Quick Facts Sidebar */}
             <div className="lg:w-1/3">
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.2 }}
-                className="bg-gray-50 dark:bg-gray-900 p-8 rounded-3xl border border-gray-200 dark:border-gray-800 sticky top-24"
-              >
+              <div className="bg-gray-50 dark:bg-gray-900 p-8 rounded-3xl border border-gray-200 dark:border-gray-800 sticky top-24">
                 <h3 className="text-xl font-bold mb-6 border-b pb-4 border-gray-200 dark:border-gray-800">
                   Project Facts
                 </h3>
@@ -301,7 +278,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
                     </Link>
                   </div>
                 )}
-              </motion.div>
+              </div>
             </div>
             
           </div>
