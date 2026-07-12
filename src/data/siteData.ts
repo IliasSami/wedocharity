@@ -1,4 +1,41 @@
-export const siteData = {
+export interface Founder {
+  name: string;
+  title: string;
+  description: string;
+  image: string;
+  linkedin: string;
+}
+
+export interface SiteData {
+  name: string;
+  shortName: string;
+  tagline: string;
+  established: string;
+  location: string;
+  areasServed: string[];
+  phone: string;
+  address: string;
+  email: string;
+  socials: {
+    facebook: string;
+    linkedin: string;
+    twitter: string;
+  };
+  mission: string;
+  founders: Founder[];
+}
+
+export interface Project {
+  id: string;
+  title: string;
+  description: string;
+  amount: string;
+  location: string;
+  date: string;
+  image: string | null;
+}
+
+export const siteData: SiteData = {
   name: "We Do Charity Foundation",
   shortName: "WDC Foundation",
   tagline: "Charity does not decrease wealth",
@@ -7,7 +44,7 @@ export const siteData = {
   areasServed: ["Sirajganj", "Moulvibazar", "Kushtia", "Dhaka"],
   phone: "+880-1726-021267",
   address: "West Shewrapara, Mirpur 271, Dhaka 1216, Bangladesh",
-  email: "contact@wedocharity.com", // Placeholder
+  email: "contact@wedocharity.com",
   socials: {
     facebook: "https://www.facebook.com/wedocharitywork/",
     linkedin: "https://www.linkedin.com/company/wedocharity",
@@ -46,7 +83,7 @@ export const siteData = {
   ]
 };
 
-export const projectsData = [
+export const projectsData: Project[] = [
   {
     id: "project-15",
     title: "Project 15: Winter Relief Project 2025",

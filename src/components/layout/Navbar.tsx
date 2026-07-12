@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import { siteData } from "@/data/siteData";
 
 export default function Navbar() {
@@ -49,9 +50,10 @@ export default function Navbar() {
             <button
               onClick={() => setIsOpen(!isOpen)}
               type="button"
-              className="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-black hover:bg-gray-100 dark:hover:text-white dark:hover:bg-gray-800 focus:outline-none"
+              className="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-black hover:bg-gray-100 dark:hover:text-white dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-black dark:focus:ring-white"
               aria-controls="mobile-menu"
-              aria-expanded="false"
+              aria-expanded={isOpen}
+              aria-label="Toggle navigation menu"
             >
               <span className="sr-only">Open main menu</span>
               {isOpen ? (
@@ -65,29 +67,38 @@ export default function Navbar() {
       </div>
 
       {/* Mobile menu */}
-      {isOpen && (
-        <div className="md:hidden glass border-b border-gray-200 dark:border-gray-800" id="mobile-menu">
-          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-            {links.map((link) => (
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div 
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.3 }}
+            className="md:hidden glass border-b border-gray-200 dark:border-gray-800 overflow-hidden" 
+            id="mobile-menu"
+          >
+            <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+              {links.map((link) => (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className="text-gray-600 hover:text-black dark:text-gray-300 dark:hover:text-white block px-3 py-2 rounded-md text-base font-medium"
+                  onClick={() => setIsOpen(false)}
+                >
+                  {link.name}
+                </Link>
+              ))}
               <Link
-                key={link.name}
-                href={link.href}
-                className="text-gray-600 hover:text-black dark:text-gray-300 dark:hover:text-white block px-3 py-2 rounded-md text-base font-medium"
+                href="/donate"
+                className="bg-black text-white dark:bg-white dark:text-black block px-3 py-2 rounded-md text-base font-bold text-center mt-4"
                 onClick={() => setIsOpen(false)}
               >
-                {link.name}
+                Donate Now
               </Link>
-            ))}
-            <Link
-              href="/donate"
-              className="bg-black text-white dark:bg-white dark:text-black block px-3 py-2 rounded-md text-base font-bold text-center mt-4"
-              onClick={() => setIsOpen(false)}
-            >
-              Donate Now
-            </Link>
-          </div>
-        </div>
-      )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

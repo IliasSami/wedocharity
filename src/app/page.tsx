@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Globe, Users, Heart } from "lucide-react";
+import * as motion from "framer-motion/client";
 import { siteData } from "@/data/siteData";
 
 export default function Home() {
@@ -38,7 +39,12 @@ export default function Home() {
       {/* Impact in Numbers */}
       <section className="py-24 bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center"
+          >
             <div>
               <p className="text-6xl font-extrabold tracking-tighter mb-4">15+</p>
               <h3 className="text-xl font-semibold uppercase tracking-widest text-gray-500">Projects Completed</h3>
@@ -51,7 +57,7 @@ export default function Home() {
               <p className="text-6xl font-extrabold tracking-tighter mb-4">Zero</p>
               <h3 className="text-xl font-semibold uppercase tracking-widest text-gray-500">Overhead Costs</h3>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 

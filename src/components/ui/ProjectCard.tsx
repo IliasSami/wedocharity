@@ -1,23 +1,23 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Image as ImageIcon } from "lucide-react";
+import { motion } from "framer-motion";
+import { Project } from "@/data/siteData";
 
 interface ProjectCardProps {
-  project: {
-    id: string;
-    title: string;
-    description: string;
-    amount: string;
-    location: string;
-    date: string;
-    image: string | null;
-  };
+  project: Project;
 }
 
 export default function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <div className="group border border-gray-200 dark:border-gray-800 rounded-3xl overflow-hidden bg-white dark:bg-black transition-all hover:shadow-2xl">
-      <div className="relative h-48 w-full bg-gray-100 dark:bg-gray-900">
+    <motion.div 
+      whileHover={{ y: -5 }}
+      transition={{ duration: 0.2 }}
+      className="group border border-gray-200 dark:border-gray-800 rounded-3xl overflow-hidden bg-white dark:bg-black hover:shadow-2xl h-full flex flex-col"
+    >
+      <div className="relative h-48 w-full bg-gray-100 dark:bg-gray-900 flex items-center justify-center overflow-hidden">
         {project.image ? (
           <Image
             src={project.image}
@@ -26,12 +26,13 @@ export default function ProjectCard({ project }: ProjectCardProps) {
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
-          <div className="absolute inset-0 flex items-center justify-center text-gray-400">
-            No Image Available
+          <div className="text-gray-400 flex flex-col items-center justify-center opacity-50">
+            <ImageIcon className="h-12 w-12 mb-2" />
+            <span className="text-xs uppercase font-semibold tracking-wider">No Image</span>
           </div>
         )}
       </div>
-      <div className="p-6">
+      <div className="p-6 flex flex-col flex-grow">
         <div className="flex justify-between items-start mb-4">
           <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
             {project.date}
@@ -47,7 +48,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           {project.description}
         </p>
         
-        <div className="flex items-center justify-between mt-auto">
+        <div className="flex items-center justify-between mt-auto pt-4 border-t border-gray-100 dark:border-gray-900">
           {project.amount !== "N/A" ? (
             <span className="font-bold text-lg">{project.amount} Raised</span>
           ) : (
@@ -61,6 +62,6 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           </Link>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
