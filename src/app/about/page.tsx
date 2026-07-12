@@ -58,7 +58,7 @@ export default function AboutPage() {
                 {founder.description}
               </p>
               <a
-                href={founder.linkedin}
+                href={founder.socials?.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-blue-600 hover:underline text-sm font-semibold"

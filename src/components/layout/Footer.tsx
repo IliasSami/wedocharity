@@ -9,7 +9,7 @@ export default function Footer() {
           <div className="col-span-1 md:col-span-2">
             <Link href="/">
               <span className="text-2xl font-bold tracking-tighter uppercase">
-                {siteData.name}
+                {siteData.organizationName}
               </span>
             </Link>
             <p className="mt-4 text-sm text-gray-600 dark:text-gray-400 max-w-md">
@@ -52,8 +52,8 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-sm text-gray-500 dark:text-gray-400">
-            &copy; {new Date().getFullYear()} {siteData.name}. All rights reserved.
+          <p className="text-gray-500 text-sm">
+            &copy; {new Date().getFullYear()} {siteData.organizationName}. All rights reserved.
           </p>
           <p className="text-sm text-gray-500 dark:text-gray-400 mt-4 md:mt-0 font-medium italic">
             "{siteData.tagline}"

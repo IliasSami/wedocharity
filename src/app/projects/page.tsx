@@ -1,4 +1,4 @@
-import { projectsData } from "@/data/siteData";
+import { projects } from "@/data/siteData";
 import ProjectCard from "@/components/ui/ProjectCard";
 import { Metadata } from "next";
 
@@ -20,7 +20,7 @@ export default function ProjectsPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {projectsData.map((project) => (
+        {projects.map((project) => (
           <ProjectCard key={project.id} project={project} />
         ))}
       </div>

@@ -23,7 +23,7 @@ export default function Navbar() {
           <div className="flex items-center">
             <Link href="/" className="flex-shrink-0">
               <span className="text-xl font-bold tracking-tighter uppercase">
-                {siteData.shortName}
+                {siteData.organizationName}
               </span>
             </Link>
           </div>

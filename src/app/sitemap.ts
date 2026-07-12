@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next';
-import { siteData, projectsData } from '@/data/siteData';
+import { siteData, projects } from '@/data/siteData';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://wedocharity.com';
@@ -21,9 +21,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route === '' ? 1 : 0.8,
   }));
 
-  const projectRoutes = projectsData.map((project) => ({
+  const projectRoutes = projects.map((project) => ({
     url: `${baseUrl}/projects/${project.id}`,
-    lastModified: new Date(project.date),
+    lastModified: new Date(project.startDate),
     changeFrequency: 'monthly' as const,
     priority: 0.7,
   }));

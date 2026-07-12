@@ -43,21 +43,82 @@ export default function Home() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center"
+            className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center"
           >
-            <div>
-              <p className="text-6xl font-extrabold tracking-tighter mb-4">15+</p>
-              <h3 className="text-xl font-semibold uppercase tracking-widest text-gray-500">Projects Completed</h3>
+            <div className="p-8 border border-gray-100 dark:border-gray-900 rounded-3xl shadow-sm hover:shadow-lg transition-all">
+              <p className="text-5xl md:text-6xl font-extrabold tracking-tighter mb-4">{siteData.projects.length}</p>
+              <h3 className="text-sm md:text-base font-semibold uppercase tracking-widest text-gray-500">Completed Projects</h3>
             </div>
-            <div>
-              <p className="text-6xl font-extrabold tracking-tighter mb-4">100%</p>
-              <h3 className="text-xl font-semibold uppercase tracking-widest text-gray-500">Donation Policy</h3>
+            <div className="p-8 border border-gray-100 dark:border-gray-900 rounded-3xl shadow-sm hover:shadow-lg transition-all">
+              <p className="text-5xl md:text-6xl font-extrabold tracking-tighter mb-4">263K+</p>
+              <h3 className="text-sm md:text-base font-semibold uppercase tracking-widest text-gray-500">BDT Raised</h3>
             </div>
-            <div>
-              <p className="text-6xl font-extrabold tracking-tighter mb-4">Zero</p>
-              <h3 className="text-xl font-semibold uppercase tracking-widest text-gray-500">Overhead Costs</h3>
+            <div className="p-8 border border-gray-100 dark:border-gray-900 rounded-3xl shadow-sm hover:shadow-lg transition-all">
+              <p className="text-5xl md:text-6xl font-extrabold tracking-tighter mb-4">1000+</p>
+              <h3 className="text-sm md:text-base font-semibold uppercase tracking-widest text-gray-500">Lives Impacted</h3>
+            </div>
+            <div className="p-8 border border-gray-100 dark:border-gray-900 rounded-3xl shadow-sm hover:shadow-lg transition-all bg-black text-white dark:bg-white dark:text-black">
+              <p className="text-5xl md:text-6xl font-extrabold tracking-tighter mb-4">100%</p>
+              <h3 className="text-sm md:text-base font-semibold uppercase tracking-widest opacity-80">Donation Policy</h3>
             </div>
           </motion.div>
+        </div>
+      </section>
+
+      {/* Featured Projects */}
+      <section className="py-24 bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-16">
+            <div className="max-w-2xl">
+              <h2 className="text-4xl md:text-5xl font-bold tracking-tighter mb-4">Recent Impact</h2>
+              <p className="text-gray-600 dark:text-gray-400">
+                Explore our latest humanitarian and educational initiatives across Bangladesh and beyond.
+              </p>
+            </div>
+            <Link href="/projects" className="mt-6 md:mt-0 font-bold hover:underline flex items-center">
+              View All Projects <ArrowRight className="ml-2 h-4 w-4" />
+            </Link>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {siteData.projects.slice().reverse().slice(0, 3).map((project, index) => (
+              <motion.div
+                key={project.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                className="group bg-white dark:bg-black rounded-3xl overflow-hidden border border-gray-200 dark:border-gray-800 hover:shadow-2xl transition-all flex flex-col"
+              >
+                <div className="h-64 bg-gray-200 dark:bg-gray-800 relative overflow-hidden">
+                  {project.images && project.images.length > 0 ? (
+                    <img 
+                      src={project.images[0]} 
+                      alt={project.name} 
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center text-gray-400">No Image</div>
+                  )}
+                  <div className="absolute top-4 left-4 bg-black text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                    {project.location}
+                  </div>
+                </div>
+                <div className="p-8 flex-1 flex flex-col">
+                  <h3 className="text-2xl font-bold mb-3 line-clamp-2">{project.name}</h3>
+                  <p className="text-gray-600 dark:text-gray-400 mb-6 flex-1 line-clamp-3">
+                    {project.description}
+                  </p>
+                  <Link 
+                    href={`/projects/${project.id}`} 
+                    className="mt-auto border border-black dark:border-white rounded-full py-3 text-center font-bold hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
+                  >
+                    Read the Story
+                  </Link>
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </section>
 

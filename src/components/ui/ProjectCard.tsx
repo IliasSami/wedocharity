@@ -18,10 +18,10 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       className="group border border-gray-200 dark:border-gray-800 rounded-3xl overflow-hidden bg-white dark:bg-black hover:shadow-2xl h-full flex flex-col"
     >
       <div className="relative h-48 w-full bg-gray-100 dark:bg-gray-900 flex items-center justify-center overflow-hidden">
-        {project.image ? (
+        {project.images && project.images.length > 0 ? (
           <Image
-            src={project.image}
-            alt={project.title}
+            src={project.images[0]}
+            alt={project.name}
             fill
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
@@ -35,7 +35,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       <div className="p-6 flex flex-col flex-grow">
         <div className="flex justify-between items-start mb-4">
           <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
-            {project.date}
+            {project.startDate}
           </p>
           {project.location !== "N/A" && (
             <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
@@ -43,14 +43,14 @@ export default function ProjectCard({ project }: ProjectCardProps) {
             </p>
           )}
         </div>
-        <h3 className="text-xl font-bold mb-3 line-clamp-2">{project.title}</h3>
+        <h3 className="text-xl font-bold mb-3 line-clamp-2">{project.name}</h3>
         <p className="text-gray-600 dark:text-gray-400 mb-6 line-clamp-3">
           {project.description}
         </p>
         
         <div className="flex items-center justify-between mt-auto pt-4 border-t border-gray-100 dark:border-gray-900">
-          {project.amount !== "N/A" ? (
-            <span className="font-bold text-lg">{project.amount} Raised</span>
+          {project.raisedAmount !== "N/A" ? (
+            <span className="font-bold text-lg">{project.raisedAmount}</span>
           ) : (
             <span className="text-gray-500">Fully Funded</span>
           )}
