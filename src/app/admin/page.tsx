@@ -47,7 +47,7 @@ export default function AdminDashboardPage() {
     const fetchLedger = async () => {
       setLoading(true);
       try {
-        const res = await fetch(`/api/admin/donations?passphrase=${auth}`);
+        const res = await fetch(`/api/admin/donations?token=${auth}`);
         if (res.ok) {
           const data = await res.json();
           setDonations(data.donations || []);
@@ -76,7 +76,7 @@ export default function AdminDashboardPage() {
       const res = await fetch("/api/admin/approve", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id, action, passphrase: auth }),
+        body: JSON.stringify({ id, action, token: auth }),
       });
       
       if (res.ok) {

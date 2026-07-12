@@ -1,15 +1,14 @@
 import { NextResponse } from "next/server";
 import { getDonations } from "@/lib/donationsDb";
+import { isValidSession } from "@/lib/sessionDb";
 
 export async function GET(req: Request) {
   try {
-    // Authenticate admin requests via basic passphrase comparison
     const url = new URL(req.url);
-    const pass = url.searchParams.get("passphrase");
-    const expected = process.env.ADMIN_PASSPHRASE || "admin123";
+    const token = url.searchParams.get("token");
 
-    if (!pass || pass !== expected) {
-      return NextResponse.json({ error: "Unauthorized access" }, { status: 401 });
+    if (!token || !isValidSession(token)) {
+      return NextResponse.json({ error: "Unauthorized session or token expired" }, { status: 401 });
     }
 
     const donations = getDonations();
