@@ -14,6 +14,7 @@ function MockCheckoutContent() {
   
   const amountParam = searchParams.get("amount");
   const amount = amountParam ? Number(amountParam) : 1000;
+  const projectId = searchParams.get("projectId") || "general";
 
   const [paymentMethod, setPaymentMethod] = useState<"bkash" | "nagad">("bkash");
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
@@ -277,7 +278,7 @@ function MockCheckoutContent() {
                 </div>
 
                 <button
-                  onClick={() => router.push(`/donate/success?amount=${amount}&trxId=${trxId}`)}
+                  onClick={() => router.push(`/donate/success?amount=${amount}&trxId=${trxId}&projectId=${projectId}`)}
                   className="w-full bg-black text-white dark:bg-white dark:text-black py-4 rounded-xl font-bold text-xs uppercase tracking-wider hover:opacity-90 transition-opacity"
                 >
                   Return to We Do Charity

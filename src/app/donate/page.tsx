@@ -1,15 +1,27 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { 
   Heart, ShieldCheck, RefreshCw, HelpCircle, 
-  ChevronDown, ArrowRight, DollarSign, Award, Info
+  ChevronDown, DollarSign, Award
 } from "lucide-react";
+import { projects } from "@/data/siteData";
 
-export default function DonatePage() {
+function DonateFormContent() {
+  const searchParams = useSearchParams();
+  const initialProjectId = searchParams.get("projectId") || "general";
+
   const [amount, setAmount] = useState<number | "">("");
+  const [projectId, setProjectId] = useState(initialProjectId);
   const [loading, setLoading] = useState(false);
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (initialProjectId) {
+      setProjectId(initialProjectId);
+    }
+  }, [initialProjectId]);
 
   const presets = [500, 1000, 5000, 10000];
 
@@ -36,7 +48,7 @@ export default function DonatePage() {
       const res = await fetch("/api/piprapay/create-charge", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ amount }),
+        body: JSON.stringify({ amount, projectId }),
       });
       const data = await res.json();
       
@@ -64,7 +76,7 @@ export default function DonatePage() {
     },
     {
       q: "Can I choose which campaign my donation goes to?",
-      a: "Yes! You can donate to specific dynamic campaigns on their respective project details page, or make a general donation here, which our co-founders allocate to the project with the most urgent material need."
+      a: "Yes! You can select which specific dynamic campaign you want to support using the dropdown selector, or make a general donation here which our co-founders allocate to the project with the most urgent material need."
     }
   ];
 
@@ -90,8 +102,28 @@ export default function DonatePage() {
             
             {/* Left Column: Form */}
             <div className="lg:w-7/12">
-              <div className="bg-gray-50 dark:bg-gray-900/40 border border-gray-200 dark:border-gray-800 rounded-3xl p-8 md:p-12 shadow-xl">
+              <div className="bg-gray-50 dark:bg-zinc-900/40 border border-gray-200 dark:border-zinc-800 rounded-3xl p-8 md:p-12 shadow-xl">
                 <form onSubmit={handleDonate} className="space-y-8">
+                  {/* Project Selector */}
+                  <div className="space-y-2">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-gray-500">
+                      Select Campaign to Support
+                    </label>
+                    <select
+                      value={projectId}
+                      onChange={(e) => setProjectId(e.target.value)}
+                      className="w-full px-4 py-3.5 rounded-2xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-black focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white transition-all text-sm font-semibold"
+                    >
+                      <option value="general">General Support Fund (Distributed by Need)</option>
+                      {projects.map((p) => (
+                        <option key={p.id} value={p.id}>
+                          P{p.project_number}: {p.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {/* Preset Selector */}
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-4">
                       Select Donation Amount (BDT)
@@ -105,7 +137,7 @@ export default function DonatePage() {
                           className={`py-3.5 rounded-2xl border font-mono font-bold text-sm transition-all ${
                             amount === preset
                               ? "bg-black text-white border-black dark:bg-white dark:text-black dark:border-white shadow-md scale-[1.02]"
-                              : "border-gray-200 dark:border-gray-800 hover:border-black dark:hover:border-white bg-white dark:bg-black"
+                              : "border-gray-200 dark:border-zinc-800 hover:border-black dark:hover:border-white bg-white dark:bg-black"
                           }`}
                         >
                           ৳{preset.toLocaleString()}
@@ -121,7 +153,7 @@ export default function DonatePage() {
                         value={amount}
                         onChange={(e) => setAmount(e.target.value === "" ? "" : Number(e.target.value))}
                         placeholder="Or enter custom amount in BDT"
-                        className="w-full pl-8 pr-4 py-3.5 text-base rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-black focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white transition-all font-mono"
+                        className="w-full pl-8 pr-4 py-3.5 text-base rounded-2xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-black focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white transition-all font-mono"
                         required
                       />
                     </div>
@@ -141,9 +173,9 @@ export default function DonatePage() {
                   <button
                     type="submit"
                     disabled={loading || !amount}
-                    className="w-full bg-black text-white dark:bg-white dark:text-black py-4.5 rounded-2xl font-bold text-md hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2 shadow-lg"
+                    className="w-full bg-black text-white dark:bg-white dark:text-black py-4.5 rounded-2xl font-bold text-sm uppercase tracking-wider hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2 shadow-lg"
                   >
-                    {loading ? "Initializing Secure Gateway..." : <><DollarSign className="h-5 w-5" /> Donate via bKash / Nagad</>}
+                    {loading ? "Initializing Secure Gateway..." : <><DollarSign className="h-5 w-5" /> Proceed to Pay</>}
                   </button>
                 </form>
 
@@ -157,8 +189,8 @@ export default function DonatePage() {
             <div className="lg:w-5/12 space-y-8">
               
               {/* Trust Indicators */}
-              <div className="bg-gray-50 dark:bg-gray-900/40 border border-gray-200 dark:border-gray-800 p-8 rounded-3xl space-y-6">
-                <h4 className="text-sm font-bold uppercase tracking-wider text-gray-400 border-b pb-3 border-gray-200 dark:border-gray-800">
+              <div className="bg-gray-50 dark:bg-zinc-900/40 border border-gray-200 dark:border-zinc-800 p-8 rounded-3xl space-y-6">
+                <h4 className="text-sm font-bold uppercase tracking-wider text-gray-400 border-b pb-3 border-gray-200 dark:border-zinc-800">
                   Transparency Checkpoints
                 </h4>
                 
@@ -173,7 +205,7 @@ export default function DonatePage() {
                 </div>
 
                 <div className="flex gap-4">
-                  <RefreshCw className="h-6 w-6 text-blue-500 shrink-0 animate-spin-slow" />
+                  <RefreshCw className="h-6 w-6 text-blue-500 shrink-0" />
                   <div>
                     <h5 className="font-bold text-sm mb-1">Ongoing Project Mapping</h5>
                     <p className="text-xs text-gray-500 leading-relaxed">
@@ -190,16 +222,16 @@ export default function DonatePage() {
                 </h4>
                 
                 {faqs.map((faq, idx) => (
-                  <div key={idx} className="border border-gray-200 dark:border-gray-800 rounded-2xl overflow-hidden">
+                  <div key={idx} className="border border-gray-200 dark:border-zinc-800 rounded-2xl overflow-hidden">
                     <button
                       onClick={() => setActiveFaq(activeFaq === idx ? null : idx)}
-                      className="w-full p-5 flex justify-between items-center text-left bg-gray-50 dark:bg-gray-900/40 hover:bg-gray-100 dark:hover:bg-gray-900 transition-colors"
+                      className="w-full p-5 flex justify-between items-center text-left bg-gray-50 dark:bg-zinc-900/40 hover:bg-zinc-800 dark:hover:bg-zinc-800 transition-colors"
                     >
-                      <span className="font-bold text-sm text-gray-800 dark:text-gray-200">{faq.q}</span>
+                      <span className="font-bold text-sm text-gray-800 dark:text-zinc-200">{faq.q}</span>
                       <ChevronDown className={`h-4 w-4 text-gray-500 transition-transform ${activeFaq === idx ? "rotate-180" : ""}`} />
                     </button>
                     {activeFaq === idx && (
-                      <div className="p-5 bg-white dark:bg-black border-t border-gray-200 dark:border-gray-800 text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+                      <div className="p-5 bg-white dark:bg-black border-t border-gray-200 dark:border-zinc-800 text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
                         {faq.a}
                       </div>
                     )}
@@ -213,5 +245,17 @@ export default function DonatePage() {
         </div>
       </section>
     </div>
+  );
+}
+
+export default function DonatePage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-white dark:bg-black flex items-center justify-center">
+        <RefreshCw className="h-8 w-8 animate-spin text-gray-500" />
+      </div>
+    }>
+      <DonateFormContent />
+    </Suspense>
   );
 }

@@ -9,11 +9,35 @@ import {
 } from "lucide-react";
 import { Project } from "@/types/project";
 
-export default function ProjectDetailClient({ project }: { project: Project }) {
+export default function ProjectDetailClient({ project: initialProject }: { project: Project }) {
+  const [currentProject, setCurrentProject] = useState<Project>(initialProject);
   const [activeTab, setActiveTab] = useState<"story" | "finance" | "media">("story");
   const [readProgress, setReadProgress] = useState(0);
   const [calcAmount, setCalcAmount] = useState(2500);
   const storyRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const stored = localStorage.getItem("wdc_donations");
+    if (stored) {
+      try {
+        const donations = JSON.parse(stored);
+        const matching = donations.filter((d: any) => d.projectId === initialProject.id);
+        const sum = matching.reduce((acc: number, d: any) => acc + d.amount, 0);
+        if (sum > 0) {
+          setCurrentProject({
+            ...initialProject,
+            raised_bdt: (initialProject.raised_bdt || 0) + sum,
+            spent_bdt: (initialProject.spent_bdt || 0) + sum
+          });
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+  }, [initialProject]);
+
+  // Shadow variable to dynamically update total raised across all templates
+  const project = currentProject;
 
   // Calculate reading progress
   useEffect(() => {

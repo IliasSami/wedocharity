@@ -4,12 +4,43 @@ import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle, ArrowRight, Heart, Share2, Clipboard } from "lucide-react";
 import Link from "next/link";
+import { useEffect } from "react";
+import { projects } from "@/data/siteData";
 
 function SuccessContent() {
   const searchParams = useSearchParams();
   const amountParam = searchParams.get("amount");
+  const projectId = searchParams.get("projectId") || "general";
   const trxId = searchParams.get("trxId") || "WDC" + Math.random().toString(36).substring(2, 10).toUpperCase();
   const amount = amountParam ? Number(amountParam) : 1000;
+
+  useEffect(() => {
+    if (!amount || !trxId) return;
+
+    // Load and append contribution details to local storage
+    const stored = localStorage.getItem("wdc_donations");
+    let currentList = [];
+    if (stored) {
+      try {
+        currentList = JSON.parse(stored);
+      } catch (e) {
+        console.error("Local storage parsing failed:", e);
+      }
+    }
+
+    const alreadyRegistered = currentList.some((item: any) => item.trxId === trxId);
+    if (!alreadyRegistered) {
+      const targetProj = projects.find(p => p.id === projectId);
+      currentList.push({
+        trxId,
+        amount,
+        projectId,
+        projectName: targetProj ? targetProj.name : "General Support Fund",
+        timestamp: new Date().toISOString()
+      });
+      localStorage.setItem("wdc_donations", JSON.stringify(currentList));
+    }
+  }, [amount, trxId, projectId]);
 
   const copyTrxId = () => {
     navigator.clipboard.writeText(trxId);
