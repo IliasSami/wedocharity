@@ -5,8 +5,8 @@ import Link from "next/link";
 import Image from "next/image";
 
 export const metadata = {
-  title: "About Us | We Do Charity Foundation",
-  description: "Learn about We Do Charity Foundation's mission, vision, and the dedicated team driving transparent philanthropy in Bangladesh.",
+  title: "About Us | We Do Charity",
+  description: "Learn about We Do Charity's mission, vision, and the dedicated team driving transparent philanthropy in Bangladesh.",
 };
 
 export default function AboutPage() {
@@ -27,7 +27,7 @@ export default function AboutPage() {
               About We Do Charity
             </h1>
             <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-400 max-w-3xl font-medium leading-relaxed">
-              We Do Charity Foundation is a youth-led non-profit organization in Bangladesh pioneering transparent philanthropy since 2024. Guided by our tagline, "{siteData.tagline}," we channel 100% of donations directly to beneficiaries—zero overhead, complete transparency.
+              We Do Charity is a youth-led non-profit organization in Bangladesh pioneering transparent philanthropy since 2024. Guided by our tagline, "{siteData.tagline}," we channel 100% of donations directly to beneficiaries—zero overhead, complete transparency.
             </p>
           </div>
         </section>

@@ -174,56 +174,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* AI Agent Discovery Compliance Dashboard */}
-      <section className="py-24 bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
-        <div className="container mx-auto px-4 max-w-4xl text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-300 text-xs font-bold uppercase tracking-wider mb-6">
-            <Bot className="h-4 w-4" /> 100% Agent-Ready Compliance
-          </div>
-          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tighter mb-6">
-            Optimized for AI Search & Agentic Audits
-          </h2>
-          <p className="text-gray-600 dark:text-gray-400 mb-12 max-w-2xl mx-auto">
-            This website is fully compatible with emerging web standards for AI agents. Autonomous LLMs can scan, read, and audit our transparency ledger using native machine protocols.
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
-            <div className="bg-white dark:bg-black p-6 rounded-2xl border border-gray-200 dark:border-gray-800 flex gap-4 items-start">
-              <Code className="h-8 w-8 text-blue-500 shrink-0" />
-              <div>
-                <h4 className="font-bold text-sm mb-1">Markdown Negotiation</h4>
-                <p className="text-xs text-gray-500">Supports Accept: text/markdown header negotiation for clean crawler reading.</p>
-                <div className="mt-3 flex items-center gap-1.5 text-[10px] font-bold text-green-600 dark:text-green-400">
-                  <CheckCircle2 className="h-3 w-3" /> Active RFC
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white dark:bg-black p-6 rounded-2xl border border-gray-200 dark:border-gray-800 flex gap-4 items-start">
-              <Terminal className="h-8 w-8 text-purple-500 shrink-0" />
-              <div>
-                <h4 className="font-bold text-sm mb-1">API Catalog Discovery</h4>
-                <p className="text-xs text-gray-500">Lists RFC 9727 /.well-known/api-catalog endpoint for API structure indexing.</p>
-                <div className="mt-3 flex items-center gap-1.5 text-[10px] font-bold text-green-600 dark:text-green-400">
-                  <CheckCircle2 className="h-3 w-3" /> Published
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white dark:bg-black p-6 rounded-2xl border border-gray-200 dark:border-gray-800 flex gap-4 items-start">
-              <Bot className="h-8 w-8 text-green-500 shrink-0" />
-              <div>
-                <h4 className="font-bold text-sm mb-1">Agent Skills Index</h4>
-                <p className="text-xs text-gray-500">Publishes skills card for autonomous agent action mapping.</p>
-                <div className="mt-3 flex items-center gap-1.5 text-[10px] font-bold text-green-600 dark:text-green-400">
-                  <CheckCircle2 className="h-3 w-3" /> Live card
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Our Pillars */}
       <section className="py-24 bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800">
         <div className="container mx-auto px-4">

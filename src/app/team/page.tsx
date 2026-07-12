@@ -3,8 +3,8 @@ import { Users } from "lucide-react";
 import Image from "next/image";
 
 export const metadata = {
-  title: "Our Team | We Do Charity Foundation",
-  description: "Meet the founders and team members driving impact and transparency at We Do Charity Foundation.",
+  title: "Our Team | We Do Charity",
+  description: "Meet the founders and team members driving impact and transparency at We Do Charity.",
 };
 
 export default function TeamPage() {

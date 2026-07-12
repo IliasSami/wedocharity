@@ -3,7 +3,7 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "HTML Sitemap | We Do Charity",
-  description: "Navigate the We Do Charity Foundation website.",
+  description: "Navigate the We Do Charity website.",
 };
 
 export default function SitemapPage() {

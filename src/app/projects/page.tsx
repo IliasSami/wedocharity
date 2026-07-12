@@ -40,7 +40,7 @@ export default function ProjectsPage() {
         <div className="flex-1">
           <h2 className="text-xl font-bold uppercase tracking-wide mb-2">Our Operating Guidelines & Policy Pivot</h2>
           <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-4">
-            We Do Charity Foundation is dedicated to radical transparency and efficient operations. We hold a strict **100% donation policy** where zero overhead is deducted—every Taka donated goes directly to materials, food, and verified construction.
+            We Do Charity is dedicated to radical transparency and efficient operations. We hold a strict **100% donation policy** where zero overhead is deducted—every Taka donated goes directly to materials, food, and verified construction.
           </p>
           <div className="grid sm:grid-cols-2 gap-4 text-xs">
             <div className="p-3 border border-gray-200 dark:border-gray-800 rounded-xl">

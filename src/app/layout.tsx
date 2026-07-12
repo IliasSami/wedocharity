@@ -16,10 +16,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "We Do Charity Foundation",
+  title: "We Do Charity",
   description: "A youth-led, non-profit organization in Bangladesh focused on transparent, community-empowered philanthropy and sustainable aid. Zero Overhead.",
   openGraph: {
-    title: "We Do Charity Foundation",
+    title: "We Do Charity",
     description: "Charity does not decrease wealth. 100% donation policy directly to beneficiaries.",
     url: "https://wedocharity.com",
     siteName: "We Do Charity",

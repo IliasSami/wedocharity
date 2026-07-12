@@ -4,19 +4,19 @@ export const schemaData = {
     {
       "@type": "Organization",
       "@id": "https://wedocharity.com/#organization",
-      "name": "We Do Charity Foundation",
-      "legalName": "We Do Charity Foundation",
-      "alternateName": ["We Do Charity", "WeDoCharity", "WDC Foundation"],
+      "name": "We Do Charity",
+      "legalName": "We Do Charity",
+      "alternateName": ["WeDoCharity", "WDC"],
       "url": "https://wedocharity.com",
       "logo": {
         "@type": "ImageObject",
         "url": "https://wedocharity.com/wp-content/uploads/2025/09/WedoCharity-Web-First-Page-BW-e1756799550823.png",
         "contentUrl": "https://wedocharity.com/wp-content/uploads/2025/09/WedoCharity-Web-First-Page-BW-e1756799550823.png",
-        "caption": "We Do Charity Foundation Logo",
+        "caption": "We Do Charity Logo",
         "width": 500,
         "height": 500
       },
-      "description": "A youth-led, non-profit organization in Bangladesh focused on Islamic-inspired philanthropy, community empowerment, and sustainable aid. We operate on a 100% donation policy (Zero Overhead), channeling all funds directly to beneficiaries in Sirajganj, Moulvibazar, and beyond.",
+      "description": "A youth-led, non-profit organization in Bangladesh focused on transparent philanthropy, community empowerment, and sustainable aid. We operate on a 100% donation policy (Zero Overhead), channeling all funds directly to beneficiaries in Sirajganj, Moulvibazar, and beyond.",
       "slogan": "Charity does not decrease wealth",
       "foundingDate": "2024",
       "keywords": "Non-profit, NGO, Charity, Bangladesh, Islamic Philanthropy, Sadaqah, Zakat, Poverty Alleviation, Winter Relief, Emergency Aid",
@@ -67,7 +67,7 @@ export const schemaData = {
       "@id": "https://wedocharity.com/#website",
       "url": "https://wedocharity.com",
       "name": "We Do Charity Official Site",
-      "description": "Official platform for We Do Charity Foundation. Track projects, view transparency reports, and donate.",
+      "description": "Official platform for We Do Charity. Track projects, view transparency reports, and donate.",
       "publisher": { "@id": "https://wedocharity.com/#organization" },
       "inLanguage": "en-US",
       "potentialAction": {
@@ -81,7 +81,7 @@ export const schemaData = {
       "@type": "WebPage",
       "@id": "https://wedocharity.com/#webpage",
       "url": "https://wedocharity.com",
-      "name": "Home - We Do Charity Foundation",
+      "name": "Home - We Do Charity",
       "isPartOf": { "@id": "https://wedocharity.com/#website" },
       "about": { "@id": "https://wedocharity.com/#organization" },
       "primaryImageOfPage": {
@@ -206,9 +206,9 @@ export const schemaData = {
       "@type": "ItemList",
       "@id": "https://wedocharity.com/#project-list",
       "name": "Completed Charity Projects",
-      "description": "A catalog of 13 humanitarian projects completed by We Do Charity Foundation in 2024-2025, focusing on emergency relief and sustainable aid.",
+      "description": "A catalog of 19 humanitarian projects completed by We Do Charity in 2024-2026, focusing on emergency relief and sustainable aid.",
       "url": "https://wedocharity.com/#projects",
-      "numberOfItems": 13,
+      "numberOfItems": 19,
       "itemListElement": [
         {
           "@type": "ListItem",
