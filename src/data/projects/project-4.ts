@@ -10,6 +10,7 @@ export const project4: Project = {
   "beneficiaries": "Md. Omar Faruk — SSC 2020 batch classmate of Ilias from Unukha Pagla Pir High School. Accepted at Begum Rokeya University (2023-24 session) but cannot pay enrollment fee.",
   "target_bdt": 11000,
   "raised_bdt": 11000,
+  "spent_bdt": 11000,
   "outcome": "Full amount donated by a single person with a big heart. Enrollment secured.",
   "donation_reference": "OMAR via bKash 01726021267",
   "beneficiary_details": {

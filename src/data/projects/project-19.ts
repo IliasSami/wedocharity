@@ -5,6 +5,8 @@ export const project19: Project = {
   "project_number": 19,
   "name": "Orphan Iftar + Eid Gifts — SSC 2020 Batch Collaboration",
   "date_range": "2026-03-18",
+  "raised_bdt": 9500,
+  "spent_bdt": 9500,
   "status": "COMPLETED",
   "geography": "Unukhan Paglapir High School area (Sirajganj)",
   "beneficiaries": "6 orphan students",

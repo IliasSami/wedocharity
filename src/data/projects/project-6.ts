@@ -12,6 +12,7 @@ export const project6: Project = {
   "need": "4 fans for prayer area, printer for test papers, 1 bookshelf",
   "target_bdt": 40000,
   "raised_bdt": 29600,
+  "spent_bdt": 29600,
   "notes": "Internet blackout (Bangladesh 2024 Quota protests) stopped fundraising on Day 5. 29,600 BDT sent to director who 'cried with happiness.' Could not complete full target.",
   "expense_breakdown": {
     "printer_estimate": "15000-18000",

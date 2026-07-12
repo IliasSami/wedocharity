@@ -5,6 +5,8 @@ export const project14: Project = {
   "project_number": 14,
   "name": "Madrasa LED Lights + Eid Ul Adha Children",
   "date_range": "2025-06-02 → 2025-06-05",
+  "raised_bdt": 3480,
+  "spent_bdt": 3480,
   "status": "COMPLETED",
   "geography": "Sirajganj (family madrasa)",
   "sub_projects": {

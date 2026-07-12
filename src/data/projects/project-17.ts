@@ -10,6 +10,7 @@ export const project17: Project = {
   "geography": "Sirajganj (village, house near pond)",
   "beneficiaries": "Rahela Chachi — elderly woman, collapsing house, ate only if she could beg enough that day. No family support.",
   "raised_bdt": 40650,
+  "spent_bdt": 40650,
   "construction_cost_bdt": 36650,
   "expense_breakdown": {
     "tin_sheets": 21090,

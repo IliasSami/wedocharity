@@ -18,12 +18,7 @@ export default function SitemapPage() {
         { name: "Transparency Dashboard", href: "/dashboard" },
       ]
     },
-    {
-      title: "Resources & Information",
-      links: [
-        { name: "Glossary", href: "/glossary" },
-      ]
-    },
+
     {
       title: "Legal",
       links: [

@@ -11,6 +11,7 @@ export const project3: Project = {
   "beneficiaries": "Dukhuni — mother, survives on ~11 USD/month ($0.36/day), son critically ill",
   "target_bdt": 24000,
   "raised_bdt": 24000,
+  "spent_bdt": 24000,
   "raised_duration_days": 3,
   "outcome": "Full year of expenses funded. No further donations requested after target met.",
   "notes": "Raised 24,000 BDT in 3 days. WDC's first viral fundraiser.",

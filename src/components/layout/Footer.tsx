@@ -37,7 +37,6 @@ export default function Footer() {
               <li><Link href="/about" className="text-sm text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white">About Us</Link></li>
               <li><Link href="/projects" className="text-sm text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white">Completed Projects</Link></li>
               <li><Link href="/dashboard" className="text-sm text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white">Transparency Dashboard</Link></li>
-              <li><Link href="/glossary" className="text-sm text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white">Glossary</Link></li>
               <li><Link href="/sitemap.html" className="text-sm text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white">HTML Sitemap</Link></li>
             </ul>
           </div>

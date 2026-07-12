@@ -10,6 +10,7 @@ export const project16: Project = {
   "geography": "Sirajganj (151 packages + 35 blankets) + Moulvibazar/Sylhet (50 packages)",
   "target_bdt": 90000,
   "raised_bdt": 131263,
+  "spent_bdt": 131263,
   "final_breakdown": {
     "winter_blankets_200": 40000,
     "socks_earcaps_mufflers_200_sets": 38000,

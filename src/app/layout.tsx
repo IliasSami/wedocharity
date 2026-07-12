@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import SchemaOrg from "@/components/seo/SchemaOrg";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-sans",
   subsets: ["latin"],
 });
 
@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "We Do Charity Foundation",
-  description: "A youth-led, non-profit organization in Bangladesh focused on Islamic-inspired philanthropy, community empowerment, and sustainable aid. Zero Overhead.",
+  description: "A youth-led, non-profit organization in Bangladesh focused on transparent, community-empowered philanthropy and sustainable aid. Zero Overhead.",
   openGraph: {
     title: "We Do Charity Foundation",
     description: "Charity does not decrease wealth. 100% donation policy directly to beneficiaries.",
@@ -43,7 +43,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} scroll-smooth antialiased`}
+      className={`${plusJakartaSans.variable} ${geistMono.variable} scroll-smooth antialiased`}
     >
       <body className="min-h-screen flex flex-col bg-background text-foreground transition-colors duration-300">
         <SchemaOrg />

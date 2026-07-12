@@ -38,7 +38,7 @@ export default function DonatePage() {
       <div className="text-center mb-12">
         <Heart className="h-16 w-16 mx-auto mb-6 text-black dark:text-white" />
         <h1 className="text-4xl md:text-5xl font-extrabold tracking-tighter mb-4">
-          Multiply Your Blessings
+          Support Community Impact
         </h1>
         <p className="text-lg text-gray-600 dark:text-gray-400">
           Support our ongoing projects. 100% of your donation goes directly to the beneficiaries. We do not take any overhead costs.

@@ -5,6 +5,8 @@ export const project15: Project = {
   "project_number": 15,
   "name": "Madrasa — Loudspeaker for Hifz",
   "date_range": "2025-09-09",
+  "raised_bdt": 8500,
+  "spent_bdt": 8500,
   "status": "COMPLETED",
   "geography": "Sirajganj (family madrasa, Hifzkhana)",
   "items_donated": [

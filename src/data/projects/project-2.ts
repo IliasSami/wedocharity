@@ -5,6 +5,8 @@ export const project2: Project = {
   "project_number": 2,
   "name": "Mr. Benjamin's Family — Eye Surgery",
   "date_range": "2024-10-10",
+  "raised_bdt": 27140,
+  "spent_bdt": 27140,
   "status": "FUNDRAISING (status post-Oct 2024 unclear)",
   "geography": "Gopalganj (remote village)",
   "beneficiaries": "Mr. Benjamin (pastor), his blind daughter, and stroke-patient wife",

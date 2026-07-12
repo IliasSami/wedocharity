@@ -5,6 +5,8 @@ export const project18: Project = {
   "project_number": 18,
   "name": "Project Ramadan 2026",
   "date_range": "2026-02-17 → 2026-02-19+",
+  "raised_bdt": 85800,
+  "spent_bdt": 85800,
   "status": "COMPLETED",
   "geography": "Sirajganj (primary distribution on Day 1 of Ramadan 2026)",
   "zakat_fund_total_bdt": 85800,

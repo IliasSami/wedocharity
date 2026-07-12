@@ -1,4 +1,8 @@
 import { Project } from "@/types/project";
+import { getOngoingDonations } from "@/utils/finance";
+
+const baseToiletCost = 6544;
+const ongoingDonations = getOngoingDonations("2025-04-27", 500);
 
 export const project12: Project = {
   "id": "project-12",
@@ -10,13 +14,16 @@ export const project12: Project = {
   "beneficiaries": "Mira (~70 years old) — physical and mental disabilities, struggles to speak. Wife collects rice/lentils from neighbors. Son does not care for them. Begging-dependent.",
   "how_found": "WDC team member spotted Mira on road from van — hands and legs shaking badly",
   "toilet_cost_bdt": 6544,
+  "raised_bdt": baseToiletCost + ongoingDonations,
+  "spent_bdt": baseToiletCost + ongoingDonations,
   "expense_breakdown": {
     "slab_column": 1770,
     "tin": 2935,
     "transportation": 800,
     "wood": 712,
     "cashout_charge": 117,
-    "wire_iron": 170
+    "wire_iron": 170,
+    "monthly_food_support_accumulated": ongoingDonations
   },
   "update_june_2025": "SEO community member arranged monthly food support. WDC bought and installed new fan (650 BDT) due to extreme summer heat.",
   "ongoing_need": "2,000-3,000 BDT/month for food so they don't need to beg",

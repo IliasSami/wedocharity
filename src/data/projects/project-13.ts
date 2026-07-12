@@ -8,6 +8,7 @@ export const project13: Project = {
   "status": "COMPLETED",
   "geography": "Gaza / Palestine",
   "raised_bdt": 34680,
+  "spent_bdt": 34680,
   "partners": [
     "Ilman Nafiya Foundation",
     "Foundation 10 TK Happiness"

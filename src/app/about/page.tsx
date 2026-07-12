@@ -1,4 +1,4 @@
-import { siteData } from "@/data/siteData";
+import { siteData, projects } from "@/data/siteData";
 import { schemaData } from "@/data/schemaData";
 import { Users, Target, Heart, ArrowRight } from "lucide-react";
 import Link from "next/link";
@@ -6,10 +6,13 @@ import Image from "next/image";
 
 export const metadata = {
   title: "About Us | We Do Charity Foundation",
-  description: "Learn about We Do Charity Foundation's mission, vision, and the dedicated team driving Islamic-inspired philanthropy in Bangladesh.",
+  description: "Learn about We Do Charity Foundation's mission, vision, and the dedicated team driving transparent philanthropy in Bangladesh.",
 };
 
 export default function AboutPage() {
+  const totalRaised = projects.reduce((sum, p) => sum + (Number(p.raised_bdt) || 0), 0);
+  const totalProjects = projects.length;
+
   return (
     <>
       <script
@@ -21,10 +24,10 @@ export default function AboutPage() {
         <section className="pt-32 pb-16 md:pt-40 md:pb-24 px-4 bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
           <div className="container mx-auto max-w-6xl">
             <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase mb-6">
-              About We Do Charity Foundation
+              About We Do Charity
             </h1>
             <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-400 max-w-3xl font-medium leading-relaxed">
-              We Do Charity Foundation is a youth-led non-profit organization in Bangladesh pioneering Islamic-inspired philanthropy since 2024. Guided by our tagline, "{siteData.tagline}," we channel 100% of donations directly to beneficiaries—zero overhead, complete transparency.
+              We Do Charity Foundation is a youth-led non-profit organization in Bangladesh pioneering transparent philanthropy since 2024. Guided by our tagline, "{siteData.tagline}," we channel 100% of donations directly to beneficiaries—zero overhead, complete transparency.
             </p>
           </div>
         </section>
@@ -41,7 +44,7 @@ export default function AboutPage() {
                   Operating through three pillars—<strong>Sharing Wealth</strong> (financial aid), <strong>Sharing Knowledge</strong> (education and skills), and <strong>Sharing Networks</strong> (community connections)—we foster ripple effects of generosity across Sirajganj, Moulvibazar, Kushtia, and Dhaka. 
                 </p>
                 <p>
-                  <strong>Our vision:</strong> a thriving Bangladesh where acts of sadaqah multiply blessings, reduce poverty, and build resilient communities.
+                  <strong>Our vision:</strong> a thriving Bangladesh where acts of generosity reduce poverty and build resilient communities.
                 </p>
               </div>
 
@@ -50,13 +53,13 @@ export default function AboutPage() {
               </h2>
               <div className="prose prose-lg dark:prose-invert max-w-none text-gray-600 dark:text-gray-400">
                 <p>
-                  By December 2025, we've completed <strong>15 humanitarian projects</strong>, raising over <strong>325,000 BDT</strong> ($2,700+) and directly supporting <strong>190+ individuals</strong>—including orphans, widows, students, and refugees. From winter relief packages to madrasa education support, home repairs for vulnerable families, and Palestinian aid, each initiative emphasizes hyper-local impact with full transparency (photos, videos, budget trackers).
+                  To date, we have completed <strong>{totalProjects} humanitarian projects</strong>, raising over <strong>{totalRaised.toLocaleString()} BDT</strong> and directly supporting <strong>200+ individuals</strong>—including orphans, widows, students, and refugees. From winter relief packages to education support, home repairs for vulnerable families, and emergency international aid, each initiative emphasizes hyper-local impact with full transparency (photos, videos, budget trackers).
                 </p>
                 <p>
                   Recent highlights include our Winter Campaign (200 family packages exceeding ৳90,000) and Project 11 (sanitation facilities for elderly widow Tara Banu).
                 </p>
                 <p className="mt-8">
-                  <strong>Join us:</strong> Donate via bKash or Nagad (500–1,000 BDT recommended). Every contribution becomes a multiplied blessing—<em>Alhamdulillah</em>.
+                  <strong>Join us:</strong> Donate via bKash or Nagad (500–1,000 BDT recommended). Every contribution goes directly towards community welfare.
                 </p>
                 <Link
                   href="/donate"
