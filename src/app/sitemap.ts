@@ -10,6 +10,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/projects',
     '/dashboard',
     '/donate',
+    '/contact',
+    '/gallery',
     '/privacy',
     '/terms',
     '/refund',

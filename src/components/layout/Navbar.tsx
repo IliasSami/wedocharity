@@ -37,6 +37,7 @@ export default function Navbar() {
     { name: "Projects", href: "/projects" },
     { name: "Gallery", href: "/gallery" },
     { name: "Dashboard", href: "/dashboard" },
+    { name: "Contact Us", href: "/contact" },
   ];
 
   return (

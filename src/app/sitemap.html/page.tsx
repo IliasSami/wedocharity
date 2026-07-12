@@ -15,6 +15,8 @@ export default function SitemapPage() {
         { name: "About Us", href: "/about" },
         { name: "Completed Projects", href: "/projects" },
         { name: "Donate", href: "/donate" },
+        { name: "Media Gallery", href: "/gallery" },
+        { name: "Contact Us", href: "/contact" },
         { name: "Transparency Dashboard", href: "/dashboard" },
       ]
     },
