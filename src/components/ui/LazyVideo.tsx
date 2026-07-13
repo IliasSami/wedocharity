@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface LazyVideoProps {
   src: string;
@@ -24,7 +24,7 @@ export default function LazyVideo({
   poster = ""
 }: LazyVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
-
+  const [shouldLoad, setShouldLoad] = useState(false);
   const playPromiseRef = useRef<Promise<void> | null>(null);
 
   useEffect(() => {
@@ -37,52 +37,64 @@ export default function LazyVideo({
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
+            setShouldLoad(true);
             clearTimeout(timeoutId);
             timeoutId = setTimeout(() => {
-              if (autoPlay && video) {
+              if (autoPlay && video && video.src) {
                 const promise = video.play();
                 if (promise !== undefined) {
                   playPromiseRef.current = promise;
-                  promise
-                    .catch((err) => {
-                      if (err.name !== 'AbortError') {
-                        console.warn("Autoplay prevented:", err);
-                      }
-                    });
+                  promise.catch((err) => {
+                    if (err.name !== 'AbortError') {
+                      console.warn("Autoplay prevented:", err);
+                    }
+                  });
                 }
               }
-            }, 100);
+            }, 150);
           } else {
             clearTimeout(timeoutId);
-            if (video && playPromiseRef.current !== null) {
-              playPromiseRef.current
-                .then(() => {
-                  video.pause();
-                })
-                .catch(() => {
-                  // Ignore abort errors
-                });
-            } else if (video) {
-              video.pause();
+            if (video && !video.paused) {
+              if (playPromiseRef.current !== null) {
+                playPromiseRef.current
+                  .then(() => {
+                    video.pause();
+                  })
+                  .catch(() => {});
+              } else {
+                video.pause();
+              }
             }
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.05, rootMargin: "300px" } // Pre-load slightly before it enters the viewport
     );
 
     observer.observe(video);
     return () => {
       clearTimeout(timeoutId);
-      observer.unobserve(video);
+      if (video) observer.unobserve(video);
     };
   }, [src, autoPlay]);
+
+  // When shouldLoad turns true and video element is mounted, trigger playing if autoPlay is active
+  useEffect(() => {
+    const video = videoRef.current;
+    if (shouldLoad && video && autoPlay && video.paused) {
+      const promise = video.play();
+      if (promise !== undefined) {
+        playPromiseRef.current = promise;
+        promise.catch(() => {});
+      }
+    }
+  }, [shouldLoad, autoPlay]);
 
   return (
     <video
       ref={videoRef}
-      src={src}
-      preload="metadata"
+      src={shouldLoad ? src : undefined}
+      preload={shouldLoad ? "auto" : "none"}
       loop={loop}
       muted={muted}
       playsInline={playsInline}
