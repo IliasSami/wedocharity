@@ -149,9 +149,9 @@ export default function DashboardClient({ initialProjects }: { initialProjects: 
         <div className="mb-12 bg-green-50/30 dark:bg-green-950/5 border border-green-200/50 dark:border-green-950/20 p-6 md:p-8 rounded-3xl">
           <div className="flex items-center gap-2 mb-4">
             <span className="h-2 w-2 bg-green-500 rounded-full animate-ping" />
-            <h3 className="font-extrabold text-sm uppercase tracking-wider text-green-700 dark:text-green-400">
+            <h2 className="font-extrabold text-sm uppercase tracking-wider text-green-700 dark:text-green-400">
               Your Real-Time Contributions
-            </h3>
+            </h2>
           </div>
           <div className="space-y-4">
             {userDonations.map((d, i) => (

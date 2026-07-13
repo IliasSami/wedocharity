@@ -1,10 +1,11 @@
 import { siteData, projects } from "@/data/siteData";
 import { getAboutSchema } from "@/lib/schemaGenerator";
 import AboutClient from "./AboutClient";
+import { Metadata } from "next";
 
-export const metadata = {
-  title: "About Us | We Do Charity",
-  description: "Learn about We Do Charity's mission, vision, and the dedicated team driving transparent philanthropy in Bangladesh.",
+export const metadata: Metadata = {
+  title: "About We Do Charity | Transparent Philanthropy in Bangladesh",
+  description: "Learn about We Do Charity's mission, vision, and the dedicated youth-led team driving 100% transparent mutual aid and philanthropy in Bangladesh.",
 };
 
 export default function AboutPage() {

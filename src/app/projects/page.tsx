@@ -4,12 +4,12 @@ import { getProjectsListSchema } from "@/lib/schemaGenerator";
 import ProjectsClient from "./ProjectsClient";
 
 export const metadata: Metadata = {
-  title: "Completed Projects | We Do Charity",
-  description: "Browse our completed humanitarian projects across Bangladesh, including winter relief, educational support, and home repairs.",
+  title: "Humanitarian Projects & Impact Ledger | We Do Charity",
+  description: "Browse We Do Charity's completed humanitarian projects across Bangladesh. Explore our transparent impact ledger for winter relief, education, and home repairs.",
 };
 
 export default function ProjectsPage() {
-  const projectsSchema = getProjectsListSchema(projects);
+  const projectsSchema = getProjectsListSchema();
 
   return (
     <>

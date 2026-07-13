@@ -4,7 +4,7 @@ import { getRefundSchema } from "@/lib/schemaGenerator";
 
 export const metadata: Metadata = {
   title: "Return & Refund Policy | We Do Charity",
-  description: "Return and Refund Policy for donations made to We Do Charity.",
+  description: "Read We Do Charity's Return and Refund Policy. Learn about our donation non-refundability due to immediate field deployment and how to claim verified exceptions.",
 };
 
 export default function RefundPage() {

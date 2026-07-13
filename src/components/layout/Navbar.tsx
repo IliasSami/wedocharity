@@ -54,7 +54,7 @@ export default function Navbar() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           <div className="flex items-center">
-            <Link href="/" className="flex-shrink-0">
+            <Link href="/" className="flex-shrink-0 focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white rounded" aria-label={t("nav.home", "Home")}>
               <WordmarkLogo />
             </Link>
           </div>
@@ -64,7 +64,7 @@ export default function Navbar() {
                 <Link
                   key={link.name}
                   href={link.href}
-                  className="text-gray-600 hover:text-black dark:text-gray-300 dark:hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors"
+                  className="text-gray-600 hover:text-black dark:text-gray-300 dark:hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white"
                 >
                   {link.name}
                 </Link>
@@ -74,7 +74,7 @@ export default function Navbar() {
               <LanguageSwitcher />
               <Link
                 href="/donate"
-                className="bg-black text-white dark:bg-white dark:text-black px-4 py-2 rounded-full text-sm font-semibold hover:opacity-90 transition-opacity"
+                className="bg-black text-white dark:bg-white dark:text-black px-4 py-2 rounded-full text-sm font-semibold hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black dark:focus:ring-white dark:focus:ring-offset-black"
               >
                 {t("nav.donate", "Donate Now")}
               </Link>
@@ -117,7 +117,7 @@ export default function Navbar() {
                 <Link
                   key={link.name}
                   href={link.href}
-                  className="text-gray-600 hover:text-black dark:text-gray-300 dark:hover:text-white block px-3 py-2 rounded-md text-base font-medium"
+                  className="text-gray-600 hover:text-black dark:text-gray-300 dark:hover:text-white block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white"
                   onClick={() => setIsOpen(false)}
                 >
                   {link.name}
@@ -125,7 +125,7 @@ export default function Navbar() {
               ))}
               <Link
                 href="/donate"
-                className="bg-black text-white dark:bg-white dark:text-black block px-3 py-2 rounded-md text-base font-bold text-center mt-4"
+                className="bg-black text-white dark:bg-white dark:text-black block px-3 py-2 rounded-md text-base font-bold text-center mt-4 hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black dark:focus:ring-white dark:focus:ring-offset-black"
                 onClick={() => setIsOpen(false)}
               >
                 {t("nav.donate", "Donate Now")}

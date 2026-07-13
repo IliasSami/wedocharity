@@ -1,21 +1,91 @@
-import aboutSchema from "@/data/aboutSchema.json";
+import { siteData, projects } from "@/data/siteData";
+import { Project } from "@/types/project";
 
 const DOMAIN = "https://wedocharity.com";
 
 export function getCoreBlock() {
-  const graph = aboutSchema["@graph"];
-  const orgNode = graph.find((node: any) => node["@type"] === "Organization") as any;
-  const websiteNode = graph.find((node: any) => node["@type"] === "WebSite");
-  if (orgNode) {
-    orgNode.hasMap = "https://www.google.com/maps?cid=36110182563957955";
-  }
-  return [orgNode, websiteNode];
+  const orgNode = {
+    "@type": "NGO",
+    "@id": `${DOMAIN}/#organization`,
+    "name": siteData.organizationName,
+    "alternateName": ["We Do Charity", "WeDoCharity", "WDC Foundation"],
+    "url": `${DOMAIN}/`,
+    "logo": { "@id": `${DOMAIN}/#logo` },
+    "image": { "@id": `${DOMAIN}/#logo` },
+    "description": siteData.mission,
+    "foundingDate": "2024",
+    "telephone": siteData.contact.phone,
+    "email": siteData.contact.email,
+    "sameAs": [
+      siteData.socials.facebook,
+      siteData.socials.linkedin,
+      siteData.socials.twitter,
+      "https://www.google.com/maps?cid=36110182563957955"
+    ].filter(Boolean),
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "West Shewrapara, Mirpur 271",
+      "addressLocality": "Dhaka",
+      "postalCode": "1216",
+      "addressCountry": "BD"
+    },
+    "areaServed": [
+      { "@id": `${DOMAIN}/#place-sirajganj` },
+      { "@id": `${DOMAIN}/#place-moulvibazar` },
+      { "@id": `${DOMAIN}/#place-kushtia` },
+      { "@id": `${DOMAIN}/#place-dhaka` }
+    ],
+    "founder": siteData.founders.map(f => ({
+      "@id": `${DOMAIN}/#person-${f.id}`
+    }))
+  };
+
+  const logoNode = {
+    "@type": "ImageObject",
+    "@id": `${DOMAIN}/#logo`,
+    "url": `${DOMAIN}/wp-content/uploads/2025/09/WedoCharity-Web-First-Page-BW-e1756799550823.png`,
+    "contentUrl": `${DOMAIN}/wp-content/uploads/2025/09/WedoCharity-Web-First-Page-BW-e1756799550823.png`
+  };
+
+  const websiteNode = {
+    "@type": "WebSite",
+    "@id": `${DOMAIN}/#website`,
+    "url": `${DOMAIN}/`,
+    "name": siteData.organizationName,
+    "publisher": { "@id": `${DOMAIN}/#organization` },
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": `${DOMAIN}/?s={search_term_string}`
+      },
+      "query-input": "required name=search_term_string"
+    }
+  };
+
+  const founderNodes = siteData.founders.map(f => ({
+    "@type": "Person",
+    "@id": `${DOMAIN}/#person-${f.id}`,
+    "name": f.name,
+    "jobTitle": f.title,
+    "image": f.image,
+    "description": f.description,
+    "sameAs": Object.values(f.socials || {}).filter(Boolean),
+    "worksFor": { "@id": `${DOMAIN}/#organization` }
+  }));
+
+  const placeNodes = [
+    { "@type": "Place", "@id": `${DOMAIN}/#place-sirajganj`, "name": "Sirajganj, Bangladesh" },
+    { "@type": "Place", "@id": `${DOMAIN}/#place-moulvibazar`, "name": "Moulvibazar, Bangladesh" },
+    { "@type": "Place", "@id": `${DOMAIN}/#place-kushtia`, "name": "Kushtia, Bangladesh" },
+    { "@type": "Place", "@id": `${DOMAIN}/#place-dhaka`, "name": "Dhaka, Bangladesh" }
+  ];
+
+  return [orgNode, logoNode, websiteNode, ...founderNodes, ...placeNodes];
 }
 
-// 1. Home Page Schema
 export function getHomeSchema() {
-  const [org, website] = getCoreBlock();
-  
+  const core = getCoreBlock();
   const webpage = {
     "@type": "WebPage",
     "@id": `${DOMAIN}/#webpage`,
@@ -23,82 +93,41 @@ export function getHomeSchema() {
     "name": "Home - We Do Charity",
     "isPartOf": { "@id": `${DOMAIN}/#website` },
     "about": { "@id": `${DOMAIN}/#organization` },
-    "primaryImageOfPage": {
-      "@type": "ImageObject",
-      "url": `${DOMAIN}/projects/project-6/122144429300572098.webp`,
-      "caption": "Winter Charity Distribution in Bangladesh"
-    },
+    "primaryImageOfPage": { "@id": `${DOMAIN}/#logo` },
     "breadcrumb": { "@id": `${DOMAIN}/#breadcrumb` }
   };
-
   const breadcrumb = {
     "@type": "BreadcrumbList",
     "@id": `${DOMAIN}/#breadcrumb`,
+    "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": `${DOMAIN}/` }]
+  };
+  return { "@context": "https://schema.org", "@graph": [...core, webpage, breadcrumb] };
+}
+
+export function getAboutSchema() {
+  const core = getCoreBlock();
+  const webpage = {
+    "@type": "AboutPage",
+    "@id": `${DOMAIN}/about#webpage`,
+    "url": `${DOMAIN}/about`,
+    "name": "About Us | We Do Charity",
+    "isPartOf": { "@id": `${DOMAIN}/#website` },
+    "mainEntity": { "@id": `${DOMAIN}/#organization` },
+    "breadcrumb": { "@id": `${DOMAIN}/about#breadcrumb` }
+  };
+  const breadcrumb = {
+    "@type": "BreadcrumbList",
+    "@id": `${DOMAIN}/about#breadcrumb`,
     "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": `${DOMAIN}/`
-      }
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": `${DOMAIN}/` },
+      { "@type": "ListItem", "position": 2, "name": "About Us", "item": `${DOMAIN}/about` }
     ]
   };
-
-  return {
-    "@context": "https://schema.org",
-    "@graph": [org, website, webpage, breadcrumb]
-  };
+  return { "@context": "https://schema.org", "@graph": [...core, webpage, breadcrumb] };
 }
 
-// 2. About Page Schema
-export function getAboutSchema() {
-  const graph = aboutSchema["@graph"];
-  
-  // Cleanly adjust original structured-data.json nodes for /about page
-  const adjustedGraph = graph.map((node: any) => {
-    if (node["@type"] === "WebPage" && node["@id"] === `${DOMAIN}/#webpage`) {
-      return {
-        ...node,
-        "@id": `${DOMAIN}/about#webpage`,
-        "url": `${DOMAIN}/about`,
-        "name": "About Us | We Do Charity",
-        "breadcrumb": { "@id": `${DOMAIN}/about#breadcrumb` }
-      };
-    }
-    if (node["@type"] === "BreadcrumbList" && node["@id"] === `${DOMAIN}/#breadcrumb`) {
-      return {
-        ...node,
-        "@id": `${DOMAIN}/about#breadcrumb`,
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": `${DOMAIN}/`
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "About Us",
-            "item": `${DOMAIN}/about`
-          }
-        ]
-      };
-    }
-    return node;
-  });
-
-  return {
-    "@context": "https://schema.org",
-    "@graph": adjustedGraph
-  };
-}
-
-
-// 4. Contact Page Schema
 export function getContactSchema() {
-  const [org, website] = getCoreBlock();
-  
+  const core = getCoreBlock();
   const webpage = {
     "@type": "ContactPage",
     "@id": `${DOMAIN}/contact#webpage`,
@@ -108,124 +137,19 @@ export function getContactSchema() {
     "about": { "@id": `${DOMAIN}/#organization` },
     "breadcrumb": { "@id": `${DOMAIN}/contact#breadcrumb` }
   };
-
   const breadcrumb = {
     "@type": "BreadcrumbList",
     "@id": `${DOMAIN}/contact#breadcrumb`,
     "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": `${DOMAIN}/`
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Contact",
-        "item": `${DOMAIN}/contact`
-      }
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": `${DOMAIN}/` },
+      { "@type": "ListItem", "position": 2, "name": "Contact", "item": `${DOMAIN}/contact` }
     ]
   };
-
-  return {
-    "@context": "https://schema.org",
-    "@graph": [org, website, webpage, breadcrumb]
-  };
+  return { "@context": "https://schema.org", "@graph": [...core, webpage, breadcrumb] };
 }
 
-// 5. Donate Page Schema
-export function getDonateSchema() {
-  const [org, website] = getCoreBlock();
-  
-  const webpage = {
-    "@type": "WebPage",
-    "@id": `${DOMAIN}/donate#webpage`,
-    "url": `${DOMAIN}/donate`,
-    "name": "Donate Now | We Do Charity",
-    "isPartOf": { "@id": `${DOMAIN}/#website` },
-    "about": { "@id": `${DOMAIN}/#organization` },
-    "breadcrumb": { "@id": `${DOMAIN}/donate#breadcrumb` }
-  };
-
-  const breadcrumb = {
-    "@type": "BreadcrumbList",
-    "@id": `${DOMAIN}/donate#breadcrumb`,
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": `${DOMAIN}/`
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Donate",
-        "item": `${DOMAIN}/donate`
-      }
-    ]
-  };
-
-  const donateAction = {
-    "@type": "DonateAction",
-    "@id": `${DOMAIN}/donate#action`,
-    "agent": { "@type": "Person", "name": "Donor" },
-    "recipient": { "@id": `${DOMAIN}/#organization` },
-    "price": 1000,
-    "priceCurrency": "BDT",
-    "instrument": ["bKash", "Nagad", "Bank Transfer"]
-  };
-
-  return {
-    "@context": "https://schema.org",
-    "@graph": [org, website, webpage, breadcrumb, donateAction]
-  };
-}
-
-// 6. Gallery Page Schema
-export function getGallerySchema() {
-  const [org, website] = getCoreBlock();
-  
-  const webpage = {
-    "@type": "ImageGallery",
-    "@id": `${DOMAIN}/gallery#webpage`,
-    "url": `${DOMAIN}/gallery`,
-    "name": "Media Gallery | We Do Charity",
-    "isPartOf": { "@id": `${DOMAIN}/#website` },
-    "about": { "@id": `${DOMAIN}/#organization` },
-    "breadcrumb": { "@id": `${DOMAIN}/gallery#breadcrumb` }
-  };
-
-  const breadcrumb = {
-    "@type": "BreadcrumbList",
-    "@id": `${DOMAIN}/gallery#breadcrumb`,
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": `${DOMAIN}/`
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Media Gallery",
-        "item": `${DOMAIN}/gallery`
-      }
-    ]
-  };
-
-  return {
-    "@context": "https://schema.org",
-    "@graph": [org, website, webpage, breadcrumb]
-  };
-}
-
-// 7. Projects Listing Page Schema
-export function getProjectsListSchema(projectsList: any[]) {
-  const [org, website] = getCoreBlock();
-  
+export function getProjectsListSchema() {
+  const core = getCoreBlock();
   const webpage = {
     "@type": "CollectionPage",
     "@id": `${DOMAIN}/projects#webpage`,
@@ -235,114 +159,129 @@ export function getProjectsListSchema(projectsList: any[]) {
     "about": { "@id": `${DOMAIN}/#organization` },
     "breadcrumb": { "@id": `${DOMAIN}/projects#breadcrumb` }
   };
-
   const breadcrumb = {
     "@type": "BreadcrumbList",
     "@id": `${DOMAIN}/projects#breadcrumb`,
     "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": `${DOMAIN}/`
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Projects",
-        "item": `${DOMAIN}/projects`
-      }
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": `${DOMAIN}/` },
+      { "@type": "ListItem", "position": 2, "name": "Projects", "item": `${DOMAIN}/projects` }
     ]
   };
-
   const itemList = {
     "@type": "ItemList",
-    "@id": `${DOMAIN}/projects#project-list`,
-    "name": "Charity Projects List",
-    "numberOfItems": projectsList.length,
-    "itemListElement": projectsList.map((project, idx) => ({
+    "@id": `${DOMAIN}/projects#list`,
+    "name": "All Charity Projects",
+    "itemListElement": projects.map((p, i) => ({
       "@type": "ListItem",
-      "position": idx + 1,
+      "position": i + 1,
       "item": {
-        "@type": "Project",
-        "name": project.name,
-        "url": `${DOMAIN}/projects/${project.id}`,
-        "description": project.outcome || project.need || "Providing essential aid to vulnerable communities.",
-        "startDate": project.date_range?.split("–")[0]?.trim() || "2024",
-        "organizer": { "@id": `${DOMAIN}/#organization` }
+        "@type": "Event",
+        "@id": `${DOMAIN}/projects/${p.id}#event`,
+        "name": p.name,
+        "url": `${DOMAIN}/projects/${p.id}`
       }
     }))
   };
-
-  return {
-    "@context": "https://schema.org",
-    "@graph": [org, website, webpage, breadcrumb, itemList]
-  };
+  return { "@context": "https://schema.org", "@graph": [...core, webpage, breadcrumb, itemList] };
 }
 
-// 8. Project Detail Page Schema
-export function getProjectDetailSchema(project: any) {
-  const [org, website] = getCoreBlock();
-  
+export function getProjectDetailSchema(project: Project) {
+  const core = getCoreBlock();
   const webpage = {
     "@type": "WebPage",
     "@id": `${DOMAIN}/projects/${project.id}#webpage`,
     "url": `${DOMAIN}/projects/${project.id}`,
     "name": `${project.name} | We Do Charity`,
     "isPartOf": { "@id": `${DOMAIN}/#website` },
-    "about": { "@id": `${DOMAIN}/#organization` },
+    "about": { "@id": `${DOMAIN}/projects/${project.id}#event` },
     "breadcrumb": { "@id": `${DOMAIN}/projects/${project.id}#breadcrumb` }
   };
-
   const breadcrumb = {
     "@type": "BreadcrumbList",
     "@id": `${DOMAIN}/projects/${project.id}#breadcrumb`,
     "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": `${DOMAIN}/`
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Projects",
-        "item": `${DOMAIN}/projects`
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": project.name,
-        "item": `${DOMAIN}/projects/${project.id}`
-      }
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": `${DOMAIN}/` },
+      { "@type": "ListItem", "position": 2, "name": "Projects", "item": `${DOMAIN}/projects` },
+      { "@type": "ListItem", "position": 3, "name": project.name, "item": `${DOMAIN}/projects/${project.id}` }
     ]
   };
-
-  const projectNode = {
-    "@type": "Project",
-    "@id": `${DOMAIN}/projects/${project.id}#project`,
+  const eventNode = {
+    "@type": "Event",
+    "@id": `${DOMAIN}/projects/${project.id}#event`,
     "name": project.name,
-    "url": `${DOMAIN}/projects/${project.id}`,
-    "description": project.outcome || project.need || "Providing essential aid to vulnerable communities.",
-    "startDate": project.date_range?.split("–")[0]?.trim() || "2024",
-    "organizer": { "@id": `${DOMAIN}/#organization` },
+    "description": project.outcome || project.need || "Charity Project",
+    "startDate": project.date_range ? (project.date_range.split(" ")[0] || "2024-01-01") : "2024-01-01",
+    "eventStatus": "https://schema.org/EventCompleted",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
     "location": {
       "@type": "Place",
-      "name": project.geography || "Bangladesh"
-    }
+      "name": project.geography,
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "BD"
+      }
+    },
+    "organizer": { "@id": `${DOMAIN}/#organization` },
+    "url": `${DOMAIN}/projects/${project.id}`
   };
-
-  return {
-    "@context": "https://schema.org",
-    "@graph": [org, website, webpage, breadcrumb, projectNode]
-  };
+  return { "@context": "https://schema.org", "@graph": [...core, webpage, breadcrumb, eventNode] };
 }
 
-// 9. Privacy Policy Page Schema
+export function getGallerySchema() {
+  const core = getCoreBlock();
+  const webpage = {
+    "@type": "CollectionPage",
+    "@id": `${DOMAIN}/gallery#webpage`,
+    "url": `${DOMAIN}/gallery`,
+    "name": "Gallery | We Do Charity",
+    "isPartOf": { "@id": `${DOMAIN}/#website` },
+    "about": { "@id": `${DOMAIN}/#organization` },
+    "breadcrumb": { "@id": `${DOMAIN}/gallery#breadcrumb` }
+  };
+  const breadcrumb = {
+    "@type": "BreadcrumbList",
+    "@id": `${DOMAIN}/gallery#breadcrumb`,
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": `${DOMAIN}/` },
+      { "@type": "ListItem", "position": 2, "name": "Gallery", "item": `${DOMAIN}/gallery` }
+    ]
+  };
+  return { "@context": "https://schema.org", "@graph": [...core, webpage, breadcrumb] };
+}
+
+export function getDonateSchema() {
+  const core = getCoreBlock();
+  const webpage = {
+    "@type": "WebPage",
+    "@id": `${DOMAIN}/donate#webpage`,
+    "url": `${DOMAIN}/donate`,
+    "name": "Donate | We Do Charity",
+    "isPartOf": { "@id": `${DOMAIN}/#website` },
+    "about": { "@id": `${DOMAIN}/#organization` },
+    "breadcrumb": { "@id": `${DOMAIN}/donate#breadcrumb` }
+  };
+  const breadcrumb = {
+    "@type": "BreadcrumbList",
+    "@id": `${DOMAIN}/donate#breadcrumb`,
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": `${DOMAIN}/` },
+      { "@type": "ListItem", "position": 2, "name": "Donate", "item": `${DOMAIN}/donate` }
+    ]
+  };
+  const donateAction = {
+    "@type": "DonateAction",
+    "@id": `${DOMAIN}/donate#action`,
+    "agent": { "@type": "Person", "name": "Donor" },
+    "recipient": { "@id": `${DOMAIN}/#organization` },
+    "price": 1000,
+    "priceCurrency": "BDT",
+    "instrument": ["bKash", "Nagad", "Bank Transfer"]
+  };
+  return { "@context": "https://schema.org", "@graph": [...core, webpage, breadcrumb, donateAction] };
+}
+
 export function getPrivacySchema() {
-  const [org, website] = getCoreBlock();
-  
+  const core = getCoreBlock();
   const webpage = {
     "@type": "WebPage",
     "@id": `${DOMAIN}/privacy#webpage`,
@@ -352,36 +291,19 @@ export function getPrivacySchema() {
     "about": { "@id": `${DOMAIN}/#organization` },
     "breadcrumb": { "@id": `${DOMAIN}/privacy#breadcrumb` }
   };
-
   const breadcrumb = {
     "@type": "BreadcrumbList",
     "@id": `${DOMAIN}/privacy#breadcrumb`,
     "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": `${DOMAIN}/`
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Privacy Policy",
-        "item": `${DOMAIN}/privacy`
-      }
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": `${DOMAIN}/` },
+      { "@type": "ListItem", "position": 2, "name": "Privacy Policy", "item": `${DOMAIN}/privacy` }
     ]
   };
-
-  return {
-    "@context": "https://schema.org",
-    "@graph": [org, website, webpage, breadcrumb]
-  };
+  return { "@context": "https://schema.org", "@graph": [...core, webpage, breadcrumb] };
 }
 
-// 10. Terms of Service Page Schema
 export function getTermsSchema() {
-  const [org, website] = getCoreBlock();
-  
+  const core = getCoreBlock();
   const webpage = {
     "@type": "WebPage",
     "@id": `${DOMAIN}/terms#webpage`,
@@ -391,67 +313,35 @@ export function getTermsSchema() {
     "about": { "@id": `${DOMAIN}/#organization` },
     "breadcrumb": { "@id": `${DOMAIN}/terms#breadcrumb` }
   };
-
   const breadcrumb = {
     "@type": "BreadcrumbList",
     "@id": `${DOMAIN}/terms#breadcrumb`,
     "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": `${DOMAIN}/`
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Terms of Service",
-        "item": `${DOMAIN}/terms`
-      }
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": `${DOMAIN}/` },
+      { "@type": "ListItem", "position": 2, "name": "Terms of Service", "item": `${DOMAIN}/terms` }
     ]
   };
-
-  return {
-    "@context": "https://schema.org",
-    "@graph": [org, website, webpage, breadcrumb]
-  };
+  return { "@context": "https://schema.org", "@graph": [...core, webpage, breadcrumb] };
 }
 
-// 11. Refund Policy Page Schema
 export function getRefundSchema() {
-  const [org, website] = getCoreBlock();
-  
+  const core = getCoreBlock();
   const webpage = {
     "@type": "WebPage",
     "@id": `${DOMAIN}/refund#webpage`,
     "url": `${DOMAIN}/refund`,
-    "name": "Return & Refund Policy | We Do Charity",
+    "name": "Refund Policy | We Do Charity",
     "isPartOf": { "@id": `${DOMAIN}/#website` },
     "about": { "@id": `${DOMAIN}/#organization` },
     "breadcrumb": { "@id": `${DOMAIN}/refund#breadcrumb` }
   };
-
   const breadcrumb = {
     "@type": "BreadcrumbList",
     "@id": `${DOMAIN}/refund#breadcrumb`,
     "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": `${DOMAIN}/`
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Return & Refund Policy",
-        "item": `${DOMAIN}/refund`
-      }
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": `${DOMAIN}/` },
+      { "@type": "ListItem", "position": 2, "name": "Refund Policy", "item": `${DOMAIN}/refund` }
     ]
   };
-
-  return {
-    "@context": "https://schema.org",
-    "@graph": [org, website, webpage, breadcrumb]
-  };
+  return { "@context": "https://schema.org", "@graph": [...core, webpage, breadcrumb] };
 }

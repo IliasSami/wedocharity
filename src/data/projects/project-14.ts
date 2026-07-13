@@ -1,7 +1,7 @@
 import { Project } from "@/types/project";
 
 export const project14: Project = {
-  "id": "project-14",
+  "id": "madrasa-led-lights-eid-ul-adha-children",
   "project_number": 14,
   "name": "Madrasa LED Lights + Eid Ul Adha Children",
   "name_bn": "মাদ্রাসা এলইডি লাইট + ঈদুল আজহা শিশু উপহার",

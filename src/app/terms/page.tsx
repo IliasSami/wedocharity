@@ -4,7 +4,7 @@ import { getTermsSchema } from "@/lib/schemaGenerator";
 
 export const metadata: Metadata = {
   title: "Terms of Service | We Do Charity",
-  description: "Terms of Service for using the We Do Charity mutual aid platform.",
+  description: "Review the Terms of Service for We Do Charity's mutual aid platform. Understand our 100% donation policy, zero-overhead structure, and platform rules.",
 };
 
 export default function TermsPage() {

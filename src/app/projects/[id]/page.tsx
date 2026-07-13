@@ -15,8 +15,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (!project) return {};
 
   return {
-    title: `${project.name} | We Do Charity`,
-    description: project.outcome || project.need || `Audit reports, financial verification, and field outcomes for We Do Charity's campaign: ${project.name}`,
+    title: `${project.name} | We Do Charity Impact Ledger`,
+    description: `Audit reports, financial verification, and field outcomes for We Do Charity's campaign: ${project.name}. ${project.outcome || project.need || "View full transparent details."}`,
   };
 }
 

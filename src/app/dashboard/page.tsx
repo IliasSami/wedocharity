@@ -3,8 +3,8 @@ import { projects } from "@/data/siteData";
 import DashboardClient from "@/components/dashboard/DashboardClient";
 
 export const metadata: Metadata = {
-  title: "Transparency Ledger | We Do Charity",
-  description: "Track our fundraising, project disbursements, and direct impact with complete transparency. 100% of donations go directly to materials.",
+  title: "Transparency Ledger & Financial Dashboard | We Do Charity",
+  description: "Track We Do Charity's fundraising, project disbursements, and direct impact with 100% financial transparency. Review our verified audit ledger and zero-overhead policy.",
 };
 
 export default function DashboardPage() {

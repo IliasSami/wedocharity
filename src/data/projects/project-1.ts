@@ -1,7 +1,7 @@
 import { Project } from "@/types/project";
 
 export const project1: Project = {
-  "id": "project-1",
+  "id": "sirajganj-family-madrasa-eid-packages",
   "project_number": 1,
   "name": "Sirajganj Family Madrasa — Eid Packages",
   "name_bn": "সিরাজগঞ্জ ফ্যামিলি মাদ্রাসা — ঈদ প্যাকেজ",

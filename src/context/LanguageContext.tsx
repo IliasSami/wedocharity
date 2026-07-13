@@ -26,6 +26,12 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     setMounted(true);
   }, []);
 
+  const cacheRef = React.useRef<WeakMap<any, any>>(new WeakMap());
+
+  useEffect(() => {
+    cacheRef.current = new WeakMap();
+  }, [language]);
+
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
     localStorage.setItem("wdc_lang", lang);
@@ -34,7 +40,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const t = (key: string, fallback?: string): string => {
+  const t = React.useCallback((key: string, fallback?: string): string => {
     if (!mounted) return fallback || key;
     
     const keys = key.split(".");
@@ -49,15 +55,21 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     }
     
     return typeof current === "string" ? current : fallback || key;
-  };
+  }, [language, mounted]);
 
-  const translateObject = <T extends Record<string, any>>(obj: T): T => {
-    if (!mounted || language === "en" || !obj) return obj;
+  const translateObject = React.useCallback(<T extends Record<string, any>>(obj: T): T => {
+    if (!mounted || language === "en" || !obj || typeof obj !== "object") return obj;
+
+    if (cacheRef.current.has(obj)) {
+      return cacheRef.current.get(obj);
+    }
 
     if (Array.isArray(obj)) {
-      return obj.map((item: any) => 
+      const arrResult = obj.map((item: any) => 
         typeof item === "object" && item !== null ? translateObject(item) : item
       ) as unknown as T;
+      cacheRef.current.set(obj, arrResult);
+      return arrResult;
     }
 
     const newObj = { ...obj };
@@ -66,21 +78,23 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       if (bnKey in obj && obj[bnKey] !== undefined && obj[bnKey] !== null) {
         (newObj as any)[key] = obj[bnKey];
       } else if (typeof obj[key] === "object" && obj[key] !== null) {
-        if (Array.isArray(obj[key])) {
-          (newObj as any)[key] = obj[key].map((item: any) => 
-            typeof item === "object" && item !== null ? translateObject(item) : item
-          );
-        } else {
-          (newObj as any)[key] = translateObject(obj[key]);
-        }
+        (newObj as any)[key] = translateObject(obj[key]);
       }
     });
 
-    return newObj;
-  };
+    cacheRef.current.set(obj, newObj);
+    return newObj as T;
+  }, [language, mounted]);
+
+  const value = React.useMemo(() => ({
+    language,
+    setLanguage,
+    t,
+    translateObject
+  }), [language, t, translateObject]);
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, t, translateObject }}>
+    <LanguageContext.Provider value={value}>
       {children}
     </LanguageContext.Provider>
   );

@@ -1,10 +1,11 @@
 import { projects } from "@/data/siteData";
 import { getGallerySchema } from "@/lib/schemaGenerator";
 import GalleryClient from "./GalleryClient";
+import { Metadata } from "next";
 
-export const metadata = {
-  title: "Media Gallery | We Do Charity",
-  description: "View the media gallery and impact photos from our projects across Bangladesh.",
+export const metadata: Metadata = {
+  title: "Media Gallery & Fieldwork Photos | We Do Charity",
+  description: "Explore the visual transparency of We Do Charity. View our comprehensive media gallery, impact photos, and fieldwork videos from across Bangladesh.",
 };
 
 export default function GalleryPage() {

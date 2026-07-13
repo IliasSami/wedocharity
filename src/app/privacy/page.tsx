@@ -4,7 +4,7 @@ import { getPrivacySchema } from "@/lib/schemaGenerator";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | We Do Charity",
-  description: "Privacy Policy for We Do Charity platform in accordance with Bangladesh digital laws.",
+  description: "Read the Privacy Policy for We Do Charity. Learn how we securely process donations, verify transactions, and protect donor data in accordance with Bangladesh digital laws.",
 };
 
 export default function PrivacyPage() {

@@ -1,7 +1,7 @@
 import { Project } from "@/types/project";
 
 export const project19: Project = {
-  "id": "project-19",
+  "id": "orphan-iftar-eid-gifts-ssc-2020-batch-collaboration",
   "project_number": 19,
   "name": "Orphan Iftar + Eid Gifts — SSC 2020 Batch Collaboration",
   "name_bn": "এতিমদের ইফতার ও ঈদ উপহার — এসএসসি ২০২০ ব্যাচ কোলাবোরেশন",

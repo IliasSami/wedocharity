@@ -133,26 +133,30 @@ export default function InteractiveStats() {
     <div className="bg-white dark:bg-black border border-gray-200 dark:border-gray-800 rounded-3xl p-6 md:p-10 shadow-xl max-w-6xl mx-auto">
       <div className="mb-8">
         <span className="text-xs font-bold uppercase tracking-widest text-gray-400 block mb-2">Live Impact Metrics</span>
-        <h3 className="text-3xl md:text-4xl font-extrabold uppercase tracking-tight">Interactive Impact Dashboard</h3>
+        <h3 className="text-3xl md:text-4xl uppercase tracking-tight">Interactive Impact Dashboard</h3>
         <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">Select a category below to explore live ledger summaries, verification logs, and featured case studies.</p>
       </div>
 
       {/* Tabs list */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8" role="tablist" aria-label="Impact Categories">
         {CATEGORIES.map((cat) => {
           const CatIcon = cat.icon;
           const isActive = cat.id === activeTab;
           return (
-            <button
+              <button
               key={cat.id}
+              role="tab"
+              aria-selected={isActive}
+              aria-controls="impact-tabpanel"
+              id={`tab-${cat.id}`}
               onClick={() => setActiveTab(cat.id)}
-              className={`flex items-center gap-3 p-4 rounded-2xl border text-left transition-all ${
+              className={`flex items-center gap-3 p-4 rounded-2xl border text-left transition-all focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white ${
                 isActive 
                   ? "bg-black text-white dark:bg-white dark:text-black border-black dark:border-white shadow-md scale-[1.02]"
-                  : "bg-gray-50/50 dark:bg-gray-900/20 border-gray-200 dark:border-gray-800/80 hover:bg-gray-50 dark:hover:bg-gray-900/40 text-gray-700 dark:text-gray-300"
+                  : "bg-gray-50/50 dark:bg-gray-900/20 border-gray-200 dark:border-gray-800/80 hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300"
               }`}
             >
-              <CatIcon className={`h-5 w-5 ${isActive ? "text-white dark:text-black" : "text-gray-400"}`} />
+              <CatIcon className={`h-5 w-5 ${isActive ? "text-white dark:text-black" : "text-gray-400"}`} aria-hidden="true" />
               <span className="font-bold text-xs uppercase tracking-wider">{cat.name}</span>
             </button>
           );
@@ -160,12 +164,17 @@ export default function InteractiveStats() {
       </div>
 
       {/* Tab panel content */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div 
+        className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start min-h-[600px] lg:min-h-[450px]"
+        role="tabpanel"
+        id="impact-tabpanel"
+        aria-labelledby={`tab-${activeTab}`}
+      >
         {/* Left col: ledger numbers & key achievements (7 cols) */}
         <div className="lg:col-span-7 space-y-6">
-          <div className="bg-gray-50 dark:bg-gray-900/30 border border-gray-200 dark:border-gray-800 p-6 rounded-2xl">
-            <h4 className="text-sm font-bold uppercase tracking-wider text-gray-500 mb-4 flex items-center gap-2">
-              <IconComponent className="h-4 w-4 text-black dark:text-white" /> {currentData.name} Overview
+          <div className="bg-gray-50 dark:bg-gray-900/30 border border-gray-200 dark:border-gray-800 p-6 rounded-2xl hover:border-gray-300 dark:hover:border-gray-700 transition-colors">
+            <h4 className="text-sm uppercase tracking-wider text-gray-500 mb-4 flex items-center gap-2">
+              <IconComponent className="h-4 w-4 text-black dark:text-white" aria-hidden="true" /> {currentData.name} Overview
             </h4>
             <p className="text-sm leading-relaxed mb-6 font-medium text-gray-700 dark:text-gray-300">
               {currentData.tagline}
@@ -188,7 +197,7 @@ export default function InteractiveStats() {
           </div>
 
           <div className="space-y-3">
-            <h5 className="text-xs font-bold uppercase tracking-widest text-gray-400">Verified Impact Highlights</h5>
+            <h5 className="text-xs uppercase tracking-widest text-gray-400">Verified Impact Highlights</h5>
             <ul className="space-y-3">
               {currentData.achievements.map((ach, idx) => (
                 <li key={idx} className="flex gap-3 text-xs leading-relaxed text-gray-600 dark:text-gray-400 items-start">
@@ -204,9 +213,9 @@ export default function InteractiveStats() {
         <div className="lg:col-span-5 space-y-6">
           <div className="grid grid-cols-1 gap-4">
             {currentData.stats.map((s, idx) => (
-              <div key={idx} className="p-4 border border-gray-200 dark:border-gray-800/60 bg-gray-50/20 dark:bg-gray-900/10 rounded-2xl flex items-center justify-between gap-4">
+              <div key={idx} className="p-4 border border-gray-200 dark:border-gray-800/60 bg-gray-50/20 dark:bg-gray-900/10 rounded-2xl flex items-center justify-between gap-4 hover:bg-gray-100/50 dark:hover:bg-gray-800/50 transition-colors">
                 <div>
-                  <h6 className="text-[10px] font-bold uppercase tracking-widest text-gray-400">{s.label}</h6>
+                  <h6 className="text-[10px] uppercase tracking-widest text-gray-400">{s.label}</h6>
                   <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">{s.description}</p>
                 </div>
                 <span className="font-extrabold text-lg uppercase tracking-tight text-black dark:text-white text-right shrink-0">
@@ -217,19 +226,20 @@ export default function InteractiveStats() {
           </div>
 
           {/* Featured campaign card */}
-          <div className="bg-black text-white dark:bg-white dark:text-black p-6 rounded-2xl flex flex-col justify-between min-h-[160px] shadow-md">
+          <div className="bg-black text-white dark:bg-white dark:text-black p-6 rounded-2xl flex flex-col justify-between min-h-[160px] shadow-md hover:shadow-lg transition-shadow">
             <div>
               <span className="text-[9px] font-bold uppercase tracking-widest text-gray-400 dark:text-gray-600 block mb-1">Featured Initiative</span>
-              <h5 className="text-lg font-black tracking-tight uppercase leading-snug">{currentData.featuredProject.name}</h5>
+              <h5 className="text-lg uppercase tracking-tight leading-snug">{currentData.featuredProject.name}</h5>
               <p className="text-[11px] text-gray-400 dark:text-gray-600 mt-2 line-clamp-2 leading-relaxed">
                 {currentData.featuredProject.description}
               </p>
             </div>
             <Link 
               href={`/projects/${currentData.featuredProject.id}`}
-              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase mt-6 hover:underline group text-white dark:text-black"
+              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase mt-6 hover:underline group text-white dark:text-black focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black dark:focus:ring-white dark:focus:ring-offset-black rounded"
+              aria-label={`Verify case outcome for ${currentData.featuredProject.name}`}
             >
-              Verify Case outcome <ArrowRight className="h-3 w-3 group-hover:translate-x-1 transition-transform" />
+              Verify Case outcome <ArrowRight className="h-3 w-3 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
             </Link>
           </div>
         </div>

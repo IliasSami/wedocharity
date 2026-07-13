@@ -5,7 +5,7 @@ const baseToiletCost = 6544;
 const ongoingDonations = getOngoingDonations("2025-04-27", 500);
 
 export const project12: Project = {
-  "id": "project-12",
+  "id": "project-mira",
   "project_number": 12,
   "name": "Project Mira",
   "name_bn": "প্রজেক্ট মিরা",
