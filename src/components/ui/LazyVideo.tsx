@@ -94,7 +94,7 @@ export default function LazyVideo({
     <video
       ref={videoRef}
       src={shouldLoad ? src : undefined}
-      preload={shouldLoad ? "auto" : "none"}
+      preload={shouldLoad ? "metadata" : "none"}
       loop={loop}
       muted={muted}
       playsInline={playsInline}
