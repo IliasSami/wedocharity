@@ -1,10 +1,9 @@
 import { NextResponse } from "next/server";
 import { getDonations, saveDonations, Donation, saveScreenshot } from "@/lib/donationsDb";
-import { projects } from "@/data/siteData";
 
 export async function POST(req: Request) {
   try {
-    const { name, email, phone, amount, projectId, paymentMethod, transactionId, screenshot } = await req.json();
+    const { name, email, phone, amount, projectId, paymentMethod, transactionId, screenshot, projectName: reqProjectName } = await req.json();
 
     if (!name || !email || !phone || !amount || amount <= 0 || !paymentMethod || !transactionId || !screenshot) {
       return NextResponse.json({ error: "Missing or invalid payment parameters, screenshot required" }, { status: 400 });
@@ -18,8 +17,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "This transaction ID has already been submitted." }, { status: 400 });
     }
 
-    const matchProject = projects.find(p => p.id === projectId);
-    const projectName = matchProject ? matchProject.name : "General Support Fund";
+    const projectName = reqProjectName || (projectId ? `Project: ${projectId}` : "General Support Fund");
 
     const newDonation: Donation = {
       id: "DON-" + Math.random().toString(36).substring(2, 10).toUpperCase(),

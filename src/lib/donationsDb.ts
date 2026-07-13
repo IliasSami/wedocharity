@@ -16,9 +16,11 @@ export interface Donation {
   timestamp: string;
 }
 
-// Set up file storage paths (uses system temp folder in Serverless lambdas, and workspace in local dev)
+// Storage strategy: In local dev, we use the local filesystem. 
+// On Vercel, the filesystem is ephemeral (/tmp). 
+// TODO: Implement Vercel KV or Postgres database for production.
 const isVercel = process.env.VERCEL === "1";
-const dbFolder = isVercel ? "/tmp" : path.join(process.cwd(), "src/data");
+const dbFolder = path.join(process.cwd(), "src/data");
 const dbPath = path.join(dbFolder, "donationsDb.json");
 const dbScreenshotsFolder = path.join(dbFolder, "screenshots");
 
@@ -47,6 +49,10 @@ export function getDonations(): Donation[] {
 }
 
 export function saveDonations(donations: Donation[]): boolean {
+  if (isVercel) {
+    console.error("FATAL: Cannot write to file system in Vercel Serverless environment. Database storage failed. TODO: Implement Vercel KV.");
+    return false;
+  }
   try {
     ensureDbExists();
     fs.writeFileSync(dbPath, JSON.stringify(donations, null, 2), "utf-8");
@@ -65,6 +71,10 @@ export function getApprovedDonationsTotal(): number {
 }
 
 export function saveScreenshot(id: string, base64Data: string): string | null {
+  if (isVercel) {
+    console.error("FATAL: Cannot save screenshots to file system in Vercel Serverless environment. TODO: Implement Vercel Blob or AWS S3.");
+    return null;
+  }
   try {
     ensureDbExists();
     const fileName = `${id}.txt`;
