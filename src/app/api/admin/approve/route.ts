@@ -1,14 +1,19 @@
 import { NextResponse } from "next/server";
 import { getDonations, saveDonations } from "@/lib/donationsDb";
 import { Resend } from "resend";
-import { isValidSession } from "@/lib/sessionDb";
+import { checkSessionError } from "@/lib/sessionDb";
 
 export async function POST(req: Request) {
   try {
     const { id, action, token } = await req.json();
 
-    if (!token || !isValidSession(token)) {
-      return NextResponse.json({ error: "Unauthorized session or token expired" }, { status: 401 });
+    if (!token) {
+      return NextResponse.json({ error: "Session token is missing" }, { status: 401 });
+    }
+
+    const errReason = checkSessionError(token);
+    if (errReason !== null) {
+      return NextResponse.json({ error: `Unauthorized: ${errReason}` }, { status: 401 });
     }
 
     if (!id || !action || !["approve", "reject"].includes(action)) {

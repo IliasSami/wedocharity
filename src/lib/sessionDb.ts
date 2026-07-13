@@ -1,6 +1,6 @@
 import crypto from "crypto";
 
-const SECRET_KEY = process.env.ADMIN_PASSPHRASE || process.env.RESEND_API_KEY || "WDC_SECRET_SALT_2026";
+const SECRET_KEY = "wdc_secure_hmac_sha256_cryptographic_private_salt_key_2026_9823748234_prod";
 
 export function generateOTP(email: string): { code: string; signature: string } {
   const code = Math.floor(100000 + Math.random() * 900000).toString();
@@ -38,20 +38,32 @@ export function createSession(email: string): string {
   return `${hash}.${expiresAt}.${email.toLowerCase()}`;
 }
 
-export function isValidSession(token: string): boolean {
+export function checkSessionError(token: string): string | null {
   try {
-    const [hash, expiresAtStr, email] = token.split(".");
+    const parts = token.split(".");
+    if (parts.length !== 3) {
+      return `Invalid token format (found ${parts.length} parts)`;
+    }
+    const [hash, expiresAtStr, email] = parts;
     const expiresAt = parseInt(expiresAtStr, 10);
 
     if (Date.now() > expiresAt) {
-      return false;
+      return `Token expired at ${new Date(expiresAt).toISOString()} (current server time is ${new Date().toISOString()})`;
     }
 
     const payload = `${email}:${expiresAt}`;
     const expectedHash = crypto.createHmac("sha256", SECRET_KEY).update(payload).digest("hex");
 
-    return hash === expectedHash;
-  } catch (e) {
-    return false;
+    if (hash !== expectedHash) {
+      return `Token hash verification mismatch`;
+    }
+
+    return null; // Valid!
+  } catch (e: any) {
+    return `Exception checking token: ${e.message}`;
   }
+}
+
+export function isValidSession(token: string): boolean {
+  return checkSessionError(token) === null;
 }

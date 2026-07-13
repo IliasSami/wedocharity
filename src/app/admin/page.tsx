@@ -48,17 +48,21 @@ export default function AdminDashboardPage() {
     const fetchLedger = async () => {
       setLoading(true);
       try {
-        const res = await fetch(`/api/admin/donations?token=${auth}`);
+        const res = await fetch(`/api/admin/donations?token=${encodeURIComponent(auth)}`);
         if (res.ok) {
           const data = await res.json();
           setDonations(data.donations || []);
         } else {
-          // If auth failed, clear session and login again
-          sessionStorage.removeItem("wdc_admin_auth");
-          router.push("/admin/login");
+          const errText = await res.text();
+          alert(`Session verification failed (${res.status}): ${errText || res.statusText}`);
+          if (res.status === 401) {
+            sessionStorage.removeItem("wdc_admin_auth");
+            router.push("/admin/login");
+          }
         }
       } catch (err) {
         console.error("Error fetching transactions list:", err);
+        alert(`Failed to connect to verification API: ${err}`);
       } finally {
         setLoading(false);
       }
