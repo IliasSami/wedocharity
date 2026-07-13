@@ -10,7 +10,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Access denied. Only the master admin can log in." }, { status: 403 });
     }
 
-    const code = generateOTP(email.trim().toLowerCase());
+    const { code, signature } = generateOTP(email.trim().toLowerCase());
 
     const resendKey = process.env.RESEND_API_KEY || "re_AQ36i5vi_C5yrUEU5R5Ug1RnCb9ohquBj";
     const resend = new Resend(resendKey);
@@ -43,7 +43,7 @@ export async function POST(req: Request) {
       }, { status: 500 });
     }
 
-    return NextResponse.json({ success: true, message: "Verification code sent to registered inbox." });
+    return NextResponse.json({ success: true, message: "Verification code sent to registered inbox.", signature });
   } catch (error: any) {
     console.error("OTP send error:", error);
     return NextResponse.json({ error: `Internal Server Error: ${error.message || error}` }, { status: 500 });

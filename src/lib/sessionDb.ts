@@ -1,117 +1,57 @@
-import fs from "fs";
-import path from "path";
+import crypto from "crypto";
 
-interface OtpRecord {
-  email: string;
-  code: string;
-  expiresAt: number;
-}
+const SECRET_KEY = process.env.ADMIN_PASSPHRASE || process.env.RESEND_API_KEY || "WDC_SECRET_SALT_2026";
 
-interface SessionRecord {
-  token: string;
-  email: string;
-  expiresAt: number;
-}
-
-interface DbSchema {
-  otps: OtpRecord[];
-  sessions: SessionRecord[];
-}
-
-const isVercel = process.env.VERCEL === "1";
-const dbFolder = isVercel ? "/tmp" : path.join(process.cwd(), "src/data");
-const dbPath = path.join(dbFolder, "sessionsDb.json");
-
-function ensureDbExists() {
-  if (!isVercel && !fs.existsSync(dbFolder)) {
-    fs.mkdirSync(dbFolder, { recursive: true });
-  }
-  if (!fs.existsSync(dbPath)) {
-    fs.writeFileSync(dbPath, JSON.stringify({ otps: [], sessions: [] }, null, 2), "utf-8");
-  }
-}
-
-function readDb(): DbSchema {
-  try {
-    ensureDbExists();
-    const data = fs.readFileSync(dbPath, "utf-8");
-    const parsed = JSON.parse(data);
-    return {
-      otps: parsed.otps || [],
-      sessions: parsed.sessions || []
-    };
-  } catch {
-    return { otps: [], sessions: [] };
-  }
-}
-
-function writeDb(db: DbSchema) {
-  try {
-    ensureDbExists();
-    fs.writeFileSync(dbPath, JSON.stringify(db, null, 2), "utf-8");
-  } catch (err) {
-    console.error("Failed writing session database:", err);
-  }
-}
-
-export function generateOTP(email: string): string {
+export function generateOTP(email: string): { code: string; signature: string } {
   const code = Math.floor(100000 + Math.random() * 900000).toString();
-  const expiresAt = Date.now() + 5 * 60 * 1000; // Expires in 5 minutes
+  const expiresAt = Date.now() + 5 * 60 * 1000; // 5 minutes validity
 
-  const db = readDb();
-  db.otps = db.otps.filter(r => r.email !== email);
-  db.otps.push({ email, code, expiresAt });
-  writeDb(db);
+  const payload = `${email.toLowerCase()}:${code}:${expiresAt}`;
+  const hash = crypto.createHmac("sha256", SECRET_KEY).update(payload).digest("hex");
+  const signature = `${hash}.${expiresAt}`;
 
-  return code;
+  return { code, signature };
 }
 
-export function verifyOTP(email: string, code: string): boolean {
-  const db = readDb();
-  const record = db.otps.find(r => r.email === email && r.code === code);
+export function verifyOTP(email: string, code: string, signature: string): boolean {
+  try {
+    const [hash, expiresAtStr] = signature.split(".");
+    const expiresAt = parseInt(expiresAtStr, 10);
 
-  if (!record) return false;
+    if (Date.now() > expiresAt) {
+      return false;
+    }
 
-  if (Date.now() > record.expiresAt) {
+    const payload = `${email.toLowerCase()}:${code}:${expiresAt}`;
+    const expectedHash = crypto.createHmac("sha256", SECRET_KEY).update(payload).digest("hex");
+
+    return hash === expectedHash;
+  } catch (e) {
     return false;
   }
-
-  // Single-use constraint: Remove code on use
-  db.otps = db.otps.filter(r => !(r.email === email && r.code === code));
-  writeDb(db);
-
-  return true;
 }
 
 export function createSession(email: string): string {
-  const token = "WDC_SES_" + Math.random().toString(36).substring(2, 18).toUpperCase();
-  const expiresAt = Date.now() + 2 * 60 * 60 * 1000; // Expires in 2 hours
-
-  const db = readDb();
-  db.sessions.push({ token, email, expiresAt });
-  writeDb(db);
-
-  return token;
+  const expiresAt = Date.now() + 2 * 60 * 60 * 1000; // 2 hours validity
+  const payload = `${email.toLowerCase()}:${expiresAt}`;
+  const hash = crypto.createHmac("sha256", SECRET_KEY).update(payload).digest("hex");
+  return `${hash}.${expiresAt}.${email.toLowerCase()}`;
 }
 
 export function isValidSession(token: string): boolean {
-  const db = readDb();
-  const record = db.sessions.find(s => s.token === token);
+  try {
+    const [hash, expiresAtStr, email] = token.split(".");
+    const expiresAt = parseInt(expiresAtStr, 10);
 
-  if (!record) return false;
+    if (Date.now() > expiresAt) {
+      return false;
+    }
 
-  if (Date.now() > record.expiresAt) {
-    // Cleanup expired session
-    db.sessions = db.sessions.filter(s => s.token !== token);
-    writeDb(db);
+    const payload = `${email}:${expiresAt}`;
+    const expectedHash = crypto.createHmac("sha256", SECRET_KEY).update(payload).digest("hex");
+
+    return hash === expectedHash;
+  } catch (e) {
     return false;
   }
-
-  return true;
-}
-
-export function destroySession(token: string) {
-  const db = readDb();
-  db.sessions = db.sessions.filter(s => s.token !== token);
-  writeDb(db);
 }

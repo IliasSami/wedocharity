@@ -8,6 +8,7 @@ export default function AdminLoginPage() {
   const [step, setStep] = useState<1 | 2>(1);
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
+  const [signature, setSignature] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
@@ -33,6 +34,7 @@ export default function AdminLoginPage() {
       const data = await res.json();
 
       if (res.ok) {
+        setSignature(data.signature);
         setSuccessMsg("Verification code dispatched to your email inbox.");
         setStep(2);
       } else {
@@ -60,7 +62,11 @@ export default function AdminLoginPage() {
       const res = await fetch("/api/admin/otp/verify", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim().toLowerCase(), code: code.trim() })
+        body: JSON.stringify({ 
+          email: email.trim().toLowerCase(), 
+          code: code.trim(),
+          signature
+        })
       });
       const data = await res.json();
 
