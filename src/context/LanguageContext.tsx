@@ -54,6 +54,12 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const translateObject = <T extends Record<string, any>>(obj: T): T => {
     if (!mounted || language === "en" || !obj) return obj;
 
+    if (Array.isArray(obj)) {
+      return obj.map((item: any) => 
+        typeof item === "object" && item !== null ? translateObject(item) : item
+      ) as unknown as T;
+    }
+
     const newObj = { ...obj };
     Object.keys(obj).forEach((key) => {
       const bnKey = `${key}_bn`;
