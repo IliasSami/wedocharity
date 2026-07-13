@@ -35,12 +35,12 @@ export function createSession(email: string): string {
   const expiresAt = Date.now() + 2 * 60 * 60 * 1000; // 2 hours validity
   const payload = `${email.toLowerCase()}:${expiresAt}`;
   const hash = crypto.createHmac("sha256", SECRET_KEY).update(payload).digest("hex");
-  return `${hash}.${expiresAt}.${email.toLowerCase()}`;
+  return `${hash}|${expiresAt}|${email.toLowerCase()}`;
 }
 
 export function checkSessionError(token: string): string | null {
   try {
-    const parts = token.split(".");
+    const parts = token.split("|");
     if (parts.length !== 3) {
       return `Invalid token format (found ${parts.length} parts)`;
     }
