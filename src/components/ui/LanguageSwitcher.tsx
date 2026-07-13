@@ -57,9 +57,9 @@ export default function LanguageSwitcher() {
                     setLanguage(lang.code);
                     setIsOpen(false);
                   }}
-                  className={`flex items-center justify-between w-full px-4 py-2 text-left text-xs font-semibold hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors ${
+                  className={`flex items-center justify-between w-full px-4 py-2 text-left text-xs font-semibold hover:bg-gray-200 dark:hover:bg-zinc-600 transition-colors ${
                     language === lang.code
-                      ? "text-black dark:text-white bg-gray-50 dark:bg-zinc-850"
+                      ? "text-black dark:text-white bg-gray-100 dark:bg-zinc-700"
                       : "text-gray-600 dark:text-gray-400"
                   }`}
                 >
