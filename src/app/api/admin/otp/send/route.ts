@@ -38,12 +38,14 @@ export async function POST(req: Request) {
 
     if (error) {
       console.error("Resend API code send error:", error);
-      return NextResponse.json({ error: "Failed to dispatch email verification code. Contact support." }, { status: 500 });
+      return NextResponse.json({ 
+        error: `Failed to dispatch code: ${error.message} (Code: ${error.name})` 
+      }, { status: 500 });
     }
 
     return NextResponse.json({ success: true, message: "Verification code sent to registered inbox." });
-  } catch (error) {
+  } catch (error: any) {
     console.error("OTP send error:", error);
-    return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
+    return NextResponse.json({ error: `Internal Server Error: ${error.message || error}` }, { status: 500 });
   }
 }
