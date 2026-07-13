@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
-import { getDonations, saveDonations, Donation } from "@/lib/donationsDb";
+import { getDonations, saveDonations, Donation, saveScreenshot } from "@/lib/donationsDb";
 import { projects } from "@/data/siteData";
 
 export async function POST(req: Request) {
   try {
-    const { name, email, phone, amount, projectId, paymentMethod, transactionId } = await req.json();
+    const { name, email, phone, amount, projectId, paymentMethod, transactionId, screenshot } = await req.json();
 
-    if (!name || !email || !phone || !amount || amount <= 0 || !paymentMethod || !transactionId) {
-      return NextResponse.json({ error: "Missing or invalid payment parameters" }, { status: 400 });
+    if (!name || !email || !phone || !amount || amount <= 0 || !paymentMethod || !transactionId || !screenshot) {
+      return NextResponse.json({ error: "Missing or invalid payment parameters, screenshot required" }, { status: 400 });
     }
 
     const donations = getDonations();
@@ -34,6 +34,11 @@ export async function POST(req: Request) {
       status: "pending",
       timestamp: new Date().toISOString()
     };
+
+    const savedFile = saveScreenshot(newDonation.id, screenshot);
+    if (savedFile) {
+      newDonation.screenshotFile = savedFile;
+    }
 
     donations.push(newDonation);
     const saved = saveDonations(donations);

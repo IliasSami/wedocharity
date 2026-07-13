@@ -17,6 +17,7 @@ interface Donation {
   projectName: string;
   paymentMethod: "bkash" | "nagad" | "upay" | "bank";
   transactionId: string;
+  screenshotFile?: string;
   status: "pending" | "approved" | "rejected";
   timestamp: string;
 }
@@ -29,6 +30,12 @@ export default function AdminDashboardPage() {
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState<string | null>(null);
   const [refreshTrigger, setRefreshTrigger] = useState(0);
+  const [screenshotModal, setScreenshotModal] = useState<{ isOpen: boolean, url: string | null, loading: boolean, error: string | null }>({
+    isOpen: false,
+    url: null,
+    loading: false,
+    error: null
+  });
 
   // Authenticate only on client mount to bypass SSR null states
   useEffect(() => {
@@ -103,6 +110,24 @@ export default function AdminDashboardPage() {
   const handleLogout = () => {
     sessionStorage.removeItem("wdc_admin_auth");
     router.push("/admin/login");
+  };
+
+  const viewScreenshot = async (id: string) => {
+    if (!auth) return;
+    setScreenshotModal({ isOpen: true, url: null, loading: true, error: null });
+    
+    try {
+      const res = await fetch(`/api/admin/screenshot?token=${encodeURIComponent(auth)}&id=${id}`);
+      if (res.ok) {
+        const data = await res.json();
+        setScreenshotModal({ isOpen: true, url: data.image, loading: false, error: null });
+      } else {
+        const errData = await res.json();
+        setScreenshotModal({ isOpen: true, url: null, loading: false, error: errData.error || "Failed to load screenshot." });
+      }
+    } catch (err) {
+      setScreenshotModal({ isOpen: true, url: null, loading: false, error: "Network error loading screenshot." });
+    }
   };
 
   // Summaries
@@ -243,6 +268,16 @@ export default function AdminDashboardPage() {
                         }`}>
                           {d.status}
                         </span>
+                        {d.screenshotFile && d.status === "pending" && (
+                          <div className="mt-2">
+                            <button 
+                              onClick={() => viewScreenshot(d.id)}
+                              className="text-[9px] text-blue-600 dark:text-blue-400 hover:underline font-bold flex items-center justify-center gap-1 w-full"
+                            >
+                              <Check className="h-3 w-3" /> View Screenshot
+                            </button>
+                          </div>
+                        )}
                       </td>
                       <td className="p-4 text-right">
                         {d.status === "pending" ? (
@@ -276,6 +311,32 @@ export default function AdminDashboardPage() {
           )}
         </div>
       </main>
+
+      {/* Screenshot Modal */}
+      {screenshotModal.isOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="bg-white dark:bg-zinc-900 rounded-3xl p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto relative shadow-2xl border border-gray-200 dark:border-zinc-800">
+            <button 
+              onClick={() => setScreenshotModal({ isOpen: false, url: null, loading: false, error: null })}
+              className="absolute top-4 right-4 p-2 bg-gray-100 dark:bg-zinc-800 rounded-full hover:bg-gray-200 dark:hover:bg-zinc-700 transition-colors"
+            >
+              <X className="h-5 w-5" />
+            </button>
+            <h3 className="text-xl font-black mb-4">Transaction Screenshot</h3>
+            
+            <div className="min-h-[200px] flex items-center justify-center bg-gray-50 dark:bg-zinc-950 rounded-2xl border border-gray-200 dark:border-zinc-800">
+              {screenshotModal.loading ? (
+                <RefreshCw className="h-8 w-8 animate-spin text-gray-400" />
+              ) : screenshotModal.error ? (
+                <p className="text-red-500 font-bold text-sm">{screenshotModal.error}</p>
+              ) : screenshotModal.url ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={screenshotModal.url} alt="Transaction Screenshot" className="max-w-full h-auto rounded-xl object-contain" />
+              ) : null}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

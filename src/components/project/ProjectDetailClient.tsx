@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { Project } from "@/types/project";
 import LazyVideo from "@/components/ui/LazyVideo";
+import { motion, AnimatePresence } from "framer-motion";
 
 interface DonationItem {
   projectId: string;
@@ -143,7 +144,12 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
         )}
         <div className="absolute inset-0 z-10 bg-gradient-to-t from-black via-black/80 to-transparent" />
         
-        <div className="relative z-20 container mx-auto px-4 max-w-6xl">
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="relative z-20 container mx-auto px-4 max-w-6xl"
+        >
           <Link href="/projects" className="inline-flex items-center text-gray-300 hover:text-white mb-6 transition-colors font-semibold tracking-wide group">
             <ArrowLeft className="mr-2 h-4 w-4 transition-transform group-hover:-translate-x-1" /> Back to Projects
           </Link>
@@ -164,7 +170,7 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
               </p>
             )}
           </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* Interactive Tabs Segment Selector */}
@@ -212,10 +218,17 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
             
             {/* Left Content Area */}
             <div className="lg:w-2/3">
-              
+              <AnimatePresence mode="wait">
               {/* TAB 1: STORY & OUTCOMES */}
               {activeTab === "story" && (
-                <div className="space-y-12">
+                <motion.div 
+                  key="story"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -20 }}
+                  transition={{ duration: 0.4 }}
+                  className="space-y-12"
+                >
                   {/* Detailed HTML Story */}
                   {project.full_story_html ? (
                     <div 
@@ -277,12 +290,19 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
                       ))}
                     </div>
                   )}
-                </div>
+                </motion.div>
               )}
 
               {/* TAB 2: FINANCIAL LEDGER */}
               {activeTab === "finance" && (
-                <div className="space-y-12">
+                <motion.div 
+                  key="finance"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -20 }}
+                  transition={{ duration: 0.4 }}
+                  className="space-y-12"
+                >
                   <div>
                     <h3 className="text-2xl font-bold uppercase tracking-tight mb-4">Financial Ledger & Receipts</h3>
                     <p className="text-gray-500 text-sm mb-6">
@@ -371,12 +391,18 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
                       </div>
                     </div>
                   )}
-                </div>
+                </motion.div>
               )}
 
               {/* TAB 3: MEDIA GALLERY */}
               {activeTab === "media" && (
-                <div>
+                <motion.div
+                  key="media"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -20 }}
+                  transition={{ duration: 0.4 }}
+                >
                   <h3 className="text-2xl font-bold uppercase tracking-tight mb-4">Case Fieldwork Media</h3>
                   <p className="text-gray-500 text-sm mb-8">
                     Direct photographic and video documentation collected by our verified volunteers.
@@ -416,9 +442,9 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
                       <p>No gallery images uploaded for this project.</p>
                     </div>
                   )}
-                </div>
+                </motion.div>
               )}
-
+              </AnimatePresence>
             </div>
 
             {/* Right Facts & Interactive Calculator Sidebar */}

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getDonations, saveDonations } from "@/lib/donationsDb";
+import { getDonations, saveDonations, deleteScreenshot } from "@/lib/donationsDb";
 import { Resend } from "resend";
 import { checkSessionError } from "@/lib/sessionDb";
 
@@ -34,6 +34,14 @@ export async function POST(req: Request) {
     const saved = saveDonations(donations);
     if (!saved) {
       return NextResponse.json({ error: "Failed to write updates to database" }, { status: 500 });
+    }
+
+    // Auto-delete the screenshot to free up server space
+    if (donation.screenshotFile) {
+      deleteScreenshot(donation.screenshotFile);
+      // Optional: remove the reference from the donation object
+      donation.screenshotFile = undefined;
+      saveDonations(donations); // Re-save to clear the reference
     }
 
     // Trigger Email Notification via Resend
