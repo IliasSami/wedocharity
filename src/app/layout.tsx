@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
-import { Montserrat, Anton } from "next/font/google";
+import { Plus_Jakarta_Sans, Outfit } from "next/font/google";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import SchemaOrg from "@/components/seo/SchemaOrg";
 import { LanguageProvider } from "@/context/LanguageContext";
 import "./globals.css";
 
-const montserrat = Montserrat({
+const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
 });
 
-const brickSans = Anton({
-  weight: "400",
+const outfit = Outfit({
   variable: "--font-heading",
   subsets: ["latin"],
 });
@@ -45,7 +44,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${montserrat.variable} ${brickSans.variable} font-sans scroll-smooth antialiased`}
+      className={`${plusJakartaSans.variable} ${outfit.variable} font-sans scroll-smooth antialiased`}
     >
       <body className="min-h-screen flex flex-col bg-background text-foreground transition-colors duration-300">
         <LanguageProvider>

@@ -10,7 +10,7 @@ export default function WordmarkLogo() {
       initial="initial"
     >
       <motion.span 
-        className="text-2xl md:text-3xl font-heading text-black dark:text-white uppercase tracking-wider"
+        className="text-2xl md:text-3xl font-heading font-extrabold text-black dark:text-white tracking-tight"
         variants={{
           initial: { scale: 1 },
           hover: { 
