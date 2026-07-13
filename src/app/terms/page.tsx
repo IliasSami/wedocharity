@@ -1,43 +1,101 @@
 import { Metadata } from "next";
+import { FileText, FileCheck, DollarSign, ShieldAlert, Heart } from "lucide-react";
+import { getTermsSchema } from "@/lib/schemaGenerator";
 
 export const metadata: Metadata = {
   title: "Terms of Service | We Do Charity",
   description: "Terms of Service for using the We Do Charity mutual aid platform.",
 };
 
-export default function LegalPage() {
-  return (
-    <div className="flex flex-col min-h-screen bg-white dark:bg-black">
-      {/* Page Title Hero */}
-      <section className="pt-32 pb-16 md:pt-40 md:pb-24 px-4 bg-gray-50 dark:bg-gray-900/40 border-b border-gray-200 dark:border-gray-800">
-        <div className="container mx-auto max-w-4xl">
-          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tighter uppercase mb-4">
-            Terms of Service
-          </h1>
-          <p className="text-sm text-gray-500 font-medium">
-            Last updated: ${new Date().toLocaleDateString()} | We Do Charity Legal Agreements
-          </p>
-        </div>
-      </section>
+export default function TermsPage() {
+  const termsSchema = getTermsSchema();
+  const formattedDate = "July 2026";
 
-      {/* Main Content */}
-      <section className="py-20 px-4">
-        <div className="container mx-auto max-w-4xl">
-          <div className="prose prose-lg dark:prose-invert max-w-none text-gray-700 dark:text-gray-300 font-sans leading-relaxed prose-h2:text-2xl prose-h2:font-extrabold prose-h2:mt-12 prose-h2:mb-4 prose-h2:border-b prose-h2:border-gray-200 dark:prose-h2:border-gray-800 prose-h2:pb-2 prose-strong:text-black dark:prose-strong:text-white">
-            <h2>1. Acceptance of Terms</h2>
-  <p>By accessing and using the We Do Charity website, you accept and agree to be bound by the terms and provision of this agreement.</p>
-  
-  <h2>2. Donations</h2>
-  <p>All donations made through our platform are voluntary. We operate on a strict <strong>100% donation policy</strong>, meaning zero overhead is deducted from your contribution. Funds are distributed directly to the designated beneficiaries.</p>
-  
-  <h2>3. User Conduct</h2>
-  <p>Users must not misuse the platform by knowingly introducing viruses, trojans, or attempting unauthorized access to the PipraPay payment gateway or transparency dashboard.</p>
-  
-  <h2>4. Modifications</h2>
-  <p>We Do Charity reserves the right to revise these terms at any time without notice. By using this website, you are agreeing to be bound by the then-current version of these Terms of Service.</p>
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(termsSchema) }}
+      />
+      <div className="flex flex-col min-h-screen bg-white dark:bg-black font-sans">
+        {/* Page Title Hero */}
+        <section className="pt-32 pb-16 md:pt-40 md:pb-24 px-4 bg-gray-50 dark:bg-gray-900/40 border-b border-gray-200 dark:border-gray-800">
+          <div className="container mx-auto max-w-4xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-xs font-semibold uppercase tracking-wider mb-6">
+              <FileText className="h-3 w-3 text-black dark:text-white" /> Platform Policy
+            </div>
+            <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase mb-4">
+              Terms of Service
+            </h1>
+            <p className="text-sm text-gray-500 font-medium">
+              Last updated: {formattedDate} | We Do Charity Foundation Mutual Aid
+            </p>
           </div>
-        </div>
-      </section>
-    </div>
+        </section>
+
+        {/* Main Content */}
+        <section className="py-20 px-4 bg-white dark:bg-black">
+          <div className="container mx-auto max-w-4xl">
+            <div className="space-y-12 text-gray-700 dark:text-gray-300 leading-relaxed font-sans">
+              
+              <div className="p-8 bg-gray-50/50 dark:bg-gray-900/10 border border-gray-200 dark:border-gray-800/40 rounded-3xl space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 bg-black text-white dark:bg-white dark:text-black rounded-xl">
+                    <FileCheck className="h-5 w-5" />
+                  </div>
+                  <h2 className="text-xl font-bold uppercase tracking-tight text-black dark:text-white">1. Acceptance of Terms</h2>
+                </div>
+                <p className="text-sm">
+                  By accessing, browsing, or utilizing the We Do Charity digital platform (including the transparency ledger dashboard, donation routes, and project content networks), you agree to comply with and be bound by these Terms of Service and all applicable digital policies in Bangladesh.
+                </p>
+              </div>
+
+              <div className="p-8 bg-gray-50/50 dark:bg-gray-900/10 border border-gray-200 dark:border-gray-800/40 rounded-3xl space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 bg-black text-white dark:bg-white dark:text-black rounded-xl">
+                    <DollarSign className="h-5 w-5" />
+                  </div>
+                  <h2 className="text-xl font-bold uppercase tracking-tight text-black dark:text-white">2. Voluntary Donations & 100% Policy</h2>
+                </div>
+                <p className="text-sm">
+                  We Do Charity is a transparent mutual aid collective. All financial contributions made through our dashboard are voluntary and non-refundable. 
+                </p>
+                <div className="p-4 bg-green-50/50 dark:bg-green-950/10 border border-green-200 dark:border-green-800/20 rounded-2xl flex gap-3 items-start text-xs text-green-800 dark:text-green-300">
+                  <Heart className="h-4 w-4 mt-0.5 shrink-0 text-green-600 dark:text-green-400" />
+                  <p>
+                    <strong>100% Donation Policy:</strong> Zero overhead is deducted. All campaign expenditures (including raw supplies, construction materials, winter blankets, and tuition) are direct cost transfers. Founders cover transactional charges (e.g. Bkash/Nagad cashout fees and server hosting) from their personal pockets.
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-8 bg-gray-50/50 dark:bg-gray-900/10 border border-gray-200 dark:border-gray-800/40 rounded-3xl space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 bg-black text-white dark:bg-white dark:text-black rounded-xl">
+                    <ShieldAlert className="h-5 w-5" />
+                  </div>
+                  <h2 className="text-xl font-bold uppercase tracking-tight text-black dark:text-white">3. User Conduct & Security Limits</h2>
+                </div>
+                <p className="text-sm">
+                  Users are strictly prohibited from attempting to bypass transaction validation checks, injecting unauthorized code, or deploying scraper agents to generate fake contribution receipts. Verification structures are backed by cryptographic checks (HMAC-SHA256), and bad actors attempting to compromise the admin desks will be blocked.
+                </p>
+              </div>
+
+              <div className="p-8 bg-gray-50/50 dark:bg-gray-900/10 border border-gray-200 dark:border-gray-800/40 rounded-3xl space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 bg-black text-white dark:bg-white dark:text-black rounded-xl">
+                    <FileText className="h-5 w-5" />
+                  </div>
+                  <h2 className="text-xl font-bold uppercase tracking-tight text-black dark:text-white">4. Modifications to Terms</h2>
+                </div>
+                <p className="text-sm">
+                  We Do Charity reserves the right to modify these terms, platform features, or operational focus areas (such as our January 2026 policy pivot to exclude medical fundraising cases) at any time. Continual use of the site signifies your agreement to the updated framework.
+                </p>
+              </div>
+
+            </div>
+          </div>
+        </section>
+      </div>
+    </>
   );
 }

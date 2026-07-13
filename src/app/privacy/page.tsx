@@ -1,43 +1,117 @@
 import { Metadata } from "next";
+import { Shield, Eye, Lock, Mail } from "lucide-react";
+import { getPrivacySchema } from "@/lib/schemaGenerator";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | We Do Charity",
   description: "Privacy Policy for We Do Charity platform in accordance with Bangladesh digital laws.",
 };
 
-export default function LegalPage() {
-  return (
-    <div className="flex flex-col min-h-screen bg-white dark:bg-black">
-      {/* Page Title Hero */}
-      <section className="pt-32 pb-16 md:pt-40 md:pb-24 px-4 bg-gray-50 dark:bg-gray-900/40 border-b border-gray-200 dark:border-gray-800">
-        <div className="container mx-auto max-w-4xl">
-          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tighter uppercase mb-4">
-            Privacy Policy
-          </h1>
-          <p className="text-sm text-gray-500 font-medium">
-            Last updated: ${new Date().toLocaleDateString()} | We Do Charity Legal Agreements
-          </p>
-        </div>
-      </section>
+export default function PrivacyPage() {
+  const privacySchema = getPrivacySchema();
+  const formattedDate = "July 2026";
 
-      {/* Main Content */}
-      <section className="py-20 px-4">
-        <div className="container mx-auto max-w-4xl">
-          <div className="prose prose-lg dark:prose-invert max-w-none text-gray-700 dark:text-gray-300 font-sans leading-relaxed prose-h2:text-2xl prose-h2:font-extrabold prose-h2:mt-12 prose-h2:mb-4 prose-h2:border-b prose-h2:border-gray-200 dark:prose-h2:border-gray-800 prose-h2:pb-2 prose-strong:text-black dark:prose-strong:text-white">
-            <h2>1. Information We Collect</h2>
-  <p>We collect personal information such as your name, contact details (phone number and email address), and donation history when you interact with our platform or make a donation via bKash, Nagad, or PipraPay.</p>
-  
-  <h2>2. How We Use Your Information</h2>
-  <p>Your information is used solely to process donations, provide updates on the projects you supported, and maintain transparency in our operations in accordance with the Digital Security Act of Bangladesh.</p>
-  
-  <h2>3. Data Protection</h2>
-  <p>We implement robust security measures, including zero-knowledge SMS hashing through PipraPay, to ensure your payment details and personal data remain secure and confidential.</p>
-  
-  <h2>4. Contact Us</h2>
-  <p>If you have any questions about this Privacy Policy, please contact us at +880 1726-021267 or email us at contact@wedocharity.com.</p>
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(privacySchema) }}
+      />
+      <div className="flex flex-col min-h-screen bg-white dark:bg-black font-sans">
+        {/* Page Title Hero */}
+        <section className="pt-32 pb-16 md:pt-40 md:pb-24 px-4 bg-gray-50 dark:bg-gray-900/40 border-b border-gray-200 dark:border-gray-800">
+          <div className="container mx-auto max-w-4xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-xs font-semibold uppercase tracking-wider mb-6">
+              <Shield className="h-3 w-3 text-black dark:text-white" /> Legal Agreements
+            </div>
+            <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase mb-4">
+              Privacy Policy
+            </h1>
+            <p className="text-sm text-gray-500 font-medium">
+              Last updated: {formattedDate} | We Do Charity Foundation Mutual Aid
+            </p>
           </div>
-        </div>
-      </section>
-    </div>
+        </section>
+
+        {/* Main Content */}
+        <section className="py-20 px-4 bg-white dark:bg-black">
+          <div className="container mx-auto max-w-4xl">
+            <div className="space-y-12 text-gray-700 dark:text-gray-300 leading-relaxed font-sans">
+              
+              <div className="p-8 bg-gray-50/50 dark:bg-gray-900/10 border border-gray-200 dark:border-gray-800/40 rounded-3xl space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 bg-black text-white dark:bg-white dark:text-black rounded-xl">
+                    <Eye className="h-5 w-5" />
+                  </div>
+                  <h2 className="text-xl font-bold uppercase tracking-tight text-black dark:text-white">1. Information We Collect</h2>
+                </div>
+                <p className="text-sm">
+                  We collect personal details necessary to process and verify donations transparently. This includes:
+                </p>
+                <ul className="list-disc pl-5 space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                  <li><strong>Personal Identifiers:</strong> Your legal name, email address, and mobile phone number.</li>
+                  <li><strong>Financial Data:</strong> Transaction references, transaction IDs, payment methods (bKash, Nagad, Upay, or Bank Transfer), and contribution amounts.</li>
+                  <li><strong>Digital Metadata:</strong> Anonymized usage analytics, device information, and browser details to protect our payment processing routes.</li>
+                </ul>
+              </div>
+
+              <div className="p-8 bg-gray-50/50 dark:bg-gray-900/10 border border-gray-200 dark:border-gray-800/40 rounded-3xl space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 bg-black text-white dark:bg-white dark:text-black rounded-xl">
+                    <Shield className="h-5 w-5" />
+                  </div>
+                  <h2 className="text-xl font-bold uppercase tracking-tight text-black dark:text-white">2. How We Use Your Information</h2>
+                </div>
+                <p className="text-sm">
+                  We operate with a commitment to absolute transparency. All collected information is utilized to:
+                </p>
+                <ul className="list-disc pl-5 space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                  <li>Generate and display our publicly verified <strong>Audit Trail Ledger</strong>.</li>
+                  <li>Verify transaction slips submitted via the Admin panel against bank statements to trigger automated donor email notifications.</li>
+                  <li>Process volunteer coordination structures and match campaigns in specific geographies.</li>
+                  <li>Comply fully with digital security parameters and mobile payment protocols in Bangladesh.</li>
+                </ul>
+              </div>
+
+              <div className="p-8 bg-gray-50/50 dark:bg-gray-900/10 border border-gray-200 dark:border-gray-800/40 rounded-3xl space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 bg-black text-white dark:bg-white dark:text-black rounded-xl">
+                    <Lock className="h-5 w-5" />
+                  </div>
+                  <h2 className="text-xl font-bold uppercase tracking-tight text-black dark:text-white">3. Data Protection & Security</h2>
+                </div>
+                <p className="text-sm text-gray-600 dark:text-gray-400">
+                  To safeguard your information, we enforce strict technological boundaries:
+                </p>
+                <p className="text-sm">
+                  We use secure, stateless token authentication (HMAC-SHA256) for administrator desks, preventing localized data breaches. All mobile banking and gateway integrations utilize secure merchant processing parameters via PipraPay, including zero-knowledge SMS hashes for mobile authorization keys.
+                </p>
+              </div>
+
+              <div className="p-8 bg-gray-50/50 dark:bg-gray-900/10 border border-gray-200 dark:border-gray-800/40 rounded-3xl space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 bg-black text-white dark:bg-white dark:text-black rounded-xl">
+                    <Mail className="h-5 w-5" />
+                  </div>
+                  <h2 className="text-xl font-bold uppercase tracking-tight text-black dark:text-white">4. Contact & Legal Inquiry</h2>
+                </div>
+                <p className="text-sm">
+                  If you have queries regarding this policy, audit verification logs, or data erasure, please contact the Co-Founder desk directly at:
+                </p>
+                <div className="pt-2">
+                  <a 
+                    href="mailto:ilias@wedocharity.com" 
+                    className="inline-flex items-center gap-2 text-sm font-bold text-black dark:text-white border-b-2 border-black dark:border-white hover:opacity-75 transition-opacity"
+                  >
+                    ilias@wedocharity.com
+                  </a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+      </div>
+    </>
   );
 }

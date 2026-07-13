@@ -5,6 +5,7 @@ import { siteData, projects } from "@/data/siteData";
 import TransparencyCalculator from "@/components/ui/TransparencyCalculator";
 import LazyVideo from "@/components/ui/LazyVideo";
 import { getHomeSchema } from "@/lib/schemaGenerator";
+import InteractiveStats from "@/components/ui/InteractiveStats";
 
 export default function Home() {
   const totalRaised = projects.reduce((sum, p) => sum + (Number(p.raised_bdt) || 0), 0);
@@ -139,6 +140,13 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Interactive Stats Dashboard Widget */}
+      <section className="py-24 bg-gray-50 dark:bg-gray-900/40 border-b border-gray-200 dark:border-gray-800">
+        <div className="container mx-auto px-4">
+          <InteractiveStats />
+        </div>
+      </section>
+
       {/* Donation Calculator & Interactive Widget */}
       <section className="py-24 bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800">
         <div className="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -197,6 +205,29 @@ export default function Home() {
                 Building resilient community connections and amplifying impact through digital networks.
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Location Map Widget */}
+      <section className="py-24 bg-gray-50 dark:bg-gray-900/40 border-b border-gray-200 dark:border-gray-800">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl md:text-5xl font-extrabold tracking-tighter mb-4">Our Operations Headquarters</h2>
+            <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+              We operate from our central headquarters in Mirpur, Dhaka. Drop by or verify our physical operations center.
+            </p>
+          </div>
+          <div className="relative w-full h-[450px] rounded-3xl overflow-hidden shadow-2xl border border-gray-200 dark:border-gray-800 bg-gray-100 dark:bg-gray-950">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3747160.1251429403!2d87.70380692293791!3d23.484402043545963!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x87ab067ecba0839b%3A0x804a050c7fccc3!2sWe%20Do%20Charity!5e0!3m2!1sen!2sbd!4v1783933512255!5m2!1sen!2sbd" 
+              width="100%" 
+              height="100%" 
+              style={{ border: 0 }} 
+              allowFullScreen={true}
+              loading="lazy" 
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
           </div>
         </div>
       </section>

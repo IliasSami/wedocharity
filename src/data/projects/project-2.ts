@@ -7,7 +7,7 @@ export const project2: Project = {
   "date_range": "2024-10-10",
   "raised_bdt": 27140,
   "spent_bdt": 27140,
-  "status": "FUNDRAISING (status post-Oct 2024 unclear)",
+  "status": "COMPLETED",
   "geography": "Gopalganj (remote village)",
   "beneficiaries": "Mr. Benjamin (pastor), his blind daughter, and stroke-patient wife",
   "need": "Daughter lost eyesight Aug 5 (retina damage, 2 failed surgeries at National Institute of Ophthalmology, 3rd planned). Wife stroke patient since 2022. Benjamin earns 9,000 BDT/month as pastor.",

@@ -157,7 +157,7 @@ export default function ContactPage() {
                     <Mail className="h-5 w-5 mr-4 text-gray-400 mt-1" />
                     <div>
                       <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500">Email Address</p>
-                      <p className="text-md font-semibold text-gray-800 dark:text-gray-200">contact@wedocharity.com</p>
+                      <p className="text-md font-semibold text-gray-800 dark:text-gray-200">ilias@wedocharity.com</p>
                     </div>
                   </li>
                   <li className="flex items-start">
@@ -191,6 +191,37 @@ export default function ContactPage() {
               </div>
             </div>
 
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive Location Map */}
+      <section className="py-16 px-4 bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800">
+        <div className="container mx-auto max-w-6xl">
+          <div className="mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+              <h3 className="text-xl font-bold uppercase tracking-tight">Our Physical Desk Location</h3>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Mirpur, Dhaka - Physical Verification Hub & Operations Center</p>
+            </div>
+            <a 
+              href="https://www.google.com/maps/place/We+Do+Charity/@23.506657,90.3443647,7z/data=!3m1!4b1!4m6!3m5!1s0x87ab067ecba0839b:0x804a050c7fccc3!8m2!3d23.506657!4d90.3443647!16s%2Fg%2F11wmj3wrvh?entry=ttu"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold uppercase border border-black dark:border-white rounded-full hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
+            >
+              View on Google Maps
+            </a>
+          </div>
+          <div className="relative w-full h-[450px] rounded-3xl overflow-hidden shadow-lg border border-gray-200 dark:border-gray-800 bg-gray-100 dark:bg-gray-950">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3747160.1251429403!2d87.70380692293791!3d23.484402043545963!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x87ab067ecba0839b%3A0x804a050c7fccc3!2sWe%20Do%20Charity!5e0!3m2!1sen!2sbd!4v1783933512255!5m2!1sen!2sbd" 
+              width="100%" 
+              height="100%" 
+              style={{ border: 0 }} 
+              allowFullScreen={true}
+              loading="lazy" 
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
           </div>
         </div>
       </section>

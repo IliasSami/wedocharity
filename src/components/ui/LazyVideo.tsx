@@ -24,7 +24,7 @@ export default function LazyVideo({
   poster = ""
 }: LazyVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [inView, setInView] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -34,12 +34,16 @@ export default function LazyVideo({
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setInView(true);
-          } else {
-            // Pause the video when it scrolls out of view to save CPU processing power
-            if (video) {
-              video.pause();
+            if (autoPlay) {
+              video.play()
+                .then(() => setIsPlaying(true))
+                .catch((err) => {
+                  console.warn("Autoplay was prevented or failed:", err);
+                });
             }
+          } else {
+            video.pause();
+            setIsPlaying(false);
           }
         });
       },
@@ -50,24 +54,13 @@ export default function LazyVideo({
     return () => {
       observer.unobserve(video);
     };
-  }, []);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video || !inView) return;
-
-    if (autoPlay) {
-      // Play the video once it is set and loaded
-      video.play().catch(() => {});
-    }
-  }, [inView, autoPlay, src]);
+  }, [src, autoPlay]);
 
   return (
     <video
       ref={videoRef}
-      src={inView ? src : undefined}
-      preload={inView ? "auto" : "none"}
-      autoPlay={inView && autoPlay}
+      src={src}
+      preload="metadata"
       loop={loop}
       muted={muted}
       playsInline={playsInline}

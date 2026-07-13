@@ -4,8 +4,11 @@ const DOMAIN = "https://wedocharity.com";
 
 export function getCoreBlock() {
   const graph = aboutSchema["@graph"];
-  const orgNode = graph.find((node: any) => node["@type"] === "Organization");
+  const orgNode = graph.find((node: any) => node["@type"] === "Organization") as any;
   const websiteNode = graph.find((node: any) => node["@type"] === "WebSite");
+  if (orgNode) {
+    orgNode.hasMap = "https://www.google.com/maps?cid=36110182563957955";
+  }
   return [orgNode, websiteNode];
 }
 
@@ -374,5 +377,122 @@ export function getProjectDetailSchema(project: any) {
   return {
     "@context": "https://schema.org",
     "@graph": [org, website, webpage, breadcrumb, projectNode]
+  };
+}
+
+// 9. Privacy Policy Page Schema
+export function getPrivacySchema() {
+  const [org, website] = getCoreBlock();
+  
+  const webpage = {
+    "@type": "WebPage",
+    "@id": `${DOMAIN}/privacy#webpage`,
+    "url": `${DOMAIN}/privacy`,
+    "name": "Privacy Policy | We Do Charity",
+    "isPartOf": { "@id": `${DOMAIN}/#website` },
+    "about": { "@id": `${DOMAIN}/#organization` },
+    "breadcrumb": { "@id": `${DOMAIN}/privacy#breadcrumb` }
+  };
+
+  const breadcrumb = {
+    "@type": "BreadcrumbList",
+    "@id": `${DOMAIN}/privacy#breadcrumb`,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": `${DOMAIN}/`
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Privacy Policy",
+        "item": `${DOMAIN}/privacy`
+      }
+    ]
+  };
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [org, website, webpage, breadcrumb]
+  };
+}
+
+// 10. Terms of Service Page Schema
+export function getTermsSchema() {
+  const [org, website] = getCoreBlock();
+  
+  const webpage = {
+    "@type": "WebPage",
+    "@id": `${DOMAIN}/terms#webpage`,
+    "url": `${DOMAIN}/terms`,
+    "name": "Terms of Service | We Do Charity",
+    "isPartOf": { "@id": `${DOMAIN}/#website` },
+    "about": { "@id": `${DOMAIN}/#organization` },
+    "breadcrumb": { "@id": `${DOMAIN}/terms#breadcrumb` }
+  };
+
+  const breadcrumb = {
+    "@type": "BreadcrumbList",
+    "@id": `${DOMAIN}/terms#breadcrumb`,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": `${DOMAIN}/`
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Terms of Service",
+        "item": `${DOMAIN}/terms`
+      }
+    ]
+  };
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [org, website, webpage, breadcrumb]
+  };
+}
+
+// 11. Refund Policy Page Schema
+export function getRefundSchema() {
+  const [org, website] = getCoreBlock();
+  
+  const webpage = {
+    "@type": "WebPage",
+    "@id": `${DOMAIN}/refund#webpage`,
+    "url": `${DOMAIN}/refund`,
+    "name": "Return & Refund Policy | We Do Charity",
+    "isPartOf": { "@id": `${DOMAIN}/#website` },
+    "about": { "@id": `${DOMAIN}/#organization` },
+    "breadcrumb": { "@id": `${DOMAIN}/refund#breadcrumb` }
+  };
+
+  const breadcrumb = {
+    "@type": "BreadcrumbList",
+    "@id": `${DOMAIN}/refund#breadcrumb`,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": `${DOMAIN}/`
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Return & Refund Policy",
+        "item": `${DOMAIN}/refund`
+      }
+    ]
+  };
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [org, website, webpage, breadcrumb]
   };
 }

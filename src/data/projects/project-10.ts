@@ -5,6 +5,8 @@ export const project10: Project = {
   "project_number": 10,
   "name": "Project Ramadan 2025",
   "date_range": "2025-02-28 → 2025-03-30",
+  "raised_bdt": 204509,
+  "spent_bdt": 114709,
   "status": "COMPLETED",
   "geography": "Sirajganj + Moulvibazar",
   "sub_projects": {
