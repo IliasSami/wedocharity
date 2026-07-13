@@ -40,7 +40,7 @@ function readDb(): DbSchema {
       otps: parsed.otps || [],
       sessions: parsed.sessions || []
     };
-  } catch (err) {
+  } catch {
     return { otps: [], sessions: [] };
   }
 }

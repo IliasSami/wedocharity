@@ -4,10 +4,15 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { 
   ArrowLeft, Calendar, MapPin, Users, Heart, Target, 
-  CheckCircle, Quote, Info, ChevronRight, FileText, 
+  CheckCircle, Quote, FileText, 
   DollarSign, Image as ImageIcon, BookOpen, AlertCircle
 } from "lucide-react";
 import { Project } from "@/types/project";
+
+interface DonationItem {
+  projectId: string;
+  amount: number;
+}
 
 export default function ProjectDetailClient({ project: initialProject }: { project: Project }) {
   const [currentProject, setCurrentProject] = useState<Project>(initialProject);
@@ -23,9 +28,9 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
         const res = await fetch("/api/donations/submit");
         if (res.ok) {
           const data = await res.json();
-          const approvedList = data.donations || [];
-          const matching = approvedList.filter((d: any) => d.projectId === initialProject.id);
-          approvedSum = matching.reduce((acc: number, d: any) => acc + d.amount, 0);
+          const approvedList: DonationItem[] = data.donations || [];
+          const matching = approvedList.filter((d: DonationItem) => d.projectId === initialProject.id);
+          approvedSum = matching.reduce((acc: number, d: DonationItem) => acc + d.amount, 0);
         }
       } catch (err) {
         console.error("Failed loading approved project donations:", err);
@@ -36,11 +41,11 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
       const stored = localStorage.getItem("wdc_donations");
       if (stored) {
         try {
-          const localList = JSON.parse(stored);
-          const matchingLocal = localList.filter((d: any) => d.projectId === initialProject.id);
+          const localList: DonationItem[] = JSON.parse(stored);
+          const matchingLocal = localList.filter((d: DonationItem) => d.projectId === initialProject.id);
           // Only add local donations that are not already approved (to prevent double counting)
           // We can skip checking signature duplicate for simple mock sandbox sums
-          matchingLocal.forEach((local: any) => {
+          matchingLocal.forEach((local: DonationItem) => {
             pendingSum += local.amount;
           });
         } catch (e) {
@@ -256,7 +261,7 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
                       {project.stories.map((story, idx) => (
                         <div key={idx} className="space-y-4">
                           <p className="text-lg md:text-xl font-medium leading-relaxed italic text-gray-800 dark:text-gray-200">
-                            "{story.story}"
+                            &ldquo;{story.story}&rdquo;
                           </p>
                           <div className="flex items-center gap-2">
                             <span className="h-1.5 w-6 bg-black dark:bg-white rounded-full" />

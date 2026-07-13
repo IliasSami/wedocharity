@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { ShieldCheck, TrendingUp, HandCoins, HeartHandshake } from "lucide-react";
+import { TrendingUp, HandCoins, HeartHandshake } from "lucide-react";
 import Link from "next/link";
 
 interface ProjectItem {
@@ -42,9 +42,8 @@ export default function DashboardClient({ initialProjects }: { initialProjects: 
         console.error("Failed loading approved donations:", err);
       }
 
-      // Check if we also have local storage items to show pending state for the current browser
       const stored = localStorage.getItem("wdc_donations");
-      let allList = [...approvedList];
+      const allList = [...approvedList];
       if (stored) {
         try {
           const localList: LocalDonation[] = JSON.parse(stored);
@@ -54,7 +53,7 @@ export default function DashboardClient({ initialProjects }: { initialProjects: 
             if (!alreadyApproved) {
               allList.push({
                 ...local,
-                status: "pending" as any
+                status: "pending"
               });
             }
           });

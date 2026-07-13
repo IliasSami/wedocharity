@@ -57,7 +57,7 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} {siteData.organizationName}. All rights reserved.
           </p>
           <p className="text-sm text-gray-500 dark:text-gray-400 mt-4 md:mt-0 font-medium italic">
-            "{siteData.tagline}"
+            &ldquo;{siteData.tagline}&rdquo;
           </p>
         </div>
       </div>

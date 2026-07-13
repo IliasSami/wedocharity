@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { 
   Phone, Mail, MapPin, Send, CheckCircle, 
-  MessageSquare, HelpCircle, FileText 
+  MessageSquare, HelpCircle 
 } from "lucide-react";
 import Link from "next/link";
 

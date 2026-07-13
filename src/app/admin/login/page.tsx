@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Lock, RefreshCw, KeyRound, Mail, ArrowRight, ArrowLeft } from "lucide-react";
+import { Lock, RefreshCw, KeyRound, Mail, ArrowLeft } from "lucide-react";
 
 export default function AdminLoginPage() {
   const [step, setStep] = useState<1 | 2>(1);

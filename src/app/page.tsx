@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Globe, Users, Heart, Bot, Code, Terminal, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Globe, Users, Heart } from "lucide-react";
 import { siteData, projects } from "@/data/siteData";
 import { schemaData } from "@/data/schemaData";
 import TransparencyCalculator from "@/components/ui/TransparencyCalculator";
@@ -10,7 +10,7 @@ export default function Home() {
   // Extract only WebSite and WebPage schema for Home
   const homeSchema = {
     "@context": "https://schema.org",
-    "@graph": schemaData["@graph"].filter((g: any) => g["@type"] === "WebSite" || g["@type"] === "Organization")
+    "@graph": schemaData["@graph"].filter((g: { "@type": string }) => g["@type"] === "WebSite" || g["@type"] === "Organization")
   };
 
   return (
@@ -100,7 +100,7 @@ export default function Home() {
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {siteData.projects.slice().reverse().slice(0, 3).map((project, index) => (
+            {siteData.projects.slice().reverse().slice(0, 3).map((project) => (
               <div
                 key={project.id}
                 className="group bg-white dark:bg-black rounded-3xl overflow-hidden border border-gray-200 dark:border-gray-800 hover:shadow-2xl transition-all flex flex-col"

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 // Helper to deduce category classes for the CSS filter hack
-const getProjectCategories = (p: any) => {
+const getProjectCategories = (p: { name: string }) => {
   const name = p.name.toLowerCase();
   const categories = ["all-projects"];
   if (name.includes("winter")) categories.push("cat-winter");

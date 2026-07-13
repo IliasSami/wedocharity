@@ -1,12 +1,11 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { 
-  CreditCard, ShieldCheck, ArrowRight, CheckCircle2, 
+  ShieldCheck, ArrowRight, CheckCircle2, 
   Smartphone, Lock, RefreshCw, AlertCircle 
 } from "lucide-react";
-import Image from "next/image";
 
 function MockCheckoutContent() {
   const searchParams = useSearchParams();

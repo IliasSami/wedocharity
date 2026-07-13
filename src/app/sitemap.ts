@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next';
-import { siteData, projects } from '@/data/siteData';
+import { projects } from '@/data/siteData';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://wedocharity.com';

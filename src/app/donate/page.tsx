@@ -1,24 +1,34 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useState, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { 
-  Heart, ShieldCheck, HelpCircle, ChevronDown, 
-  DollarSign, Award, ArrowRight, ArrowLeft, CheckCircle2, 
-  Smartphone, Building, Clipboard, User, Mail, Phone, Hash, RefreshCw
+  Heart, ShieldCheck, ChevronDown, 
+  Award, ArrowRight, ArrowLeft, CheckCircle2, 
+  Building, Clipboard, User, Mail, Phone, Hash, RefreshCw
 } from "lucide-react";
 import { projects } from "@/data/siteData";
 
+interface ManualDonationResult {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  amount: number;
+  projectId: string;
+  projectName: string;
+  paymentMethod: "bkash" | "nagad" | "upay" | "bank";
+  transactionId: string;
+}
+
 function DonateFormContent() {
   const searchParams = useSearchParams();
-  const router = useRouter();
-  const initialProjectId = searchParams.get("projectId") || "general";
 
   // Form states
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [amount, setAmount] = useState<number | "">("");
-  const [projectId, setProjectId] = useState(initialProjectId);
+  const [projectId, setProjectId] = useState(() => searchParams.get("projectId") || "general");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -27,13 +37,7 @@ function DonateFormContent() {
 
   const [loading, setLoading] = useState(false);
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
-  const [successData, setSuccessData] = useState<any>(null);
-
-  useEffect(() => {
-    if (initialProjectId) {
-      setProjectId(initialProjectId);
-    }
-  }, [initialProjectId]);
+  const [successData, setSuccessData] = useState<ManualDonationResult | null>(null);
 
   const presets = [500, 1000, 5000, 10000];
 

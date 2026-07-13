@@ -1,17 +1,20 @@
 "use client";
 
-import { Suspense } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { CheckCircle, ArrowRight, Heart, Share2, Clipboard } from "lucide-react";
+import { CheckCircle, ArrowRight, Heart, Clipboard } from "lucide-react";
 import Link from "next/link";
-import { useEffect } from "react";
 import { projects } from "@/data/siteData";
+
+interface DonationRecord {
+  trxId: string;
+}
 
 function SuccessContent() {
   const searchParams = useSearchParams();
   const amountParam = searchParams.get("amount");
   const projectId = searchParams.get("projectId") || "general";
-  const trxId = searchParams.get("trxId") || "WDC" + Math.random().toString(36).substring(2, 10).toUpperCase();
+  const [trxId] = useState(() => searchParams.get("trxId") || "WDC" + Math.random().toString(36).substring(2, 10).toUpperCase());
   const amount = amountParam ? Number(amountParam) : 1000;
 
   useEffect(() => {
@@ -28,7 +31,7 @@ function SuccessContent() {
       }
     }
 
-    const alreadyRegistered = currentList.some((item: any) => item.trxId === trxId);
+    const alreadyRegistered = currentList.some((item: DonationRecord) => item.trxId === trxId);
     if (!alreadyRegistered) {
       const targetProj = projects.find(p => p.id === projectId);
       currentList.push({

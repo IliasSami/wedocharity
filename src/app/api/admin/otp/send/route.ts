@@ -15,7 +15,7 @@ export async function POST(req: Request) {
     const resendKey = process.env.RESEND_API_KEY || "re_AQ36i5vi_C5yrUEU5R5Ug1RnCb9ohquBj";
     const resend = new Resend(resendKey);
 
-    const { data, error } = await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: "We Do Charity Security <security@updates.wedocharity.com>",
       to: [email.trim().toLowerCase()],
       subject: `Admin Login Verification Code: ${code}`,

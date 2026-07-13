@@ -4,9 +4,8 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { 
   ShieldAlert, Check, X, RefreshCw, LogOut, 
-  DollarSign, Clock, CheckCircle2, AlertTriangle, ExternalLink 
+  DollarSign, Clock, AlertTriangle 
 } from "lucide-react";
-import Link from "next/link";
 
 interface Donation {
   id: string;
@@ -24,21 +23,23 @@ interface Donation {
 
 export default function AdminDashboardPage() {
   const router = useRouter();
-  const [auth, setAuth] = useState<string | null>(null);
+  const [auth] = useState<string | null>(() => {
+    if (typeof window !== "undefined") {
+      return sessionStorage.getItem("wdc_admin_auth");
+    }
+    return null;
+  });
   const [donations, setDonations] = useState<Donation[]>([]);
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState<string | null>(null);
   const [refreshTrigger, setRefreshTrigger] = useState(0);
 
-  // Authenticate on client mount
+  // Redirect to login if unauthenticated on mount
   useEffect(() => {
-    const sessionToken = sessionStorage.getItem("wdc_admin_auth");
-    if (!sessionToken) {
+    if (!auth) {
       router.push("/admin/login");
-    } else {
-      setAuth(sessionToken);
     }
-  }, [router]);
+  }, [auth, router]);
 
   // Fetch all transactions
   useEffect(() => {

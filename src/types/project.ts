@@ -3,7 +3,7 @@ export interface BeneficiaryStory {
   type: string;
   age_approx?: number;
   story: string;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 export interface ExpenseBreakdown {
@@ -24,7 +24,7 @@ export interface SubProject {
   need?: string;
   solution?: string;
   cost_per_unit?: number;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 export interface Project {
@@ -59,5 +59,5 @@ export interface Project {
   stories?: BeneficiaryStory[];
   
   // Allow any other fields from the brain JSON
-  [key: string]: any;
+  [key: string]: unknown;
 }

@@ -4,7 +4,11 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { siteData } from "@/data/siteData";
+interface NavigatorWithContext extends Navigator {
+  modelContext?: {
+    provideContext: (config: unknown) => void;
+  };
+}
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -12,7 +16,7 @@ export default function Navbar() {
   useEffect(() => {
     if (typeof window !== "undefined" && "modelContext" in navigator) {
       try {
-        (navigator as any).modelContext.provideContext({
+        (navigator as NavigatorWithContext).modelContext?.provideContext({
           tools: [
             {
               name: "get_transparency_report",
