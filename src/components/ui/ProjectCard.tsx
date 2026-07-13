@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Image as ImageIcon } from "lucide-react";
 import { Project } from "@/types/project";
+import LazyVideo from "@/components/ui/LazyVideo";
 
 interface ProjectCardProps {
   project: Project;
@@ -15,12 +16,8 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       <div className="relative h-48 w-full bg-gray-100 dark:bg-gray-900 flex items-center justify-center overflow-hidden">
         {project.images && project.images.length > 0 ? (
           project.images[0].match(/\.(mp4|mov)$/i) ? (
-            <video
+            <LazyVideo
               src={project.images[0]}
-              autoPlay
-              muted
-              loop
-              playsInline
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
           ) : (

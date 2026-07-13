@@ -1,17 +1,15 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Globe, Users, Heart } from "lucide-react";
 import { siteData, projects } from "@/data/siteData";
-import { schemaData } from "@/data/schemaData";
 import TransparencyCalculator from "@/components/ui/TransparencyCalculator";
+import LazyVideo from "@/components/ui/LazyVideo";
+import { getHomeSchema } from "@/lib/schemaGenerator";
 
 export default function Home() {
   const totalRaised = projects.reduce((sum, p) => sum + (Number(p.raised_bdt) || 0), 0);
   
-  // Extract only WebSite and WebPage schema for Home
-  const homeSchema = {
-    "@context": "https://schema.org",
-    "@graph": schemaData["@graph"].filter((g: { "@type": string }) => g["@type"] === "WebSite" || g["@type"] === "Organization")
-  };
+  const homeSchema = getHomeSchema();
 
   return (
     <>
@@ -24,15 +22,10 @@ export default function Home() {
         <section className="relative w-full h-[80vh] min-h-[600px] flex items-center justify-center bg-black text-white overflow-hidden">
           {/* Video Background */}
           <div className="absolute inset-0 z-0">
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
+            <LazyVideo
+              src="/projects/project-12/1627674621284387.mp4"
               className="w-full h-full object-cover opacity-40 grayscale"
-            >
-              <source src="/projects/project-12/1627674621284387.mp4" type="video/mp4" />
-            </video>
+            />
           </div>
           <div className="absolute inset-0 z-10 bg-gradient-to-t from-black via-black/60 to-black/20" />
         
@@ -108,19 +101,17 @@ export default function Home() {
                 <div className="h-64 bg-gray-200 dark:bg-gray-800 relative overflow-hidden">
                   {project.images && project.images.length > 0 ? (
                     project.images[0].match(/\.(mp4|mov)$/i) ? (
-                      <video
+                      <LazyVideo
                         src={project.images[0]}
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                     ) : (
-                      <img 
+                      <Image 
                         src={project.images[0]} 
                         alt={project.name} 
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 30vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                     )
                   ) : (

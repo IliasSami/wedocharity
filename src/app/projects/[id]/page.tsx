@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { allProjects } from "@/data/projects";
 import { Metadata } from "next";
 import ProjectDetailClient from "@/components/project/ProjectDetailClient";
+import { getProjectDetailSchema } from "@/lib/schemaGenerator";
 
 export async function generateStaticParams() {
   return allProjects.map((p) => ({ id: p.id }));
@@ -27,5 +28,15 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
     notFound();
   }
 
-  return <ProjectDetailClient project={project} />;
+  const projectSchema = getProjectDetailSchema(project);
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectSchema) }}
+      />
+      <ProjectDetailClient project={project} />
+    </>
+  );
 }

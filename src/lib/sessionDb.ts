@@ -26,7 +26,7 @@ export function verifyOTP(email: string, code: string, signature: string): boole
     const expectedHash = crypto.createHmac("sha256", SECRET_KEY).update(payload).digest("hex");
 
     return hash === expectedHash;
-  } catch (e) {
+  } catch {
     return false;
   }
 }

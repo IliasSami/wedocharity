@@ -2,6 +2,7 @@ import { projects } from "@/data/siteData";
 import ProjectCard from "@/components/ui/ProjectCard";
 import { Metadata } from "next";
 import { ShieldCheck } from "lucide-react";
+import { getProjectsListSchema } from "@/lib/schemaGenerator";
 
 export const metadata: Metadata = {
   title: "Completed Projects | We Do Charity",
@@ -29,8 +30,15 @@ const getProjectCategories = (p: { name: string }) => {
 };
 
 export default function ProjectsPage() {
+  const projectsSchema = getProjectsListSchema(projects);
+
   return (
-    <div className="container mx-auto px-4 py-16">
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectsSchema) }}
+      />
+      <div className="container mx-auto px-4 py-16">
       
       {/* Policy Notice & Trust Banner */}
       <div className="mb-16 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-3xl p-6 md:p-8 flex flex-col md:flex-row gap-6 items-start">
@@ -141,5 +149,6 @@ export default function ProjectsPage() {
         ))}
       </div>
     </div>
+    </>
   );
 }

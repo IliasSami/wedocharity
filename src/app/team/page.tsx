@@ -1,6 +1,8 @@
 import { siteData } from "@/data/siteData";
 import { Users } from "lucide-react";
 import Image from "next/image";
+import LazyVideo from "@/components/ui/LazyVideo";
+import { getTeamSchema } from "@/lib/schemaGenerator";
 
 export const metadata = {
   title: "Our Team | We Do Charity",
@@ -8,50 +10,52 @@ export const metadata = {
 };
 
 export default function TeamPage() {
+  const teamSchema = getTeamSchema();
+
   return (
-    <div className="flex flex-col min-h-screen">
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(teamSchema) }}
+      />
+      <div className="flex flex-col min-h-screen">
       <section className="pt-32 pb-16 md:pt-40 md:pb-24 px-4 bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
         <div className="container mx-auto max-w-6xl">
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase mb-6 flex items-center">
-            <Users className="mr-4 h-10 w-10 md:h-14 md:w-14" /> Our Team
+            <Users className="mr-4 h-10 w-10 md:h-14 md:w-14" /> Co-Founders & Team
           </h1>
           <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-400 max-w-3xl font-medium leading-relaxed">
-            Founded by four dedicated co-founders, we leverage digital networks and SEO expertise to amplify grassroots giving across Bangladesh. Zero overhead. Complete transparency.
+            We Do Charity is powered by a dedicated team of student organizers, volunteers, and advisors committing their time and personal budgets to build a transparent future for philanthropy.
           </p>
         </div>
       </section>
 
-      <section className="py-24 px-4 bg-white dark:bg-black">
+      <section className="py-20 px-4">
         <div className="container mx-auto max-w-6xl">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {siteData.founders.map((founder) => (
-              <div key={founder.id} className="group">
-                <div className="relative aspect-square rounded-3xl overflow-hidden mb-6 bg-gray-200 dark:bg-gray-800 border border-gray-200 dark:border-gray-800">
+              <div 
+                key={founder.id} 
+                className="group border border-gray-200 dark:border-gray-800 rounded-3xl overflow-hidden bg-white dark:bg-black hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
+              >
+                <div className="relative h-64 w-full bg-gray-100 dark:bg-gray-900 overflow-hidden">
                   <Image
                     src={founder.image}
                     alt={founder.name}
                     fill
-                    className="object-cover grayscale transition-transform duration-500 group-hover:scale-105 group-hover:grayscale-0"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
-                <h3 className="text-xl font-bold tracking-tight mb-1">{founder.name}</h3>
-                <p className="text-sm font-semibold uppercase tracking-wider text-gray-500 mb-3">
-                  {founder.title}
-                </p>
-                <p className="text-gray-600 dark:text-gray-400 text-sm mb-4">
-                  {founder.description}
-                </p>
-                <div className="flex gap-3">
-                  {founder.socials.linkedin && (
-                    <a href={founder.socials.linkedin} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-black dark:hover:text-white transition-colors">
-                      LinkedIn
-                    </a>
-                  )}
-                  {founder.socials.facebook && (
-                    <a href={founder.socials.facebook} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-black dark:hover:text-white transition-colors">
-                      Facebook
-                    </a>
-                  )}
+                <div className="p-6 flex-grow flex flex-col justify-between">
+                  <div>
+                    <h3 className="text-xl font-bold">{founder.name}</h3>
+                    <p className="text-sm font-semibold uppercase tracking-wider text-green-600 dark:text-green-400 mb-4">
+                      {founder.title}
+                    </p>
+                    <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-6 font-medium">
+                      {founder.description}
+                    </p>
+                  </div>
                 </div>
               </div>
             ))}
@@ -64,12 +68,8 @@ export default function TeamPage() {
           <h2 className="text-2xl font-bold uppercase tracking-tight mb-8">Our Team in the Field</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="relative aspect-video rounded-3xl overflow-hidden bg-black shadow-xl border border-gray-200 dark:border-gray-800">
-              <video
+              <LazyVideo
                 src="/projects/project-15/1904179383745649.mp4"
-                autoPlay
-                muted
-                loop
-                playsInline
                 className="w-full h-full object-cover opacity-80"
               />
               <div className="absolute bottom-4 left-4 bg-black/60 backdrop-blur-sm text-white text-xs font-bold px-3 py-1.5 rounded-full">
@@ -77,12 +77,8 @@ export default function TeamPage() {
               </div>
             </div>
             <div className="relative aspect-video rounded-3xl overflow-hidden bg-black shadow-xl border border-gray-200 dark:border-gray-800">
-              <video
+              <LazyVideo
                 src="/projects/project-3/1245509093244578.mp4"
-                autoPlay
-                muted
-                loop
-                playsInline
                 className="w-full h-full object-cover opacity-80"
               />
               <div className="absolute bottom-4 left-4 bg-black/60 backdrop-blur-sm text-white text-xs font-bold px-3 py-1.5 rounded-full">
@@ -93,5 +89,6 @@ export default function TeamPage() {
         </div>
       </section>
     </div>
+    </>
   );
 }

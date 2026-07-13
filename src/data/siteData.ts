@@ -41,7 +41,7 @@ export const founders: Founder[] = [
     id: "ilias-ahmed",
     name: "Ilias Ahmed",
     title: "Co-Founder & Operations Director",
-    image: "/founders/ilias.jpg",
+    image: "/founders/ilias.webp",
     description: "SEO Consultant and driving force behind We Do Charity fundraising and operations.",
     socials: {
       linkedin: "https://www.linkedin.com/in/ilias-sami/",
@@ -54,7 +54,7 @@ export const founders: Founder[] = [
     id: "rabbi-miah",
     name: "Rabbi Miah",
     title: "Co-Founder & Operations Lead (Moulvibazar)",
-    image: "/founders/rabbi.jpg",
+    image: "/founders/rabbi.webp",
     description: "Regional Coordinator for Moulvibazar, overseeing all operational aspects in that region.",
     socials: {
       linkedin: "https://www.linkedin.com/in/seowithrabbi/",
@@ -65,7 +65,7 @@ export const founders: Founder[] = [
     id: "mutasim-billah",
     name: "Mutasim Billah Mahin",
     title: "Co-Founder & Operations (Sirajganj)",
-    image: "/founders/mahin.jpg",
+    image: "/founders/mahin.webp",
     description: "Field Associate for beneficiary identification and support in areas like Sirajganj.",
     socials: {
       linkedin: "https://www.linkedin.com/in/mutasim-billah-mahin-4bb5072ab/",
@@ -76,7 +76,7 @@ export const founders: Founder[] = [
     id: "imtiaz-ahmed",
     name: "Imtiaz Ahmed Dipto",
     title: "Co-Founder & Technology Lead",
-    image: "/founders/dipto.jpg",
+    image: "/founders/dipto.webp",
     description: "Responsible for website development, technical infrastructure, and digital tools.",
     socials: {
       linkedin: "https://www.linkedin.com/in/imtiazahmeddipto/",

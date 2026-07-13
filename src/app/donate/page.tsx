@@ -9,6 +9,7 @@ import {
   Building, Clipboard, User, Mail, Phone, Hash, RefreshCw
 } from "lucide-react";
 import { projects } from "@/data/siteData";
+import { getDonateSchema } from "@/lib/schemaGenerator";
 
 interface ManualDonationResult {
   id: string;
@@ -542,13 +543,21 @@ function DonateFormContent() {
 }
 
 export default function DonatePage() {
+  const donateSchema = getDonateSchema();
+  
   return (
-    <Suspense fallback={
-      <div className="min-h-screen bg-white dark:bg-black flex items-center justify-center">
-        <RefreshCw className="h-8 w-8 animate-spin text-gray-500" />
-      </div>
-    }>
-      <DonateFormContent />
-    </Suspense>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(donateSchema) }}
+      />
+      <Suspense fallback={
+        <div className="min-h-screen bg-white dark:bg-black flex items-center justify-center">
+          <RefreshCw className="h-8 w-8 animate-spin text-gray-500" />
+        </div>
+      }>
+        <DonateFormContent />
+      </Suspense>
+    </>
   );
 }

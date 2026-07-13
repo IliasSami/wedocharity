@@ -1,8 +1,9 @@
 import { siteData, projects } from "@/data/siteData";
-import { schemaData } from "@/data/schemaData";
 import { Users, Target, Heart, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import LazyVideo from "@/components/ui/LazyVideo";
+import { getAboutSchema } from "@/lib/schemaGenerator";
 
 export const metadata = {
   title: "About Us | We Do Charity",
@@ -13,11 +14,13 @@ export default function AboutPage() {
   const totalRaised = projects.reduce((sum, p) => sum + (Number(p.raised_bdt) || 0), 0);
   const totalProjects = projects.length;
 
+  const aboutSchema = getAboutSchema();
+
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema) }}
       />
       <div className="flex flex-col min-h-screen">
         {/* Hero Section */}
@@ -72,12 +75,8 @@ export default function AboutPage() {
 
             <div className="flex flex-col gap-6 justify-center">
               <div className="relative aspect-video rounded-3xl overflow-hidden bg-black shadow-xl border border-gray-200 dark:border-gray-800">
-                <video
+                <LazyVideo
                   src="/projects/project-12/1081258893908602.mp4"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
                   className="w-full h-full object-cover opacity-80"
                 />
                 <div className="absolute bottom-4 left-4 bg-black/60 backdrop-blur-sm text-white text-xs font-bold px-3 py-1.5 rounded-full">
@@ -85,12 +84,8 @@ export default function AboutPage() {
                 </div>
               </div>
               <div className="relative aspect-video rounded-3xl overflow-hidden bg-black shadow-xl border border-gray-200 dark:border-gray-800">
-                <video
+                <LazyVideo
                   src="/projects/project-3/1245509093244578.mp4"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
                   className="w-full h-full object-cover opacity-80"
                 />
                 <div className="absolute bottom-4 left-4 bg-black/60 backdrop-blur-sm text-white text-xs font-bold px-3 py-1.5 rounded-full">

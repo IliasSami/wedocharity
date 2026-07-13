@@ -2,12 +2,14 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { 
   ArrowLeft, Calendar, MapPin, Users, Heart, Target, 
   CheckCircle, Quote, FileText, 
   DollarSign, Image as ImageIcon, BookOpen, AlertCircle
 } from "lucide-react";
 import { Project } from "@/types/project";
+import LazyVideo from "@/components/ui/LazyVideo";
 
 interface DonationItem {
   projectId: string;
@@ -125,15 +127,17 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
       <section className="relative w-full h-[60vh] min-h-[450px] flex items-end pb-12 bg-black text-white">
         {heroImage && (
           heroImage.match(/\.(mp4|mov)$/i) ? (
-            <video 
-              autoPlay muted loop playsInline 
+            <LazyVideo 
               src={heroImage}
               className="absolute inset-0 z-0 w-full h-full object-cover opacity-40 grayscale"
             />
           ) : (
-            <div 
-              className="absolute inset-0 z-0 opacity-50 bg-cover bg-center"
-              style={{ backgroundImage: `url('${heroImage}')` }}
+            <Image 
+              src={heroImage} 
+              alt={project.name}
+              fill
+              priority
+              className="absolute inset-0 z-0 object-cover opacity-50 grayscale"
             />
           )
         )}
@@ -386,20 +390,18 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
                           className="relative aspect-video rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 group shadow-sm"
                         >
                           {img.match(/\.(mp4|mov)$/i) ? (
-                            <video 
+                            <LazyVideo 
                               src={img} 
-                              autoPlay 
-                              muted 
-                              loop 
-                              playsInline 
                               controls 
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
                             />
                           ) : (
-                            <img 
+                            <Image 
                               src={img} 
                               alt={`${project.name} - Case Documentation ${idx + 1}`} 
-                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                              fill
+                              sizes="(max-width: 640px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                              className="object-cover group-hover:scale-105 transition-transform duration-500" 
                             />
                           )}
                           <div className="absolute top-4 left-4 bg-black/60 backdrop-blur-sm text-white text-[10px] font-bold px-2 py-1 rounded-full uppercase">
