@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Montserrat, Anton } from "next/font/google";
+import { Montserrat, Outfit } from "next/font/google";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { LanguageProvider } from "@/context/LanguageContext";
@@ -12,9 +12,8 @@ const montserrat = Montserrat({
   subsets: ["latin"],
 });
 
-const anton = Anton({
+const outfit = Outfit({
   variable: "--font-heading",
-  weight: "400",
   subsets: ["latin"],
 });
 
@@ -85,7 +84,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth antialiased">
-      <body className={`${montserrat.variable} ${anton.variable} font-sans min-h-screen flex flex-col bg-background text-foreground transition-colors duration-300`}>
+      <body className={`${montserrat.variable} ${outfit.variable} font-sans min-h-screen flex flex-col bg-background text-foreground transition-colors duration-300`}>
         <LanguageProvider>
           <Navbar />
           <main className="flex-grow">{children}</main>
