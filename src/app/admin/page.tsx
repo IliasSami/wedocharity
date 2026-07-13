@@ -23,23 +23,23 @@ interface Donation {
 
 export default function AdminDashboardPage() {
   const router = useRouter();
-  const [auth] = useState<string | null>(() => {
-    if (typeof window !== "undefined") {
-      return sessionStorage.getItem("wdc_admin_auth");
-    }
-    return null;
-  });
+  const [auth, setAuth] = useState<string | null>(null);
+  const [mounted, setMounted] = useState(false);
   const [donations, setDonations] = useState<Donation[]>([]);
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState<string | null>(null);
   const [refreshTrigger, setRefreshTrigger] = useState(0);
 
-  // Redirect to login if unauthenticated on mount
+  // Authenticate only on client mount to bypass SSR null states
   useEffect(() => {
-    if (!auth) {
+    setMounted(true);
+    const sessionToken = sessionStorage.getItem("wdc_admin_auth");
+    if (!sessionToken) {
       router.push("/admin/login");
+    } else {
+      setAuth(sessionToken);
     }
-  }, [auth, router]);
+  }, [router]);
 
   // Fetch all transactions
   useEffect(() => {
@@ -106,7 +106,7 @@ export default function AdminDashboardPage() {
   const approvedTotal = donations.filter(d => d.status === "approved").reduce((sum, d) => sum + d.amount, 0);
   const rejectedCount = donations.filter(d => d.status === "rejected").length;
 
-  if (!auth) {
+  if (!mounted || !auth) {
     return (
       <div className="min-h-screen bg-white dark:bg-black flex items-center justify-center">
         <RefreshCw className="h-8 w-8 animate-spin text-gray-500" />
