@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
+import WordmarkLogo from "@/components/ui/WordmarkLogo";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 
 interface NavigatorWithContext extends Navigator {
@@ -53,10 +54,8 @@ export default function Navbar() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           <div className="flex items-center">
-            <Link href="/" className="flex-shrink-0 group">
-              <span className="text-xl font-extrabold tracking-tight uppercase bg-gradient-to-r from-black via-gray-700 to-black dark:from-white dark:via-gray-300 dark:to-white bg-clip-text text-transparent transition-all duration-300 group-hover:opacity-75">
-                {t("nav.orgName", "We Do Charity")}
-              </span>
+            <Link href="/" className="flex-shrink-0">
+              <WordmarkLogo />
             </Link>
           </div>
           <div className="hidden md:flex items-center space-x-6">
