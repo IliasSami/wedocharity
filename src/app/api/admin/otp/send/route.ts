@@ -16,7 +16,7 @@ export async function POST(req: Request) {
     const resend = new Resend(resendKey);
 
     const { error } = await resend.emails.send({
-      from: "We Do Charity Security <security@updates.wedocharity.com>",
+      from: "We Do Charity Security <security@wedocharity.com>",
       to: [email.trim().toLowerCase()],
       subject: `Admin Login Verification Code: ${code}`,
       html: `
