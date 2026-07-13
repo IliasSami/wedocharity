@@ -84,7 +84,7 @@ function DonateFormContent() {
         const b64 = await fileToBase64(file);
         setScreenshot(b64);
         setScreenshotName(file.name);
-      } catch (err) {
+      } catch {
         alert("Failed to process image.");
       }
     }
@@ -148,8 +148,7 @@ function DonateFormContent() {
       } else {
         alert(data.error || "Submission failed. Please try again.");
       }
-    } catch (error) {
-      console.error(error);
+    } catch {
       alert("Failed connecting to submission portal.");
     } finally {
       setLoading(false);

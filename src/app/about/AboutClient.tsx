@@ -172,7 +172,7 @@ export default function AboutClient({
             viewport={{ once: true, margin: "-50px" }}
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
           >
-            {founders.map((founder, i) => (
+            {founders.map((founder) => (
               <motion.div variants={fadeUp} key={founder.id} className="group relative">
                 <div className="relative aspect-square rounded-[2rem] overflow-hidden mb-6 bg-gray-100 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 shadow-md">
                   <Image

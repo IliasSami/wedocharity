@@ -15,6 +15,7 @@ const eslintConfig = defineConfig([
     "scratch_inject_html.js",
     "scripts/**",
     "**/*.js",
+    ".agents/**"
   ]),
   {
     rules: {

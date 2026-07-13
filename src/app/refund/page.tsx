@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { AlertCircle, HelpCircle, ArrowRight, RefreshCw, Mail } from "lucide-react";
+import { AlertCircle, HelpCircle, RefreshCw, Mail } from "lucide-react";
 import { getRefundSchema } from "@/lib/schemaGenerator";
 
 export const metadata: Metadata = {

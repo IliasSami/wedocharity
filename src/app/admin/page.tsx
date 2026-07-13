@@ -125,7 +125,7 @@ export default function AdminDashboardPage() {
         const errData = await res.json();
         setScreenshotModal({ isOpen: true, url: null, loading: false, error: errData.error || "Failed to load screenshot." });
       }
-    } catch (err) {
+    } catch {
       setScreenshotModal({ isOpen: true, url: null, loading: false, error: "Network error loading screenshot." });
     }
   };
@@ -330,7 +330,7 @@ export default function AdminDashboardPage() {
               ) : screenshotModal.error ? (
                 <p className="text-red-500 font-bold text-sm">{screenshotModal.error}</p>
               ) : screenshotModal.url ? (
-                // eslint-disable-next-line @next/next/no-img-element
+                 
                 <img src={screenshotModal.url} alt="Transaction Screenshot" className="max-w-full h-auto rounded-xl object-contain" />
               ) : null}
             </div>

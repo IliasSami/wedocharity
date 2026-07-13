@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 interface LazyVideoProps {
   src: string;
@@ -24,34 +24,56 @@ export default function LazyVideo({
   poster = ""
 }: LazyVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
+
+  const playPromiseRef = useRef<Promise<void> | null>(null);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
+    let timeoutId: NodeJS.Timeout;
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            if (autoPlay) {
-              video.play()
-                .then(() => setIsPlaying(true))
-                .catch((err) => {
-                  console.warn("Autoplay was prevented or failed:", err);
-                });
-            }
+            clearTimeout(timeoutId);
+            timeoutId = setTimeout(() => {
+              if (autoPlay && video) {
+                const promise = video.play();
+                if (promise !== undefined) {
+                  playPromiseRef.current = promise;
+                  promise
+                    .catch((err) => {
+                      if (err.name !== 'AbortError') {
+                        console.warn("Autoplay prevented:", err);
+                      }
+                    });
+                }
+              }
+            }, 100);
           } else {
-            video.pause();
-            setIsPlaying(false);
+            clearTimeout(timeoutId);
+            if (video && playPromiseRef.current !== null) {
+              playPromiseRef.current
+                .then(() => {
+                  video.pause();
+                })
+                .catch(() => {
+                  // Ignore abort errors
+                });
+            } else if (video) {
+              video.pause();
+            }
           }
         });
       },
-      { threshold: 0.05 }
+      { threshold: 0.1 }
     );
 
     observer.observe(video);
     return () => {
+      clearTimeout(timeoutId);
       observer.unobserve(video);
     };
   }, [src, autoPlay]);

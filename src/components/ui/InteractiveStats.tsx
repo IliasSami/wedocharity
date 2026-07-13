@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 import { 
-  Flame, Award, Heart, CheckCircle2, 
-  BookOpen, Home as HomeIcon, Snowflake, Moon, ArrowRight 
+  CheckCircle2, BookOpen, Home as HomeIcon, Snowflake, Moon, ArrowRight 
 } from "lucide-react";
 import Link from "next/link";
 
