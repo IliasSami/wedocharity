@@ -18,7 +18,6 @@ export const config = {
     '/about',
     '/projects',
     '/projects/:id*',
-    '/team',
     '/dashboard',
   ],
 };

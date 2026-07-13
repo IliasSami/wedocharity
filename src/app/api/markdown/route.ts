@@ -46,17 +46,7 @@ We Do Charity is a transparent, youth-led mutual aid collective in Bangladesh pr
 ## Core Impact
 To date, We Do Charity has completed ${projects.length} projects, raising and deploying over ${totalRaised.toLocaleString()} BDT to support orphans, widows, students, and refugees.
 `;
-  } else if (originalPath === "/team") {
-    markdown = `# Our Team - We Do Charity
 
-Founded by four co-founders leveraging digital networks and search engine expertise to amplify grassroots mutual aid across Bangladesh.
-
-## Co-Founders
-- **Ilias Ahmed**: Lead Organizer & SEO Consultant
-- **Rabbi Miah**: Operations Lead, Moulvibazar
-- **Mutasim Billah Mahin**: Sirajganj Digital Marketing & Field Coordinator
-- **Imtiaz Ahmed Dipto**: Content Strategy Lead
-`;
   } else if (originalPath === "/projects" || originalPath.startsWith("/projects/")) {
     const projectId = originalPath.split("/")[2];
     const project = projects.find(p => p.id === projectId);

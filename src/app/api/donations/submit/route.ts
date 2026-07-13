@@ -57,5 +57,12 @@ export async function GET() {
   // Let public client read aggregate dynamic donations
   const donations = getDonations();
   const approvedOnly = donations.filter(d => d.status === "approved");
-  return NextResponse.json({ donations: approvedOnly });
+  return NextResponse.json(
+    { donations: approvedOnly },
+    {
+      headers: {
+        "Cache-Control": "public, max-age=10, s-maxage=60, stale-while-revalidate=60"
+      }
+    }
+  );
 }

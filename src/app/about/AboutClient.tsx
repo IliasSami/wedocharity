@@ -225,7 +225,7 @@ export default function AboutClient({
                     src={founder.image}
                     alt={founder.name}
                     fill
-                    sizes="(max-width: 768px) 100vw, 25vw"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     quality={75}
                     className="object-cover grayscale group-hover:scale-110 group-hover:grayscale-0 transition-all duration-700 ease-out"
                   />

@@ -94,47 +94,6 @@ export function getAboutSchema() {
   };
 }
 
-// 3. Team Page Schema
-export function getTeamSchema() {
-  const [org, website] = getCoreBlock();
-  
-  const webpage = {
-    "@type": "WebPage",
-    "@id": `${DOMAIN}/team#webpage`,
-    "url": `${DOMAIN}/team`,
-    "name": "Our Team | We Do Charity",
-    "isPartOf": { "@id": `${DOMAIN}/#website` },
-    "about": { "@id": `${DOMAIN}/#organization` },
-    "breadcrumb": { "@id": `${DOMAIN}/team#breadcrumb` }
-  };
-
-  const breadcrumb = {
-    "@type": "BreadcrumbList",
-    "@id": `${DOMAIN}/team#breadcrumb`,
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": `${DOMAIN}/`
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Our Team",
-        "item": `${DOMAIN}/team`
-      }
-    ]
-  };
-
-  const graph = aboutSchema["@graph"];
-  const founders = graph.filter((node: any) => node["@type"] === "Person");
-
-  return {
-    "@context": "https://schema.org",
-    "@graph": [org, website, webpage, breadcrumb, ...founders]
-  };
-}
 
 // 4. Contact Page Schema
 export function getContactSchema() {
