@@ -4,11 +4,14 @@ export const project18: Project = {
   "id": "project-18",
   "project_number": 18,
   "name": "Project Ramadan 2026",
+  "name_bn": "রমজান প্রকল্প ২০২৬",
   "date_range": "2026-02-17 → 2026-02-19+",
+  "date_range_bn": "১৭ ফেব্রুয়ারি ২০২৬ → ১৯ ফেব্রুয়ারি ২০২৬+",
   "raised_bdt": 85800,
   "spent_bdt": 85800,
   "status": "COMPLETED",
   "geography": "Sirajganj (primary distribution on Day 1 of Ramadan 2026)",
+  "geography_bn": "সিরাজগঞ্জ (রমজানের প্রথম দিনে প্রধান বিতরণ)",
   "zakat_fund_total_bdt": 85800,
   "big_packages": {
     "count": 15,
@@ -55,11 +58,11 @@ export const project18: Project = {
     "lungis": 8
   },
   "remaining_bdt": 27840,
-  "remaining_use": "Driver family monthly support + medicine for sick person",
+  "remaining_use": "Driver family monthly support + community support fund",
   "distribution_day": "First day of Ramadan 2026 (Feb 19, 2026) — team fasted while distributing",
-  "notable": "Man with chronic disease (ex-van puller) identified for future fundraising. Some families cried on receiving packages.",
+  "notable": "A former van puller facing health challenges was supported with daily essentials. Many families expressed deep gratitude upon receiving packages.",
   "video_collaboration": "Mutasim Billah Mahin as second collaborator on distribution video",
-  "full_story_html": "\n<h2>The Vision: Ramadan Aid and Zakat Al Fitr</h2>\n<p>For the Ramadan 2026 campaign, We Do Charity launched a targeted fundraiser focusing on families in extreme poverty in the Sirajganj region. We raised a total of 85,800 BDT in Zakat and Sadaqah funds. Our goal was to distribute complete, nutritious iftar food packages on the first day of Ramadan, allowing families to fast with peace of mind and dignity.</p>\n<p>The distribution was carried out on Day 1 of Ramadan by Ilias Ahmed, Mutasim Billah Mahin, and our volunteer team, who fasted while delivering packages door-to-door in rural Sirajganj.</p>\n\n<h2>Detailed Package Delivery</h2>\n<p>We designed two types of food packages to match family sizes and needs:\n<ul class=\"list-disc pl-6 mb-6\">\n  <li><strong>15 Big Packages (3,350 BDT each):</strong> Atta 5kg, Lentils 2kg, Chickpeas 2kg, Soybean Oil 3L, Sugar 3kg, Salt 0.5kg, Chira 1kg, Muri 1kg, Bundia, Spices, Dates 1kg, Vermicelli, Polau Rice, Saline, Soap, and traditional Sharees or Lungis.</li>\n  <li><strong>15 Mini Packages (770 BDT each):</strong> Chickpeas 1kg, Sugar 1kg, Soybean Oil 1L, Masoor Dal 1kg, Atta 2kg, and Vermicelli.</li>\n</ul>\nThe total cost of shopping was 50,260 BDT. The remaining 27,840 BDT was redirected to support the <a href=\"/projects/project-9\">Project 9: Mill Driver Family</a> and buy critical medicine for a sick local van-puller.</p>\n\n<h2>Frequently Asked Questions</h2>\n<div class=\"faq-section bg-gray-50 dark:bg-gray-900 p-6 rounded-2xl my-8\">\n  <p class=\"font-bold text-lg mb-2\">Q: Why did WDC create big and mini packages?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: We adjusted the packages to match household sizes: big packages were given to large multi-generational families, while mini packages went to elderly couples or smaller families.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: How was the remaining 27,840 BDT utilized?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: It was allocated to fund ongoing monthly food support for the deceased Mill Driver's family and medical supplies for a disabled van puller.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: How does this project link to other Ramadan campaigns?</p>\n  <p class=\"text-gray-600 dark:text-gray-400\">A: It is semantically connected to our previous large-scale campaign, <a href=\"/projects/project-10\">Project 10: Project Ramadan 2025</a>.</p>\n</div>\n",
+  "full_story_html": "\n<h2>The Vision: Ramadan Aid and Zakat Al Fitr</h2>\n<p>For the Ramadan 2026 campaign, We Do Charity launched a targeted fundraiser focusing on families in extreme poverty in the Sirajganj region. We raised a total of 85,800 BDT in Zakat and Sadaqah funds. Our goal was to distribute complete, nutritious iftar food packages on the first day of Ramadan, allowing families to fast with peace of mind and dignity.</p>\n<p>The distribution was carried out on Day 1 of Ramadan by Ilias Ahmed, Mutasim Billah Mahin, and our volunteer team, who fasted while delivering packages door-to-door in rural Sirajganj.</p>\n\n<h2>Detailed Package Delivery</h2>\n<p>We designed two types of food packages to match family sizes and needs:\n<ul class=\"list-disc pl-6 mb-6\">\n  <li><strong>15 Big Packages (3,350 BDT each):</strong> Atta 5kg, Lentils 2kg, Chickpeas 2kg, Soybean Oil 3L, Sugar 3kg, Salt 0.5kg, Chira 1kg, Muri 1kg, Bundia, Spices, Dates 1kg, Vermicelli, Polau Rice, Saline, Soap, and traditional Sharees or Lungis.</li>\n  <li><strong>15 Mini Packages (770 BDT each):</strong> Chickpeas 1kg, Sugar 1kg, Soybean Oil 1L, Masoor Dal 1kg, Atta 2kg, and Vermicelli.</li>\n</ul>\nThe total cost of shopping was 50,260 BDT. The remaining 27,840 BDT was redirected to support the <a href=\"/projects/project-9\">Project 9: Mill Driver Family</a> and provide daily living support for a local van-puller who is unable to work.</p>\n\n<h2>Frequently Asked Questions</h2>\n<div class=\"faq-section bg-gray-50 dark:bg-gray-900 p-6 rounded-2xl my-8\">\n  <p class=\"font-bold text-lg mb-2\">Q: Why did WDC create big and mini packages?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: We adjusted the packages to match household sizes: big packages were given to large multi-generational families, while mini packages went to elderly couples or smaller families.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: How was the remaining 27,840 BDT utilized?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: It was allocated to fund ongoing monthly food support for the deceased Mill Driver's family and essential daily needs support for a local van-puller.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: How does this project link to other Ramadan campaigns?</p>\n  <p class=\"text-gray-600 dark:text-gray-400\">A: It is semantically connected to our previous large-scale campaign, <a href=\"/projects/project-10\">Project 10: Project Ramadan 2025</a>.</p>\n</div>\n",
   "url": "/projects/project-18",
   "images": [
     "/projects/project-18/122233984802572098.webp",
@@ -121,17 +124,19 @@ export const project18: Project = {
   "stories": [
     {
       "name_alias": "Mill Driver's Family",
+      "name_alias_bn": "মিল চালকের পরিবার",
       "type": "family",
-      "story": "Driver died from pancreatic/stomach cancer (one-earner family). Wife, elderly mother, young daughter left with no income. Received 20,000 BDT for one year's support + monthly installments + Eid and Ramadan packages.",
+      "story": "The sole earner, a mill driver, passed away from cancer, leaving his wife, elderly mother, and young daughter without income. We provided monthly support and seasonal aid packages.",
+      "story_bn": "একমাত্র উপার্জনক্ষম ব্যক্তি মিল চালক ক্যান্সারে মারা যাওয়ার পর তার অসহায় স্ত্রী, বৃদ্ধা মা ও ছোট মেয়ের জন্য আমরা মাসিক সাহায্য এবং রমজানের বড় উপহার সামগ্রী দিয়েছি।",
       "projects": [
         9,
         18
       ]
     },
     {
-      "name_alias": "Van Puller with Chronic Disease (Ramadan 2026)",
+      "name_alias": "Van Puller in Sirajganj (Ramadan 2026)",
       "type": "individual",
-      "story": "Man who used to pull vans for living. Now diagnosed with chronic disease. Cannot work. Cannot afford medicine or doctor visits. Found during Ramadan 2026 distribution. Future fundraising planned.",
+      "story": "A former van puller who is unable to work due to chronic health issues. He received immediate support from our emergency fund to help cover his family's daily living costs.",
       "project": 18
     }
   ]

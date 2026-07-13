@@ -4,16 +4,20 @@ export const project10: Project = {
   "id": "project-10",
   "project_number": 10,
   "name": "Project Ramadan 2025",
+  "name_bn": "রমজান প্রকল্প ২০২৫",
   "date_range": "2025-02-28 → 2025-03-30",
+  "date_range_bn": "২৮ ফেব্রুয়ারি ২০২৫ → ৩০ মার্চ ২০২৫",
   "raised_bdt": 204509,
   "spent_bdt": 114709,
   "status": "COMPLETED",
   "geography": "Sirajganj + Moulvibazar",
+  "geography_bn": "সিরাজগঞ্জ + মৌলভীবাজার",
   "sub_projects": {
     "sadaqah_iftar_packages": {
       "target_bdt": 20000,
       "raised_bdt": 40000,
       "families_served": "12 families (planned 10, delivered 12 due to efficiency)",
+      "families_served_bn": "১২টি পরিবার (পরিকল্পিত ছিল ১০টি, সাশ্রয়ী ক্রয়ের কারণে ১২টি পরিবারকে দেওয়া সম্ভব হয়েছে)",
       "package_contents": [
         "400g Dates",
         "2kg Flour",
@@ -31,6 +35,7 @@ export const project10: Project = {
       "target_bdt": 60000,
       "raised_bdt": 60000,
       "beneficiaries": "28 madrasa students + 5 teachers = 33 total",
+      "beneficiaries_bn": "২৮ জন মাদ্রাসার ছাত্র + ৫ জন শিক্ষক = মোট ৩৩ জন",
       "fabric_purchased": "130 gauge fabric (130 BDT/gauge = 16,500 BDT)",
       "tailoring": "35 sets Panjabi+Pajama at 300 BDT each = 10,000 BDT",
       "package_contents": [
@@ -66,8 +71,9 @@ export const project10: Project = {
       "cost_bdt": 1300
     },
     "surprise_eid_family": {
-      "beneficiary": "Elderly day-laborer father (60+), mute/deaf son, wives; discovered via SEO colleague donation of 4,000 BDT + follow-up 1,020 BDT",
+      "beneficiary": "An elderly father (60+) who worked as a day laborer, his son who is deaf and mute, and their family; discovered via an SEO colleague's donation of 4,000 BDT and a follow-up of 1,020 BDT",
       "items_given": "2 Eid food packages (850 BDT each), Panjabis for father+son, gamchas, henna, 500 BDT cash each to mother and daughter-in-law, 2 dresses + hair accessories for Class-4 girl",
+      "items_given_bn": "২টি ঈদ খাদ্য প্যাকেজ (প্রতিটি ৮৫০ টাকা), বাবা ও ছেলের জন্য পাঞ্জাবি, গামছা, মেহেদি, মা ও পুত্রবধূ প্রত্যেককে ৫০০ টাকা নগদ এবং চতুর্থ শ্রেণীর মেয়ের জন্য ২টি জামা ও চুলের সাজসজ্জা",
       "cost_bdt": 5500
     }
   },
@@ -75,7 +81,8 @@ export const project10: Project = {
   "total_distributed_bdt": 114709,
   "remaining_in_fund_bdt": 89800,
   "outcome": "Comprehensive Ramadan campaign covering iftar packages, Eid packages, orphan gifts, house repairs, and toilet construction.",
-  "full_story_html": "\n<h2>The Vision: A Blessed and Joyful Ramadan</h2>\n<p>During the holy month of Ramadan 2025, We Do Charity launched a multi-phased campaign to support the poor, orphans, and families in crisis across Sirajganj and Moulvibazar. We set out to distribute nutritious iftar food packages and new Eid clothes. The response from our SEO community was historic, raising a record total of 204,509 BDT. This allowed us to execute several key sub-projects with absolute transparency.</p>\n\n<h3>1. Iftar and Food Packages (Sadaqah)</h3>\n<p>We raised 40,000 BDT to distribute Iftar food packages to 12 families. Each package cost 980 BDT and contained Dates, Flour, Masoor Lentils, Kheshari Lentils, Chickpeas, Puffed Rice, and Soybean Oil. Due to efficient purchasing, we saved 8,000 BDT, which we redirected to build a sanitary toilet for Tara Banu.</p>\n\n<h3>2. Madrasa Eid Packages</h3>\n<p>We spent 53,409 BDT to provide new white Panjabis and Pajamas for 28 students and 5 teachers (33 total). We purchased 130 gauges of high-quality fabric and hired local tailors. The packages also included Pilaf rice, sugar, oil, vermicelli, soap, shampoo, and perfume. Additionally, we spent 1,300 BDT for a special orphan gift package and 5,500 BDT for a surprise Eid package for an elderly day-laborer father and his deaf-mute son.</p>\n\n<h2>Frequently Asked Questions</h2>\n<div class=\"faq-section bg-gray-50 dark:bg-gray-900 p-6 rounded-2xl my-8\">\n  <p class=\"font-bold text-lg mb-2\">Q: What happened to the remaining 89,800 BDT from the campaign?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: The remaining funds were carried forward as a reserve to launch the critical house reconstruction projects that immediately followed.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: What did the surprise Eid package for the deaf-mute family include?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: It included 2 Eid food packages, Panjabis for the father and son, cash gifts for the mother and daughter-in-law, and new dresses for the young daughter.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: Which other projects were funded by this campaign?</p>\n  <p class=\"text-gray-600 dark:text-gray-400\">A: Surplus savings directly funded the construction of a sanitary toilet in <a href=\"/projects/project-11\">Project 11: Tara Banu's House Repair</a>.</p>\n</div>\n",
+  "outcome_bn": "ইফতার প্যাকেজ, ঈদ প্যাকেজ, এতিমদের উপহার, ঘর সংস্কার এবং স্যানিটারি টয়লেট নির্মাণসহ একটি ব্যাপক রমজান কার্যক্রম সফলভাবে পরিচালনা করা হয়েছে।",
+  "full_story_html": "\n<h2>The Vision: A Blessed and Joyful Ramadan</h2>\n<p>During the holy month of Ramadan 2025, We Do Charity launched a multi-phased campaign to support orphans and families facing extreme hardship across Sirajganj and Moulvibazar. We set out to distribute nutritious iftar food packages and new Eid clothes. The response from our SEO community was historic, raising a record total of 204,509 BDT. This allowed us to execute several key sub-projects with absolute transparency.</p>\n\n<h3>1. Iftar and Food Packages (Sadaqah)</h3>\n<p>We raised 40,000 BDT to distribute Iftar food packages to 12 families. Each package cost 980 BDT and contained Dates, Flour, Masoor Lentils, Kheshari Lentils, Chickpeas, Puffed Rice, and Soybean Oil. Due to efficient purchasing, we saved 8,000 BDT, which we redirected to build a sanitary toilet for Tara Banu.</p>\n\n<h3>2. Madrasa Eid Packages</h3>\n<p>We spent 53,409 BDT to provide new white Panjabis and Pajamas for 28 students and 5 teachers (33 total). We purchased 130 gauges of high-quality fabric and hired local tailors. The packages also included Pilaf rice, sugar, oil, vermicelli, soap, shampoo, and perfume. Additionally, we spent 1,300 BDT for a special orphan gift package and 5,500 BDT for a surprise Eid package for an elderly day-laborer father and his deaf-mute son.</p>\n\n<h2>Frequently Asked Questions</h2>\n<div class=\"faq-section bg-gray-50 dark:bg-gray-900 p-6 rounded-2xl my-8\">\n  <p class=\"font-bold text-lg mb-2\">Q: What happened to the remaining 89,800 BDT from the campaign?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: The remaining funds were carried forward as a reserve to launch the critical house reconstruction projects that immediately followed.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: What did the surprise Eid package for the deaf-mute family include?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: It included 2 Eid food packages, Panjabis for the father and son, cash gifts for the mother and daughter-in-law, and new clothing for the children.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: Which other projects were funded by this campaign?</p>\n  <p class=\"text-gray-600 dark:text-gray-400\">A: Surplus savings directly funded the construction of a sanitary toilet in <a href=\"/projects/project-11\">Project 11: Tara Banu's House Repair</a>.</p>\n</div>\n",
   "url": "/projects/project-10",
   "images": [
     "/projects/project-10/122168632916572098.webp",
@@ -192,8 +199,10 @@ export const project10: Project = {
   "stories": [
     {
       "name_alias": "Elderly Deaf-Mute Father+Son Family (Eid 2025)",
+      "name_alias_bn": "বৃদ্ধ এবং বাক-ও-শ্রবণ প্রতিবন্ধী বাবা-ছেলের পরিবার (ঈদ ২০২৫)",
       "type": "family",
-      "story": "Father (60+) worked as day laborer on day before Eid. Son mute and deaf. Son's wife former road construction worker (no current projects). Daughter in Class 4. Received Eid food packages, Panjabis, cash, and girl's dresses from SEO colleague's surprise donation.",
+      "story": "A 60-year-old father who worked as a day laborer, his son who has speech and hearing impairments, and their family. They received Eid food packages, traditional clothing, cash gifts, and children's dresses through a surprise donation.",
+      "story_bn": "একজন ৬০ বছর বয়সী দিনমজুর বাবা ও তার বাক-ও-শ্রবণ প্রতিবন্ধী ছেলে এবং তাদের পরিবার। তারা একটি সারপ্রাইজ অনুদানের মাধ্যমে ঈদের খাদ্যসামগ্রী, পাঞ্জাবি, নগদ অর্থ এবং শিশুদের পোশাক পেয়েছেন।",
       "project": 10
     }
   ]

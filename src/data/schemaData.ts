@@ -265,9 +265,9 @@ export const schemaData = {
           "position": 5,
           "item": {
             "@type": "Project",
-            "name": "Project 9: Standing With The Helpless",
+            "name": "Project 9: Mill Driver Family Support",
             "url": "https://wedocharity.com/project-9-standing-with-the-helpless/",
-            "description": "Raised ~20,000 BDT (~$164) to support a helpless family.",
+            "description": "Raised 20,000 BDT to support a family in need following the loss of their sole earner.",
             "organizer": { "@id": "https://wedocharity.com/#organization" }
           }
         },

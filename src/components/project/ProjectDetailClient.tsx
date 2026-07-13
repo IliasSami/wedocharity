@@ -11,13 +11,98 @@ import {
 import { Project } from "@/types/project";
 import LazyVideo from "@/components/ui/LazyVideo";
 import { motion, AnimatePresence } from "framer-motion";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface DonationItem {
   projectId: string;
   amount: number;
 }
 
+const localTexts = {
+  en: {
+    backToProjects: "Back to Projects",
+    alternativeIdentity: "Alternative Identity: ",
+    storyTab: "Story & Impact",
+    financeTab: "Financial Ledger",
+    mediaTab: "Media Gallery",
+    noStory: "No HTML story loaded for this campaign.",
+    coreNeed: "The Core Need",
+    impactCreated: "The Impact Created",
+    spotlight: "Beneficiary Spotlight",
+    financeTitle: "Financial Ledger & Receipts",
+    financeDesc: "Every transaction is transparently detailed below. Zero administrative overhead has been deducted.",
+    expenseItem: "Expense Item",
+    disbursement: "Disbursement (BDT)",
+    totalDisbursed: "Total Disbursed",
+    noLedger: "No expense ledger logged for this project.",
+    subInitiatives: "Sub-Initiatives",
+    target: "Target",
+    raised: "Raised",
+    familiesServed: "Families Served",
+    beneficiaries: "Beneficiaries",
+    packageContents: "Package Contents",
+    assessmentNote: "Case Assessment Note",
+    mediaTitle: "Case Fieldwork Media",
+    mediaDesc: "Direct photographic and video documentation collected by our verified volunteers.",
+    mediaHash: "Media #",
+    noMedia: "No gallery images uploaded for this project.",
+    auditTitle: "Audit Verification",
+    fundraisingTarget: "Fundraising Target",
+    totalDeployments: "Total Deployments",
+    beneficiariesAssisted: "Beneficiaries Assisted",
+    fieldGeography: "Field Geography",
+    timeline: "Case Timeline",
+    contextImpact: "Context Impact Estimate",
+    calcDesc: "Check the estimated outcome equivalents that a contribution of this size yields in the field.",
+    contributionSize: "Contribution Size",
+    equivalentOutcome: "Equivalent Outcome",
+    btnGeneral: "Make a General Donation"
+  },
+  bn: {
+    backToProjects: "প্রকল্পসমূহে ফিরে যান",
+    alternativeIdentity: "বিকল্প পরিচিতি: ",
+    storyTab: "ঘটনা ও মাঠ পর্যায়ের প্রভাব",
+    financeTab: "আর্থিক হিসাব-নিকাশ",
+    mediaTab: "মিডিয়া গ্যালারি",
+    noStory: "এই ক্যাম্পেইনের জন্য কোনো বিস্তারিত ঘটনা পাওয়া যায়নি।",
+    coreNeed: "মূল প্রয়োজনীয়তা",
+    impactCreated: "বাস্তবায়িত প্রভাব",
+    spotlight: "উপকারভোগীর বক্তব্য",
+    financeTitle: "আর্থিক লেজার ও রসিদ",
+    financeDesc: "প্রতিটি লেনদেনের হিসাব নিচে স্বচ্ছভাবে দেওয়া হলো। কোনো পরিচালনা ব্যয় কাটা হয়নি।",
+    expenseItem: "খরচের খাত",
+    disbursement: "বিতরণ (টাকা)",
+    totalDisbursed: "সর্বমোট ব্যয়",
+    noLedger: "এই প্রকল্পের জন্য কোনো খরচের লেজার পাওয়া যায়নি।",
+    subInitiatives: "উপ-উদ্যোগসমূহ",
+    target: "লক্ষ্যমাত্রা",
+    raised: "সংগৃহীত",
+    familiesServed: "উপকারভোগী পরিবার",
+    beneficiaries: "সুবিধাভোগী",
+    packageContents: "প্যাকেজের উপাদানসমূহ",
+    assessmentNote: "কেস মূল্যায়ন নোট",
+    mediaTitle: "মাঠ পর্যায়ের চিত্রসমূহ",
+    mediaDesc: "আমাদের ভেরিফাইড স্বেচ্ছাসেবকদের দ্বারা সরাসরি সংগৃহীত ছবি ও ভিডিও প্রমাণাদি।",
+    mediaHash: "মিডিয়া #",
+    noMedia: "এই প্রকল্পের জন্য কোনো গ্যালারি ছবি আপলোড করা হয়নি।",
+    auditTitle: "অডিট ও যাচাইকরণ",
+    fundraisingTarget: "তহবিল লক্ষ্যমাত্রা",
+    totalDeployments: "সর্বমোট সাহায্য বিতরণ",
+    beneficiariesAssisted: "সহায়তাপ্রাপ্ত ব্যক্তি",
+    fieldGeography: "মাঠ পর্যায়ের এলাকা",
+    timeline: "সময়কাল",
+    contextImpact: "অনুদানের প্রভাব অনুমান",
+    calcDesc: "উক্ত পরিমাণ অনুদান মাঠ পর্যায়ে কী ধরণের বাস্তব প্রভাব রাখছে তা অনুমান করুন।",
+    contributionSize: "অনুদানের পরিমাণ",
+    equivalentOutcome: "সমতুল্য বাস্তব প্রভাব",
+    btnGeneral: "সাধারণ অনুদান দিন"
+  }
+};
+
 export default function ProjectDetailClient({ project: initialProject }: { project: Project }) {
+  const { language, translateObject } = useLanguage();
+  const t = localTexts[language];
+
   const [currentProject, setCurrentProject] = useState<Project>(initialProject);
   const [activeTab, setActiveTab] = useState<"story" | "finance" | "media">("story");
   const [readProgress, setReadProgress] = useState(0);
@@ -46,8 +131,6 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
         try {
           const localList: DonationItem[] = JSON.parse(stored);
           const matchingLocal = localList.filter((d: DonationItem) => d.projectId === initialProject.id);
-          // Only add local donations that are not already approved (to prevent double counting)
-          // We can skip checking signature duplicate for simple mock sandbox sums
           matchingLocal.forEach((local: DonationItem) => {
             pendingSum += local.amount;
           });
@@ -69,8 +152,8 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
     fetchProjectDonations();
   }, [initialProject]);
 
-  // Shadow variable to dynamically update total raised across all templates
-  const project = currentProject;
+  // Translate project dynamically matching active language context
+  const project = translateObject(currentProject);
 
   // Calculate reading progress
   useEffect(() => {
@@ -100,20 +183,32 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
   // Context-aware impact generator for the project calculator
   const getContextImpact = (amount: number) => {
     const nameLower = project.name.toLowerCase();
-    if (nameLower.includes("winter")) {
+    const isBn = language === "bn";
+    
+    if (nameLower.includes("winter") || nameLower.includes("শীত")) {
       const items = Math.floor(amount / 500);
-      return `Supports approximately ${items} warm blankets or winter clothing packages.`;
-    } else if (nameLower.includes("ramadan") || nameLower.includes("eid")) {
+      return isBn 
+        ? `মাঠ পর্যায়ে প্রায় ${items}টি কম্বল অথবা শীতবস্ত্রের প্যাকেজ বিতরণ করা সম্ভব।`
+        : `Supports approximately ${items} warm blankets or winter clothing packages.`;
+    } else if (nameLower.includes("ramadan") || nameLower.includes("eid") || nameLower.includes("রমজান") || nameLower.includes("ঈদ")) {
       const meals = Math.floor(amount / 150);
-      return `Funds approximately ${meals} dry food ration kits or holiday meals.`;
-    } else if (nameLower.includes("school") || nameLower.includes("madrasa") || nameLower.includes("student")) {
-      return `Secures educational materials, classroom lighting, or textbooks for local pupils.`;
-    } else if (nameLower.includes("toilet") || nameLower.includes("sanitary") || nameLower.includes("house") || nameLower.includes("repair")) {
+      return isBn 
+        ? `প্রায় ${meals}টি পরিবারের সেহরি/ইফতার বা উৎসবের খাবারের খরচ মেটানো সম্ভব।`
+        : `Funds approximately ${meals} dry food ration kits or holiday meals.`;
+    } else if (nameLower.includes("school") || nameLower.includes("madrasa") || nameLower.includes("student") || nameLower.includes("মাদ্রাসা") || nameLower.includes("ছাত্র") || nameLower.includes("শিক্ষক")) {
+      return isBn
+        ? `মাদ্রাসার শিক্ষার্থীদের জন্য বই, ডেক্স, পড়ার টেবিল বা রিচার্জেবল লাইটের ব্যবস্থা করা সম্ভব।`
+        : `Secures educational materials, classroom lighting, or textbooks for local pupils.`;
+    } else if (nameLower.includes("toilet") || nameLower.includes("sanitary") || nameLower.includes("house") || nameLower.includes("repair") || nameLower.includes("টয়লেট") || nameLower.includes("ঘর") || nameLower.includes("মেরামত")) {
       const raised = Number(project.raised_bdt) || 1;
       const percent = Math.min(Math.floor((amount / raised) * 100), 100);
-      return `Contributes approximately ${percent > 0 ? percent : "<1"}% of the raw construction materials (cement, tin sheets, bamboo poles).`;
+      return isBn
+        ? `নির্মাণ সামগ্রীর (সিমেন্ট রিং স্ল্যাব, টিন, কাঠ, বাঁশ) প্রায় ${percent > 0 ? percent : "<1"}% খরচ বহন করা সম্ভব।`
+        : `Contributes approximately ${percent > 0 ? percent : "<1"}% of the raw construction materials (cement, tin sheets, bamboo poles).`;
     }
-    return `Deploys 100% of the funds to support community materials and direct field relief.`;
+    return isBn
+      ? `উক্ত অর্থের ১০০% সরাসরি সুবিধাভোগীদের পুনর্বাসন বা মাঠ পর্যায়ের সামগ্রী ক্রয়ে ব্যয় করা হবে।`
+      : `Deploys 100% of the funds to support community materials and direct field relief.`;
   };
 
   return (
@@ -151,7 +246,7 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
           className="relative z-20 container mx-auto px-4 max-w-6xl"
         >
           <Link href="/projects" className="inline-flex items-center text-gray-300 hover:text-white mb-6 transition-colors font-semibold tracking-wide group">
-            <ArrowLeft className="mr-2 h-4 w-4 transition-transform group-hover:-translate-x-1" /> Back to Projects
+            <ArrowLeft className="mr-2 h-4 w-4 transition-transform group-hover:-translate-x-1" /> {t.backToProjects}
           </Link>
           <div>
             <span className={`inline-block px-3.5 py-1 text-xs font-bold uppercase tracking-widest rounded-full mb-4 border ${
@@ -166,7 +261,7 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
             </h1>
             {project.alias && (
               <p className="text-lg text-gray-400 font-medium tracking-wide">
-                Alternative Identity: <span className="text-gray-300">{project.alias}</span>
+                {t.alternativeIdentity} <span className="text-gray-300">{project.alias}</span>
               </p>
             )}
           </div>
@@ -185,7 +280,7 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
                   : "border-transparent text-gray-500 hover:text-black dark:hover:text-white"
               }`}
             >
-              <FileText className="h-4 w-4" /> Story & Impact
+              <FileText className="h-4 w-4" /> {t.storyTab}
             </button>
             <button
               onClick={() => setActiveTab("finance")}
@@ -195,7 +290,7 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
                   : "border-transparent text-gray-500 hover:text-black dark:hover:text-white"
               }`}
             >
-              <DollarSign className="h-4 w-4" /> Financial Ledger
+              <DollarSign className="h-4 w-4" /> {t.financeTab}
             </button>
             <button
               onClick={() => setActiveTab("media")}
@@ -205,7 +300,7 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
                   : "border-transparent text-gray-500 hover:text-black dark:hover:text-white"
               }`}
             >
-              <ImageIcon className="h-4 w-4" /> Media Gallery ({project.images?.length || 0})
+              <ImageIcon className="h-4 w-4" /> {t.mediaTab} ({project.images?.length || 0})
             </button>
           </div>
         </div>
@@ -239,7 +334,7 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
                     />
                   ) : (
                     <div className="p-8 border border-dashed border-gray-200 dark:border-gray-800 rounded-3xl text-center text-gray-500">
-                      No HTML story loaded for this campaign.
+                      {t.noStory}
                     </div>
                   )}
 
@@ -248,7 +343,7 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
                     {project.need && (
                       <div className="p-8 bg-red-50/50 dark:bg-red-950/10 border border-red-100 dark:border-red-950/20 rounded-3xl">
                         <h4 className="text-lg font-bold text-red-600 dark:text-red-400 uppercase tracking-wider mb-3 flex items-center gap-2">
-                          <Target className="h-5 w-5" /> The Core Need
+                          <Target className="h-5 w-5" /> {t.coreNeed}
                         </h4>
                         <p className="text-gray-700 dark:text-gray-300 text-sm leading-relaxed">
                           {project.need}
@@ -259,7 +354,7 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
                     {project.outcome && (
                       <div className="p-8 bg-green-50/50 dark:bg-green-950/10 border border-green-100 dark:border-green-950/20 rounded-3xl">
                         <h4 className="text-lg font-bold text-green-600 dark:text-green-400 uppercase tracking-wider mb-3 flex items-center gap-2">
-                          <CheckCircle className="h-5 w-5" /> The Impact Created
+                          <CheckCircle className="h-5 w-5" /> {t.impactCreated}
                         </h4>
                         <p className="text-gray-700 dark:text-gray-300 text-sm leading-relaxed">
                           {project.outcome}
@@ -273,7 +368,7 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
                     <div className="bg-gray-50 dark:bg-gray-900/40 border border-gray-200 dark:border-gray-800 p-8 md:p-10 rounded-3xl relative overflow-hidden">
                       <Quote className="absolute right-6 top-6 h-24 w-24 text-gray-200/50 dark:text-gray-800/10 pointer-events-none" />
                       <h4 className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-6">
-                        Beneficiary Spotlight
+                        {t.spotlight}
                       </h4>
                       {project.stories.map((story, idx) => (
                         <div key={idx} className="space-y-4">
@@ -304,9 +399,9 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
                   className="space-y-12"
                 >
                   <div>
-                    <h3 className="text-2xl font-bold uppercase tracking-tight mb-4">Financial Ledger & Receipts</h3>
+                    <h3 className="text-2xl font-bold uppercase tracking-tight mb-4">{t.financeTitle}</h3>
                     <p className="text-gray-500 text-sm mb-6">
-                      Every transaction is transparently detailed below. Zero administrative overhead has been deducted.
+                      {t.financeDesc}
                     </p>
 
                     {project.expense_breakdown && Object.keys(project.expense_breakdown).length > 0 ? (
@@ -314,8 +409,8 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
                         <table className="w-full text-left border-collapse">
                           <thead>
                             <tr className="bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
-                              <th className="p-4 font-bold uppercase tracking-wider text-xs text-gray-500">Expense Item</th>
-                              <th className="p-4 font-bold uppercase tracking-wider text-xs text-gray-500 text-right">Disbursement (BDT)</th>
+                              <th className="p-4 font-bold uppercase tracking-wider text-xs text-gray-500">{t.expenseItem}</th>
+                              <th className="p-4 font-bold uppercase tracking-wider text-xs text-gray-500 text-right">{t.disbursement}</th>
                             </tr>
                           </thead>
                           <tbody>
@@ -333,7 +428,7 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
                           {project.spent_bdt && (
                             <tfoot className="bg-gray-50 dark:bg-gray-900 border-t-2 border-gray-200 dark:border-gray-800">
                               <tr>
-                                <td className="p-4 font-bold uppercase tracking-wider text-sm">Total Disbursed</td>
+                                <td className="p-4 font-bold uppercase tracking-wider text-sm">{t.totalDisbursed}</td>
                                 <td className="p-4 text-right font-mono font-black text-lg text-black dark:text-white">
                                   ৳{project.spent_bdt.toLocaleString()}
                                 </td>
@@ -344,7 +439,7 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
                       </div>
                     ) : (
                       <div className="p-8 border border-dashed border-gray-200 dark:border-gray-800 rounded-3xl text-center text-gray-500">
-                        No expense ledger logged for this project.
+                        {t.noLedger}
                       </div>
                     )}
                   </div>
@@ -352,20 +447,20 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
                   {/* Sub Initiatives */}
                   {project.sub_projects && Object.keys(project.sub_projects).length > 0 && (
                     <div>
-                      <h3 className="text-2xl font-bold uppercase tracking-tight mb-6">Sub-Initiatives</h3>
+                      <h3 className="text-2xl font-bold uppercase tracking-tight mb-6">{t.subInitiatives}</h3>
                       <div className="grid gap-6">
                         {Object.entries(project.sub_projects).map(([key, sub], idx) => (
                           <div key={idx} className="p-6 border border-gray-200 dark:border-gray-800 rounded-2xl bg-gray-50/50 dark:bg-gray-900/20">
                             <h4 className="text-lg font-bold mb-4 capitalize">{key.replace(/_/g, ' ')}</h4>
                             <div className="grid sm:grid-cols-2 gap-4 text-xs">
-                              {sub.target_bdt && <div><span className="text-gray-500 block uppercase tracking-wider font-semibold mb-1">Target</span><span className="font-mono font-bold text-sm">৳{sub.target_bdt.toLocaleString()}</span></div>}
-                              {sub.raised_bdt && <div><span className="text-gray-500 block uppercase tracking-wider font-semibold mb-1">Raised</span><span className="font-mono font-bold text-sm">৳{sub.raised_bdt.toLocaleString()}</span></div>}
-                              {sub.families_served && <div><span className="text-gray-500 block uppercase tracking-wider font-semibold mb-1">Families Served</span><span className="font-bold">{sub.families_served}</span></div>}
-                              {sub.beneficiaries && <div><span className="text-gray-500 block uppercase tracking-wider font-semibold mb-1">Beneficiaries</span><span className="font-bold">{sub.beneficiaries}</span></div>}
+                              {sub.target_bdt && <div><span className="text-gray-500 block uppercase tracking-wider font-semibold mb-1">{t.target}</span><span className="font-mono font-bold text-sm">৳{sub.target_bdt.toLocaleString()}</span></div>}
+                              {sub.raised_bdt && <div><span className="text-gray-500 block uppercase tracking-wider font-semibold mb-1">{t.raised}</span><span className="font-mono font-bold text-sm">৳{sub.raised_bdt.toLocaleString()}</span></div>}
+                              {sub.families_served && <div><span className="text-gray-500 block uppercase tracking-wider font-semibold mb-1">{t.familiesServed}</span><span className="font-bold">{sub.families_served}</span></div>}
+                              {sub.beneficiaries && <div><span className="text-gray-500 block uppercase tracking-wider font-semibold mb-1">{t.beneficiaries}</span><span className="font-bold">{sub.beneficiaries}</span></div>}
                             </div>
                             {sub.package_contents && sub.package_contents.length > 0 && (
                               <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-800">
-                                <span className="text-gray-500 block uppercase tracking-wider text-[10px] font-bold mb-2">Package Contents</span>
+                                <span className="text-gray-500 block uppercase tracking-wider text-[10px] font-bold mb-2">{t.packageContents}</span>
                                 <ul className="list-disc pl-5 text-gray-600 dark:text-gray-400 text-xs space-y-1">
                                   {sub.package_contents.map((item, i) => <li key={i}>{item}</li>)}
                                 </ul>
@@ -383,7 +478,7 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
                       <AlertCircle className="h-6 w-6 text-amber-600 shrink-0 mt-0.5" />
                       <div>
                         <h4 className="font-bold text-amber-800 dark:text-amber-500 mb-1 text-sm">
-                          Case Assessment Note
+                          {t.assessmentNote}
                         </h4>
                         <p className="text-amber-950 dark:text-gray-400 text-sm leading-relaxed">
                           {project.notes}
@@ -403,9 +498,9 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
                   exit={{ opacity: 0, y: -20 }}
                   transition={{ duration: 0.4 }}
                 >
-                  <h3 className="text-2xl font-bold uppercase tracking-tight mb-4">Case Fieldwork Media</h3>
+                  <h3 className="text-2xl font-bold uppercase tracking-tight mb-4">{t.mediaTitle}</h3>
                   <p className="text-gray-500 text-sm mb-8">
-                    Direct photographic and video documentation collected by our verified volunteers.
+                    {t.mediaDesc}
                   </p>
 
                   {project.images && project.images.length > 0 ? (
@@ -431,7 +526,7 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
                             />
                           )}
                           <div className="absolute top-4 left-4 bg-black/60 backdrop-blur-sm text-white text-[10px] font-bold px-2 py-1 rounded-full uppercase">
-                            Media #{idx + 1}
+                            {t.mediaHash}{idx + 1}
                           </div>
                         </div>
                       ))}
@@ -439,7 +534,7 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
                   ) : (
                     <div className="p-16 border border-dashed border-gray-200 dark:border-gray-800 rounded-3xl text-center text-gray-400">
                       <ImageIcon className="h-12 w-12 mx-auto mb-4 opacity-30" />
-                      <p>No gallery images uploaded for this project.</p>
+                      <p>{t.noMedia}</p>
                     </div>
                   )}
                 </motion.div>
@@ -454,7 +549,7 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
                 {/* Project Facts Card */}
                 <div className="bg-gray-50 dark:bg-gray-900/40 border border-gray-200 dark:border-gray-800 p-8 rounded-3xl shadow-sm">
                   <h3 className="text-lg font-bold uppercase tracking-wide mb-6 border-b pb-4 border-gray-200 dark:border-gray-800">
-                    Audit Verification
+                    {t.auditTitle}
                   </h3>
                   
                   <ul className="space-y-6">
@@ -462,7 +557,7 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
                       <li className="flex items-start">
                         <Target className="h-5 w-5 mr-4 text-gray-400 mt-1" />
                         <div>
-                          <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500">Fundraising Target</p>
+                          <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500">{t.fundraisingTarget}</p>
                           <p className="text-lg font-mono font-bold">৳{project.target_bdt.toLocaleString()}</p>
                         </div>
                       </li>
@@ -471,7 +566,7 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
                       <li className="flex items-start">
                         <Heart className="h-5 w-5 mr-4 text-green-500 mt-1" />
                         <div>
-                          <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500">Total Deployments</p>
+                          <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500">{t.totalDeployments}</p>
                           <p className="text-lg font-mono font-bold text-green-600 dark:text-green-400">৳{project.raised_bdt.toLocaleString()}</p>
                         </div>
                       </li>
@@ -480,7 +575,7 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
                       <li className="flex items-start">
                         <Users className="h-5 w-5 mr-4 text-gray-400 mt-1" />
                         <div>
-                          <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500">Beneficiaries Assisted</p>
+                          <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500">{t.beneficiariesAssisted}</p>
                           <p className="text-sm font-semibold text-gray-800 dark:text-gray-200">
                             {project.beneficiary_count ? `${project.beneficiary_count} — ` : ''}{project.beneficiaries}
                           </p>
@@ -491,7 +586,7 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
                       <li className="flex items-start">
                         <MapPin className="h-5 w-5 mr-4 text-gray-400 mt-1" />
                         <div>
-                          <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500">Field Geography</p>
+                          <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500">{t.fieldGeography}</p>
                           <p className="text-sm font-semibold text-gray-800 dark:text-gray-200">{project.geography}</p>
                         </div>
                       </li>
@@ -500,7 +595,7 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
                       <li className="flex items-start">
                         <Calendar className="h-5 w-5 mr-4 text-gray-400 mt-1" />
                         <div>
-                          <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500">Case Timeline</p>
+                          <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500">{t.timeline}</p>
                           <p className="text-sm font-semibold text-gray-800 dark:text-gray-200">{project.date_range}</p>
                         </div>
                       </li>
@@ -511,16 +606,16 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
                 {/* Context-aware Interactive Donation Slider Card */}
                 <div className="bg-white dark:bg-black border border-gray-200 dark:border-gray-800 p-8 rounded-3xl shadow-lg">
                   <h4 className="text-md font-bold uppercase tracking-wide mb-4 flex items-center gap-2">
-                    <BookOpen className="h-4 w-4 text-black dark:text-white" /> Context Impact Estimate
+                    <BookOpen className="h-4 w-4 text-black dark:text-white" /> {t.contextImpact}
                   </h4>
                   <p className="text-xs text-gray-500 mb-6 leading-relaxed">
-                    Check the estimated outcome equivalents that a contribution of this size yields in the field.
+                    {t.calcDesc}
                   </p>
 
                   <div className="space-y-6">
                     <div>
                       <div className="flex justify-between font-bold text-sm mb-2">
-                        <span className="text-gray-400">Contribution Size</span>
+                        <span className="text-gray-400">{t.contributionSize}</span>
                         <span>৳{calcAmount.toLocaleString()} BDT</span>
                       </div>
                       <input
@@ -535,7 +630,7 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
                     </div>
 
                     <div className="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-xl border border-gray-100 dark:border-gray-900">
-                      <span className="text-[10px] uppercase tracking-wider font-bold text-gray-400 block mb-1">Equivalent Outcome</span>
+                      <span className="text-[10px] uppercase tracking-wider font-bold text-gray-400 block mb-1">{t.equivalentOutcome}</span>
                       <p className="text-xs text-gray-700 dark:text-gray-300 font-semibold leading-relaxed">
                         {getContextImpact(calcAmount)}
                       </p>
@@ -545,7 +640,7 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
                       href="/donate"
                       className="block w-full bg-black text-white dark:bg-white dark:text-black py-3 rounded-xl text-center font-bold text-xs hover:opacity-90 transition-opacity"
                     >
-                      Make a General Donation
+                      {t.btnGeneral}
                     </Link>
                   </div>
                 </div>

@@ -4,6 +4,9 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useLanguage } from "@/context/LanguageContext";
+import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
+
 interface NavigatorWithContext extends Navigator {
   modelContext?: {
     provideContext: (config: unknown) => void;
@@ -12,6 +15,7 @@ interface NavigatorWithContext extends Navigator {
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const { t } = useLanguage();
 
   useEffect(() => {
     if (typeof window !== "undefined" && "modelContext" in navigator) {
@@ -36,12 +40,12 @@ export default function Navbar() {
   }, []);
 
   const links = [
-    { name: "Home", href: "/" },
-    { name: "About Us", href: "/about" },
-    { name: "Projects", href: "/projects" },
-    { name: "Gallery", href: "/gallery" },
-    { name: "Dashboard", href: "/dashboard" },
-    { name: "Contact Us", href: "/contact" },
+    { name: t("nav.home", "Home"), href: "/" },
+    { name: t("nav.about", "About Us"), href: "/about" },
+    { name: t("nav.projects", "Projects"), href: "/projects" },
+    { name: t("nav.gallery", "Gallery"), href: "/gallery" },
+    { name: t("nav.dashboard", "Dashboard"), href: "/dashboard" },
+    { name: t("nav.contact", "Contact Us"), href: "/contact" },
   ];
 
   return (
@@ -51,12 +55,12 @@ export default function Navbar() {
           <div className="flex items-center">
             <Link href="/" className="flex-shrink-0 group">
               <span className="text-xl font-extrabold tracking-tight uppercase bg-gradient-to-r from-black via-gray-700 to-black dark:from-white dark:via-gray-300 dark:to-white bg-clip-text text-transparent transition-all duration-300 group-hover:opacity-75">
-                We Do Charity
+                {t("nav.orgName", "We Do Charity")}
               </span>
             </Link>
           </div>
-          <div className="hidden md:block">
-            <nav className="ml-10 flex items-baseline space-x-8">
+          <div className="hidden md:flex items-center space-x-6">
+            <nav className="flex items-baseline space-x-8">
               {links.map((link) => (
                 <Link
                   key={link.name}
@@ -66,15 +70,19 @@ export default function Navbar() {
                   {link.name}
                 </Link>
               ))}
+            </nav>
+            <div className="flex items-center gap-4">
+              <LanguageSwitcher />
               <Link
                 href="/donate"
                 className="bg-black text-white dark:bg-white dark:text-black px-4 py-2 rounded-full text-sm font-semibold hover:opacity-90 transition-opacity"
               >
-                Donate Now
+                {t("nav.donate", "Donate Now")}
               </Link>
-            </nav>
+            </div>
           </div>
-          <div className="-mr-2 flex md:hidden">
+          <div className="-mr-2 flex md:hidden items-center gap-3">
+            <LanguageSwitcher />
             <button
               onClick={() => setIsOpen(!isOpen)}
               type="button"
@@ -121,7 +129,7 @@ export default function Navbar() {
                 className="bg-black text-white dark:bg-white dark:text-black block px-3 py-2 rounded-md text-base font-bold text-center mt-4"
                 onClick={() => setIsOpen(false)}
               >
-                Donate Now
+                {t("nav.donate", "Donate Now")}
               </Link>
             </div>
           </motion.div>

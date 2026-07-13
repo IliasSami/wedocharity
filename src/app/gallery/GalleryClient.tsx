@@ -4,8 +4,11 @@ import { motion, Variants } from "framer-motion";
 import { Camera, Image as ImageIcon } from "lucide-react";
 import Image from "next/image";
 import LazyVideo from "@/components/ui/LazyVideo";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function GalleryClient({ allMedia }: { allMedia: { src: string, projectName: string, projectId: string }[] }) {
+  const { t, translateObject } = useLanguage();
+
   const container: Variants = {
     hidden: { opacity: 0 },
     show: {
@@ -20,6 +23,11 @@ export default function GalleryClient({ allMedia }: { allMedia: { src: string, p
     hidden: { opacity: 0, y: 30 },
     show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 100, damping: 15 } }
   };
+
+  const translatedMedia = allMedia.map(m => ({
+    ...m,
+    projectName: translateObject({ n: m.projectName }).n
+  }));
 
   return (
     <div className="flex flex-col min-h-screen font-sans">
@@ -38,10 +46,10 @@ export default function GalleryClient({ allMedia }: { allMedia: { src: string, p
             <Camera className="h-10 w-10 text-blue-500" />
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase mb-6 flex items-center text-gray-900 dark:text-white">
-            Media Gallery
+            {t("pages.gallery.title", "Media Gallery")}
           </h1>
           <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-400 max-w-3xl font-medium leading-relaxed">
-            Visual transparency is at the core of our operations. Explore thousands of photos and videos from our grassroots efforts.
+            {t("pages.gallery.description", "Visual transparency is at the core of our operations. Explore thousands of photos and videos from our grassroots efforts.")}
           </p>
         </motion.div>
       </section>
@@ -54,7 +62,7 @@ export default function GalleryClient({ allMedia }: { allMedia: { src: string, p
             animate="show"
             className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-6 space-y-6"
           >
-            {allMedia.map((media, idx) => (
+            {translatedMedia.map((media, idx) => (
               <motion.div 
                 variants={item}
                 key={idx} 
@@ -64,8 +72,7 @@ export default function GalleryClient({ allMedia }: { allMedia: { src: string, p
                   <LazyVideo src={media.src} className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" />
                 ) : (
                   <div className="relative w-full">
-                    {/* Add aspect ratio trick or rely on intrinsic dimensions */}
-                    <Image 
+                     <Image 
                       src={media.src} 
                       alt={media.projectName} 
                       width={600} 

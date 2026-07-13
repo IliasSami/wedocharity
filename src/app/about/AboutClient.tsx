@@ -5,6 +5,44 @@ import { Users, Target, Heart, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import LazyVideo from "@/components/ui/LazyVideo";
+import { useLanguage } from "@/context/LanguageContext";
+
+const localTexts = {
+  en: {
+    established: "Established 2024",
+    aboutTitle: "About We Do Charity",
+    aboutDesc: "We Do Charity is a youth-led non-profit organization in Bangladesh pioneering transparent philanthropy since 2024. Guided by our tagline, \"{tagline}\", we channel 100% of donations directly to beneficiaries—zero overhead, complete transparency.",
+    missionTitle: "Our Mission & Vision",
+    missionDesc1: "Operating through three pillars—Sharing Wealth (financial aid), Sharing Knowledge (education and skills), and Sharing Networks (community connections)—we foster ripple effects of generosity across Sirajganj, Moulvibazar, Kushtia, and Dhaka.",
+    missionDesc2: "Our vision: a thriving Bangladesh where acts of generosity reduce poverty and build resilient communities.",
+    impactTitle: "Impact & Projects",
+    impactDesc1: "To date, we have completed {totalProjects} humanitarian projects, raising over ৳{totalRaised} BDT and directly supporting 200+ individuals—including orphans, widows, students, and refugees.",
+    impactDesc2: "From winter relief packages to education support, home repairs for vulnerable families, and emergency international aid, each initiative emphasizes hyper-local impact with full transparency (photos, videos, budget trackers).",
+    joinUs: "Join us: Donate via bKash or Nagad (500–1,000 BDT recommended). Every contribution goes directly towards community welfare.",
+    btnDonate: "Make a Donation",
+    miraVideo: "Fieldwork: Project Mira Rehabilitation",
+    dukhuniVideo: "Fieldwork: Dukhuni Support Initiative",
+    teamTitle: "Our Team",
+    teamDesc: "Founded by four dedicated co-founders, we leverage digital networks and SEO expertise to amplify grassroots giving across Bangladesh."
+  },
+  bn: {
+    established: "প্রতিষ্ঠিত ২০২৪",
+    aboutTitle: "উই ডু চ্যারিটি সম্পর্কে",
+    aboutDesc: "উই ডু চ্যারিটি বাংলাদেশে একটি তরুণ-নেতৃত্বাধীন অলাভজনক সংস্থা যা ২০২৪ সাল থেকে স্বচ্ছ সমাজসেবায় অগ্রণী ভূমিকা পালন করছে। আমাদের স্লোগান, \"{tagline}\" দ্বারা পরিচালিত হয়ে আমরা অনুদানের ১০০% সরাসরি সুবিধাভোগীদের কাছে পৌঁছে দিই—কোনো প্রশাসনিক খরচ ছাড়াই সম্পূর্ণ স্বচ্ছতা।",
+    missionTitle: "আমাদের লক্ষ্য ও উদ্দেশ্য",
+    missionDesc1: "সম্পদ ভাগাভাগি (আর্থিক সহায়তা), জ্ঞান ভাগাভাগি (শিক্ষা ও দক্ষতা), এবং নেটওয়ার্ক ভাগাভাগি (সামাজিক যোগাযোগ)—এই তিনটি স্তম্ভের মাধ্যমে কাজ করে আমরা সিরাজগঞ্জ, মৌলভীবাজার, কুষ্টিয়া এবং ঢাকায় উদারতার তরঙ্গ ছড়িয়ে দিচ্ছি।",
+    missionDesc2: "আমাদের স্বপ্ন: একটি সমৃদ্ধ বাংলাদেশ যেখানে মানুষের উদারতা দারিদ্র্য দূর করবে এবং স্থিতিস্থাপক সমাজ গড়ে তুলবে।",
+    impactTitle: "কার্যক্রম ও প্রভাব",
+    impactDesc1: "এখন পর্যন্ত আমরা {totalProjects}টি মানবিক প্রকল্প সফলভাবে সম্পন্ন করেছি, যেখানে {totalRaised} টাকার বেশি অনুদান সংগৃহীত ও ব্যয় করা হয়েছে এবং ২০০ জনেরও বেশি মানুষকে (এতিম, বিধবা, শিক্ষার্থী এবং শরণার্থী সহ) সরাসরি সহায়তা করা হয়েছে।",
+    impactDesc2: "শীতবস্ত্র বিতরণ থেকে শুরু করে শিক্ষা সহায়তা, অভাবী পরিবারের ঘর মেরামত এবং আন্তর্জাতিক জরুরি সাহায্য—প্রতিটি কার্যক্রম মাঠ পর্যায়ে সম্পূর্ণ স্বচ্ছতার সাথে (ছবি, ভিডিও, বাজেট ট্র্যাকার সহ) বাস্তবায়িত হয়।",
+    joinUs: "আমাদের সাথে যুক্ত হোন: বিকাশ বা নগদের মাধ্যমে অনুদান দিন (৫০০-১,০০০ টাকা অনুদান দেওয়ার অনুরোধ রইল)। আপনার প্রতিটি অনুদান সরাসরি সুবিধাবঞ্চিত মানুষের কল্যাণে ব্যয় হবে।",
+    btnDonate: "অনুদানে পাশে দাঁড়ান",
+    miraVideo: "মাঠ পর্যায়ের কাজ: প্রজেক্ট মিরা পুনর্বাসন",
+    dukhuniVideo: "মাঠ পর্যায়ের কাজ: দুখুনি সহায়তা উদ্যোগ",
+    teamTitle: "আমাদের দল",
+    teamDesc: "চারজন নিবেদিতপ্রাণ সহ-প্রতিষ্ঠাতা দ্বারা গঠিত, আমরা বাংলাদেশে তৃণমূল পর্যায়ে অনুদানের প্রভাবকে আরও বাড়াতে ডিজিটাল নেটওয়ার্ক এবং এসইও (SEO) দক্ষতা ব্যবহার করি।"
+  }
+};
 
 export default function AboutClient({ 
   totalRaised, 
@@ -17,6 +55,12 @@ export default function AboutClient({
   siteData: any, 
   founders: any[] 
 }) {
+  const { language, translateObject } = useLanguage();
+  const t = localTexts[language];
+
+  const data = translateObject(siteData);
+  const translatedFounders = translateObject(founders);
+
   const staggerContainer: Variants = {
     hidden: { opacity: 0 },
     show: {
@@ -31,7 +75,7 @@ export default function AboutClient({
   };
 
   return (
-    <div className="flex flex-col min-h-screen overflow-hidden">
+    <div className="flex flex-col min-h-screen overflow-hidden font-sans">
       {/* Hero Section */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-24 px-4 bg-gray-50 dark:bg-zinc-900 border-b border-gray-200 dark:border-zinc-800 relative">
         <div className="absolute top-0 right-0 w-[50vw] h-[50vw] bg-blue-500/10 dark:bg-blue-900/10 rounded-full blur-[100px] pointer-events-none -translate-y-1/2 translate-x-1/3" />
@@ -42,13 +86,13 @@ export default function AboutClient({
           className="container mx-auto max-w-6xl relative z-10"
         >
           <div className="inline-flex items-center justify-center p-3 sm:p-4 bg-black/5 dark:bg-white/10 rounded-2xl mb-6 backdrop-blur-md border border-black/10 dark:border-white/10">
-            <span className="font-bold text-xs uppercase tracking-widest px-2">Established 2024</span>
+            <span className="font-bold text-xs uppercase tracking-widest px-2">{t.established}</span>
           </div>
           <h1 className="text-5xl md:text-7xl font-black tracking-tighter uppercase mb-6 text-gray-900 dark:text-white">
-            About We Do Charity
+            {t.aboutTitle}
           </h1>
           <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-400 max-w-3xl font-medium leading-relaxed">
-            We Do Charity is a youth-led non-profit organization in Bangladesh pioneering transparent philanthropy since 2024. Guided by our tagline, "<span className="text-gray-900 dark:text-gray-200 font-bold">{siteData.tagline}</span>," we channel 100% of donations directly to beneficiaries—zero overhead, complete transparency.
+            {t.aboutDesc.replace("{tagline}", data.tagline)}
           </p>
         </motion.div>
       </section>
@@ -70,14 +114,14 @@ export default function AboutClient({
                 <div className="bg-black text-white dark:bg-white dark:text-black p-2 rounded-xl mr-4 shadow-lg">
                   <Target className="h-6 w-6" />
                 </div>
-                Our Mission & Vision
+                {t.missionTitle}
               </h2>
               <div className="prose prose-lg dark:prose-invert max-w-none text-gray-600 dark:text-gray-400">
                 <p>
-                  Operating through three pillars—<strong>Sharing Wealth</strong> (financial aid), <strong>Sharing Knowledge</strong> (education and skills), and <strong>Sharing Networks</strong> (community connections)—we foster ripple effects of generosity across Sirajganj, Moulvibazar, Kushtia, and Dhaka. 
+                  {t.missionDesc1}
                 </p>
                 <p>
-                  <strong>Our vision:</strong> a thriving Bangladesh where acts of generosity reduce poverty and build resilient communities.
+                  {t.missionDesc2}
                 </p>
               </div>
             </motion.div>
@@ -87,23 +131,25 @@ export default function AboutClient({
                 <div className="bg-red-500 text-white p-2 rounded-xl mr-4 shadow-lg shadow-red-500/20">
                   <Heart className="h-6 w-6" />
                 </div>
-                Impact & Projects
+                {t.impactTitle}
               </h2>
               <div className="prose prose-lg dark:prose-invert max-w-none text-gray-600 dark:text-gray-400">
                 <p>
-                  To date, we have completed <strong className="text-gray-900 dark:text-gray-200">{totalProjects} humanitarian projects</strong>, raising over <strong className="text-green-600 dark:text-green-400 font-mono">৳{totalRaised.toLocaleString()} BDT</strong> and directly supporting <strong>200+ individuals</strong>—including orphans, widows, students, and refugees.
+                  {t.impactDesc1
+                    .replace("{totalProjects}", totalProjects.toString())
+                    .replace("{totalRaised}", totalRaised.toLocaleString())}
                 </p>
                 <p>
-                  From winter relief packages to education support, home repairs for vulnerable families, and emergency international aid, each initiative emphasizes hyper-local impact with full transparency (photos, videos, budget trackers).
+                  {t.impactDesc2}
                 </p>
                 <p className="mt-8 text-base bg-gray-100 dark:bg-zinc-800 p-6 rounded-2xl border border-gray-200 dark:border-zinc-700 shadow-inner">
-                  <strong>Join us:</strong> Donate via bKash or Nagad (500–1,000 BDT recommended). Every contribution goes directly towards community welfare.
+                  {t.joinUs}
                 </p>
                 <Link
                   href="/donate"
                   className="inline-flex items-center mt-8 bg-black dark:bg-white text-white dark:text-black font-black uppercase tracking-wider py-4 px-8 rounded-2xl hover:scale-[1.03] transition-transform shadow-xl hover:shadow-2xl"
                 >
-                  Make a Donation <ArrowRight className="ml-2 h-5 w-5" />
+                  {t.btnDonate} <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
               </div>
             </motion.div>
@@ -124,7 +170,7 @@ export default function AboutClient({
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
               <div className="absolute bottom-6 left-6 right-6">
                 <span className="bg-white/20 backdrop-blur-md text-white text-xs font-bold px-4 py-2 rounded-xl border border-white/30 shadow-lg">
-                  Fieldwork: Project Mira Rehabilitation
+                  {t.miraVideo}
                 </span>
               </div>
             </div>
@@ -137,7 +183,7 @@ export default function AboutClient({
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
               <div className="absolute bottom-6 left-6 right-6">
                 <span className="bg-white/20 backdrop-blur-md text-white text-xs font-bold px-4 py-2 rounded-xl border border-white/30 shadow-lg">
-                  Fieldwork: Dukhuni Support Initiative
+                  {t.dukhuniVideo}
                 </span>
               </div>
             </div>
@@ -158,10 +204,10 @@ export default function AboutClient({
               <div className="bg-gray-100 dark:bg-zinc-800 p-3 rounded-2xl mr-4">
                 <Users className="h-8 w-8 text-gray-900 dark:text-white" />
               </div>
-              Our Team
+              {t.teamTitle}
             </h2>
             <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl">
-              Founded by four dedicated co-founders, we leverage digital networks and SEO expertise to amplify grassroots giving across Bangladesh.
+              {t.teamDesc}
             </p>
           </motion.div>
 
@@ -172,7 +218,7 @@ export default function AboutClient({
             viewport={{ once: true, margin: "-50px" }}
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
           >
-            {founders.map((founder) => (
+            {translatedFounders.map((founder) => (
               <motion.div variants={fadeUp} key={founder.id} className="group relative">
                 <div className="relative aspect-square rounded-[2rem] overflow-hidden mb-6 bg-gray-100 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 shadow-md">
                   <Image

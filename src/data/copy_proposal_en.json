@@ -1,0 +1,364 @@
+{
+  "metadata": {
+    "title": "We Do Charity English Copy Proposal",
+    "version": "1.0",
+    "audited_at": "2026-07-13",
+    "guidelines_applied": [
+      "100% donation framework (zero-overhead verification)",
+      "Dignified tone (non-pitying descriptions for beneficiaries, respectful vocabulary)",
+      "Strict compliance with January 2026 non-medical policy"
+    ]
+  },
+  "site_meta": {
+    "organizationName": "We Do Charity",
+    "tagline": "Charity does not decrease wealth",
+    "mission": "A transparent, youth-led mutual aid collective in Bangladesh providing zero-overhead winter relief, local education grants, and home rehabilitation.",
+    "vision": "Building a thriving society in Bangladesh by promoting generosity.",
+    "founders": {
+      "ilias-ahmed": {
+        "name": "Ilias Ahmed",
+        "title": "Co-Founder & Operations Director",
+        "description": "SEO Consultant and driving force behind We Do Charity fundraising and operations."
+      },
+      "rabbi-miah": {
+        "name": "Rabbi Miah",
+        "title": "Co-Founder & Operations Lead (Moulvibazar)",
+        "description": "Regional Coordinator for Moulvibazar, overseeing all operational aspects in that region."
+      },
+      "mutasim-billah": {
+        "name": "Mutasim Billah Mahin",
+        "title": "Co-Founder & Operations (Sirajganj)",
+        "description": "Field Associate for beneficiary identification and support in areas like Sirajganj."
+      },
+      "imtiaz-ahmed": {
+        "name": "Imtiaz Ahmed Dipto",
+        "title": "Co-Founder & Technology Lead",
+        "description": "Responsible for website development, technical infrastructure, and digital tools."
+      }
+    }
+  },
+  "projects": {
+    "project-1": {
+      "name": "Sirajganj Family Madrasa — Eid Packages",
+      "alias": "First Madrasa Eid Project",
+      "date_range": "2024 (pre-October, referenced retrospectively)",
+      "geography": "Sirajganj",
+      "beneficiaries": "Students and teachers of family-operated madrasa (Sirajganj)",
+      "need": "Eid packages for orphan students and families in need at a madrasa during Ramadan/Eid",
+      "outcome": "31 Eid packages distributed. Orphan students received special gifts. Funds exceeded target by 20,920 BDT enabling teacher packages too.",
+      "notes": "First ever WDC project. Described as transformative for the team's motivation."
+    },
+    "project-2": {
+      "name": "Mr. Benjamin's Family — Eye Surgery",
+      "alias": null,
+      "date_range": "2024-10-10",
+      "geography": "Gopalganj (remote village)",
+      "beneficiaries": "Mr. Benjamin (a local pastor), his daughter who is visually impaired, and his wife who is recovering from a stroke",
+      "need": "His daughter suffered severe retinal damage and lost her eyesight (two surgeries at the National Institute of Ophthalmology did not succeed; a third was planned). His wife has been recovering from a stroke since 2022. Mr. Benjamin supports the family on a monthly pastor salary of 9,000 BDT.",
+      "outcome": null,
+      "notes": "WDC later announced policy of NOT taking medical projects. This is the earliest medical project attempted.",
+      "stories": [
+        {
+          "name_alias": "Mr. Benjamin's Family",
+          "type": "family",
+          "story": "His daughter suffered severe retinal damage in an accident and lost her eyesight. After two unsuccessful surgeries, a third was planned. His wife has been recovering from a stroke since 2022, and Mr. Benjamin supports the family on a monthly pastor salary of 9,000 BDT."
+        }
+      ],
+      "full_story_html": "\n<h2>The Emergency: A Family in Double Crisis</h2>\n<p>In a remote, underserved village in Gopalganj, the family of Mr. Benjamin—a local pastor—faced a double medical catastrophe that pushed them to the absolute brink. Mr. Benjamin, a man dedicated to serving his community, earned a meager monthly income of just 9,000 BDT. With this small salary, he supported his wife, who had been bedridden since 2022 following a severe, disabling stroke, and his young, healthy daughter.</p>\n<p>Their lives were turned upside down on August 5, 2024, when his daughter suffered a catastrophic accident that resulted in severe retinal damage, leaving her completely blind in both eyes. Having just completed her Bachelor of Arts degree, she was at the threshold of a promising future, which was suddenly plunged into darkness.</p>\n\n<h3>The Medical Struggle in Remote Gopalganj</h3>\n<p>With no local advanced healthcare facilities, the family scrambled to find treatment. They initially traveled to Khulna, exhausting their small life savings, only to be referred to the National Institute of Ophthalmology in Dhaka. Mr. Benjamin sold their few possessions to pay for travel and accommodation in the capital. The daughter underwent two complex retinal surgeries, both of which unfortunately failed to restore her sight. A third surgery was desperately planned, but the family had no funds left to afford the surgical costs or the critical post-operative medications. At the same time, Mrs. Benjamin's stroke recovery was halting, and she required daily life-saving stroke medication.</p>\n\n<h2>The Verification & Immediate Response</h2>\n<p>The urgency of this case required rapid, transparent field verification. We Do Charity team member <strong>Anan</strong> personally traveled to the remote Gopalganj village on October 8, accompanied by local pastor <strong>Royal Modhu</strong>. They visited the family's modest home, verified their financial records, and witnessed the severe hardships they were facing firsthand. The fundraiser was officially launched on October 10, 2024, with the target of raising funds for the critical third surgery and ongoing stroke medications.</p>\n\n<h3>A Crucial Pivot in Our Foundation's Policy</h3>\n<p>This initiative represents a historical landmark for We Do Charity. It was the earliest and most complex medical case WDC ever undertook. Managing medical fundraising highlighted massive systemic challenges: verifying medical diagnoses in remote clinics, navigating unstable surgery outcomes, and managing high-stakes expectations. This project directly influenced our landmark policy change in January 2026, where We Do Charity officially announced we would **no longer accept medical/health fundraising cases** to maintain operational focus and protect donor funds from high-risk medical outcomes. Instead, we shifted our focus entirely to sustainable community aid and education.</p>\n\n<h2>Frequently Asked Questions</h2>\n<div class=\"faq-section bg-gray-50 dark:bg-gray-900 p-6 rounded-2xl my-8\">\n  <p class=\"font-bold text-lg mb-2\">Q: Why was this project launched if WDC doesn't do medical fundraising?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: This project was launched in October 2024, before We Do Charity instituted its strict \"no medical projects\" policy in January 2026. It served as a critical learning experience for our founders.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: Who verified the pastor's family situation?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: Our verified field reporter Anan visited their village in Gopalganj along with Pastor Royal Modhu to inspect medical documents and living conditions.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: How does this project connect to other WDC initiatives?</p>\n  <p class=\"text-gray-600 dark:text-gray-400\">A: It is semantically connected to our other household support programs, such as <a href=\"/projects/project-9\">Project 9: Mill Driver Family</a>, where we transitioned from medical fundraising to sustainable family support.</p>\n</div>\n"
+    },
+    "project-3": {
+      "name": "Dukhuni Aunty — Annual Support",
+      "alias": "Project Dukhuni",
+      "date_range": "2024-10-12 → 2024-10-21",
+      "geography": "Bangladesh (village, exact location not stated)",
+      "beneficiaries": "Dukhuni — a mother who was living on approximately 1,200 BDT (less than $11 USD) a month while caring for a critically ill son",
+      "need": null,
+      "outcome": "Full year of expenses funded. No further donations requested after target met.",
+      "notes": "Raised 24,000 BDT in 3 days. WDC's first viral fundraiser.",
+      "stories": [
+        {
+          "name_alias": "Dukhuni",
+          "type": "individual",
+          "story": "A mother in a rural Bangladeshi village who was living on less than $11 USD a month while caring for a critically ill son. We raised 24,000 BDT to cover their family expenses for a year."
+        }
+      ],
+      "full_story_html": "\n<h2>The Crisis: Surviving on $0.36 a Day</h2>\n<p>Dukhuni Aunty's story represents one of the most extreme cases of poverty We Do Charity has ever witnessed. Living in a small, isolated village in Bangladesh, Dukhuni was a mother trying to survive on a monthly income of approximately 1,200 BDT (less than $11 USD, or about $0.36 a day). To make matters worse, her son was critically ill, requiring constant care and medical expenses that she had absolutely no way of paying. The family was facing literal starvation, unable to afford even one solid meal a day.</p>\n\n<h3>The Power of Community and the First Viral Fundraiser</h3>\n<p>When our Moulvibazar coordinator, Rabbi Miah, discovered Dukhuni's situation, we knew that basic, short-term food aid would not be enough to break the cycle of despair. We decided to launch a dedicated fundraiser with a target of 24,000 BDT—calculated to cover a full year of basic food, medical support, and living expenses. This would give Dukhuni a stable foundation to care for her sick son without the daily threat of hunger.</p>\n<p>Launched on October 12, 2024, the campaign resonated deeply with the Bangladeshi tech and SEO community. The story of a mother surviving on $0.36 a day spread rapidly across social networks, becoming We Do Charity's first ever viral fundraiser. Within just three days, the target of 24,000 BDT was fully met.</p>\n\n<h2>Strict Accountability & Immediate Closure</h2>\n<p>In line with our core value of absolute transparency and donor respect, the moment the target of 24,000 BDT was reached on October 15, We Do Charity immediately closed the fundraising pool. We announced that we would not accept any further donations for this case, ensuring that funds were not overallocated or hoarded. This established a critical precedent for all future WDC campaigns: we only raise what is strictly needed, and not a single Taka more.</p>\n<p>The entire 24,000 BDT was distributed directly to Dukhuni to support her family for 12 months, allowing her to buy rice, lentils, vegetables, and basic medicine for her son. This intervention successfully prevented a severe humanitarian crisis in their household.</p>\n\n<h2>Frequently Asked Questions</h2>\n<div class=\"faq-section bg-gray-50 dark:bg-gray-900 p-6 rounded-2xl my-8\">\n  <p class=\"font-bold text-lg mb-2\">Q: How was the target of 24,000 BDT calculated?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: The target was calculated to provide 2,000 BDT per month for 12 months, ensuring Dukhuni's family could buy basic food staples and critical medicines.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: Why did WDC close the fundraiser early?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: We operate under a strict transparency policy. Once the calculated yearly goal is met, we close the campaign to redirect prospective donors to other urgent initiatives.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: Are there similar projects in your network?</p>\n  <p class=\"text-gray-600 dark:text-gray-400\">A: Yes, this project set the blueprint for our other annual family support systems, such as <a href=\"/projects/project-9\">Project 9: Mill Driver Family Support</a> and <a href=\"/projects/project-12\">Project 12 Mira</a>.</p>\n</div>\n"
+    },
+    "project-4": {
+      "name": "Omar Faruk — University Enrollment",
+      "alias": null,
+      "date_range": "2024-10-20",
+      "geography": "Sirajganj (Olidah village, Ramkrishnapur Union)",
+      "beneficiaries": "Md. Omar Faruk — SSC 2020 batch classmate of Ilias from Unukha Pagla Pir High School. Accepted at Begum Rokeya University (2023-24 session) but cannot pay enrollment fee.",
+      "need": null,
+      "outcome": "Full amount donated by a single person with a big heart. Enrollment secured.",
+      "notes": null,
+      "full_story_html": "\n<h2>The Opportunity: A Bright Future at Risk</h2>\n<p>Md. Omar Faruk, a brilliant student from Olidah village in Sirajganj, achieved the remarkable feat of passing the highly competitive university admission tests in Bangladesh. He was accepted into Begum Rokeya University for the 2023-2024 academic session. This was a moment of immense pride for his father, Ahmed Ali, and the entire Ramkrishnapur Union. However, their pride quickly turned to despair when they realized they could not afford the mandatory enrollment fee of 11,000 BDT.</p>\n<p>For rural students in Bangladesh, entering university is a rare pathway out of generational poverty. But the initial costs of admission fees, books, and travel to the campus often act as an insuperable barrier for low-income farming families.</p>\n\n<h3>A Direct Classmate Connection</h3>\n<p>This project held a deeply personal connection for We Do Charity. Omar Faruk was a classmate of our founder, Ilias Sami, during their school days at Unukha Pagla Pir High School (SSC Batch of 2020). When Ilias learned that his former classmate was about to lose his hard-earned university seat because of a mere 11,000 BDT, he immediately mobilized the We Do Charity network. We launched the fundraiser on October 20, 2024, with the code \"OMAR\" to ensure every contribution was tracked directly.</p>\n\n<h2>The Power of a Single Donor</h2>\n<p>What happened next was a beautiful testament to the power of human kindness. Shortly after the appeal was published, a single compassionate donor stepped forward and contributed the entire 11,000 BDT. The transaction was instantly processed and sent to Omar Faruk via bKash. This immediate action secured his enrollment at Begum Rokeya University, ensuring he didn't miss his dream. This success proved that sometimes, all it takes is one person's generosity to permanently alter the trajectory of a young life.</p>\n\n<h2>Frequently Asked Questions</h2>\n<div class=\"faq-section bg-gray-50 dark:bg-gray-900 p-6 rounded-2xl my-8\">\n  <p class=\"font-bold text-lg mb-2\">Q: What university did Omar Faruk get admitted to?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: Omar Faruk was accepted into Begum Rokeya University for the 2023-2024 academic session.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: How was the money raised so quickly?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: A single donor from the SEO/tech community saw the post and contributed the entire 11,000 BDT enrollment fee in one transfer.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: Do you have other university support campaigns?</p>\n  <p class=\"text-gray-600 dark:text-gray-400\">A: Yes, this project established our educational pillar, which we expanded in <a href=\"/projects/project-20\">Project 20: University Admission Support</a> to help two more GST-cleared students secure their seats.</p>\n</div>\n"
+    },
+    "project-5": {
+      "name": "Reshna Begum — Backyard Renovation",
+      "alias": "Project Reshna",
+      "date_range": "2024-11-02 → 2024-11-09",
+      "geography": "Hasanpur village, Chandnighat Union, Moulvibazar Sadar Upazila",
+      "beneficiaries": "Reshna Begum (~35 years old) — whose husband is visually impaired and unable to work, and who is living in a home with a collapsed tin roof porch",
+      "need": null,
+      "outcome": "Porch roof fully repaired. Reshna overwhelmed with emotion. WDC slightly over-spent (covered from fund).",
+      "notes": null,
+      "stories": [
+        {
+          "name_alias": "Reshna Begum",
+          "type": "individual",
+          "story": "A 35-year-old woman whose husband is visually impaired and unable to work. Their porch roof had collapsed, causing the home to flood during rain. They live in a shared home with extended family."
+        }
+      ],
+      "full_story_html": "\n<h2>The Problem: A Collapsed Roof and a Cold Home</h2>\n<p>Reshna Begum, a 35-year-old woman living in Hasanpur village in Moulvibazar, was facing a severe housing crisis. Her husband, who is visually impaired, was completely unable to perform manual labor. The family had also suffered the immense emotional tragedy of losing four children at birth. To make matters worse, the front porch roof of their tin house had completely collapsed due to heavy rains, leaving the interior of their home exposed to constant flooding, dampness, and cold winds.</p>\n<p>They lived in a shared house with Reshna's father-in-law and brother-in-law's family, but neither household could afford the materials or labor to repair the structure. The safety and health of this vulnerable couple were at critical risk as winter approached.</p>\n\n<h2>The Field Verification & Execution</h2>\n<p>Our Moulvibazar regional coordinator, Rabbi Miah, conducted a field visit to inspect the damage, verify the costs, and coordinate the repairs. On November 2, 2024, We Do Charity launched the fundraiser with a target of 21,000 BDT. Thanks to our donor community, we collected a total of 23,400 BDT. After deducting the bKash cashout fee of 300 BDT, we had a net total of 23,100 BDT to fund the construction.</p>\n\n<h3>Itemized Materials & Financial Transparency</h3>\n<p>True to our commitment to showing where every single Taka goes, we published the complete construction expense breakdown. The total cost of the project came to 23,970 BDT. The minor deficit was covered directly from our collective emergency fund:</p>\n<ul class=\"list-disc pl-6 mb-6\">\n  <li><strong>Tin Sheets (Corrugated iron):</strong> 13,820 BDT</li>\n  <li><strong>Wood (Structural posts & frames):</strong> 4,600 BDT</li>\n  <li><strong>Iron, Rope & Wire:</strong> 850 BDT</li>\n  <li><strong>Tin Transport:</strong> 450 BDT</li>\n  <li><strong>Wood Transport:</strong> 450 BDT</li>\n  <li><strong>Labor Costs (Carpenters/Builders):</strong> 3,000 BDT</li>\n  <li><strong>Labor Meals (Provided to workers):</strong> 300 BDT</li>\n  <li><strong>Direct Cash Gift to Reshna:</strong> 500 BDT</li>\n</ul>\n\n<p>The construction was completed on November 9, 2024. The porch roof was rebuilt from scratch with new, heavy-duty posts and waterproof corrugated tin sheets. The direct cash gift of 500 BDT allowed Reshna to buy fresh food items. When the repairs were completed, Reshna was deeply moved, knowing her home was safe from the elements.</p>\n\n<h2>Frequently Asked Questions</h2>\n<div class=\"faq-section bg-gray-50 dark:bg-gray-900 p-6 rounded-2xl my-8\">\n  <p class=\"font-bold text-lg mb-2\">Q: Who managed the backyard renovation on the field?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: Our regional coordinator, Rabbi Miah, personally managed the procurement of materials, hired local carpenters, and supervised the renovation.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: How did WDC cover the cost deficit?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: The total spent was 23,970 BDT, which exceeded our net collections by 870 BDT. This difference was covered using the organization's central emergency reserve.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: What other home repair projects has WDC completed?</p>\n  <p class=\"text-gray-600 dark:text-gray-400\">A: This was our first construction project, paving the way for larger shelter initiatives like <a href=\"/projects/project-11\">Project 11: Tara Banu's House Repair</a> and <a href=\"/projects/project-17\">Project 17: Rahela Chachi's House Construction</a>.</p>\n</div>\n"
+    },
+    "project-6": {
+      "name": "Madrasa — Second Support (Kushtia)",
+      "alias": "Al Madrasatul Arabiyatu Darul Ulum Kushtia / Kushtia Madrasa",
+      "date_range": "2024-07-12 → 2024-08 (referenced retrospectively in Oct 2024 post)",
+      "geography": "Kushtia",
+      "beneficiaries": "Madrasa run by a friend from the SEO world",
+      "need": "4 fans for prayer area, printer for test papers, 1 bookshelf",
+      "outcome": "Partial delivery due to a political internet blackout. The director received the funds to install fans in the prayer area.",
+      "notes": "An internet blackout during the 2024 protests halted the fundraiser on day 5. We sent the accumulated 29,600 BDT to the director, who was deeply moved and grateful for the support. We could not complete the full target due to the blackout.",
+      "full_story_html": "\n<h2>The Crisis: Heat and Obstacles to Study</h2>\n<p>Al Madrasatul Arabiyatu Darul Ulum Kushtia, located in the Kushtia district of Bangladesh, was facing major infrastructural shortages. The school, run by a dedicated friend of our founder from the SEO community, did not have proper cooling in the main prayer and study areas. In the sweltering heat of the Bangladeshi summer, students struggled to focus on their memorization and prayers.</p>\n<p>Additionally, the teachers had no printer to create examination test papers, forcing them to manually copy questions for every student. Finally, their religious texts and books of Hadith were scattered without a bookshelf to store them safely. The initial target was set at 40,000 BDT to procure 4 high-speed ceiling fans, a quality test-paper printer, and a large wooden bookshelf.</p>\n\n<h2>The Impact of the 2024 Internet Blackout</h2>\n<p>The fundraiser launched on July 12, 2024. By July 17, our community had raised 29,600 BDT (approximately $247 USD). However, execution was suddenly halted due to national political instability in Bangladesh (the 2024 Quota Reform protests), which led to a total countrywide internet blackout. Fundraising, updates, and communication became impossible overnight.</p>\n<p>Rather than leaving the project incomplete, the moment the internet connection was partially restored, We Do Charity immediately sent the accumulated 29,600 BDT to the Madrasa director. When he received the funds, the director was deeply moved, sharing how this support would immediately buy fans for the hot prayer hall. This project taught us resilience and flexibility in crisis management.</p>\n\n<h2>Frequently Asked Questions</h2>\n<div class=\"faq-section bg-gray-50 dark:bg-gray-900 p-6 rounded-2xl my-8\">\n  <p class=\"font-bold text-lg mb-2\">Q: Why did WDC send the money before meeting the full target?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: The national internet blackout cut off communications. Once connectivity was temporarily restored, we prioritized immediate relief for the students rather than waiting indefinitely to hit the target.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: What did the director purchase with the partial funds?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: The funds were utilized to install high-speed fans in the prayer area to provide immediate cooling relief during the hot summer months.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: How does this connect to other Madrasa support projects?</p>\n  <p class=\"text-gray-600 dark:text-gray-400\">A: It is connected semantically to our other educational support initiatives, such as <a href=\"/projects/project-8\">Project 8: Sirajganj Bookshelf & Mattresses</a> and <a href=\"/projects/project-15\">Project 15: Madrasa Hifz Speaker Box</a>.</p>\n</div>\n"
+    },
+    "project-7": {
+      "name": "Project Winter 2024",
+      "alias": null,
+      "date_range": "2024-12-03 → 2024-12-25",
+      "geography": "Sirajganj (38 packages) + Moulvibazar (32 packages)",
+      "beneficiaries": "95 beneficiaries — identified by Rabby Miah and Mutasim Billah Mahin by poverty level",
+      "need": null,
+      "outcome": "70 packages + 22 shawls to 95 beneficiaries. Exceeded target.",
+      "notes": null,
+      "full_story_html": "\n<h2>The Need: Facing the Severe Bangladeshi Winter</h2>\n<p>Winter in rural Bangladesh, particularly in northern districts like Sirajganj, is characterized by dense fog, bone-chilling winds, and a lack of proper heating. For families living in poverty, winter is not just a season—it is a struggle for survival. Without warm clothes, blankets, or basic protective skin products, children and the elderly suffer from severe cold-related illnesses.</p>\n<p>We Do Charity launched the <strong>Winter Relief Campaign 2024</strong> on December 3, with a target of 38,430 BDT. The goal was to provide warm hoodies, thick socks, earcaps, and petroleum jelly to protect the skin from dry winter damage.</p>\n\n<h2>Execution and Scaling of Impact</h2>\n<p>Our coordinators Rabbi Miah (Moulvibazar) and Mutasim Billah Mahin (Sirajganj) conducted strict field checks to identify the 95 most vulnerable individuals. The response was outstanding: we raised 43,200 BDT, allowing us to expand our target. We partnered with local suppliers to manufacture high-quality winter packages at an efficient cost of just 549 BDT per package.</p>\n<p>A total of 44,240 BDT was spent to distribute 70 complete winter packages and 22 heavy wool shawls, serving a total of 95 individuals across Sirajganj (38 packages) and Moulvibazar (32 packages). The minor deficit of 1,040 BDT was funded from WDC's emergency fund.</p>\n\n<h2>Frequently Asked Questions</h2>\n<div class=\"faq-section bg-gray-50 dark:bg-gray-900 p-6 rounded-2xl my-8\">\n  <p class=\"font-bold text-lg mb-2\">Q: What did each winter package contain?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: Each package contained 1 warm hoodie, 1 pair of socks, 1 winter earcap, and 1 container of petroleum jelly.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: Who identified the beneficiaries?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: Our regional coordinators Rabbi Miah and Mutasim Billah Mahin personally visited villages to select individuals based on age, health, and income levels.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: How does this project link with future winter campaigns?</p>\n  <p class=\"text-gray-600 dark:text-gray-400\">A: The operational lessons learned in Winter 2024 allowed us to successfully execute our massive <a href=\"/projects/project-16\">Project 16: Winter Relief Campaign 2025</a>, which distributed over 246 packages.</p>\n</div>\n"
+    },
+    "project-8": {
+      "name": "Sirajganj Madrasa — Bookshelf + Bedding + Feast",
+      "alias": null,
+      "date_range": "2025-01-11 → 2025-01-15",
+      "geography": "Sirajganj (family madrasa)",
+      "beneficiaries": "Madrasa teachers and orphan students",
+      "need": "New bookshelf to replace damaged shelf holding Holy Quran, Hadith books",
+      "outcome": "Quran and religious texts safely stored. Teachers received bedding. Special meat feast for residents.",
+      "notes": null,
+      "full_story_html": "\n<h2>The Problem: Sacred Texts on a Collapsing Shelf</h2>\n<p>At our family-operated Madrasa in Sirajganj, the wooden bookshelf holding the Holy Quran, Hadith collections, and other sacred texts had severely decayed. The shelf was leaning and at constant risk of collapsing, which would damage these sacred books. Additionally, the dedicated teachers at the Madrasa slept on worn-out mats on the hard floor, and the students rarely had access to nutritious meals due to tight budget constraints.</p>\n<p>We Do Charity launched the 8th Project on January 11, 2025, with a target of 8,000 BDT to replace the bookshelf, buy comfortable bedding for the teachers, and host a special meal for the residents.</p>\n\n<h2>Immediate Funding & Transparent Delivery</h2>\n<p>The SEO community backed this campaign heavily, raising 7,650 BDT in just 4 days. WDC spent a total of 8,100 BDT, covering the 450 BDT deficit from our emergency reserves. Every expense was shared openly:\n<ul class=\"list-disc pl-6 mb-6\">\n  <li><strong>5x5 ft Wooden Bookshelf:</strong> 4,300 BDT</li>\n  <li><strong>2 Mattresses & 2 Pillows:</strong> 1,950 BDT</li>\n  <li><strong>2kg Beef for Feast:</strong> 1,550 BDT</li>\n  <li><strong>Transportation:</strong> 300 BDT</li>\n</ul>\nThe new bookshelf was installed immediately, and the teachers received comfortable bedding. The special meat feast was a rare and joyful treat for the students, who rarely get to eat beef.</p>\n\n<h2>Frequently Asked Questions</h2>\n<div class=\"faq-section bg-gray-50 dark:bg-gray-900 p-6 rounded-2xl my-8\">\n  <p class=\"font-bold text-lg mb-2\">Q: Why was the meat feast included in this project?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: Nourishment is a core part of care. Rural Madrasa students rarely eat meat due to high costs, so we included this feast to bring joy and nutrition to the children.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: Who constructed the bookshelf?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: A local carpenter in Sirajganj was hired to build the sturdy 5x5 feet bookshelf, which supports local small businesses.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: Are there other Madrasa development projects?</p>\n  <p class=\"text-gray-600 dark:text-gray-400\">A: Yes, this project is closely connected to <a href=\"/projects/project-14\">Project 14: Rechargeable LED Lights for Madrasa Studing</a> and <a href=\"/projects/project-1\">Project 1: Family Madrasa Eid Packages</a>.</p>\n</div>\n"
+    },
+    "project-9": {
+      "name": "Mill Driver Family — Annual Support",
+      "alias": "Mill Driver Family Livelihood Project",
+      "date_range": "2025-01 → 2025-03-03",
+      "geography": "Bangladesh (specific location not stated)",
+      "beneficiaries": "The family of a deceased mill driver who passed away from cancer, leaving his wife, elderly mother, and young daughter with no source of income.",
+      "need": null,
+      "outcome": "20,000 BDT raised. Monthly support initiated. Eid package and Ramadan package provided.",
+      "notes": "This project was initially opened to support the driver's medical care, but after his passing, we redirected the funds to provide long-term support for his family. We also provided additional aid during Ramadan 2026.",
+      "stories": [
+        {
+          "name_alias": "Mill Driver's Family",
+          "type": "family",
+          "story": "The sole earner, a mill driver, passed away from cancer, leaving his wife, elderly mother, and young daughter without income. We raised 20,000 BDT to provide monthly support and packages for Eid and Ramadan."
+        }
+      ],
+      "full_story_html": "\n<h2>The Crisis: A Deceased Father and a Family Left Behind</h2>\n<p>The family of a local mill driver was struck by a devastating double tragedy. The father, who was the sole breadwinner, was diagnosed with stomach and pancreatic cancer. Bedridden and unable to work, the family fell into severe debt. Shortly thereafter, the driver passed away, leaving behind his wife, elderly mother, and a young daughter with no source of income or financial safety net.</p>\n<p>We Do Charity originally opened this project as a medical support case. Following the driver's passing, we aligned our efforts with long-term family care. We launched a campaign raising 20,000 BDT to support the family's daily needs.</p>\n\n<h2>A Sustainable Support Plan</h2>\n<p>Instead of distributing all the cash at once, we developed a monthly disbursement plan of approximately 1,667 BDT per month to ensure the family has a stable source of food. Additionally, we began helping them plan a small backyard poultry farming business so they could achieve self-reliance and earn a sustainable income. We also provided special food packages during Ramadan to ensure they could break their fasts with dignity.</p>\n\n<h2>Frequently Asked Questions</h2>\n<div class=\"faq-section bg-gray-50 dark:bg-gray-900 p-6 rounded-2xl my-8\">\n  <p class=\"font-bold text-lg mb-2\">Q: Why did WDC redirect the medical funds?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: After the driver sadly passed away, we pivoted the campaign from medical aid to long-term family rehabilitation and food security.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: What is the long-term plan for this family?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: We are helping the mother set up a small-scale poultry farming business to provide her with a steady, independent livelihood.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: How does this connect to other family support initiatives?</p>\n  <p class=\"text-gray-600 dark:text-gray-400\">A: This campaign is semantically connected to our other widows and family support programs, such as <a href=\"/projects/project-3\">Project 3: Dukhuni Aunty Annual Support</a> and <a href=\"/projects/project-17\">Project 17: Rahela Chachi House Construction</a>.</p>\n</div>\n"
+    },
+    "project-10": {
+      "name": "Project Ramadan 2025",
+      "alias": null,
+      "date_range": "2025-02-28 → 2025-03-30",
+      "geography": "Sirajganj + Moulvibazar",
+      "beneficiaries": null,
+      "need": null,
+      "outcome": "Comprehensive Ramadan campaign covering iftar packages, Eid packages, orphan gifts, house repairs, and toilet construction.",
+      "notes": null,
+      "sub_projects": {
+        "sadaqah_iftar_packages": {
+          "need": null,
+          "solution": null,
+          "families_served": "12 families (planned 10, delivered 12 due to efficiency)",
+          "beneficiaries": null,
+          "items_given": null
+        },
+        "madrasa_eid_packages": {
+          "need": null,
+          "solution": null,
+          "families_served": null,
+          "beneficiaries": "28 madrasa students + 5 teachers = 33 total",
+          "items_given": null
+        },
+        "special_orphan_gift": {
+          "need": null,
+          "solution": null,
+          "families_served": null,
+          "beneficiaries": null,
+          "items_given": null
+        },
+        "surprise_eid_family": {
+          "need": null,
+          "solution": null,
+          "families_served": null,
+          "beneficiaries": null,
+          "items_given": "2 Eid food packages (850 BDT each), Panjabis for father+son, gamchas, henna, 500 BDT cash each to mother and daughter-in-law, 2 dresses + hair accessories for Class-4 girl"
+        }
+      },
+      "stories": [
+        {
+          "name_alias": "Elderly Deaf-Mute Father+Son Family (Eid 2025)",
+          "type": "family",
+          "story": "A 60-year-old father who worked as a day laborer, his son who has speech and hearing impairments, and their family. They received Eid food packages, traditional clothing, cash gifts, and children's dresses through a surprise donation."
+        }
+      ],
+      "full_story_html": "\n<h2>The Vision: A Blessed and Joyful Ramadan</h2>\n<p>During the holy month of Ramadan 2025, We Do Charity launched a multi-phased campaign to support orphans and families facing extreme hardship across Sirajganj and Moulvibazar. We set out to distribute nutritious iftar food packages and new Eid clothes. The response from our SEO community was historic, raising a record total of 204,509 BDT. This allowed us to execute several key sub-projects with absolute transparency.</p>\n\n<h3>1. Iftar and Food Packages (Sadaqah)</h3>\n<p>We raised 40,000 BDT to distribute Iftar food packages to 12 families. Each package cost 980 BDT and contained Dates, Flour, Masoor Lentils, Kheshari Lentils, Chickpeas, Puffed Rice, and Soybean Oil. Due to efficient purchasing, we saved 8,000 BDT, which we redirected to build a sanitary toilet for Tara Banu.</p>\n\n<h3>2. Madrasa Eid Packages</h3>\n<p>We spent 53,409 BDT to provide new white Panjabis and Pajamas for 28 students and 5 teachers (33 total). We purchased 130 gauges of high-quality fabric and hired local tailors. The packages also included Pilaf rice, sugar, oil, vermicelli, soap, shampoo, and perfume. Additionally, we spent 1,300 BDT for a special orphan gift package and 5,500 BDT for a surprise Eid package for an elderly day-laborer father and his deaf-mute son.</p>\n\n<h2>Frequently Asked Questions</h2>\n<div class=\"faq-section bg-gray-50 dark:bg-gray-900 p-6 rounded-2xl my-8\">\n  <p class=\"font-bold text-lg mb-2\">Q: What happened to the remaining 89,800 BDT from the campaign?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: The remaining funds were carried forward as a reserve to launch the critical house reconstruction projects that immediately followed.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: What did the surprise Eid package for the deaf-mute family include?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: It included 2 Eid food packages, Panjabis for the father and son, cash gifts for the mother and daughter-in-law, and new clothing for the children.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: Which other projects were funded by this campaign?</p>\n  <p class=\"text-gray-600 dark:text-gray-400\">A: Surplus savings directly funded the construction of a sanitary toilet in <a href=\"/projects/project-11\">Project 11: Tara Banu's House Repair</a>.</p>\n</div>\n"
+    },
+    "project-11": {
+      "name": "Tara Banu — House Repair + Sanitary Toilet",
+      "alias": null,
+      "date_range": "2025-03-16 → 2025-04-16",
+      "geography": "Bangladesh (village near Moulvibazar, specific village not stated)",
+      "beneficiaries": "Tara Banu — an elderly widow living alone whose house was unstable and at risk of sliding into a nearby pond, with holes in the floor and no toilet facility.",
+      "need": null,
+      "outcome": "Functional sanitary toilet built. House foundation strengthened. Sand bags added. Cement posts and bamboo fencing. Nets against soil erosion. Snake entry holes sealed. Tube well not installed (couldn't raise additional 7,000-8,000 BDT). Iftar meals provided during Ramadan.",
+      "notes": "8,000 BDT for toilet came from savings of Ramadan 2025 iftar fund.",
+      "stories": [
+        {
+          "name_alias": "Tara Banu",
+          "type": "individual",
+          "story": "An elderly widow whose home was at risk of sliding into a pond. She had holes in her floor, no toilet, and was fasting with only water and rice. We strengthened her home and built a sanitary toilet."
+        }
+      ],
+      "full_story_html": "\n<h2>The Crisis: Exposure, Snakes, and Starvation</h2>\n<p>Tara Banu, an elderly widow living alone in a rural village near Moulvibazar, was facing an unimaginably dangerous living situation. Her mud-and-bamboo house was built on the edge of a steep slope, which was slowly eroding into a nearby pond. The foundation was collapsing, and the tin walls were riddled with holes. Snakes from the pond frequently entered her living space through holes in the mud floor, forcing her to sleep in constant fear. Furthermore, she had no toilet facility, and during Ramadan, she was breaking her fast with nothing but water and dry rice.</p>\n<p>She had been staying at her daughter's house to escape these dangers, but she felt like a burden to her son-in-law's struggling family. We Do Charity stepped in to completely reconstruct her living conditions.</p>\n\n<h2>The Repair & Sanitary Post-Construction</h2>\n<p>We raised 27,140 BDT to rebuild her home. To build a sanitary toilet, we also redirected 8,000 BDT of savings from the <a href=\"/projects/project-10\">Project 10: Ramadan 2025</a> campaign. The project was executed on the ground by local volunteer <strong>Arif Islam Bandhan</strong>, who worked day and night performing manual labor himself.\nOur team reinforced the foundation with sandbags, built cement posts, and installed a bamboo fence lined with protective nets to prevent soil erosion. We sealed the snake entry holes and successfully built a modern, functional sanitary toilet. Iftar meals were also provided daily to Tara Banu during the construction.</p>\n\n<h3>Itemized Expense Breakdown</h3>\n<ul class=\"list-disc pl-6 mb-6\">\n  <li><strong>Building Materials (Tin, Posts, Sandbags):</strong> 11,942 BDT</li>\n  <li><strong>Sanitary Toilet Construction:</strong> 7,000 BDT</li>\n  <li><strong>Workers' Wages (Carpenters & Masons):</strong> 6,000 BDT</li>\n  <li><strong>Transportation of Materials:</strong> 1,535 BDT</li>\n  <li><strong>Service & Miscellaneous Fees:</strong> 663 BDT</li>\n</ul>\n\n<h2>Frequently Asked Questions</h2>\n<div class=\"faq-section bg-gray-50 dark:bg-gray-900 p-6 rounded-2xl my-8\">\n  <p class=\"font-bold text-lg mb-2\">Q: Why wasn't the tube well installed?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: A clean tube well would cost an additional 7,000-8,000 BDT. Since we met the main target for housing and sanitation first, we prioritized those structural needs. A tube well will be planned for a future phase.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: Who supervised the construction on site?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: Local volunteer Arif Islam Bandhan did the site supervision and hard manual labor himself, working with local builders to secure the foundation.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: How does this project relate to others in the WDC network?</p>\n  <p class=\"text-gray-600 dark:text-gray-400\">A: This was our second construction project, applying the lessons learned from <a href=\"/projects/project-5\">Project 5: Reshna Begum's Renovation</a>, and directly sharing funds from <a href=\"/projects/project-10\">Project 10: Ramadan 2025</a>.</p>\n</div>\n"
+    },
+    "project-12": {
+      "name": "Project Mira",
+      "alias": null,
+      "date_range": "2025-04-27 → ongoing (monthly food support)",
+      "geography": "Sirajganj region (village near WDC team)",
+      "beneficiaries": "Mira (~70 years old) — who lives with physical and speech difficulties. His wife gathers rice and lentils from neighbors, as their son is unable to assist them. They rely on community charity.",
+      "need": null,
+      "outcome": "Toilet built. Monthly food secured via SEO community. Fan installed.",
+      "notes": null,
+      "stories": [
+        {
+          "name_alias": "Mira",
+          "type": "individual",
+          "story": "An elderly resident living with physical and speech difficulties. His wife gathered food from neighbors, and they had no fan or toilet. We constructed a sanitary toilet, installed a fan, and secured monthly food support."
+        }
+      ],
+      "full_story_html": "\n<h2>The Situation: An Abandoned Elderly Couple</h2>\n<p>Mira, a resident of Sirajganj who is approximately 70 years old, lives with severe physical and mental disabilities that make it extremely difficult to speak. His hands and legs shake uncontrollably. His elderly wife is forced to gather rice and lentils from neighboring houses to survive. Although they have a son, he is unable to support them, leaving them in extreme hardship in a dilapidated home with no fan and no toilet.</p>\n<p>Our founder, Ilias Sami, spotted Mira on the side of a rural road from a van. Mira was shaking severely, unable to walk. Ilias stopped to investigate, visited their home, and instantly launched a relief initiative.</p>\n\n<h2>The Construction & Ongoing Food Support</h2>\n<p>We raised 6,544 BDT to build a private, secure sanitary toilet for Mira and his wife. The itemized cost breakdown was:\n<ul class=\"list-disc pl-6 mb-6\">\n  <li><strong>Slab and Column:</strong> 1,770 BDT</li>\n  <li><strong>Tin Sheets:</strong> 2,935 BDT</li>\n  <li><strong>Wood:</strong> 712 BDT</li>\n  <li><strong>Transportation:</strong> 800 BDT</li>\n  <li><strong>Wire and Iron:</strong> 170 BDT</li>\n  <li><strong>Cashout Charges:</strong> 117 BDT</li>\n</ul>\nFollowing the installation, a generous donor from our SEO community stepped forward to provide monthly food support. During the extreme summer heat in June 2025, We Do Charity also purchased and installed a new standing fan (650 BDT) to keep them comfortable.</p>\n\n<h2>Frequently Asked Questions</h2>\n<div class=\"faq-section bg-gray-50 dark:bg-gray-900 p-6 rounded-2xl my-8\">\n  <p class=\"font-bold text-lg mb-2\">Q: Is the support for Mira ongoing?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: Yes, we provide ongoing monthly food support funded by an SEO donor so they do not have to seek donations on the street.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: What was the cost of the fan installed in June?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: The fan cost 650 BDT and was purchased from the Moulvibazar market during a severe summer heatwave.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: How does this project link to others?</p>\n  <p class=\"text-gray-600 dark:text-gray-400\">A: It is semantically linked to <a href=\"/projects/project-3\">Project 3: Dukhuni Aunty Annual Support</a> and <a href=\"/projects/project-9\">Project 9: Mill Driver Family Support</a>, focusing on long-term rehabilitation.</p>\n</div>\n"
+    },
+    "project-13": {
+      "name": "Palestine Solidarity Fund",
+      "alias": null,
+      "date_range": "2025-05-03",
+      "geography": "Gaza / Palestine",
+      "beneficiaries": null,
+      "need": null,
+      "outcome": "34,680 BDT collected and sent via trusted partner foundations for Palestinian aid.",
+      "notes": null,
+      "full_story_html": "\n<h2>The Call: Standing in Solidarity with Palestine</h2>\n<p>In May 2025, as the humanitarian crisis in Gaza escalated, the We Do Charity donor community expressed a strong desire to extend their charity beyond local borders. While WDC primarily focuses on rural Bangladesh, we recognized the urgent duty to stand in solidarity with families facing extreme conflict, displacement, and starvation in Palestine.</p>\n<p>Because we do not have direct field operations in Gaza, we partnered with trusted, verified international relief organizations to ensure every Taka reached the ground securely. We raised a total of 34,680 BDT for the Palestine Solidarity Fund.</p>\n\n<h2>Verification and Partner Networks</h2>\n<p>Every single Taka collected was pooled and securely transferred to our trusted partner foundations: the <strong>Ilman Nafiya Foundation</strong> and the <strong>Foundation 10 TK Happiness</strong>. These organizations have direct access and active distribution networks in Gaza, providing hot meals, medical supplies, and clean water to displaced families. We published the transaction records and certificates of receipt to maintain our 100% transparency promise.</p>\n\n<h2>Frequently Asked Questions</h2>\n<div class=\"faq-section bg-gray-50 dark:bg-gray-900 p-6 rounded-2xl my-8\">\n  <p class=\"font-bold text-lg mb-2\">Q: How did WDC transfer the funds to Gaza?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: We partnered with the Ilman Nafiya Foundation and Foundation 10 TK Happiness, who have direct, verified operations in Palestine.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: Were there any transfer fees?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: No, all transfer and conversion fees were covered internally by our founders so that 100% of donor funds reached the Gazan relief pools.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: Will WDC launch more international projects?</p>\n  <p class=\"text-gray-600 dark:text-gray-400\">A: Our primary operations remain focused on Sirajganj and Moulvibazar in Bangladesh, but we remain open to partner-led international aid during major humanitarian crises.</p>\n</div>\n"
+    },
+    "project-14": {
+      "name": "Madrasa LED Lights + Eid Ul Adha Children",
+      "alias": null,
+      "date_range": "2025-06-02 → 2025-06-05",
+      "geography": "Sirajganj (family madrasa)",
+      "beneficiaries": null,
+      "need": null,
+      "outcome": null,
+      "notes": null,
+      "sub_projects": {
+        "led_lights": {
+          "need": "Load-shedding prevented students from studying after evening",
+          "solution": "4 rechargeable LED bulbs providing 4-5 hours backup",
+          "families_served": null,
+          "beneficiaries": null,
+          "items_given": null
+        },
+        "eid_ul_adha_orphan_children": {
+          "need": null,
+          "solution": null,
+          "families_served": null,
+          "beneficiaries": "2 children — one orphan child and one child from a family facing severe financial hardship",
+          "items_given": null
+        }
+      },
+      "full_story_html": "\n<h2>The Need: Overcoming Load-Shedding and Celebrating Eid</h2>\n<p>At our family-operated Madrasa in Sirajganj, frequent electrical load-shedding during the hot summer evenings left students in complete darkness. The children, who study and memorize the Holy Quran late into the night, were unable to continue their education. In addition, as the festival of Eid-ul-Adha approached, several orphaned students and students in need could not afford new clothes to celebrate the festival with their peers.</p>\n<p>We Do Charity launched a two-phased project on June 2, 2025, to provide rechargeable LED lights for the study hall and Eid clothing for two orphaned children and children in need.</p>\n\n<h2>Execution and Cost Transparency</h2>\n<p>We purchased 4 high-quality rechargeable LED bulbs for 2,400 BDT (600 BDT per unit). These bulbs automatically charge when electricity is on and provide 4 to 5 hours of continuous backup light during power outages, allowing the Hifz students to study uninterrupted.</p>\n<p>For the Eid-ul-Adha initiative, we spent 1,080 BDT to purchase new Panjabis, shoes, and festive food for two children—one orphan and one child of a local farmer facing financial hardship. The joy of studying under bright lights and wearing new clothes brought massive smiles to the Madrasa.</p>\n\n<h2>Frequently Asked Questions</h2>\n<div class=\"faq-section bg-gray-50 dark:bg-gray-900 p-6 rounded-2xl my-8\">\n  <p class=\"font-bold text-lg mb-2\">Q: What is the backup duration of the LED bulbs?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: The rechargeable bulbs provide 4-5 hours of backup lighting, covering the typical duration of load-shedding in Sirajganj.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: Who selected the two children for Eid gifts?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: The Madrasa director helped identify the two most vulnerable children who would have otherwise received nothing for Eid-ul-Adha.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: How does this project link to others?</p>\n  <p class=\"text-gray-600 dark:text-gray-400\">A: It is semantically connected to our other infrastructure projects at the same school, such as <a href=\"/projects/project-15\">Project 15: Loudspeaker for Hifz</a> and <a href=\"/projects/project-8\">Project 8: Bookshelf & Bedding</a>.</p>\n</div>\n"
+    },
+    "project-15": {
+      "name": "Madrasa — Loudspeaker for Hifz",
+      "alias": null,
+      "date_range": "2025-09-09",
+      "geography": "Sirajganj (family madrasa, Hifzkhana)",
+      "beneficiaries": null,
+      "need": null,
+      "outcome": null,
+      "notes": null,
+      "full_story_html": "\n<h2>The Need: Amplifying Quranic Recitation</h2>\n<p>The Hifzkhana (Quran memorization hall) at the family-operated Madrasa in Sirajganj is a place of continuous study and recitation. For students memorizing the Holy Quran, hearing the teacher's correct pronunciation and reciting aloud collectively is key to their training. However, due to the large size of the hall and the acoustic limitations, students in the back struggled to hear the correct vocal inflections of the lead teacher during Quran classes.</p>\n<p>We Do Charity stepped in to supply a high-quality audio amplification system, ensuring clear acoustics for the Hifz students.</p>\n\n<h2>Procurement and Delivery</h2>\n<p>On September 9, 2025, our Sirajganj workforce coordinator, Mutasim Billah Mahin, purchased and delivered a professional audio setup consisting of one Ahuja Loudspeaker (80W) and two high-performance Speaker Boxes. The system was installed in the Hifzkhana, immediately improving the sound quality. The students and teachers were incredibly grateful, noting that the amplification made their daily recitation sessions far more engaging and spiritually enriching.</p>\n\n<h2>Frequently Asked Questions</h2>\n<div class=\"faq-section bg-gray-50 dark:bg-gray-900 p-6 rounded-2xl my-8\">\n  <p class=\"font-bold text-lg mb-2\">Q: Why was the Ahuja brand selected?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: Ahuja is renowned in Bangladesh for manufacturing durable, high-quality public address systems that withstand dust and high temperatures in rural halls.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: Who paid for the loudspeaker system?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: It was funded by general Sadaqah donations contributed by the SEO community of Bangladesh.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: What other support has this Madrasa received?</p>\n  <p class=\"text-gray-600 dark:text-gray-400\">A: This school has been supported across multiple phases, including <a href=\"/projects/project-1\">Project 1: Eid Packages</a>, <a href=\"/projects/project-8\">Project 8: Bookshelf & Bedding</a>, and <a href=\"/projects/project-14\">Project 14: Rechargeable LED Lights</a>.</p>\n</div>\n"
+    },
+    "project-16": {
+      "name": "Project Winter 2025",
+      "alias": "Winter Relief Campaign 2025",
+      "date_range": "2025-12-01 → 2026-01-05",
+      "geography": "Sirajganj (151 packages + 35 blankets) + Moulvibazar/Sylhet (50 packages)",
+      "beneficiaries": null,
+      "need": null,
+      "outcome": null,
+      "notes": null,
+      "full_story_html": "\n<h2>The Challenge: A Harsh Winter and High Targets</h2>\n<p>As the winter of 2025 set in, the northern areas of Bangladesh, particularly Sirajganj, were hit by extreme temperature drops. For families living in flimsy bamboo and tin huts, the cold was unbearable. We Do Charity launched our most ambitious campaign yet: the <strong>Winter Relief Campaign 2025</strong>. We set a fundraising goal of 90,000 BDT to distribute complete winter packages to over 200 vulnerable families.</p>\n<p>Once again, our SEO donor community responded with massive support, raising a total of 131,263 BDT. This allowed us to significantly scale the project, reaching a total of 246 beneficiaries across Sirajganj and Moulvibazar.</p>\n\n<h2>Execution and Bonus Campaigns</h2>\n<p>Each standard package cost 450 BDT and contained 1 warm blanket, 1 pair of socks, 1 muffler, 1 earcap, and 1 petroleum jelly. In Sirajganj, Ilias Ahmed, Mutasim Billah Mahin, Jihadi Hasan Jion, and Md. Abdul Momin distributed 122 packages. The remaining 28 packages were distributed after December 21 following Ilias's university exams. In Moulvibazar, coordinator Rabbi Miah distributed 50 packages.\nUsing the leftover funds of 10,150 BDT, we launched a bonus phase, purchasing 35 heavy blankets for families in extreme conditions. Additionally, we used 2,500 BDT to help a struggling brother secure a job, creating a sustainable livelihood.</p>\n\n<h2>Frequently Asked Questions</h2>\n<div class=\"faq-section bg-gray-50 dark:bg-gray-900 p-6 rounded-2xl my-8\">\n  <p class=\"font-bold text-lg mb-2\">Q: Why did some distributions take place later in December?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: Our founder Ilias Ahmed, who personally manages logistics, had university exams from December 14 to December 21. The remaining 28 packages were distributed immediately after his exams concluded.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: What did the bonus phase include?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: The bonus phase utilized 10,150 BDT of surplus funds to distribute 35 heavy blankets to elderly residents who were not covered in the first round.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: How does this connect to other housing and relief projects?</p>\n  <p class=\"text-gray-600 dark:text-gray-400\">A: During this winter relief effort, we discovered and funded <a href=\"/projects/project-17\">Project 17: Rahela Chachi's House Construction</a> using a portion of the winter collection.</p>\n</div>\n"
+    },
+    "project-17": {
+      "name": "Rahela Chachi — House Construction",
+      "alias": "Rahela Chachi Project",
+      "date_range": "2025-12 → 2025-12-28",
+      "geography": "Sirajganj (village, house near pond)",
+      "beneficiaries": "Rahela Chachi — an elderly woman whose house was collapsing, and who was reliant on daily community charity for food.",
+      "need": null,
+      "outcome": "Safe home built. Food delivered. Security, dignity, and hope restored.",
+      "notes": "Part of Winter 2025 campaign. Total Winter 2025 + Rahela = 131,263 BDT collected.",
+      "stories": [
+        {
+          "name_alias": "Rahela Chachi",
+          "type": "individual",
+          "story": "An elderly woman living in a collapsing house who struggled to find food daily. We built a new, secure home for her and provided essential food supplies."
+        }
+      ],
+      "full_story_html": "\n<h2>The Problem: An Elderly Woman in a Dilapidated Hut</h2>\n<p>Rahela Chachi, an elderly widow living in a village in Sirajganj, was living in a collapsing hut near a pond. The structure was rotten, and the tin roof was filled with holes, leaving her exposed to rain, wind, and wild animals. Having no family to support her, she relied entirely on whatever food she could beg from neighbors each day. During the cold winter nights, her survival was at critical risk.</p>\n<p>Our team discovered her during the Winter 2025 campaign. We immediately decided to allocate a portion of the raised funds to construct a brand new house for her and secure her basic food supplies.</p>\n\n<h2>Rebuilding a Home and Restoring Dignity</h2>\n<p>We spent 36,650 BDT to build a safe, sturdy house from scratch. Our Sirajganj volunteers procured corrugated tin sheets, wooden posts, and doors. The itemized cost breakdown was:\n<ul class=\"list-disc pl-6 mb-6\">\n  <li><strong>Tin Sheets:</strong> 21,090 BDT</li>\n  <li><strong>Poles:</strong> 3,700 BDT</li>\n  <li><strong>Wood:</strong> 6,000 BDT</li>\n  <li><strong>Hardware (Doors, Windows, Nails):</strong> 1,860 BDT</li>\n  <li><strong>Labor:</strong> 4,000 BDT</li>\n</ul>\nAdditionally, we delivered a comprehensive food supply worth 4,000 BDT (including 50kg of rice, 5kg of lentils, oil, salt, and mixed fruits) to ensure she did not have to beg for food during the winter months. Today, Rahela Chachi has a safe, waterproof home and a sense of hope.</p>\n\n<h2>Frequently Asked Questions</h2>\n<div class=\"faq-section bg-gray-50 dark:bg-gray-900 p-6 rounded-2xl my-8\">\n  <p class=\"font-bold text-lg mb-2\">Q: How was the funding for Rahela Chachi raised?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: The funding was raised as part of the overall <a href=\"/projects/project-16\">Project 16: Winter Relief Campaign 2025</a>. We allocated 40,650 BDT from the surplus collection to fund her house and food.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: What did the food delivery package contain?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: It contained 2 sacks (50kg total) of rice, 5kg of lentils, salt, 2L of oil, and 500 BDT worth of fresh mixed fruits (apples, oranges, grapes) for nutrition.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: Are there other house construction projects?</p>\n  <p class=\"text-gray-600 dark:text-gray-400\">A: Yes, this project applied the learnings from <a href=\"/projects/project-11\">Project 11: Tara Banu's House Foundation Repair</a> to build a home from the ground up.</p>\n</div>\n"
+    },
+    "project-18": {
+      "name": "Project Ramadan 2026",
+      "alias": null,
+      "date_range": "2026-02-17 → 2026-02-19+",
+      "geography": "Sirajganj (primary distribution on Day 1 of Ramadan 2026)",
+      "beneficiaries": null,
+      "need": null,
+      "outcome": null,
+      "notes": null,
+      "stories": [
+        {
+          "name_alias": "Mill Driver's Family",
+          "type": "family",
+          "story": "The sole earner, a mill driver, passed away from cancer, leaving his wife, elderly mother, and young daughter without income. We provided monthly support and seasonal aid packages."
+        },
+        {
+          "name_alias": "Van Puller in Sirajganj (Ramadan 2026)",
+          "type": "individual",
+          "story": "A former van puller who is unable to work due to chronic health issues. He received immediate support from our emergency fund to help cover his family's daily living costs."
+        }
+      ],
+      "full_story_html": "\n<h2>The Vision: Ramadan Aid and Zakat Al Fitr</h2>\n<p>For the Ramadan 2026 campaign, We Do Charity launched a targeted fundraiser focusing on families in extreme poverty in the Sirajganj region. We raised a total of 85,800 BDT in Zakat and Sadaqah funds. Our goal was to distribute complete, nutritious iftar food packages on the first day of Ramadan, allowing families to fast with peace of mind and dignity.</p>\n<p>The distribution was carried out on Day 1 of Ramadan by Ilias Ahmed, Mutasim Billah Mahin, and our volunteer team, who fasted while delivering packages door-to-door in rural Sirajganj.</p>\n\n<h2>Detailed Package Delivery</h2>\n<p>We designed two types of food packages to match family sizes and needs:\n<ul class=\"list-disc pl-6 mb-6\">\n  <li><strong>15 Big Packages (3,350 BDT each):</strong> Atta 5kg, Lentils 2kg, Chickpeas 2kg, Soybean Oil 3L, Sugar 3kg, Salt 0.5kg, Chira 1kg, Muri 1kg, Bundia, Spices, Dates 1kg, Vermicelli, Polau Rice, Saline, Soap, and traditional Sharees or Lungis.</li>\n  <li><strong>15 Mini Packages (770 BDT each):</strong> Chickpeas 1kg, Sugar 1kg, Soybean Oil 1L, Masoor Dal 1kg, Atta 2kg, and Vermicelli.</li>\n</ul>\nThe total cost of shopping was 50,260 BDT. The remaining 27,840 BDT was redirected to support the <a href=\"/projects/project-9\">Project 9: Mill Driver Family</a> and provide daily living support for a local van-puller who is unable to work.</p>\n\n<h2>Frequently Asked Questions</h2>\n<div class=\"faq-section bg-gray-50 dark:bg-gray-900 p-6 rounded-2xl my-8\">\n  <p class=\"font-bold text-lg mb-2\">Q: Why did WDC create big and mini packages?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: We adjusted the packages to match household sizes: big packages were given to large multi-generational families, while mini packages went to elderly couples or smaller families.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: How was the remaining 27,840 BDT utilized?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: It was allocated to fund ongoing monthly food support for the deceased Mill Driver's family and essential daily needs support for a local van-puller.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: How does this project link to other Ramadan campaigns?</p>\n  <p class=\"text-gray-600 dark:text-gray-400\">A: It is semantically connected to our previous large-scale campaign, <a href=\"/projects/project-10\">Project 10 Ramadan 2025</a>.</p>\n</div>\n"
+    },
+    "project-19": {
+      "name": "Orphan Iftar + Eid Gifts — SSC 2020 Batch Collaboration",
+      "alias": null,
+      "date_range": "2026-03-18",
+      "geography": "Unukhan Paglapir High School area (Sirajganj)",
+      "beneficiaries": "6 orphan students",
+      "need": null,
+      "outcome": null,
+      "notes": null,
+      "full_story_html": "\n<h2>The Collaboration: Partnering for Orphan Care</h2>\n<p>On March 18, 2026 (the 28th of Ramadan), We Do Charity partnered with the SSC 2020 Batch of Unukhan Paglapir High School in Sirajganj. Our objective was to host a special Iftar and distribute new Eid clothing to six vulnerable orphan students who had lost their parents and had no means to celebrate the upcoming Eid-ul-Fitr festival.</p>\n<p>By collaborating with local school batches, we aim to inspire youth-led civic responsibility and build a wider support network across rural Bangladesh.</p>\n\n<h2>Transparent Funding and Gift Packages</h2>\n<p>The project was fully funded by utilizing 9,500 BDT from our Zakat Al Fitr collection pool. Each of the six children received a comprehensive gift package:\n<ul class=\"list-disc pl-6 mb-6\">\n  <li>New Panjabi & Pajama (Traditional Eid wear)</li>\n  <li>New pair of shoes</li>\n  <li>Casual T-shirt (For daily wear)</li>\n  <li>Tupi (Prayer Cap)</li>\n</ul>\nThe distribution took place at Unukhan Paglapir High School. The coordination by the local youth batch ensured that the children spent a joyful day, reminding them that their community stands with them.</p>\n\n<h2>Frequently Asked Questions</h2>\n<div class=\"faq-section bg-gray-50 dark:bg-gray-900 p-6 rounded-2xl my-8\">\n  <p class=\"font-bold text-lg mb-2\">Q: What is the significance of the SSC 2020 Batch?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: The SSC 2020 Batch represents former classmates of our founder, Ilias Sami, who volunteered to manage coordination and logistics on-site at the high school.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: How does WDC ensure the children's privacy?</p>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: We maintain a strict privacy policy. While we publish receipt documents, we avoid sharing close-up pictures of young orphans to protect their dignity.</p>\n  \n  <p class=\"font-bold text-lg mb-2\">Q: Are there similar high school or classmate projects?</p>\n  <p class=\"text-gray-600 dark:text-gray-400\">A: Yes, this project is connected to <a href=\"/projects/project-4\">Project 4: Omar Faruk University Enrollment</a>, who was also a classmate from Unukha Pagla Pir High School.</p>\n</div>\n"
+    }
+  }
+}

@@ -4,11 +4,14 @@ export const project15: Project = {
   "id": "project-15",
   "project_number": 15,
   "name": "Madrasa — Loudspeaker for Hifz",
+  "name_bn": "মাদ্রাসা — হিফজখানার জন্য লাউডস্পিকার",
   "date_range": "2025-09-09",
+  "date_range_bn": "৯ সেপ্টেম্বর ২০২৫",
   "raised_bdt": 8500,
   "spent_bdt": 8500,
   "status": "COMPLETED",
   "geography": "Sirajganj (family madrasa, Hifzkhana)",
+  "geography_bn": "সিরাজগঞ্জ (পারিবারিক মাদ্রাসা, হিফজখানা)",
   "items_donated": [
     "Ahuja Loudspeaker (80W) x1",
     "Speaker Box x2"
