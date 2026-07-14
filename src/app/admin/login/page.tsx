@@ -220,13 +220,13 @@ export default function AdminLoginPage() {
         )}
 
         {/* Method Switcher Navigation */}
-        <div className="grid grid-cols-3 bg-gray-50 dark:bg-zinc-950 p-1 rounded-xl border border-gray-200 dark:border-zinc-850">
+        <div className="grid grid-cols-3 bg-gray-50 dark:bg-zinc-950 p-1 rounded-xl border border-gray-200 dark:border-zinc-800">
           <button
             onClick={() => { setAuthMethod("passkey"); setError(""); }}
             className={`py-2 text-[10px] font-bold uppercase tracking-wider rounded-lg transition-all ${
               authMethod === "passkey"
                 ? "bg-white dark:bg-zinc-800 shadow-sm text-black dark:text-white"
-                : "text-gray-400 hover:text-gray-650"
+                : "text-gray-400 hover:text-gray-600"
             }`}
           >
             Passkey
@@ -236,7 +236,7 @@ export default function AdminLoginPage() {
             className={`py-2 text-[10px] font-bold uppercase tracking-wider rounded-lg transition-all ${
               authMethod === "otp"
                 ? "bg-white dark:bg-zinc-800 shadow-sm text-black dark:text-white"
-                : "text-gray-400 hover:text-gray-650"
+                : "text-gray-400 hover:text-gray-600"
             }`}
           >
             Email OTP
@@ -246,7 +246,7 @@ export default function AdminLoginPage() {
             className={`py-2 text-[10px] font-bold uppercase tracking-wider rounded-lg transition-all ${
               authMethod === "backup"
                 ? "bg-white dark:bg-zinc-800 shadow-sm text-black dark:text-white"
-                : "text-gray-400 hover:text-gray-650"
+                : "text-gray-400 hover:text-gray-600"
             }`}
           >
             Backup Key

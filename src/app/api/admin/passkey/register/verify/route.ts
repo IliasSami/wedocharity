@@ -40,6 +40,7 @@ export async function POST(req: Request) {
       expectedChallenge: challenge,
       expectedOrigin: origin,
       expectedRPID: rpID,
+      requireUserVerification: false,
     });
 
     if (!verification.verified || !verification.registrationInfo) {

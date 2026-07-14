@@ -6,7 +6,7 @@ import {
   ShieldAlert, Check, X, RefreshCw, LogOut, 
   DollarSign, Clock, AlertTriangle, FileText, 
   Megaphone, Settings, Edit, Trash2, Key, 
-  FileCode, Layers, Server, UserCheck, ShieldAlert as ShieldAlertIcon, Plus
+  FileCode, Layers, Server, UserCheck, Plus
 } from "lucide-react";
 import Link from "next/link";
 import { startRegistration } from "@simplewebauthn/browser";
@@ -217,7 +217,7 @@ export default function AdminDashboardPage() {
   // Delete update blog
   const handleDeleteUpdate = async (slug: string) => {
     if (!auth) return;
-    if (!confirm("Are you sure you want to delete this update update?")) return;
+    if (!confirm("Are you sure you want to delete this update?")) return;
 
     setActionLoading(slug);
     const githubToken = localStorage.getItem("wdc_github_token") || "";
@@ -521,7 +521,7 @@ export default function AdminDashboardPage() {
                               <button
                                 onClick={() => handleDonationAction(d.id, "approve")}
                                 disabled={actionLoading === d.id}
-                                className="bg-green-600 text-white p-1.5 rounded-lg hover:bg-green-750 transition-colors flex items-center justify-center disabled:opacity-50"
+                                className="bg-green-600 text-white p-1.5 rounded-lg hover:bg-green-700 transition-colors flex items-center justify-center disabled:opacity-50"
                                 title="Approve"
                               >
                                 <Check className="h-3.5 w-3.5" />
@@ -529,7 +529,7 @@ export default function AdminDashboardPage() {
                               <button
                                 onClick={() => handleDonationAction(d.id, "reject")}
                                 disabled={actionLoading === d.id}
-                                className="bg-red-600 text-white p-1.5 rounded-lg hover:bg-red-750 transition-colors flex items-center justify-center disabled:opacity-50"
+                                className="bg-red-600 text-white p-1.5 rounded-lg hover:bg-red-700 transition-colors flex items-center justify-center disabled:opacity-50"
                                 title="Reject"
                               >
                                 <X className="h-3.5 w-3.5" />
@@ -621,7 +621,7 @@ export default function AdminDashboardPage() {
                             <button
                               onClick={() => handleDeleteProject(p.id)}
                               disabled={actionLoading === p.id}
-                              className="p-1.5 rounded-lg bg-red-50 dark:bg-red-950/20 hover:bg-red-100 dark:hover:bg-red-950/45 text-red-650 dark:text-red-400 transition-colors disabled:opacity-50"
+                              className="p-1.5 rounded-lg bg-red-50 dark:bg-red-950/20 hover:bg-red-100 dark:hover:bg-red-950/40 text-red-600 dark:text-red-400 transition-colors disabled:opacity-50"
                               title="Delete Project"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
@@ -683,7 +683,7 @@ export default function AdminDashboardPage() {
                             {u.category}
                           </span>
                         </td>
-                        <td className="p-4 font-bold text-gray-800 dark:text-gray-250">{u.title}</td>
+                        <td className="p-4 font-bold text-gray-800 dark:text-gray-200">{u.title}</td>
                         <td className="p-4 text-zinc-500 font-mono text-[10px]">{u.slug}</td>
                         <td className="p-4 text-right">
                           <div className="flex gap-2 justify-end">
@@ -697,7 +697,7 @@ export default function AdminDashboardPage() {
                             <button
                               onClick={() => handleDeleteUpdate(u.slug)}
                               disabled={actionLoading === u.slug}
-                              className="p-1.5 rounded-lg bg-red-50 dark:bg-red-950/20 hover:bg-red-100 dark:hover:bg-red-950/45 text-red-650 dark:text-red-400 transition-colors disabled:opacity-50"
+                              className="p-1.5 rounded-lg bg-red-50 dark:bg-red-950/20 hover:bg-red-100 dark:hover:bg-red-950/40 text-red-600 dark:text-red-400 transition-colors disabled:opacity-50"
                               title="Delete Update"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
@@ -735,10 +735,10 @@ export default function AdminDashboardPage() {
                         JSON
                       </div>
                       <div>
-                        <h3 className="font-bold text-sm uppercase tracking-wide text-gray-800 dark:text-gray-150">
+                        <h3 className="font-bold text-sm uppercase tracking-wide text-gray-800 dark:text-gray-200">
                           {pg.key} Config
                         </h3>
-                        <p className="text-[10px] text-gray-450 font-mono text-zinc-500 mt-0.5">content/pages/{pg.key}.json</p>
+                        <p className="text-[10px] font-mono text-zinc-500 mt-0.5">content/pages/{pg.key}.json</p>
                       </div>
                     </div>
                     <button

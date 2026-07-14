@@ -75,6 +75,7 @@ export async function POST(req: Request) {
       expectedChallenge: challenge,
       expectedOrigin: origin,
       expectedRPID: rpID,
+      requireUserVerification: false,
       credential: {
         id: passkey.credentialID,
         publicKey: Buffer.from(passkey.credentialPublicKey, "base64url"),

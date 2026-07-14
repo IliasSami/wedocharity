@@ -55,16 +55,17 @@ export async function GET(req: Request) {
     const config = getConfig();
 
     const pagesDir = path.join(process.cwd(), "content", "pages");
-    const pages: Record<string, any> = {};
+    const pagesArray: Array<{ key: string; [k: string]: any }> = [];
     if (fs.existsSync(pagesDir)) {
       const files = fs.readdirSync(pagesDir).filter(f => f.endsWith(".json"));
       for (const file of files) {
         const key = file.replace(".json", "");
-        pages[key] = JSON.parse(fs.readFileSync(path.join(pagesDir, file), "utf-8"));
+        const data = JSON.parse(fs.readFileSync(path.join(pagesDir, file), "utf-8"));
+        pagesArray.push({ key, ...data });
       }
     }
 
-    return NextResponse.json({ projects, updates, pages, config });
+    return NextResponse.json({ projects, updates, pages: pagesArray, config });
   } catch (error: any) {
     return NextResponse.json({ error: error.message || "Failed to load content" }, { status: 500 });
   }

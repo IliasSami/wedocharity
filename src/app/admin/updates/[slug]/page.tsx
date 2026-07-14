@@ -412,7 +412,7 @@ export default function UpdateFormPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="bg-amber-550 hover:bg-amber-600 text-white font-bold py-3 px-6 rounded-xl flex items-center gap-2 transition-all disabled:opacity-50 text-xs uppercase tracking-wider"
+                className="bg-black hover:bg-gray-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-black font-bold py-3 px-6 rounded-xl flex items-center gap-2 transition-all disabled:opacity-50 text-xs uppercase tracking-wider"
               >
                 {loading ? (
                   <>
