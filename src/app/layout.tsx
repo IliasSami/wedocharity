@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     siteName: "We Do Charity",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/wedocharity_og_cover_branded.jpg",
         width: 500,
         height: 500,
         alt: "We Do Charity Impact",
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     description: "Charity does not decrease wealth. 100% donation policy directly to beneficiaries.",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/wedocharity_og_cover_branded.jpg",
         width: 500,
         height: 500,
         alt: "We Do Charity Impact",

@@ -3,6 +3,24 @@ import { Project } from "@/types/project";
 
 const DOMAIN = "https://wedocharity.com";
 
+function parseDates(dateRange: string | undefined): { startDate: string; endDate: string } {
+  const defaultStart = "2024-01-01";
+  const defaultEnd = "2024-12-31";
+  if (!dateRange) return { startDate: defaultStart, endDate: defaultEnd };
+
+  // Match years (e.g. 2024, 2025, 2026)
+  const years = dateRange.match(/\b(202\d)\b/g);
+  if (years && years.length > 0) {
+    const startYear = years[0];
+    const endYear = years[1] || startYear;
+    return {
+      startDate: `${startYear}-01-01`,
+      endDate: `${endYear}-12-31`
+    };
+  }
+  return { startDate: defaultStart, endDate: defaultEnd };
+}
+
 export function getCoreBlock() {
   const orgNode = {
     "@type": "NGO",
@@ -177,8 +195,8 @@ export function getProjectsListSchema() {
       "@type": "ListItem",
       "position": i + 1,
       "item": {
-        "@type": "Event",
-        "@id": `${DOMAIN}/projects/${p.id}#event`,
+        "@type": "WebPage",
+        "@id": `${DOMAIN}/projects/${p.id}#webpage`,
         "name": p.name,
         "url": `${DOMAIN}/projects/${p.id}`
       }
@@ -207,12 +225,19 @@ export function getProjectDetailSchema(project: Project) {
       { "@type": "ListItem", "position": 3, "name": project.name, "item": `${DOMAIN}/projects/${project.id}` }
     ]
   };
+  const { startDate, endDate } = parseDates(project.date_range);
+  const imageUrl = project.images && project.images.length > 0
+    ? (project.images[0].startsWith("http") ? project.images[0] : `${DOMAIN}${project.images[0]}`)
+    : `${DOMAIN}/wedocharity_og_cover_branded.jpg`;
+
   const eventNode = {
     "@type": "Event",
     "@id": `${DOMAIN}/projects/${project.id}#event`,
     "name": project.name,
     "description": project.outcome || project.need || "Charity Project",
-    "startDate": project.date_range ? (project.date_range.split(" ")[0] || "2024-01-01") : "2024-01-01",
+    "startDate": startDate,
+    "endDate": endDate,
+    "image": [imageUrl],
     "eventStatus": "https://schema.org/EventCompleted",
     "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
     "location": {
@@ -224,10 +249,22 @@ export function getProjectDetailSchema(project: Project) {
       }
     },
     "organizer": { "@id": `${DOMAIN}/#organization` },
+    "performer": {
+      "@type": "Organization",
+      "@id": `${DOMAIN}/#organization`
+    },
+    "offers": {
+      "@type": "Offer",
+      "url": `${DOMAIN}/projects/${project.id}`,
+      "price": "0",
+      "priceCurrency": "BDT",
+      "availability": "https://schema.org/InStock"
+    },
     "url": `${DOMAIN}/projects/${project.id}`
   };
   return { "@context": "https://schema.org", "@graph": [...core, webpage, breadcrumb, eventNode] };
 }
+
 
 export function getGallerySchema() {
   const core = getCoreBlock();
@@ -360,8 +397,8 @@ export function getStructuredDataSchema() {
       "@type": "ListItem",
       "position": i + 1,
       "item": {
-        "@type": "Event",
-        "@id": `${DOMAIN}/projects/${p.id}#event`,
+        "@type": "WebPage",
+        "@id": `${DOMAIN}/projects/${p.id}#webpage`,
         "name": p.name,
         "url": `${DOMAIN}/projects/${p.id}`
       }

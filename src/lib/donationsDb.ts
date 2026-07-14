@@ -20,13 +20,13 @@ export interface Donation {
 // On Vercel, the filesystem is ephemeral (/tmp). 
 // TODO: Implement Vercel KV or Postgres database for production.
 const isVercel = process.env.VERCEL === "1";
-const dbFolder = path.join(process.cwd(), "src/data");
-const dbPath = path.join(dbFolder, "donationsDb.json");
-const dbScreenshotsFolder = path.join(dbFolder, "screenshots");
+const dbFolder = isVercel ? "/tmp" : path.join(process.cwd(), "src/data");
+const dbPath = isVercel ? "/tmp/donationsDb.json" : path.join(dbFolder, "donationsDb.json");
+const dbScreenshotsFolder = isVercel ? "/tmp/screenshots" : path.join(dbFolder, "screenshots");
 
 // Ensure database file exists with initial empty array
 function ensureDbExists() {
-  if (!isVercel && !fs.existsSync(dbFolder)) {
+  if (!fs.existsSync(dbFolder)) {
     fs.mkdirSync(dbFolder, { recursive: true });
   }
   if (!fs.existsSync(dbPath)) {
@@ -49,10 +49,6 @@ export function getDonations(): Donation[] {
 }
 
 export function saveDonations(donations: Donation[]): boolean {
-  if (isVercel) {
-    console.error("FATAL: Cannot write to file system in Vercel Serverless environment. Database storage failed. TODO: Implement Vercel KV.");
-    return false;
-  }
   try {
     ensureDbExists();
     fs.writeFileSync(dbPath, JSON.stringify(donations, null, 2), "utf-8");
@@ -71,10 +67,6 @@ export function getApprovedDonationsTotal(): number {
 }
 
 export function saveScreenshot(id: string, base64Data: string): string | null {
-  if (isVercel) {
-    console.error("FATAL: Cannot save screenshots to file system in Vercel Serverless environment. TODO: Implement Vercel Blob or AWS S3.");
-    return null;
-  }
   try {
     ensureDbExists();
     const fileName = `${id}.txt`;

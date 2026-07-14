@@ -206,6 +206,35 @@ export default function AdminDashboardPage() {
 
         </div>
 
+        {/* Quick Actions / Navigation */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div 
+            onClick={() => router.push("/admin/projects/new")}
+            className="group cursor-pointer bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 hover:border-blue-500 dark:hover:border-blue-500 p-5 rounded-2xl flex items-center justify-between shadow-sm transition-all"
+          >
+            <div className="space-y-1">
+              <p className="font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Create New Project</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">Launch a new fundraising campaign</p>
+            </div>
+            <div className="bg-blue-50 text-blue-600 dark:bg-blue-950/30 dark:text-blue-400 p-2.5 rounded-full group-hover:scale-110 transition-transform">
+              <span className="font-black text-xl leading-none">+</span>
+            </div>
+          </div>
+
+          <div 
+            onClick={() => router.push("/admin/updates/new")}
+            className="group cursor-pointer bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 hover:border-amber-500 dark:hover:border-amber-500 p-5 rounded-2xl flex items-center justify-between shadow-sm transition-all"
+          >
+            <div className="space-y-1">
+              <p className="font-bold text-gray-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">Publish Update</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">Broadcast news and field reports</p>
+            </div>
+            <div className="bg-amber-50 text-amber-600 dark:bg-amber-950/30 dark:text-amber-400 p-2.5 rounded-full group-hover:scale-110 transition-transform">
+              <span className="font-black text-xl leading-none">+</span>
+            </div>
+          </div>
+        </div>
+
         {/* Transactions Table Card */}
         <div className="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-3xl overflow-hidden shadow-sm">
           <div className="p-6 border-b border-gray-200 dark:border-zinc-800">
