@@ -23,6 +23,7 @@ export const translations: Record<string, any> = {
       home: {
         title: "We Do Charity - Transparency First",
         description: "We Do Charity is a transparent, youth-led mutual aid collective in Bangladesh. Operating since 2024 with a strict 100% donation policy, we disburse every Taka directly to beneficiaries for winter relief, local education grants, sanitary toilet construction, and home rehabilitation. Verified on-ground via operations hubs in Sirajganj, Moulvibazar, Kushtia, and Dhaka, we enforce strict recipient privacy while ensuring radical financial transparency with a live dynamic audit ledger.",
+        descriptionShort: "A transparent, youth-led mutual aid collective in Bangladesh providing zero-overhead winter relief, local education grants, and home rehabilitation.",
         tagline: "Charity does not decrease wealth",
         ctaDonate: "Donate Now",
         ctaImpact: "See Our Impact",
@@ -137,6 +138,7 @@ export const translations: Record<string, any> = {
       home: {
         title: "উই ডু চ্যারিটি - শতভাগ স্বচ্ছতা",
         description: "উই ডু চ্যারিটি বাংলাদেশে একদল তরুণের উদ্যোগে পরিচালিত একটি শতভাগ স্বচ্ছ ও জবাবদিহিতামূলক ত্রাণ তহবিল। ২০২৪ সাল থেকে আমাদের কোনো ধরনের প্রশাসনিক খরচ ছাড়াই অনুদানের প্রতিটি টাকা সরাসরি প্রান্তিক মানুষের শীতবস্ত্র বিতরণ, অস্বচ্ছল শিক্ষার্থীদের শিক্ষাবৃত্তি, স্বাস্থ্যসম্মত স্যানিটেশন স্থাপন ও জীর্ণ ঘর মেরামতের কাজে ব্যবহৃত হয়ে আসছে। সিরাজগঞ্জ, মৌলভীবাজার, কুষ্টিয়া ও ঢাকায় আমাদের মাঠ পর্যায়ের কর্মীদের দ্বারা পরিচালিত এই কার্যক্রমগুলোতে গ্রহীতাদের সম্মান ও গোপনীয়তা রক্ষার পাশাপাশি হিসাবের শতভাগ স্বচ্ছতা নিশ্চিত করা হয়।",
+        descriptionShort: "বাংলাদেশে একদল তরুণের উদ্যোগে পরিচালিত একটি শতভাগ স্বচ্ছ ও প্রশাসনিক খরচবিহীন ত্রাণ তহবিল যা সরাসরি শীতবস্ত্র বিতরণ, স্থানীয় শিক্ষাবৃত্তি এবং গৃহ পুনর্বাসন প্রদান করে।",
         tagline: "দানে সম্পদ কমে না",
         ctaDonate: "অনুদান দিন",
         ctaImpact: "আমাদের কার্যক্রম দেখুন",

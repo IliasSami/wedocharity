@@ -30,11 +30,11 @@ export default function HomeClient() {
         <div className="absolute inset-0 z-10 bg-gradient-to-t from-black via-black/60 to-black/20" />
       
         <div className="relative z-20 container mx-auto px-4 text-center">
-          <h1 className="text-5xl md:text-7xl font-extrabold mb-6">
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold mb-6">
             {t("pages.home.tagline", data.tagline)}
           </h1>
-          <p className="text-lg md:text-2xl text-gray-300 max-w-3xl mx-auto mb-10 leading-relaxed">
-            {t("pages.home.description", "We Do Charity is a transparent, youth-led mutual aid collective in Bangladesh. Operating since 2024 with a strict 100% donation policy, we disburse every Taka directly to beneficiaries for winter relief, local education grants, sanitary toilet construction, and home rehabilitation. Verified on-ground via operations hubs in Sirajganj, Moulvibazar, Kushtia, and Dhaka, we enforce strict recipient privacy while ensuring radical financial transparency with a live dynamic audit ledger.")}
+          <p className="text-base sm:text-lg md:text-2xl text-gray-300 max-w-3xl mx-auto mb-10 leading-relaxed">
+            {t("pages.home.descriptionShort", "A transparent, youth-led mutual aid collective in Bangladesh providing zero-overhead winter relief, local education grants, and home rehabilitation.")}
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <Link
