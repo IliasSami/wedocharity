@@ -6,6 +6,8 @@ export const metadata: Metadata = {
   description: "Navigate the We Do Charity website.",
 };
 
+import { projects } from "@/data/siteData";
+
 export default function SitemapPage() {
   const sections = [
     {
@@ -19,6 +21,14 @@ export default function SitemapPage() {
         { name: "Contact Us", href: "/contact" },
         { name: "Transparency Dashboard", href: "/dashboard" },
       ]
+    },
+
+    {
+      title: "Completed Projects",
+      links: projects.map(p => ({
+        name: p.name,
+        href: `/projects/${p.id}`
+      }))
     },
 
     {

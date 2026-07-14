@@ -34,7 +34,7 @@ export default function HomeClient() {
             {t("pages.home.tagline", data.tagline)}
           </h1>
           <p className="text-lg md:text-2xl text-gray-300 max-w-3xl mx-auto mb-10 leading-relaxed">
-            {t("pages.home.description", "A transparent, youth-led mutual aid collective in Bangladesh providing zero-overhead winter relief, local education grants, and home rehabilitation.")}
+            {t("pages.home.description", "We Do Charity is a transparent, youth-led mutual aid collective in Bangladesh. Operating since 2024 with a strict 100% donation policy, we disburse every Taka directly to beneficiaries for winter relief, local education grants, sanitary toilet construction, and home rehabilitation. Verified on-ground via operations hubs in Sirajganj, Moulvibazar, Kushtia, and Dhaka, we enforce strict recipient privacy while ensuring radical financial transparency with a live dynamic audit ledger.")}
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <Link
