@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import ProjectCard from "@/components/ui/ProjectCard";
 import { ShieldCheck } from "lucide-react";
@@ -25,7 +26,31 @@ const getProjectCategories = (p: { name: string }) => {
 };
 
 export default function ProjectsClient({ projects }: { projects: any[] }) {
-  const [activeFilter, setActiveFilter] = useState("all-projects");
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  
+  const categoryParam = searchParams.get("category");
+  const [activeFilter, setActiveFilter] = useState(categoryParam || "all-projects");
+
+  useEffect(() => {
+    if (categoryParam && categoryParam !== activeFilter) {
+      setActiveFilter(categoryParam);
+    } else if (!categoryParam && activeFilter !== "all-projects") {
+      setActiveFilter("all-projects");
+    }
+  }, [categoryParam]);
+
+  const handleFilterChange = (filterId: string) => {
+    setActiveFilter(filterId);
+    const params = new URLSearchParams(searchParams.toString());
+    if (filterId === "all-projects") {
+      params.delete("category");
+    } else {
+      params.set("category", filterId);
+    }
+    router.push(`${pathname}?${params.toString()}`, { scroll: false });
+  };
 
   const filteredProjects = projects.filter(p => {
     if (activeFilter === "all-projects") return true;
@@ -72,7 +97,7 @@ export default function ProjectsClient({ projects }: { projects: any[] }) {
           <ShieldCheck className="h-8 w-8" />
         </div>
         <div className="flex-1">
-          <h2 className="text-2xl font-black uppercase tracking-wide mb-3 text-gray-900 dark:text-white">Our Operating Guidelines & Policy Pivot</h2>
+          <div className="text-2xl font-black uppercase tracking-wide mb-3 text-gray-900 dark:text-white">Our Operating Guidelines & Policy Pivot</div>
           <p className="text-gray-600 dark:text-gray-400 text-sm md:text-base leading-relaxed mb-6">
             We Do Charity is dedicated to radical transparency and efficient operations. We hold a strict <strong className="text-gray-900 dark:text-gray-200">100% donation policy</strong> where zero overhead is deducted—every Taka donated goes directly to materials, food, and verified construction.
           </p>
@@ -95,7 +120,7 @@ export default function ProjectsClient({ projects }: { projects: any[] }) {
         transition={{ duration: 0.6, delay: 0.2 }}
         className="max-w-3xl mb-12 relative z-10"
       >
-        <h1 className="text-5xl md:text-6xl font-black tracking-tighter mb-4 uppercase text-gray-900 dark:text-white">
+        <h1 className="text-5xl md:text-6xl font-black mb-4 uppercase text-gray-900 dark:text-white">
           Our Impact
         </h1>
         <p className="text-xl text-gray-600 dark:text-gray-400 font-medium">
@@ -108,7 +133,7 @@ export default function ProjectsClient({ projects }: { projects: any[] }) {
         {filters.map(filter => (
           <button
             key={filter.id}
-            onClick={() => setActiveFilter(filter.id)}
+            onClick={() => handleFilterChange(filter.id)}
             className={`px-6 py-3 rounded-full text-sm font-bold transition-all duration-300 shadow-sm ${
               activeFilter === filter.id
                 ? "bg-black text-white dark:bg-white dark:text-black scale-105 shadow-md"

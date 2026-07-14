@@ -3,8 +3,24 @@ import { FileText, FileCheck, DollarSign, ShieldAlert, Heart } from "lucide-reac
 import { getTermsSchema } from "@/lib/schemaGenerator";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | We Do Charity",
+  title: "Terms of Service",
   description: "Review the Terms of Service for We Do Charity's mutual aid platform. Understand our 100% donation policy, zero-overhead structure, and platform rules.",
+  alternates: {
+    canonical: "https://wedocharity.com/terms"
+  },
+  openGraph: {
+    title: "Terms of Service",
+    description: "Review the Terms of Service for We Do Charity's mutual aid platform. Understand our 100% donation policy, zero-overhead structure, and platform rules.",
+    url: "https://wedocharity.com/terms",
+    images: [{ url: "/wedocharity_og_cover_branded.jpg", width: 1200, height: 630, alt: "We Do Charity Impact" }],
+    type: "website"
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Terms of Service",
+    description: "Review the Terms of Service for We Do Charity's mutual aid platform. Understand our 100% donation policy, zero-overhead structure, and platform rules.",
+    images: ["/wedocharity_og_cover_branded.jpg"]
+  }
 };
 
 export default function TermsPage() {

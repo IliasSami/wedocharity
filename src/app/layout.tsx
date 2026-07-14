@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Montserrat, Outfit } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { LanguageProvider } from "@/context/LanguageContext";
@@ -7,12 +7,12 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
-const montserrat = Montserrat({
+const inter = Inter({
   variable: "--font-sans",
   subsets: ["latin"],
 });
 
-const outfit = Outfit({
+const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-heading",
   subsets: ["latin"],
 });
@@ -24,7 +24,6 @@ export const metadata: Metadata = {
     template: "%s | We Do Charity",
   },
   description: "A youth-led, non-profit organization in Bangladesh focused on transparent, community-empowered philanthropy and sustainable aid with a strict zero-overhead policy.",
-  keywords: ["We Do Charity", "charity Bangladesh", "mutual aid", "zero overhead charity", "zakat", "sadaqah", "donate to Bangladesh"],
   authors: [{ name: "We Do Charity Team", url: "https://wedocharity.com/about" }],
   publisher: "We Do Charity",
   robots: {
@@ -36,13 +35,6 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
-    },
-  },
-  alternates: {
-    canonical: "/",
-    languages: {
-      "en-US": "/",
-      "bn-BD": "/",
     },
   },
   openGraph: {
@@ -84,7 +76,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth antialiased">
-      <body className={`${montserrat.variable} ${outfit.variable} font-sans min-h-screen flex flex-col bg-background text-foreground transition-colors duration-300`}>
+      <body className={`${inter.variable} ${plusJakartaSans.variable} font-sans min-h-screen flex flex-col bg-background text-foreground transition-colors duration-300`}>
         <LanguageProvider>
           <Navbar />
           <main className="flex-grow">{children}</main>

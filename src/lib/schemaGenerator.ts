@@ -29,6 +29,7 @@ export function getCoreBlock() {
       "postalCode": "1216",
       "addressCountry": "BD"
     },
+    "availableLanguage": ["en"],
     "areaServed": [
       { "@id": `${DOMAIN}/#place-sirajganj` },
       { "@id": `${DOMAIN}/#place-moulvibazar` },
@@ -171,6 +172,7 @@ export function getProjectsListSchema() {
     "@type": "ItemList",
     "@id": `${DOMAIN}/projects#list`,
     "name": "All Charity Projects",
+    "numberOfItems": projects.length,
     "itemListElement": projects.map((p, i) => ({
       "@type": "ListItem",
       "position": i + 1,
@@ -344,4 +346,27 @@ export function getRefundSchema() {
     ]
   };
   return { "@context": "https://schema.org", "@graph": [...core, webpage, breadcrumb] };
+}
+
+export function getStructuredDataSchema() {
+  const core = getCoreBlock();
+  
+  const itemList = {
+    "@type": "ItemList",
+    "@id": `${DOMAIN}/projects#list`,
+    "name": "All Charity Projects",
+    "numberOfItems": projects.length,
+    "itemListElement": projects.map((p, i) => ({
+      "@type": "ListItem",
+      "position": i + 1,
+      "item": {
+        "@type": "Event",
+        "@id": `${DOMAIN}/projects/${p.id}#event`,
+        "name": p.name,
+        "url": `${DOMAIN}/projects/${p.id}`
+      }
+    }))
+  };
+
+  return { "@context": "https://schema.org", "@graph": [...core, itemList] };
 }

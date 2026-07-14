@@ -24,10 +24,18 @@ interface LocalDonation {
   status?: string;
 }
 
-export default function DashboardClient({ initialProjects }: { initialProjects: ProjectItem[] }) {
+export default function DashboardClient({ 
+  initialProjects,
+  initialRaised,
+  initialSpent
+}: { 
+  initialProjects: ProjectItem[],
+  initialRaised: number,
+  initialSpent: number
+}) {
   const [projectsList, setProjectsList] = useState<ProjectItem[]>(initialProjects);
   const [userDonations, setUserDonations] = useState<LocalDonation[]>([]);
-  const [totals, setTotals] = useState({ raised: 0, spent: 0 });
+  const [totals, setTotals] = useState({ raised: initialRaised, spent: initialSpent });
 
   useEffect(() => {
     const fetchDonations = async () => {
@@ -94,7 +102,7 @@ export default function DashboardClient({ initialProjects }: { initialProjects: 
   return (
     <div className="container mx-auto px-4 py-16 max-w-6xl font-sans">
       <div className="text-center mb-16">
-        <h1 className="text-4xl md:text-5xl font-extrabold tracking-tighter mb-4">
+        <h1 className="text-4xl md:text-5xl font-extrabold mb-4">
           Transparency Dashboard
         </h1>
         <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
@@ -176,7 +184,7 @@ export default function DashboardClient({ initialProjects }: { initialProjects: 
       <div className="bg-white dark:bg-zinc-900 rounded-3xl border border-gray-200 dark:border-zinc-800 overflow-hidden shadow-sm">
         <div className="p-8 border-b border-gray-200 dark:border-zinc-800 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <h2 className="text-xl font-bold uppercase tracking-tight">Project Financial Ledger</h2>
+            <h2 className="text-xl font-bold uppercase">Project Financial Ledger</h2>
             <p className="text-xs text-gray-500 mt-1">Complete transparent overview of all completed and active campaigns.</p>
           </div>
           <span className="bg-black text-white dark:bg-white dark:text-black px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">

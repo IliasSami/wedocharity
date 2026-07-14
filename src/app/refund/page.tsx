@@ -3,8 +3,24 @@ import { AlertCircle, HelpCircle, RefreshCw, Mail } from "lucide-react";
 import { getRefundSchema } from "@/lib/schemaGenerator";
 
 export const metadata: Metadata = {
-  title: "Return & Refund Policy | We Do Charity",
+  title: "Return & Refund Policy",
   description: "Read We Do Charity's Return and Refund Policy. Learn about our donation non-refundability due to immediate field deployment and how to claim verified exceptions.",
+  alternates: {
+    canonical: "https://wedocharity.com/refund"
+  },
+  openGraph: {
+    title: "Return & Refund Policy",
+    description: "Read We Do Charity's Return and Refund Policy. Learn about our donation non-refundability due to immediate field deployment and how to claim verified exceptions.",
+    url: "https://wedocharity.com/refund",
+    images: [{ url: "/wedocharity_og_cover_branded.jpg", width: 1200, height: 630, alt: "We Do Charity Impact" }],
+    type: "website"
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Return & Refund Policy",
+    description: "Read We Do Charity's Return and Refund Policy. Learn about our donation non-refundability due to immediate field deployment and how to claim verified exceptions.",
+    images: ["/wedocharity_og_cover_branded.jpg"]
+  }
 };
 
 export default function RefundPage() {

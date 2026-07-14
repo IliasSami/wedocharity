@@ -88,7 +88,7 @@ export default function AboutClient({
           <div className="inline-flex items-center justify-center p-3 sm:p-4 bg-black/5 dark:bg-white/10 rounded-2xl mb-6 backdrop-blur-md border border-black/10 dark:border-white/10">
             <span className="font-bold text-xs uppercase tracking-widest px-2">{t.established}</span>
           </div>
-          <h1 className="text-5xl md:text-7xl font-black tracking-tighter uppercase mb-6 text-gray-900 dark:text-white">
+          <h1 className="text-5xl md:text-7xl font-black uppercase mb-6 text-gray-900 dark:text-white">
             {t.aboutTitle}
           </h1>
           <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-400 max-w-3xl font-medium leading-relaxed">
@@ -110,7 +110,7 @@ export default function AboutClient({
             className="space-y-16"
           >
             <motion.div variants={fadeUp}>
-              <h2 className="text-3xl md:text-4xl font-black tracking-tighter uppercase mb-6 flex items-center text-gray-900 dark:text-white">
+              <h2 className="text-3xl md:text-4xl font-black uppercase mb-6 flex items-center text-gray-900 dark:text-white">
                 <div className="bg-black text-white dark:bg-white dark:text-black p-2 rounded-xl mr-4 shadow-lg">
                   <Target className="h-6 w-6" />
                 </div>
@@ -127,7 +127,7 @@ export default function AboutClient({
             </motion.div>
 
             <motion.div variants={fadeUp}>
-              <h2 className="text-3xl md:text-4xl font-black tracking-tighter uppercase mb-6 flex items-center text-gray-900 dark:text-white">
+              <h2 className="text-3xl md:text-4xl font-black uppercase mb-6 flex items-center text-gray-900 dark:text-white">
                 <div className="bg-red-500 text-white p-2 rounded-xl mr-4 shadow-lg shadow-red-500/20">
                   <Heart className="h-6 w-6" />
                 </div>
@@ -200,7 +200,7 @@ export default function AboutClient({
             viewport={{ once: true }}
             className="mb-16"
           >
-            <h2 className="text-4xl md:text-5xl font-black tracking-tighter uppercase mb-6 flex items-center text-gray-900 dark:text-white">
+            <h2 className="text-4xl md:text-5xl font-black uppercase mb-6 flex items-center text-gray-900 dark:text-white">
               <div className="bg-gray-100 dark:bg-zinc-800 p-3 rounded-2xl mr-4">
                 <Users className="h-8 w-8 text-gray-900 dark:text-white" />
               </div>
@@ -232,7 +232,7 @@ export default function AboutClient({
                   {/* Subtle vignette */}
                   <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-500" />
                 </div>
-                <h3 className="text-2xl font-black tracking-tight mb-1 text-gray-900 dark:text-white">{founder.name}</h3>
+                <h3 className="text-2xl font-black mb-1 text-gray-900 dark:text-white">{founder.name}</h3>
                 <p className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-3 bg-blue-50 dark:bg-blue-900/20 inline-block px-3 py-1 rounded-lg">
                   {founder.title}
                 </p>

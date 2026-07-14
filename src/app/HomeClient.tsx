@@ -30,7 +30,7 @@ export default function HomeClient() {
         <div className="absolute inset-0 z-10 bg-gradient-to-t from-black via-black/60 to-black/20" />
       
         <div className="relative z-20 container mx-auto px-4 text-center">
-          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tighter mb-6">
+          <h1 className="text-5xl md:text-7xl font-extrabold mb-6">
             {t("pages.home.tagline", data.tagline)}
           </h1>
           <p className="text-lg md:text-2xl text-gray-300 max-w-3xl mx-auto mb-10 leading-relaxed">
@@ -91,7 +91,7 @@ export default function HomeClient() {
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row justify-between items-end mb-16">
             <div className="max-w-2xl">
-              <h2 className="text-4xl md:text-5xl font-bold tracking-tighter mb-4">
+              <h2 className="text-4xl md:text-5xl font-bold mb-4">
                 {t("pages.home.recentImpact", "Recent Impact")}
               </h2>
               <p className="text-gray-600 dark:text-gray-400">
@@ -161,7 +161,7 @@ export default function HomeClient() {
       <section className="py-24 bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800">
         <div className="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div>
-            <h2 className="text-4xl md:text-5xl font-extrabold tracking-tighter mb-6">
+            <h2 className="text-4xl md:text-5xl font-extrabold mb-6">
               {t("pages.home.calcTitle", "100% Transparent. Zero Deductions.")}
             </h2>
             <p className="text-lg text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
@@ -187,7 +187,7 @@ export default function HomeClient() {
       <section className="py-24 bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tighter mb-4">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4">
               {t("pages.home.pillarsTitle", "Our Core Pillars")}
             </h2>
             <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
@@ -231,7 +231,7 @@ export default function HomeClient() {
       <section className="py-24 bg-gray-50 dark:bg-gray-900/40 border-b border-gray-200 dark:border-gray-800">
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-extrabold tracking-tighter mb-4">
+            <h2 className="text-4xl md:text-5xl font-extrabold mb-4">
               {t("pages.home.mapTitle", "Our Operations Headquarters")}
             </h2>
             <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
@@ -255,7 +255,7 @@ export default function HomeClient() {
       {/* CTA */}
       <section className="py-24 bg-black text-white text-center">
         <div className="container mx-auto px-4">
-          <h2 className="text-4xl md:text-6xl font-extrabold tracking-tighter mb-8">
+          <h2 className="text-4xl md:text-6xl font-extrabold mb-8">
             {t("pages.home.ctaTitle", "Ready to make an impact?")}
           </h2>
           <Link

@@ -256,7 +256,7 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
             }`}>
               {project.status}
             </span>
-            <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight max-w-4xl mb-4 leading-tight">
+            <h1 className="text-4xl md:text-6xl font-extrabold max-w-4xl mb-4 leading-tight">
               {project.name}
             </h1>
             {project.alias && (
@@ -399,7 +399,7 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
                   className="space-y-12"
                 >
                   <div>
-                    <h3 className="text-2xl font-bold uppercase tracking-tight mb-4">{t.financeTitle}</h3>
+                    <h3 className="text-2xl font-bold uppercase mb-4">{t.financeTitle}</h3>
                     <p className="text-gray-500 text-sm mb-6">
                       {t.financeDesc}
                     </p>
@@ -447,7 +447,7 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
                   {/* Sub Initiatives */}
                   {project.sub_projects && Object.keys(project.sub_projects).length > 0 && (
                     <div>
-                      <h3 className="text-2xl font-bold uppercase tracking-tight mb-6">{t.subInitiatives}</h3>
+                      <h3 className="text-2xl font-bold uppercase mb-6">{t.subInitiatives}</h3>
                       <div className="grid gap-6">
                         {Object.entries(project.sub_projects).map(([key, sub], idx) => (
                           <div key={idx} className="p-6 border border-gray-200 dark:border-gray-800 rounded-2xl bg-gray-50/50 dark:bg-gray-900/20">
@@ -498,7 +498,7 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
                   exit={{ opacity: 0, y: -20 }}
                   transition={{ duration: 0.4 }}
                 >
-                  <h3 className="text-2xl font-bold uppercase tracking-tight mb-4">{t.mediaTitle}</h3>
+                  <h3 className="text-2xl font-bold uppercase mb-4">{t.mediaTitle}</h3>
                   <p className="text-gray-500 text-sm mb-8">
                     {t.mediaDesc}
                   </p>

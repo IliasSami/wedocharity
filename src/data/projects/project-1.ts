@@ -26,7 +26,7 @@ export const project1: Project = {
   "outcome_bn": "৩১টি ঈদ প্যাকেজ বিতরণ করা হয়েছে। এতিম শিক্ষার্থীরা বিশেষ উপহার পেয়েছে। তহবিল লক্ষ্যমাত্রার চেয়ে ২০,৯২০ টাকা অতিরিক্ত সংগৃহীত থাকায় শিক্ষকদের জন্য প্যাকেজ দেওয়া সম্ভব হয়েছে।",
   "notes": "First ever WDC project. Described as transformative for the team's motivation.",
   "notes_bn": "উই ডু চ্যারিটি (WDC)-র সর্বপ্রথম প্রকল্প। এটি দলের উদ্যম ও অনুপ্রেরণা বৃদ্ধিতে গুরুত্বপূর্ণ ভূমিকা রেখেছিল।",
-  "url": "/projects/project-1",
+  "url": "/projects/sirajganj-family-madrasa-eid-packages",
   "images": [
     "/projects/project-1/122097961358572098.webp",
     "/projects/project-1/122097961400572098.webp",

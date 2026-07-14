@@ -3,8 +3,24 @@ import { Shield, Eye, Lock, Mail } from "lucide-react";
 import { getPrivacySchema } from "@/lib/schemaGenerator";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | We Do Charity",
+  title: "Privacy Policy",
   description: "Read the Privacy Policy for We Do Charity. Learn how we securely process donations, verify transactions, and protect donor data in accordance with Bangladesh digital laws.",
+  alternates: {
+    canonical: "https://wedocharity.com/privacy"
+  },
+  openGraph: {
+    title: "Privacy Policy",
+    description: "Read the Privacy Policy for We Do Charity. Learn how we securely process donations, verify transactions, and protect donor data in accordance with Bangladesh digital laws.",
+    url: "https://wedocharity.com/privacy",
+    images: [{ url: "/wedocharity_og_cover_branded.jpg", width: 1200, height: 630, alt: "We Do Charity Impact" }],
+    type: "website"
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy Policy",
+    description: "Read the Privacy Policy for We Do Charity. Learn how we securely process donations, verify transactions, and protect donor data in accordance with Bangladesh digital laws.",
+    images: ["/wedocharity_og_cover_branded.jpg"]
+  }
 };
 
 export default function PrivacyPage() {

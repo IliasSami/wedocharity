@@ -3,8 +3,24 @@ import { projects } from "@/data/siteData";
 import DashboardClient from "@/components/dashboard/DashboardClient";
 
 export const metadata: Metadata = {
-  title: "Transparency Ledger & Financial Dashboard | We Do Charity",
+  title: "Transparency Ledger & Financial Dashboard",
   description: "Track We Do Charity's fundraising, project disbursements, and direct impact with 100% financial transparency. Review our verified audit ledger and zero-overhead policy.",
+  alternates: {
+    canonical: "https://wedocharity.com/dashboard"
+  },
+  openGraph: {
+    title: "Transparency Ledger & Financial Dashboard",
+    description: "Track We Do Charity's fundraising, project disbursements, and direct impact with 100% financial transparency. Review our verified audit ledger and zero-overhead policy.",
+    url: "https://wedocharity.com/dashboard",
+    images: [{ url: "/wedocharity_og_cover_branded.jpg", width: 1200, height: 630, alt: "We Do Charity Impact" }],
+    type: "website"
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Transparency Ledger & Financial Dashboard",
+    description: "Track We Do Charity's fundraising, project disbursements, and direct impact with 100% financial transparency. Review our verified audit ledger and zero-overhead policy.",
+    images: ["/wedocharity_og_cover_branded.jpg"]
+  }
 };
 
 export default function DashboardPage() {
@@ -20,5 +36,8 @@ export default function DashboardPage() {
     geography: p.geography
   }));
 
-  return <DashboardClient initialProjects={formattedProjects} />;
+  const initialRaised = formattedProjects.reduce((sum, p) => sum + p.raised_bdt, 0);
+  const initialSpent = formattedProjects.reduce((sum, p) => sum + p.spent_bdt, 0);
+
+  return <DashboardClient initialProjects={formattedProjects} initialRaised={initialRaised} initialSpent={initialSpent} />;
 }

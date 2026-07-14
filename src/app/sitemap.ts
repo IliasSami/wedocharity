@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/refund',
   ].map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: new Date(),
+    lastModified: new Date('2026-07-14T00:00:00.000Z'),
     changeFrequency: 'weekly' as const,
     priority: route === '' ? 1 : 0.8,
   }));

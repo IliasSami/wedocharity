@@ -14,9 +14,30 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
   if (!project) return {};
 
+  const title = `${project.name} | Impact Ledger`;
+  const description = `Audit reports, financial verification, and field outcomes for We Do Charity's campaign: ${project.name}. ${project.outcome || project.need || "View full transparent details."}`;
+  const url = `https://wedocharity.com/projects/${id}`;
+  const imageUrl = project.images && project.images.length > 0 ? project.images[0] : "/wedocharity_og_cover_branded.jpg";
+
   return {
-    title: `${project.name} | We Do Charity Impact Ledger`,
-    description: `Audit reports, financial verification, and field outcomes for We Do Charity's campaign: ${project.name}. ${project.outcome || project.need || "View full transparent details."}`,
+    title,
+    description,
+    alternates: {
+      canonical: url,
+    },
+    openGraph: {
+      title,
+      description,
+      url,
+      images: [{ url: imageUrl, width: 1200, height: 630, alt: "We Do Charity Impact" }],
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [imageUrl],
+    },
   };
 }
 

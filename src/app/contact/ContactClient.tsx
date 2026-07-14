@@ -42,7 +42,7 @@ export default function ContactPage() {
       {/* Hero Header */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-24 px-4 bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
         <div className="container mx-auto max-w-6xl">
-          <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase mb-6 flex items-center">
+          <h1 className="text-4xl md:text-6xl font-black uppercase mb-6 flex items-center">
             <MessageSquare className="mr-4 h-10 w-10 md:h-14 md:w-14" /> Contact Us
           </h1>
           <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-400 max-w-3xl font-medium leading-relaxed">
@@ -59,7 +59,7 @@ export default function ContactPage() {
             {/* Contact Form Card */}
             <div className="lg:w-2/3">
               <div className="bg-gray-50 dark:bg-gray-900/40 border border-gray-200 dark:border-gray-800 rounded-3xl p-8 md:p-12 shadow-xl">
-                <h2 className="text-2xl font-extrabold uppercase tracking-tight mb-8">Send a Message</h2>
+                <h2 className="text-2xl font-extrabold uppercase mb-8">Send a Message</h2>
                 
                 {success ? (
                   <div className="p-8 bg-green-50/50 dark:bg-green-950/10 border border-green-200 dark:border-green-800/20 rounded-2xl text-center space-y-4">
@@ -200,7 +200,7 @@ export default function ContactPage() {
         <div className="container mx-auto max-w-6xl">
           <div className="mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-              <h2 className="text-xl font-bold uppercase tracking-tight">Our Physical Desk Location</h2>
+              <h2 className="text-xl font-bold uppercase">Our Physical Desk Location</h2>
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Mirpur, Dhaka - Physical Verification Hub & Operations Center</p>
             </div>
             <a 

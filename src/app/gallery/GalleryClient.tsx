@@ -45,7 +45,7 @@ export default function GalleryClient({ allMedia }: { allMedia: { src: string, p
           <div className="inline-flex items-center justify-center p-4 bg-blue-50 dark:bg-blue-950/30 rounded-full mb-6">
             <Camera className="h-10 w-10 text-blue-500" />
           </div>
-          <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase mb-6 flex items-center text-gray-900 dark:text-white">
+          <h1 className="text-4xl md:text-6xl font-black uppercase mb-6 flex items-center text-gray-900 dark:text-white">
             {t("pages.gallery.title", "Media Gallery")}
           </h1>
           <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-400 max-w-3xl font-medium leading-relaxed">

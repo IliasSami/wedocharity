@@ -343,7 +343,7 @@ function DonateFormContent() {
           <div className="inline-flex items-center justify-center p-4 bg-red-50 dark:bg-red-950/30 rounded-full mb-6">
             <Heart className="h-10 w-10 text-red-500" fill="currentColor" />
           </div>
-          <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase mb-6 text-gray-900 dark:text-white">
+          <h1 className="text-4xl md:text-6xl font-black uppercase mb-6 text-gray-900 dark:text-white">
             {t.title}
           </h1>
           <p className="text-md md:text-lg text-gray-500 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
