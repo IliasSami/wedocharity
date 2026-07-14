@@ -1,0 +1,100 @@
+{
+  "organizationName": "We Do Charity",
+  "mission": "We Do Charity is a transparent, youth-led mutual aid collective in Bangladesh. Operating since 2024 with a strict 100% donation policy, we disburse every Taka directly to beneficiaries for winter relief, local education grants, sanitary toilet construction, and home rehabilitation. Verified on-ground via operations hubs in Sirajganj, Moulvibazar, Kushtia, and Dhaka, we enforce strict recipient privacy while ensuring radical financial transparency with a live dynamic audit ledger.",
+  "socials": {
+    "facebook": "https://www.facebook.com/wedocharitywork/",
+    "linkedin": "https://www.linkedin.com/company/wedocharity",
+    "twitter": "https://x.com/wedo_charity/"
+  },
+  "contact": {
+    "phone": "+880-1726-021267",
+    "email": "contact@wedocharity.com",
+    "address": "West Shewrapara, Mirpur 271, Dhaka 1216, BD"
+  },
+  "founders": [
+    {
+      "id": "ilias-ahmed",
+      "name": "Ilias Ahmed",
+      "title": "Co-Founder & Operations Director",
+      "image": "/founders/ilias.webp",
+      "description": "SEO Consultant and driving force behind We Do Charity fundraising and operations.",
+      "socials": {
+        "linkedin": "https://www.linkedin.com/in/ilias-sami/",
+        "facebook": "https://www.facebook.com/ilias.sami.3699/",
+        "twitter": "https://x.com/IliasSami_",
+        "instagram": "https://www.instagram.com/iliassami_insta/"
+      }
+    },
+    {
+      "id": "rabbi-miah",
+      "name": "Rabbi Miah",
+      "title": "Co-Founder & Operations Lead (Moulvibazar)",
+      "image": "/founders/rabbi.webp",
+      "description": "Regional Coordinator for Moulvibazar, overseeing all operational aspects in that region.",
+      "socials": {
+        "linkedin": "https://www.linkedin.com/in/seowithrabbi/",
+        "facebook": "https://www.facebook.com/seowithrabbi/"
+      }
+    },
+    {
+      "id": "mutasim-billah",
+      "name": "Mutasim Billah Mahin",
+      "title": "Co-Founder & Operations (Sirajganj)",
+      "image": "/founders/mahin.webp",
+      "description": "Field Associate for beneficiary identification and support in areas like Sirajganj.",
+      "socials": {
+        "linkedin": "https://www.linkedin.com/in/mutasim-billah-mahin-4bb5072ab/",
+        "facebook": "https://www.facebook.com/Mahinmamud/"
+      }
+    },
+    {
+      "id": "imtiaz-ahmed",
+      "name": "Imtiaz Ahmed Dipto",
+      "title": "Co-Founder & Technology Lead",
+      "image": "/founders/dipto.webp",
+      "description": "Responsible for website development, technical infrastructure, and digital tools.",
+      "socials": {
+        "linkedin": "https://www.linkedin.com/in/imtiazahmeddipto/",
+        "facebook": "https://www.facebook.com/ImtiazAhmedDipto.0/"
+      }
+    }
+  ],
+  "nav_en": {
+    "home": "Home",
+    "about": "About Us",
+    "projects": "Projects",
+    "gallery": "Gallery",
+    "dashboard": "Dashboard",
+    "contact": "Contact Us",
+    "orgName": "We Do Charity",
+    "donate": "Donate Now"
+  },
+  "nav_bn": {
+    "home": "হোম",
+    "about": "আমাদের সম্পর্কে",
+    "projects": "কার্যক্রম",
+    "gallery": "গ্যালারি",
+    "dashboard": "হিসাবের স্বচ্ছতা",
+    "contact": "যোগাযোগ",
+    "orgName": "উই ডু চ্যারিটি",
+    "donate": "অনুদান দিন"
+  },
+  "footer_en": {
+    "quickLinks": "Quick Links",
+    "legal": "Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "refund": "Return & Refund Policy",
+    "allRightsReserved": "All rights reserved.",
+    "sitemap": "HTML Sitemap"
+  },
+  "footer_bn": {
+    "quickLinks": "গুরুত্বপূর্ণ লিংক",
+    "legal": "আইনি বিষয়াবলী",
+    "privacy": "গোপনীয়তা নীতি",
+    "terms": "শর্তাবলী",
+    "refund": "রিফান্ড পলিসি",
+    "allRightsReserved": "সর্বস্বত্ব সংরক্ষিত।",
+    "sitemap": "সাইটম্যাপ"
+  }
+}

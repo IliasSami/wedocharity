@@ -1,5 +1,7 @@
 import { Metadata } from "next";
 import ContactClient from "./ContactClient";
+import { getConfig } from "@/lib/contentParser";
+import { getContactSchema } from "@/lib/schemaGenerator";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -23,5 +25,16 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  return <ContactClient />;
+  const config = getConfig();
+  const contactSchema = getContactSchema();
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactSchema) }}
+      />
+      <ContactClient config={config} />
+    </>
+  );
 }

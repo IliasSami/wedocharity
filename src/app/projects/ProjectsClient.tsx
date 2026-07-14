@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import ProjectCard from "@/components/ui/ProjectCard";
@@ -52,11 +52,13 @@ export default function ProjectsClient({ projects }: { projects: any[] }) {
     router.push(`${pathname}?${params.toString()}`, { scroll: false });
   };
 
-  const filteredProjects = projects.filter(p => {
-    if (activeFilter === "all-projects") return true;
-    const cats = getProjectCategories(p);
-    return cats.includes(activeFilter);
-  });
+  const filteredProjects = useMemo(() => {
+    return projects.filter(p => {
+      if (activeFilter === "all-projects") return true;
+      const cats = getProjectCategories(p);
+      return cats.includes(activeFilter);
+    });
+  }, [projects, activeFilter]);
 
   const filters = [
     { id: "all-projects", label: "All Projects" },

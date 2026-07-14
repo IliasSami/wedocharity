@@ -2,16 +2,16 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Globe, Users, Heart } from "lucide-react";
-import { siteData, projects } from "@/data/siteData";
+import { ArrowRight, Globe, Users, Heart, Activity, MapPin, Search, Banknote, HelpCircle, Shield, Lock, Code, CheckCircle, Smartphone } from "lucide-react";
 import TransparencyCalculator from "@/components/ui/TransparencyCalculator";
 import LazyVideo from "@/components/ui/LazyVideo";
 import InteractiveStats from "@/components/ui/InteractiveStats";
 import { useLanguage } from "@/context/LanguageContext";
+import { Project } from "@/types/project";
 
-export default function HomeClient() {
+export default function HomeClient({ config, projects }: { config: any, projects: Project[] }) {
   const { t, translateObject } = useLanguage();
-  const data = translateObject(siteData);
+  const data = translateObject(config);
   const translatedProjects = translateObject(projects);
 
   const totalRaised = translatedProjects.reduce((sum, p) => sum + (Number(p.raised_bdt) || 0), 0);

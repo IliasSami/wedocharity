@@ -69,18 +69,23 @@ export const metadata: Metadata = {
   },
 };
 
+import { getTranslations, getConfig } from "@/lib/contentParser";
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const dictionary = getTranslations();
+  const config = getConfig();
+
   return (
     <html lang="en" className="scroll-smooth antialiased">
       <body className={`${inter.variable} ${plusJakartaSans.variable} font-sans min-h-screen flex flex-col bg-background text-foreground transition-colors duration-300`}>
-        <LanguageProvider>
+        <LanguageProvider dictionary={dictionary}>
           <Navbar />
           <main className="flex-grow">{children}</main>
-          <Footer />
+          <Footer config={config} />
           <Analytics />
           <SpeedInsights />
         </LanguageProvider>

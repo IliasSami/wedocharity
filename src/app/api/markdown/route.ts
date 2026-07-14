@@ -1,13 +1,13 @@
 import { NextRequest } from "next/server";
-import { projects } from "@/data/siteData";
+import { getProjects } from "@/lib/contentParser";
 
 export async function GET(request: NextRequest) {
   const originalPath = request.nextUrl.searchParams.get("originalPath") || "/";
-
   let markdown = "";
+  const projects = getProjects();
 
   if (originalPath === "/" || originalPath === "") {
-    const totalRaised = projects.reduce((sum, p) => sum + (Number(p.raised_bdt) || 0), 0);
+    const totalRaised = projects.reduce((sum: any, p: any) => sum + (Number(p.raised_bdt) || 0), 0);
     markdown = `# We Do Charity - Mutual Aid & Transparency Collective
 
 A youth-led non-profit organization in Bangladesh pioneering 100% transparent, zero-overhead philanthropy since 2024.
@@ -64,8 +64,7 @@ To date, We Do Charity has completed ${projects.length} projects, raising and de
 ${project.outcome || project.need || "Providing vital community aid in Bangladesh."}
 
 ### Financial Transparency
-All funds raised were fully utilized for materials and local labor with 0 BDT deducted:
-${project.expense_breakdown ? Object.entries(project.expense_breakdown).map(([item, cost]) => `- **${item.replace(/_/g, " ")}**: ${cost.toLocaleString()} BDT`).join("\n") : "- No itemized ledger available."}
+All funds raised were fully utilized for materials and local labor with ${project.budget && Object.keys(project.budget).length > 0 ? Object.entries(project.budget).map(([item, cost]: [string, any]) => `\n- **${item.replace(/_/g, " ")}**: ${cost.toLocaleString()} BDT`).join("") : "0 BDT deducted."}
 `;
     } else {
       markdown = `# Completed Projects Catalog

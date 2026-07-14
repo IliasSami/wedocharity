@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { siteData } from "@/data/siteData";
+import { ArrowUpRight, MapPin, Mail, Sparkles, Heart } from "lucide-react";
 import WordmarkLogo from "@/components/ui/WordmarkLogo";
 import { useLanguage } from "@/context/LanguageContext";
 
-export default function Footer() {
+export default function Footer({ config }: { config?: any }) {
   const { t, translateObject } = useLanguage();
-  const data = translateObject(siteData);
+  const data = translateObject(config);
 
   return (
     <footer className="bg-gray-50 dark:bg-black border-t border-gray-200 dark:border-gray-800 mt-auto">

@@ -63,7 +63,3 @@ export function checkSessionError(token: string): string | null {
     return `Exception checking token: ${e.message}`;
   }
 }
-
-export function isValidSession(token: string): boolean {
-  return checkSessionError(token) === null;
-}

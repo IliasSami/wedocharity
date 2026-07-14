@@ -22,6 +22,20 @@ export const metadata: Metadata = {
   }
 };
 
+import { getProjects } from "@/lib/contentParser";
+import { getDonateSchema } from "@/lib/schemaGenerator";
+
 export default function DonatePage() {
-  return <DonateClient />;
+  const projects = getProjects();
+  const donateSchema = getDonateSchema();
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(donateSchema) }}
+      />
+      <DonateClient projects={projects} />
+    </>
+  );
 }

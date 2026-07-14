@@ -6,11 +6,9 @@ import {
   MessageSquare, HelpCircle 
 } from "lucide-react";
 import Link from "next/link";
-import { getContactSchema } from "@/lib/schemaGenerator";
+import { useLanguage } from "@/context/LanguageContext";
 
-export default function ContactPage() {
-  const contactSchema = getContactSchema();
-
+export default function ContactClient({ config }: { config: any }) {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -34,10 +32,6 @@ export default function ContactPage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactSchema) }}
-      />
       <div className="flex flex-col min-h-screen bg-white dark:bg-black font-sans">
       {/* Hero Header */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-24 px-4 bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">

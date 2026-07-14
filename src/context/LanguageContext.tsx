@@ -1,7 +1,6 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect } from "react";
-import { translations } from "@/data/translations";
 
 export type Language = "en" | "bn";
 
@@ -14,7 +13,7 @@ interface LanguageContextProps {
 
 const LanguageContext = createContext<LanguageContextProps | undefined>(undefined);
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
+export function LanguageProvider({ children, dictionary }: { children: React.ReactNode, dictionary: any }) {
   const [language, setLanguageState] = useState<Language>("en");
   const [mounted, setMounted] = useState(false);
 
@@ -44,7 +43,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     if (!mounted) return fallback || key;
     
     const keys = key.split(".");
-    let current: any = translations[language];
+    let current: any = dictionary[language];
     
     for (const k of keys) {
       if (current && typeof current === "object" && k in current) {

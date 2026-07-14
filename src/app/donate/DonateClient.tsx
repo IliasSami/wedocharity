@@ -9,8 +9,7 @@ import {
   Award, ArrowRight, ArrowLeft, CheckCircle2, 
   Building, Clipboard, User, Mail, Phone, Hash, RefreshCw, Upload, Image as ImageIcon
 } from "lucide-react";
-import { projects } from "@/data/siteData";
-import { getDonateSchema } from "@/lib/schemaGenerator";
+import { Project } from "@/types/project";
 import { useLanguage } from "@/context/LanguageContext";
 
 interface ManualDonationResult {
@@ -28,9 +27,9 @@ interface ManualDonationResult {
 const fileToBase64 = (file: File): Promise<string> => {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
-    reader.readAsDataURL(file);
     reader.onload = () => resolve(reader.result as string);
-    reader.onerror = (error) => reject(error);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
   });
 };
 
@@ -175,7 +174,7 @@ const localTexts = {
   }
 };
 
-function DonateFormContent() {
+function DonateFormContent({ projects }: { projects: Project[] }) {
   const { language, translateObject } = useLanguage();
   const t = localTexts[language];
   const isBn = language === "bn";
@@ -811,21 +810,15 @@ function DonateFormContent() {
   );
 }
 
-export default function DonatePage() {
-  const donateSchema = getDonateSchema();
-  
+export default function DonateClient({ projects }: { projects: Project[] }) {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(donateSchema) }}
-      />
       <Suspense fallback={
         <div className="min-h-screen bg-white dark:bg-black flex items-center justify-center">
           <RefreshCw className="h-8 w-8 animate-spin text-gray-500" />
         </div>
       }>
-        <DonateFormContent />
+        <DonateFormContent projects={projects} />
       </Suspense>
     </>
   );

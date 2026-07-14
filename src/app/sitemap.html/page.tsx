@@ -1,14 +1,17 @@
 import Link from "next/link";
 import { Metadata } from "next";
+import { getProjects } from "@/lib/contentParser";
 
 export const metadata: Metadata = {
   title: "HTML Sitemap | We Do Charity",
-  description: "Navigate the We Do Charity website.",
+  description: "Navigate all pages and humanitarian projects on the We Do Charity website.",
+  alternates: {
+    canonical: "https://wedocharity.com/sitemap.html"
+  }
 };
 
-import { projects } from "@/data/siteData";
-
 export default function SitemapPage() {
+  const projects = getProjects();
   const sections = [
     {
       title: "Main Pages",

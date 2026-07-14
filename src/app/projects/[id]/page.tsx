@@ -1,22 +1,26 @@
 import { notFound } from "next/navigation";
-import { allProjects } from "@/data/projects";
+import { getProjects } from "@/lib/contentParser";
 import { Metadata } from "next";
 import ProjectDetailClient from "@/components/project/ProjectDetailClient";
 import { getProjectDetailSchema } from "@/lib/schemaGenerator";
 
 export async function generateStaticParams() {
-  return allProjects.map((p) => ({ id: p.id }));
+  const allProjects = getProjects();
+  return allProjects.map((project) => ({
+    id: project.id,
+  }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
-  const { id } = await params;
-  const project = allProjects.find((p) => p.id === id);
+  const resolvedParams = await params;
+  const allProjects = getProjects();
+  const project = allProjects.find((p) => p.id === resolvedParams.id);
 
   if (!project) return {};
 
   const title = `${project.name} | Impact Ledger`;
   const description = `Audit reports, financial verification, and field outcomes for We Do Charity's campaign: ${project.name}. ${project.outcome || project.need || "View full transparent details."}`;
-  const url = `https://wedocharity.com/projects/${id}`;
+  const url = `https://wedocharity.com/projects/${resolvedParams.id}`;
   const imageUrl = project.images && project.images.length > 0 ? project.images[0] : "/wedocharity_og_cover_branded.jpg";
 
   return {
@@ -42,8 +46,9 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  const project = allProjects.find((p) => p.id === id);
+  const resolvedParams = await params;
+  const allProjects = getProjects();
+  const project = allProjects.find((p) => p.id === resolvedParams.id);
 
   if (!project) {
     notFound();

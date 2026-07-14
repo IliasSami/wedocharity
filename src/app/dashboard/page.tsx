@@ -1,31 +1,33 @@
 import { Metadata } from "next";
-import { projects } from "@/data/siteData";
+import { getProjects, getGlobalStats } from "@/lib/contentParser";
 import DashboardClient from "@/components/dashboard/DashboardClient";
 
 export const metadata: Metadata = {
-  title: "Transparency Ledger & Financial Dashboard",
-  description: "Track We Do Charity's fundraising, project disbursements, and direct impact with 100% financial transparency. Review our verified audit ledger and zero-overhead policy.",
+  title: "Live Transparency Dashboard | We Do Charity",
+  description: "Track every Taka donated. View live audit ledgers and financial breakdowns for all mutual aid projects in Bangladesh.",
   alternates: {
     canonical: "https://wedocharity.com/dashboard"
   },
   openGraph: {
-    title: "Transparency Ledger & Financial Dashboard",
-    description: "Track We Do Charity's fundraising, project disbursements, and direct impact with 100% financial transparency. Review our verified audit ledger and zero-overhead policy.",
+    title: "Live Transparency Dashboard",
+    description: "Real-time financial audit and impact tracking for We Do Charity's mutual aid efforts in Bangladesh. 100% transparent.",
     url: "https://wedocharity.com/dashboard",
-    images: [{ url: "/wedocharity_og_cover_branded.jpg", width: 1200, height: 630, alt: "We Do Charity Impact" }],
+    images: [{ url: "/wedocharity_og_cover_branded.jpg", width: 1200, height: 630, alt: "We Do Charity Dashboard" }],
     type: "website"
   },
   twitter: {
     card: "summary_large_image",
-    title: "Transparency Ledger & Financial Dashboard",
-    description: "Track We Do Charity's fundraising, project disbursements, and direct impact with 100% financial transparency. Review our verified audit ledger and zero-overhead policy.",
+    title: "Live Transparency Dashboard",
+    description: "Real-time financial audit and impact tracking for We Do Charity's mutual aid efforts in Bangladesh. 100% transparent.",
     images: ["/wedocharity_og_cover_branded.jpg"]
   }
 };
 
 export default function DashboardPage() {
-  // Convert project properties to match expected types in DashboardClient
-  const formattedProjects = projects.map(p => ({
+  const projects = getProjects();
+  const globalStats = getGlobalStats();
+
+  const formattedProjects = projects.map((p: any) => ({
     id: p.id,
     project_number: p.project_number,
     name: p.name,
@@ -36,8 +38,9 @@ export default function DashboardPage() {
     geography: p.geography
   }));
 
-  const initialRaised = formattedProjects.reduce((sum, p) => sum + p.raised_bdt, 0);
-  const initialSpent = formattedProjects.reduce((sum, p) => sum + p.spent_bdt, 0);
-
-  return <DashboardClient initialProjects={formattedProjects} initialRaised={initialRaised} initialSpent={initialSpent} />;
+  return <DashboardClient 
+    initialProjects={formattedProjects} 
+    initialRaised={globalStats.total_raised} 
+    initialSpent={globalStats.total_spent} 
+  />;
 }

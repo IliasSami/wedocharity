@@ -1,4 +1,4 @@
-import { siteData, projects } from "@/data/siteData";
+import { getConfig, getProjects } from "@/lib/contentParser";
 import { Project } from "@/types/project";
 
 const DOMAIN = "https://wedocharity.com";
@@ -22,6 +22,7 @@ function parseDates(dateRange: string | undefined): { startDate: string; endDate
 }
 
 export function getCoreBlock() {
+  const siteData = getConfig();
   const orgNode = {
     "@type": "NGO",
     "@id": `${DOMAIN}/#organization`,
@@ -54,7 +55,7 @@ export function getCoreBlock() {
       { "@id": `${DOMAIN}/#place-kushtia` },
       { "@id": `${DOMAIN}/#place-dhaka` }
     ],
-    "founder": siteData.founders.map(f => ({
+    "founder": siteData.founders.map((f: any) => ({
       "@id": `${DOMAIN}/#person-${f.id}`
     }))
   };
@@ -82,7 +83,7 @@ export function getCoreBlock() {
     }
   };
 
-  const founderNodes = siteData.founders.map(f => ({
+  const founderNodes = siteData.founders.map((f: any) => ({
     "@type": "Person",
     "@id": `${DOMAIN}/#person-${f.id}`,
     "name": f.name,
@@ -167,6 +168,25 @@ export function getContactSchema() {
   return { "@context": "https://schema.org", "@graph": [...core, webpage, breadcrumb] };
 }
 
+function getProjectsItemList(projects: any[]) {
+  return {
+    "@type": "ItemList",
+    "@id": `${DOMAIN}/projects#list`,
+    "name": "All Charity Projects",
+    "numberOfItems": projects.length,
+    "itemListElement": projects.map((p: any, i: number) => ({
+      "@type": "ListItem",
+      "position": i + 1,
+      "item": {
+        "@type": "WebPage",
+        "@id": `${DOMAIN}/projects/${p.id}#webpage`,
+        "name": p.name,
+        "url": `${DOMAIN}/projects/${p.id}`
+      }
+    }))
+  };
+}
+
 export function getProjectsListSchema() {
   const core = getCoreBlock();
   const webpage = {
@@ -186,22 +206,8 @@ export function getProjectsListSchema() {
       { "@type": "ListItem", "position": 2, "name": "Projects", "item": `${DOMAIN}/projects` }
     ]
   };
-  const itemList = {
-    "@type": "ItemList",
-    "@id": `${DOMAIN}/projects#list`,
-    "name": "All Charity Projects",
-    "numberOfItems": projects.length,
-    "itemListElement": projects.map((p, i) => ({
-      "@type": "ListItem",
-      "position": i + 1,
-      "item": {
-        "@type": "WebPage",
-        "@id": `${DOMAIN}/projects/${p.id}#webpage`,
-        "name": p.name,
-        "url": `${DOMAIN}/projects/${p.id}`
-      }
-    }))
-  };
+  const projects = getProjects();
+  const itemList = getProjectsItemList(projects);
   return { "@context": "https://schema.org", "@graph": [...core, webpage, breadcrumb, itemList] };
 }
 
@@ -387,23 +393,7 @@ export function getRefundSchema() {
 
 export function getStructuredDataSchema() {
   const core = getCoreBlock();
-  
-  const itemList = {
-    "@type": "ItemList",
-    "@id": `${DOMAIN}/projects#list`,
-    "name": "All Charity Projects",
-    "numberOfItems": projects.length,
-    "itemListElement": projects.map((p, i) => ({
-      "@type": "ListItem",
-      "position": i + 1,
-      "item": {
-        "@type": "WebPage",
-        "@id": `${DOMAIN}/projects/${p.id}#webpage`,
-        "name": p.name,
-        "url": `${DOMAIN}/projects/${p.id}`
-      }
-    }))
-  };
-
+  const projects = getProjects();
+  const itemList = getProjectsItemList(projects);
   return { "@context": "https://schema.org", "@graph": [...core, itemList] };
 }

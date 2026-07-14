@@ -1,11 +1,11 @@
-import { siteData, projects } from "@/data/siteData";
 import { getAboutSchema } from "@/lib/schemaGenerator";
 import AboutClient from "./AboutClient";
 import { Metadata } from "next";
+import { getConfig, getProjects } from "@/lib/contentParser";
 
 export const metadata: Metadata = {
-  title: "About",
-  description: "Learn about We Do Charity's mission, vision, and the dedicated youth-led team driving 100% transparent mutual aid and philanthropy in Bangladesh.",
+  title: "About Us | We Do Charity",
+  description: "Learn about We Do Charity, our mission, transparency model, and the team driving mutual aid in Bangladesh.",
   alternates: {
     canonical: "https://wedocharity.com/about"
   },
@@ -25,7 +25,10 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-  const totalRaised = projects.reduce((sum, p) => sum + (Number(p.raised_bdt) || 0), 0);
+  const siteData = getConfig();
+  const projects = getProjects();
+  
+  const totalRaised = projects.reduce((sum: any, p: any) => sum + (Number(p.raised_bdt) || 0), 0);
   const totalProjects = projects.length;
 
   const aboutSchema = getAboutSchema();

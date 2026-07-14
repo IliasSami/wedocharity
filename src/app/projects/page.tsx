@@ -1,11 +1,11 @@
-import { projects } from "@/data/siteData";
 import { Metadata } from "next";
+import { getProjects } from "@/lib/contentParser";
 import { getProjectsListSchema } from "@/lib/schemaGenerator";
 import ProjectsClient from "./ProjectsClient";
 
 export const metadata: Metadata = {
-  title: "Humanitarian Projects & Impact Ledger",
-  description: "Browse We Do Charity's completed humanitarian projects across Bangladesh. Explore our transparent impact ledger for winter relief, education, and home repairs.",
+  title: "Completed Projects | We Do Charity",
+  description: "Explore our completed mutual aid projects across Bangladesh. 100% transparency in every initiative.",
   alternates: {
     canonical: "https://wedocharity.com/projects"
   },
@@ -27,6 +27,7 @@ export const metadata: Metadata = {
 import { Suspense } from "react";
 
 export default function ProjectsPage() {
+  const projects = getProjects();
   const projectsSchema = getProjectsListSchema();
 
   return (

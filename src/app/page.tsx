@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import HomeClient from "./HomeClient";
 import { getHomeSchema } from "@/lib/schemaGenerator";
+import { getConfig, getProjects } from "@/lib/contentParser";
 
 export const metadata: Metadata = {
   title: "100% Transparent Mutual Aid in Bangladesh",
@@ -25,6 +26,8 @@ export const metadata: Metadata = {
 
 export default function Home() {
   const homeSchema = getHomeSchema();
+  const config = getConfig();
+  const projects = getProjects();
 
   return (
     <>
@@ -32,7 +35,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeSchema) }}
       />
-      <HomeClient />
+      <HomeClient config={config} projects={projects} />
     </>
   );
 }

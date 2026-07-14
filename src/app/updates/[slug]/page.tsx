@@ -1,18 +1,22 @@
-import { allUpdates } from "@/data/updates";
+import { getUpdates } from "@/lib/contentParser";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { Calendar, User, ArrowLeft, Tag } from "lucide-react";
 
+type Props = { params: Promise<{ slug: string }> };
+
 export async function generateStaticParams() {
+  const allUpdates = getUpdates();
   return allUpdates.map((update) => ({
     slug: update.slug,
   }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const resolvedParams = await params;
+  const allUpdates = getUpdates();
   const update = allUpdates.find((u) => u.slug === resolvedParams.slug);
   
   if (!update) {
@@ -69,14 +73,15 @@ const MarkdownRenderer = ({ content }: { content: string }) => {
             </ol>
           );
         }
-        return <p key={idx} className="mb-6" dangerouslySetInnerHTML={{ __html: block.replace(/\\*\\*(.*?)\\*\\*/g, '<strong class="font-bold text-gray-900 dark:text-white">$1</strong>') }} />;
+        return <p key={idx} className="mb-6" dangerouslySetInnerHTML={{ __html: block.replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-gray-900 dark:text-white">$1</strong>') }} />;
       })}
     </div>
   );
 };
 
-export default async function UpdateDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function UpdatePage({ params }: Props) {
   const resolvedParams = await params;
+  const allUpdates = getUpdates();
   const update = allUpdates.find((u) => u.slug === resolvedParams.slug);
 
   if (!update) {
@@ -155,7 +160,7 @@ export default async function UpdateDetailPage({ params }: { params: Promise<{ s
           {update.tags && update.tags.length > 0 && (
             <div className="mt-12 pt-8 border-t border-gray-100 dark:border-zinc-800 flex flex-wrap items-center gap-3">
               <Tag className="w-5 h-5 text-gray-400 mr-2" />
-              {update.tags.map(tag => (
+              {update.tags?.map((tag: string) => (
                 <span key={tag} className="bg-gray-100 dark:bg-zinc-800 text-gray-700 dark:text-gray-300 text-sm font-bold px-4 py-2 rounded-full">
                   {tag}
                 </span>

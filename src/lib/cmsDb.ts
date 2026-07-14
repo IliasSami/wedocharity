@@ -1,24 +1,68 @@
 import { Octokit } from '@octokit/rest';
-import { Project } from '@/types/project';
-import { Update } from '@/types/update';
 
 const OWNER = 'IliasSami';
 const REPO = 'wedocharity';
 const BRANCH = 'main';
 
-async function getFile(octokit: Octokit, path: string) {
-  try {
-    const { data } = await octokit.repos.getContent({ owner: OWNER, repo: REPO, path, ref: BRANCH });
-    if (!Array.isArray(data) && data.type === 'file') {
-      return {
-        sha: data.sha,
-        content: Buffer.from(data.content, 'base64').toString('utf8'),
-      };
-    }
-  } catch (err: any) {
-    if (err.status !== 404) throw err;
-  }
-  return null;
+export interface FileMutation {
+  path: string;
+  content: string; // File content in UTF-8
+}
+
+export async function createGitTransaction(mutations: FileMutation[], message: string, token: string) {
+  const octokit = new Octokit({ auth: token });
+
+  // 1. Get current branch ref
+  const refRes = await octokit.git.getRef({
+    owner: OWNER,
+    repo: REPO,
+    ref: `heads/${BRANCH}`
+  });
+  const currentCommitSha = refRes.data.object.sha;
+
+  // 2. Get the tree SHA for the commit
+  const commitRes = await octokit.git.getCommit({
+    owner: OWNER,
+    repo: REPO,
+    commit_sha: currentCommitSha
+  });
+  const baseTreeSha = commitRes.data.tree.sha;
+
+  // 3. Create a new Tree
+  const treeItems = mutations.map(m => ({
+    path: m.path,
+    mode: '100644' as const,
+    type: 'blob' as const,
+    content: m.content
+  }));
+
+  const treeRes = await octokit.git.createTree({
+    owner: OWNER,
+    repo: REPO,
+    tree: treeItems,
+    base_tree: baseTreeSha
+  });
+  const newTreeSha = treeRes.data.sha;
+
+  // 4. Create a new Commit
+  const newCommitRes = await octokit.git.createCommit({
+    owner: OWNER,
+    repo: REPO,
+    message: message,
+    tree: newTreeSha,
+    parents: [currentCommitSha]
+  });
+  const newCommitSha = newCommitRes.data.sha;
+
+  // 5. Update the branch reference
+  await octokit.git.updateRef({
+    owner: OWNER,
+    repo: REPO,
+    ref: `heads/${BRANCH}`,
+    sha: newCommitSha
+  });
+
+  return newCommitSha;
 }
 
 export async function uploadImageToGitHub(base64Data: string, filename: string, folder: string, token: string) {
@@ -27,93 +71,65 @@ export async function uploadImageToGitHub(base64Data: string, filename: string, 
   const message = `CMS: Upload image ${filename}`;
   
   const base64Content = base64Data.split(',')[1] || base64Data;
-  const fileData = await getFile(octokit, path);
+  
+  // Try to get existing file to get sha
+  let existingSha = undefined;
+  try {
+    const { data } = await octokit.repos.getContent({ owner: OWNER, repo: REPO, path, ref: BRANCH });
+    if (!Array.isArray(data) && data.type === 'file') {
+      existingSha = data.sha;
+    }
+  } catch (err: any) {
+    if (err.status !== 404) throw err;
+  }
 
   await octokit.repos.createOrUpdateFileContents({
-    owner: OWNER, repo: REPO, path, message, content: base64Content, sha: fileData?.sha, branch: BRANCH,
+    owner: OWNER, repo: REPO, path, message, content: base64Content, sha: existingSha, branch: BRANCH,
   });
 
   return `/${folder}/${filename}`;
 }
 
-export async function saveProjectToGitHub(projectData: Project, token: string) {
+export async function deleteFileFromGitHub(path: string, message: string, token: string) {
   const octokit = new Octokit({ auth: token });
-  const projectId = String(projectData.id);
-  const projectPath = `src/data/projects/project-${projectId}.ts`;
-  const indexPath = `src/data/projects/index.ts`;
 
-  const projectContentStr = `import { Project } from '@/types/project';\n\nexport const project: Project = ${JSON.stringify(projectData, null, 2)};\n`;
-
-  const fileData = await getFile(octokit, projectPath);
-  await octokit.repos.createOrUpdateFileContents({
-    owner: OWNER, repo: REPO, path: projectPath,
-    message: `CMS: Save project ${projectId}`,
-    content: Buffer.from(projectContentStr).toString('base64'),
-    sha: fileData?.sha, branch: BRANCH,
-  });
-
-  const indexData = await getFile(octokit, indexPath);
-  if (indexData) {
-    let indexContent = indexData.content;
-    const varName = `project${projectId}`;
-    const importStatement = `import { project as ${varName} } from './project-${projectId}';`;
-    
-    if (!indexContent.includes(`./project-${projectId}`)) {
-      indexContent = importStatement + '\n' + indexContent;
-      const arrayStart = indexContent.indexOf('export const allProjects');
-      if (arrayStart !== -1) {
-        const bracketStart = indexContent.indexOf('[', arrayStart);
-        if (bracketStart !== -1) {
-          indexContent = indexContent.slice(0, bracketStart + 1) + `\n  ${varName},` + indexContent.slice(bracketStart + 1);
-        }
-      }
-      await octokit.repos.createOrUpdateFileContents({
-        owner: OWNER, repo: REPO, path: indexPath,
-        message: `CMS: Update projects index for ${projectId}`,
-        content: Buffer.from(indexContent).toString('base64'),
-        sha: indexData.sha, branch: BRANCH,
-      });
+  let existingSha = undefined;
+  try {
+    const { data } = await octokit.repos.getContent({ owner: OWNER, repo: REPO, path, ref: BRANCH });
+    if (!Array.isArray(data) && data.type === 'file') {
+      existingSha = data.sha;
     }
+  } catch (err: any) {
+    if (err.status !== 404) throw err;
+  }
+
+  if (existingSha) {
+    await octokit.repos.deleteFile({
+      owner: OWNER,
+      repo: REPO,
+      path,
+      message,
+      sha: existingSha,
+      branch: BRANCH,
+    });
   }
 }
 
-export async function saveUpdateToGitHub(updateData: Update, token: string) {
+export async function getFileFromGitHub(path: string, token: string): Promise<string | null> {
   const octokit = new Octokit({ auth: token });
-  const slug = String(updateData.slug);
-  const updatePath = `src/data/updates/${slug}.ts`;
-  const indexPath = `src/data/updates/index.ts`;
-
-  const updateContentStr = `import { Update } from '@/types/update';\n\nexport const update: Update = ${JSON.stringify(updateData, null, 2)};\n`;
-
-  const fileData = await getFile(octokit, updatePath);
-  await octokit.repos.createOrUpdateFileContents({
-    owner: OWNER, repo: REPO, path: updatePath,
-    message: `CMS: Save update ${slug}`,
-    content: Buffer.from(updateContentStr).toString('base64'),
-    sha: fileData?.sha, branch: BRANCH,
-  });
-
-  const indexData = await getFile(octokit, indexPath);
-  if (indexData) {
-    let indexContent = indexData.content;
-    const varName = `u_${slug.replace(/[^a-zA-Z0-9]/g, '_')}`;
-    const importStatement = `import { update as ${varName} } from './${slug}';`;
-    
-    if (!indexContent.includes(`./${slug}`)) {
-      indexContent = importStatement + '\n' + indexContent;
-      const arrayStart = indexContent.indexOf('export const allUpdates');
-      if (arrayStart !== -1) {
-        const bracketStart = indexContent.indexOf('[', arrayStart);
-        if (bracketStart !== -1) {
-          indexContent = indexContent.slice(0, bracketStart + 1) + `\n  ${varName},` + indexContent.slice(bracketStart + 1);
-        }
-      }
-      await octokit.repos.createOrUpdateFileContents({
-        owner: OWNER, repo: REPO, path: indexPath,
-        message: `CMS: Update updates index for ${slug}`,
-        content: Buffer.from(indexContent).toString('base64'),
-        sha: indexData.sha, branch: BRANCH,
-      });
+  try {
+    const { data } = await octokit.repos.getContent({
+      owner: OWNER,
+      repo: REPO,
+      path,
+      ref: BRANCH,
+    });
+    if (!Array.isArray(data) && data.type === 'file' && data.content) {
+      return Buffer.from(data.content, 'base64').toString('utf-8');
     }
+  } catch (err: any) {
+    if (err.status !== 404) throw err;
   }
+  return null;
 }
+

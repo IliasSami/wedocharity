@@ -59,13 +59,6 @@ export function saveDonations(donations: Donation[]): boolean {
   }
 }
 
-export function getApprovedDonationsTotal(): number {
-  const donations = getDonations();
-  return donations
-    .filter(d => d.status === "approved")
-    .reduce((sum, d) => sum + d.amount, 0);
-}
-
 export function saveScreenshot(id: string, base64Data: string): string | null {
   try {
     ensureDbExists();

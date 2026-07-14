@@ -1,12 +1,14 @@
 import { NextResponse } from 'next/server';
-import { projects } from '@/data/siteData';
+import { getProjects, getConfig } from '@/lib/contentParser';
 
 export async function GET() {
   const baseUrl = 'https://wedocharity.com';
+  const config = getConfig();
+  const projects = getProjects();
   
-  const content = `# We Do Charity
+  const content = `# ${config.organizationName || 'We Do Charity'}
 
-> We Do Charity is a transparent, youth-led mutual aid collective in Bangladesh. Operating since 2024 with a strict 100% donation policy, we disburse every Taka directly to beneficiaries for winter relief, local education grants, sanitary toilet construction, and home rehabilitation. Verified on-ground via operations hubs in Sirajganj, Moulvibazar, Kushtia, and Dhaka, we enforce strict recipient privacy while ensuring radical financial transparency with a live dynamic audit ledger.
+> ${config.mission}
 
 ## Main Navigation
 - [Home](${baseUrl}/)
@@ -17,7 +19,7 @@ export async function GET() {
 - [Contact Us](${baseUrl}/contact)
 
 ## Completed Projects
-${projects.map(p => `- [${p.name}](${baseUrl}/projects/${p.id}): ${p.outcome || p.need || "Zero-overhead relief project."}`).join('\n')}
+${projects.map((p: any) => `- [${p.name}](${baseUrl}/projects/${p.id}): ${p.outcome || p.need || "Zero-overhead relief project."}`).join('\n')}
 
 ## Legal
 - [Privacy Policy](${baseUrl}/privacy)
