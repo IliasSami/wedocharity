@@ -1,10 +1,28 @@
 {
   "keys": [
-    { "key": "WDC-9F2B-4A7E", "used": false },
-    { "key": "WDC-3C8D-6E1A", "used": false },
-    { "key": "WDC-7A5F-9D2C", "used": false },
-    { "key": "WDC-1B6E-8F3A", "used": false },
-    { "key": "WDC-5D4C-7E9B", "used": false },
-    { "key": "WDC-8A2F-6C1D", "used": false }
+    {
+      "key": "WDC-9F2B-4A7E",
+      "used": true
+    },
+    {
+      "key": "WDC-3C8D-6E1A",
+      "used": false
+    },
+    {
+      "key": "WDC-7A5F-9D2C",
+      "used": false
+    },
+    {
+      "key": "WDC-1B6E-8F3A",
+      "used": false
+    },
+    {
+      "key": "WDC-5D4C-7E9B",
+      "used": false
+    },
+    {
+      "key": "WDC-8A2F-6C1D",
+      "used": false
+    }
   ]
 }
