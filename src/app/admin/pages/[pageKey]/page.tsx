@@ -135,12 +135,12 @@ export default function PageConfigEditorPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-black font-sans pb-24 text-gray-900 dark:text-zinc-150 transition-colors duration-200">
+    <div className="min-h-screen bg-gray-50 dark:bg-black font-sans pb-24 text-gray-900 dark:text-zinc-100 transition-colors duration-200">
       <header className="bg-white dark:bg-zinc-900 border-b border-gray-200 dark:border-zinc-800 py-4 px-6 sticky top-0 z-40 shadow-sm">
         <div className="container mx-auto flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <Link href="/admin" className="p-2 -ml-2 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-850 transition-colors">
-              <ArrowLeft className="h-5 w-5 text-gray-655 dark:text-gray-300" />
+            <Link href="/admin" className="p-2 -ml-2 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors">
+              <ArrowLeft className="h-5 w-5 text-gray-600 dark:text-gray-300" />
             </Link>
             <span className="font-extrabold text-sm uppercase tracking-wider">
               Edit Page Config: {pageKey}
@@ -164,19 +164,19 @@ export default function PageConfigEditorPage() {
               </div>
               JSON Editor
             </h1>
-            <p className="text-xs text-gray-450 mt-2">
+            <p className="text-xs text-gray-400 mt-2">
               Directly edit the configurations file. We validate your JSON syntax locally in real-time.
             </p>
           </div>
 
           {error && (
-            <div className="mb-6 p-4 bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900/40 rounded-xl text-red-655 dark:text-red-400 text-xs font-bold leading-relaxed">
+            <div className="mb-6 p-4 bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900/40 rounded-xl text-red-600 dark:text-red-400 text-xs font-bold leading-relaxed">
               ⚠️ {error}
             </div>
           )}
 
           {success && (
-            <div className="mb-6 p-4 bg-green-50 dark:bg-green-950/20 border border-green-200 dark:border-green-900/40 rounded-xl text-green-655 dark:text-green-400 text-xs font-bold">
+            <div className="mb-6 p-4 bg-green-50 dark:bg-green-950/20 border border-green-200 dark:border-green-900/40 rounded-xl text-green-600 dark:text-green-400 text-xs font-bold">
               ✓ Page configuration saved successfully! Redirecting...
             </div>
           )}
@@ -195,14 +195,14 @@ export default function PageConfigEditorPage() {
                 value={configText}
                 onChange={(e) => handleConfigChange(e.target.value)}
                 rows={22}
-                className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 rounded-xl px-4 py-3 text-xs focus:outline-none focus:ring-2 focus:ring-purple-500 font-mono resize-y"
+                className="w-full bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 rounded-xl px-4 py-3 text-xs text-gray-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-purple-500 font-mono resize-y"
               />
             </div>
 
             {/* Fallback Token */}
             {!hasPAT && (
               <div className="mt-8 pt-6 border-t border-gray-150 dark:border-zinc-800 space-y-1.5">
-                <label className="text-[10px] font-bold uppercase tracking-wider text-purple-650 dark:text-purple-400 flex items-center gap-2">
+                <label className="text-[10px] font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 flex items-center gap-2">
                   <Key className="h-3.5 w-3.5" /> GitHub Token (PAT fallback)
                 </label>
                 <input
@@ -222,7 +222,7 @@ export default function PageConfigEditorPage() {
               <button
                 type="submit"
                 disabled={loading || !!jsonError}
-                className="bg-black hover:bg-gray-800 dark:bg-white dark:hover:bg-zinc-150 text-white dark:text-black font-bold py-3 px-6 rounded-xl flex items-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-xs uppercase tracking-wider"
+                className="bg-black hover:bg-gray-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-black font-bold py-3 px-6 rounded-xl flex items-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-xs uppercase tracking-wider"
               >
                 {loading ? (
                   <>

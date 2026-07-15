@@ -192,12 +192,12 @@ export default function UpdateFormPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-black font-sans pb-24 text-gray-900 dark:text-zinc-150 transition-colors duration-200">
+    <div className="min-h-screen bg-gray-50 dark:bg-black font-sans pb-24 text-gray-900 dark:text-zinc-100 transition-colors duration-200">
       <header className="bg-white dark:bg-zinc-900 border-b border-gray-200 dark:border-zinc-800 py-4 px-6 sticky top-0 z-40 shadow-sm">
         <div className="container mx-auto flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <Link href="/admin" className="p-2 -ml-2 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-850 transition-colors">
-              <ArrowLeft className="h-5 w-5 text-gray-650 dark:text-gray-300" />
+            <Link href="/admin" className="p-2 -ml-2 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors">
+              <ArrowLeft className="h-5 w-5 text-gray-600 dark:text-gray-300" />
             </Link>
             <span className="font-extrabold text-sm uppercase tracking-wider">
               {isNew ? "Publish New Update" : `Edit Update: ${formData.title}`}
@@ -250,7 +250,7 @@ export default function UpdateFormPage() {
                 value={formData.title}
                 onChange={handleChange}
                 placeholder="e.g. First Distribution Complete!"
-                className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+                className="w-full bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
               />
             </div>
 
@@ -267,7 +267,7 @@ export default function UpdateFormPage() {
                   value={formData.slug}
                   onChange={handleChange}
                   placeholder="first-distribution-complete"
-                  className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono disabled:opacity-50"
+                  className="w-full bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono disabled:opacity-50"
                 />
               </div>
 
@@ -279,7 +279,7 @@ export default function UpdateFormPage() {
                   name="category"
                   value={formData.category}
                   onChange={handleChange}
-                  className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 appearance-none"
+                  className="w-full bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 appearance-none"
                 >
                   <option value="Announcements">Announcements</option>
                   <option value="Field Report">Field Report</option>
@@ -300,7 +300,7 @@ export default function UpdateFormPage() {
                   required
                   value={formData.date}
                   onChange={handleChange}
-                  className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono"
+                  className="w-full bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono"
                 />
               </div>
 
@@ -315,7 +315,7 @@ export default function UpdateFormPage() {
                   value={formData.author}
                   onChange={handleChange}
                   placeholder="Admin"
-                  className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  className="w-full bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
                 />
               </div>
 
@@ -325,7 +325,7 @@ export default function UpdateFormPage() {
                   name="projectId"
                   value={formData.projectId}
                   onChange={handleChange}
-                  className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 appearance-none"
+                  className="w-full bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 appearance-none"
                 >
                   <option value="">-- None --</option>
                   {projectsList.map(p => (
@@ -343,7 +343,7 @@ export default function UpdateFormPage() {
                 value={formData.excerpt}
                 onChange={handleChange}
                 placeholder="Write a brief single-sentence summary of the update..."
-                className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+                className="w-full bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
               />
             </div>
 
@@ -358,7 +358,7 @@ export default function UpdateFormPage() {
                 value={formData.content}
                 onChange={handleChange}
                 placeholder="Use markdown headers, lists, links, or bold text..."
-                className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono resize-y"
+                className="w-full bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono resize-y"
               />
             </div>
 
@@ -371,7 +371,7 @@ export default function UpdateFormPage() {
                   value={formData.tagsInput}
                   onChange={handleChange}
                   placeholder="winter, sirajganj, distribution"
-                  className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono"
+                  className="w-full bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono"
                 />
               </div>
 
@@ -383,7 +383,7 @@ export default function UpdateFormPage() {
                   value={formData.imagesInput}
                   onChange={handleChange}
                   placeholder="/updates/up1.jpg, /updates/up2.jpg"
-                  className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono"
+                  className="w-full bg-gray-50 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono"
                 />
               </div>
             </div>

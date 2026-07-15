@@ -558,7 +558,7 @@ export default function AdminDashboardPage() {
               </div>
               <button 
                 onClick={() => router.push("/admin/projects/new")}
-                className="bg-black hover:bg-gray-800 dark:bg-white dark:hover:bg-zinc-150 text-white dark:text-black py-2 px-4 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 self-start sm:self-center transition-colors"
+                className="bg-black hover:bg-gray-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-black py-2 px-4 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 self-start sm:self-center transition-colors"
               >
                 <Plus className="h-3.5 w-3.5" /> Create Project
               </button>
@@ -606,7 +606,7 @@ export default function AdminDashboardPage() {
                             {p.status}
                           </span>
                         </td>
-                        <td className="p-4 text-right font-mono font-semibold">৳{p.target_bdt.toLocaleString()}</td>
+                        <td className="p-4 text-right font-mono font-semibold">৳{(p.target_bdt || 0).toLocaleString()}</td>
                         <td className="p-4 text-right font-mono font-semibold text-green-600 dark:text-green-400">৳{(p.raised_bdt || 0).toLocaleString()}</td>
                         <td className="p-4 text-right font-mono font-semibold text-amber-600 dark:text-amber-400">৳{(p.spent_bdt || 0).toLocaleString()}</td>
                         <td className="p-4 text-right">
@@ -647,7 +647,7 @@ export default function AdminDashboardPage() {
               </div>
               <button 
                 onClick={() => router.push("/admin/updates/new")}
-                className="bg-black hover:bg-gray-800 dark:bg-white dark:hover:bg-zinc-150 text-white dark:text-black py-2 px-4 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 self-start sm:self-center transition-colors"
+                className="bg-black hover:bg-gray-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-black py-2 px-4 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 self-start sm:self-center transition-colors"
               >
                 <Plus className="h-3.5 w-3.5" /> Publish Update
               </button>
@@ -832,7 +832,7 @@ export default function AdminDashboardPage() {
               <button
                 onClick={handleRegisterPasskey}
                 disabled={passkeyLoading}
-                className="bg-black hover:bg-gray-800 dark:bg-white dark:hover:bg-zinc-150 text-white dark:text-black py-3 px-6 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all disabled:opacity-50"
+                className="bg-black hover:bg-gray-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-black py-3 px-6 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all disabled:opacity-50"
               >
                 {passkeyLoading ? (
                   <>
