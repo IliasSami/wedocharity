@@ -1,0 +1,12 @@
+[
+  {
+    "credentialID": "m9QwdolmL9DJlISK8FLBNw",
+    "credentialPublicKey": "pQECAyYgASFYIMqTUyXHMa7dHW8xwfyFIsfGoI4bgnbA_MUUTYCckJFLIlggN5mW-LPbuUc_Bn3h6DqoberKTxsp_EgGxC8YnHP4gz4",
+    "counter": 0,
+    "transports": [
+      "hybrid",
+      "internal"
+    ],
+    "registeredAt": "2026-07-15T10:43:00.216Z"
+  }
+]
