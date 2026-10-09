@@ -31,8 +31,8 @@
   "url": "/projects/project-mira",
   "images": [
     "/projects/project-12/cover.jpg",
-    "/projects/project-12/1081258893908602.mp4",
-    "/projects/project-12/1627674621284387.mp4"
+    \"https://pub-71a8f65ebded4b039b2330b002892a4b.r2.dev/projects/project-12/1081258893908602.mp4\",
+    \"https://pub-71a8f65ebded4b039b2330b002892a4b.r2.dev/projects/project-12/1627674621284387.mp4\"
   ],
   "stories": [
     {

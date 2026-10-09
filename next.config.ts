@@ -28,6 +28,14 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return [
+      {
+        source: '/projects/:path*(.mp4)',
+        destination: 'https://pub-71a8f65ebded4b039b2330b002892a4b.r2.dev/projects/:path*.mp4',
+      },
+    ];
+  },
   async redirects() {
     return [
       { source: '/projects/project-1', destination: '/projects/sirajganj-family-madrasa-eid-packages', permanent: true },
