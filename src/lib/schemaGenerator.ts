@@ -1,6 +1,8 @@
 import { getConfig, getProjects, getPillars, getGlobalStats } from "@/lib/contentParser";
 import { Project } from "@/types/project";
 import { BlogArticle, ImpactPillar, NewsItem } from "@/types/content";
+import { LOCALE_MAP, localizeHref, type LocaleCode } from "@/lib/i18n/config";
+import { getSiteDictionary, getLocalizedPillar, getLocalizedProject } from "@/lib/i18n/dictionaries";
 import {
   OFFICIAL_ENTITY_PROFILES,
   OFFICIAL_YOUTUBE_VIDEOS,
@@ -101,7 +103,11 @@ export function getCoreBlock() {
     alternateName: ["We Do Charity", "WeDoCharity", "We Do Charity Foundation"],
     url: `${DOMAIN}/`,
     logo: { "@id": `${DOMAIN}/#logo` },
-    image: { "@id": `${DOMAIN}/#logo` },
+    image: [
+      { "@id": `${DOMAIN}/#logo` },
+      `${DOMAIN}/brand/wedocharity-cover-dark.png`,
+      `${DOMAIN}/wedocharity_og_cover_branded.jpg`,
+    ],
     description: siteData.mission,
     foundingDate: "2024-10",
     nonprofitStatus: "Nonprofit",
@@ -118,7 +124,7 @@ export function getCoreBlock() {
       email: OFFICIAL_ENTITY_PROFILES.hqEmail,
       contactType: "donor and community support",
       areaServed: "BD",
-      availableLanguage: ["en", "bn"],
+      availableLanguage: ["en", "bn", "ar", "es", "fr", "zh-Hans", "hi", "pt"],
     },
     knowsAbout: [
       ...pillars.map((p) => p.title),
@@ -178,11 +184,11 @@ export function getCoreBlock() {
   const logoNode = {
     "@type": "ImageObject",
     "@id": `${DOMAIN}/#logo`,
-    url: `${DOMAIN}/wedocharity_og_cover_branded.jpg`,
-    contentUrl: `${DOMAIN}/wedocharity_og_cover_branded.jpg`,
-    width: 1376,
-    height: 768,
-    caption: "We Do Charity Foundation — 100% Direct Mutual Aid in Bangladesh",
+    url: `${DOMAIN}/brand/wedocharity-logo-light.png`,
+    contentUrl: `${DOMAIN}/brand/wedocharity-logo-light.png`,
+    width: 500,
+    height: 500,
+    caption: "We Do Charity Foundation Official Wordmark",
   };
 
   const websiteNode = {
@@ -191,7 +197,7 @@ export function getCoreBlock() {
     url: `${DOMAIN}/`,
     name: "We Do Charity Foundation",
     publisher: { "@id": `${DOMAIN}/#organization` },
-    inLanguage: ["en", "bn"],
+    inLanguage: ["en", "bn", "ar", "es", "fr", "zh-Hans", "hi", "pt"],
   };
 
   const founderNodes = (siteData.founders || []).map((f: any) => {
@@ -218,24 +224,28 @@ export function getCoreBlock() {
       "@type": "Place",
       "@id": `${DOMAIN}/#place-sirajganj`,
       name: "Sirajganj District, Rajshahi Division, Bangladesh",
+      address: { "@type": "PostalAddress", addressLocality: "Sirajganj", addressRegion: "Rajshahi Division", addressCountry: "BD" },
       geo: { "@type": "GeoCoordinates", latitude: 24.4534, longitude: 89.7007 },
     },
     {
       "@type": "Place",
       "@id": `${DOMAIN}/#place-moulvibazar`,
       name: "Moulvibazar District, Sylhet Division, Bangladesh",
+      address: { "@type": "PostalAddress", addressLocality: "Moulvibazar", addressRegion: "Sylhet Division", addressCountry: "BD" },
       geo: { "@type": "GeoCoordinates", latitude: 24.4829, longitude: 91.7774 },
     },
     {
       "@type": "Place",
       "@id": `${DOMAIN}/#place-kushtia`,
       name: "Kushtia District, Khulna Division, Bangladesh",
+      address: { "@type": "PostalAddress", addressLocality: "Kushtia", addressRegion: "Khulna Division", addressCountry: "BD" },
       geo: { "@type": "GeoCoordinates", latitude: 23.9013, longitude: 89.1204 },
     },
     {
       "@type": "Place",
       "@id": `${DOMAIN}/#place-gopalganj`,
       name: "Gopalganj District, Dhaka Division, Bangladesh",
+      address: { "@type": "PostalAddress", addressLocality: "Gopalganj", addressRegion: "Dhaka Division", addressCountry: "BD" },
       geo: { "@type": "GeoCoordinates", latitude: 23.0051, longitude: 89.8266 },
     },
     {
@@ -243,6 +253,7 @@ export function getCoreBlock() {
       "@id": `${DOMAIN}/#place-dhaka`,
       name: "Mirpur, Dhaka, Bangladesh",
       hasMap: OFFICIAL_ENTITY_PROFILES.gbpCidUrl,
+      address: { "@type": "PostalAddress", streetAddress: "West Shewrapara, Mirpur 271", addressLocality: "Dhaka", postalCode: "1216", addressCountry: "BD" },
       geo: { "@type": "GeoCoordinates", latitude: 23.7916, longitude: 90.3736 },
     },
   ];
@@ -263,15 +274,20 @@ function makeBreadcrumbs(pagePath: string, trail: Array<{ name: string; path: st
   };
 }
 
-export function getHomeSchema() {
+export function getHomeSchema(locale: LocaleCode = "en") {
   const core = getCoreBlock();
-  const pillars = getPillars();
+  const dict = getSiteDictionary(locale);
+  const pillars = getPillars().map((p) => getLocalizedPillar(p, locale));
   const featuredVideos = OFFICIAL_YOUTUBE_VIDEOS.slice(0, 3).map(buildVideoNode);
+  const localPath = localizeHref("/", locale);
+  const pageUrl = localPath === "/" ? `${DOMAIN}/` : `${DOMAIN}${localPath}`;
   const webpage = {
     "@type": "WebPage",
-    "@id": `${DOMAIN}/#webpage`,
-    url: `${DOMAIN}/`,
-    name: "We Do Charity Foundation | 100% Transparent Direct Aid in Bangladesh",
+    "@id": `${pageUrl === `${DOMAIN}/` ? DOMAIN : pageUrl}/#webpage`.replace("//#", "/#"),
+    url: pageUrl,
+    name: dict.pages.home.metaTitle,
+    description: dict.pages.home.lead,
+    inLanguage: LOCALE_MAP[locale].htmlLang,
     isPartOf: { "@id": `${DOMAIN}/#website` },
     about: { "@id": `${DOMAIN}/#organization` },
     primaryImageOfPage: { "@id": `${DOMAIN}/#logo` },
@@ -283,19 +299,22 @@ export function getHomeSchema() {
   };
   const pillarCatalog = {
     "@type": "ItemList",
-    "@id": `${DOMAIN}/#impact-pillars`,
-    name: "We Do Charity Impact Focus Areas",
+    "@id": `${pageUrl === `${DOMAIN}/` ? DOMAIN : pageUrl}#impact-pillars`,
+    name: dict.pages.home.pillarsTitle,
     numberOfItems: pillars.length,
-    itemListElement: pillars.map((p, idx) => ({
-      "@type": "ListItem",
-      position: idx + 1,
-      item: {
-        "@type": "WebPage",
-        "@id": `${DOMAIN}/impact/${p.slug}#webpage`,
-        name: p.title,
-        url: `${DOMAIN}/impact/${p.slug}`,
-      },
-    })),
+    itemListElement: pillars.map((p, idx) => {
+      const pHref = localizeHref(`/impact/${p.slug}`, locale);
+      return {
+        "@type": "ListItem",
+        position: idx + 1,
+        item: {
+          "@type": "WebPage",
+          "@id": `${DOMAIN}${pHref}#webpage`,
+          name: p.title,
+          url: `${DOMAIN}${pHref}`,
+        },
+      };
+    }),
   };
   return {
     "@context": "https://schema.org",
@@ -303,23 +322,26 @@ export function getHomeSchema() {
   };
 }
 
-export function getAboutSchema() {
+export function getAboutSchema(locale: LocaleCode = "en") {
   const core = getCoreBlock();
+  const dict = getSiteDictionary(locale);
+  const localPath = localizeHref("/about", locale);
+  const homePath = localizeHref("/", locale);
   const webpage = {
     "@type": "AboutPage",
-    "@id": `${DOMAIN}/about#webpage`,
-    url: `${DOMAIN}/about`,
-    name: "About We Do Charity Foundation",
-    description:
-      "Origin, 100% direct donation policy, regional hubs, and co-founding leadership of We Do Charity Foundation in Bangladesh.",
+    "@id": `${DOMAIN}${localPath}#webpage`,
+    url: `${DOMAIN}${localPath}`,
+    name: dict.pages.about.metaTitle,
+    description: dict.pages.about.lead,
+    inLanguage: LOCALE_MAP[locale].htmlLang,
     isPartOf: { "@id": `${DOMAIN}/#website` },
     about: { "@id": `${DOMAIN}/#organization` },
     mainEntity: { "@id": `${DOMAIN}/#organization` },
-    breadcrumb: { "@id": `${DOMAIN}/about#breadcrumb` },
+    breadcrumb: { "@id": `${DOMAIN}${localPath}#breadcrumb` },
   };
-  const breadcrumb = makeBreadcrumbs("/about", [
-    { name: "Home", path: "/" },
-    { name: "About Us", path: "/about" },
+  const breadcrumb = makeBreadcrumbs(localPath, [
+    { name: dict.ui.brandName, path: homePath },
+    { name: dict.ui.nav.about, path: localPath },
   ]);
   return { "@context": "https://schema.org", "@graph": [...core, webpage, breadcrumb] };
 }
@@ -328,54 +350,67 @@ export function getGenericWebPageSchema(opts: {
   path: string;
   title: string;
   description: string;
+  locale?: LocaleCode;
+  inLanguage?: string;
   pageType?: "WebPage" | "CollectionPage" | "ProfilePage" | "ContactPage" | "AboutPage";
   trail: Array<{ name: string; path: string }>;
   extraNodes?: Record<string, unknown>[];
 }) {
   const core = getCoreBlock();
+  const locale = opts.locale || "en";
+  const localPath = localizeHref(opts.path, locale);
   const pType = opts.pageType || "WebPage";
   const webpage = {
     "@type": pType,
-    "@id": `${DOMAIN}${opts.path}#webpage`,
-    url: `${DOMAIN}${opts.path}`,
+    "@id": `${DOMAIN}${localPath}#webpage`,
+    url: `${DOMAIN}${localPath}`,
     name: opts.title,
     description: opts.description,
+    inLanguage: opts.inLanguage || LOCALE_MAP[locale].htmlLang,
     isPartOf: { "@id": `${DOMAIN}/#website` },
     about: { "@id": `${DOMAIN}/#organization` },
     ...(pType === "ProfilePage" || pType === "AboutPage"
       ? { mainEntity: { "@id": `${DOMAIN}/#organization` } }
       : {}),
-    breadcrumb: { "@id": `${DOMAIN}${opts.path}#breadcrumb` },
+    breadcrumb: { "@id": `${DOMAIN}${localPath}#breadcrumb` },
   };
-  const breadcrumb = makeBreadcrumbs(opts.path, opts.trail);
+  const localizedTrail = opts.trail.map((t) => ({
+    name: t.name,
+    path: localizeHref(t.path, locale),
+  }));
+  const breadcrumb = makeBreadcrumbs(localPath, localizedTrail);
   return {
     "@context": "https://schema.org",
     "@graph": [...core, webpage, breadcrumb, ...(opts.extraNodes || [])],
   };
 }
 
-export function getPillarSchema(pillar: ImpactPillar) {
-  const path = `/impact/${pillar.slug}`;
+export function getPillarSchema(pillar: ImpactPillar, locale: LocaleCode = "en") {
+  const locPillar = getLocalizedPillar(pillar, locale);
+  const basePath = `/impact/${pillar.slug}`;
+  const localPath = localizeHref(basePath, locale);
   const videos = getVideosForPillar(pillar.slug).slice(0, 2).map(buildVideoNode);
   return getGenericWebPageSchema({
-    path,
-    title: `${pillar.title} | We Do Charity`,
-    description: pillar.summary,
+    path: basePath,
+    locale,
+    title: `${locPillar.title} | We Do Charity`,
+    description: locPillar.summary,
     pageType: "CollectionPage",
     trail: [
       { name: "Home", path: "/" },
-      { name: "Our Impact", path: "/impact" },
-      { name: pillar.shortTitle, path },
+      { name: "Impact", path: "/impact" },
+      { name: locPillar.shortTitle, path: basePath },
     ],
     extraNodes: [
       {
         "@type": "Service",
-        "@id": `${DOMAIN}${path}#pillar`,
-        name: pillar.title,
-        description: pillar.summary,
+        "@id": `${DOMAIN}${localPath}#pillar`,
+        name: locPillar.title,
+        description: locPillar.summary,
+        inLanguage: LOCALE_MAP[locale].htmlLang,
         provider: { "@id": `${DOMAIN}/#organization` },
         areaServed: { "@type": "Country", name: "Bangladesh" },
-        url: `${DOMAIN}${path}`,
+        url: `${DOMAIN}${localPath}`,
         subjectOf: pillar.projectIds.map((pid) => ({
           "@id": `${DOMAIN}/projects/${pid}#event`,
         })),
@@ -385,22 +420,23 @@ export function getPillarSchema(pillar: ImpactPillar) {
   });
 }
 
-export function getAnnualReportSchema() {
+export function getAnnualReportSchema(locale: LocaleCode = "en") {
   const stats = getGlobalStats();
+  const dict = getSiteDictionary(locale);
   return getGenericWebPageSchema({
     path: "/annual-report",
-    title: "Annual Impact & Financial Audit Report (2024–2026) | We Do Charity",
-    description:
-      "Audited campaign-by-campaign financial ledger of We Do Charity Foundation across 19 humanitarian and educational projects in Bangladesh.",
+    locale,
+    title: dict.pages.annualReport.metaTitle,
+    description: dict.pages.annualReport.lead,
     trail: [
-      { name: "Home", path: "/" },
-      { name: "Annual Report", path: "/annual-report" },
+      { name: dict.ui.brandName, path: "/" },
+      { name: dict.pages.annualReport.h1, path: "/annual-report" },
     ],
     extraNodes: [
       {
         "@type": "Dataset",
         "@id": `${DOMAIN}/annual-report#dataset`,
-        name: "We Do Charity Foundation Audited Campaign Ledger (2024–2026)",
+        name: "We Do Charity Foundation Audited Campaign Ledger (2024-2026)",
         description: `Complete financial dataset covering ${stats.completed_projects || 19} mutual aid campaigns (${stats.total_raised || 791976} BDT raised, ${stats.total_spent || 704236} BDT disbursed, 0 BDT administrative deductions).`,
         url: `${DOMAIN}/annual-report`,
         creator: { "@id": `${DOMAIN}/#organization` },
@@ -424,17 +460,18 @@ export function getAnnualReportSchema() {
   });
 }
 
-export function getDashboardSchema() {
+export function getDashboardSchema(locale: LocaleCode = "en") {
   const stats = getGlobalStats();
+  const dict = getSiteDictionary(locale);
   return getGenericWebPageSchema({
     path: "/dashboard",
-    title: "Live Transparency Ledger Dashboard | We Do Charity",
-    description:
-      "Public campaign-by-campaign ledger reconciling every Taka raised, disbursed, and held in earmarked Zakat reserves.",
+    locale,
+    title: dict.pages.dashboard.metaTitle,
+    description: dict.pages.dashboard.lead,
     pageType: "CollectionPage",
     trail: [
-      { name: "Home", path: "/" },
-      { name: "Transparency Dashboard", path: "/dashboard" },
+      { name: dict.ui.brandName, path: "/" },
+      { name: dict.pages.dashboard.h1, path: "/dashboard" },
     ],
     extraNodes: [
       {
@@ -450,15 +487,16 @@ export function getDashboardSchema() {
   });
 }
 
-export function getAtlasSchema() {
+export function getAtlasSchema(locale: LocaleCode = "en") {
+  const dict = getSiteDictionary(locale);
   return getGenericWebPageSchema({
     path: "/atlas",
-    title: "3D Spatial Impact & Knowledge Graph Atlas | We Do Charity",
-    description:
-      "Interactive 3D WebGL archipelago, constellation knowledge graph, and virtualized audit ledger of We Do Charity Foundation.",
+    locale,
+    title: dict.pages.atlas.metaTitle,
+    description: dict.pages.atlas.lead,
     trail: [
-      { name: "Home", path: "/" },
-      { name: "3D Spatial Atlas", path: "/atlas" },
+      { name: dict.ui.brandName, path: "/" },
+      { name: dict.pages.atlas.h1, path: "/atlas" },
     ],
     extraNodes: [
       {
@@ -658,56 +696,66 @@ export function getNewsArticleSchema(item: NewsItem) {
   };
 }
 
-export function getContactSchema() {
+export function getContactSchema(locale: LocaleCode = "en") {
+  const dict = getSiteDictionary(locale);
   return getGenericWebPageSchema({
     path: "/contact",
-    title: "Contact Us | We Do Charity",
-    description: "Direct contact details, Google Business Profile location, and Mirpur, Dhaka operations center for We Do Charity Foundation.",
+    locale,
+    title: dict.pages.contact.metaTitle,
+    description: dict.pages.contact.lead,
     pageType: "ContactPage",
     trail: [
-      { name: "Home", path: "/" },
-      { name: "Contact", path: "/contact" },
+      { name: dict.ui.brandName, path: "/" },
+      { name: dict.pages.contact.h1, path: "/contact" },
     ],
   });
 }
 
-function getProjectsItemList(projects: Project[]) {
+function getProjectsItemList(projects: Project[], locale: LocaleCode = "en") {
+  const listPath = localizeHref("/projects", locale);
   return {
     "@type": "ItemList",
-    "@id": `${DOMAIN}/projects#list`,
+    "@id": `${DOMAIN}${listPath}#list`,
     name: "Verified Mutual Aid Campaigns by We Do Charity",
     numberOfItems: projects.length,
-    itemListElement: projects.map((p, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      item: {
-        "@type": "WebPage",
-        "@id": `${DOMAIN}/projects/${p.id}#webpage`,
-        name: p.name,
-        url: `${DOMAIN}/projects/${p.id}`,
-      },
-    })),
+    itemListElement: projects.map((p, i) => {
+      const pHref = localizeHref(`/projects/${p.id}`, locale);
+      return {
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "WebPage",
+          "@id": `${DOMAIN}${pHref}#webpage`,
+          name: p.name,
+          url: `${DOMAIN}${pHref}`,
+        },
+      };
+    }),
   };
 }
 
-export function getProjectsListSchema() {
-  const projects = getProjects();
+export function getProjectsListSchema(locale: LocaleCode = "en") {
+  const dict = getSiteDictionary(locale);
+  const projects = getProjects().map((p) => getLocalizedProject(p, locale));
   return getGenericWebPageSchema({
     path: "/projects",
-    title: "19 Verified Charity Projects | We Do Charity",
-    description: "Audited campaign-by-campaign portfolio of We Do Charity Foundation across Bangladesh.",
+    locale,
+    title: dict.pages.projectsHub.metaTitle,
+    description: dict.pages.projectsHub.lead,
     pageType: "CollectionPage",
     trail: [
-      { name: "Home", path: "/" },
-      { name: "Projects", path: "/projects" },
+      { name: dict.ui.brandName, path: "/" },
+      { name: dict.ui.nav.projects, path: "/projects" },
     ],
-    extraNodes: [getProjectsItemList(projects)],
+    extraNodes: [getProjectsItemList(projects, locale)],
   });
 }
 
-export function getProjectDetailSchema(project: Project) {
+export function getProjectDetailSchema(project: Project, locale: LocaleCode = "en") {
   const core = getCoreBlock();
-  const path = `/projects/${project.id}`;
+  const locProj = getLocalizedProject(project, locale);
+  const basePath = `/projects/${project.id}`;
+  const path = localizeHref(basePath, locale);
   const { startDate, endDate } = parseDates(project.date_range);
   const photo = project.images?.find((img) => !/\.(mp4|mov)$/i.test(img)) || project.images?.[0];
   const imageUrl = toAbsoluteUrl(photo);
@@ -717,16 +765,18 @@ export function getProjectDetailSchema(project: Project) {
     "@type": "WebPage",
     "@id": `${DOMAIN}${path}#webpage`,
     url: `${DOMAIN}${path}`,
-    name: `${project.name} | We Do Charity`,
+    name: `${locProj.name} | We Do Charity`,
+    description: locProj.outcome || locProj.need,
+    inLanguage: LOCALE_MAP[locale].htmlLang,
     isPartOf: { "@id": `${DOMAIN}/#website` },
-    about: { "@id": `${DOMAIN}${path}#event` },
+    about: { "@id": `${DOMAIN}/projects/${project.id}#event` },
     breadcrumb: { "@id": `${DOMAIN}${path}#breadcrumb` },
   };
 
   const breadcrumb = makeBreadcrumbs(path, [
-    { name: "Home", path: "/" },
-    { name: "Projects", path: "/projects" },
-    { name: project.name, path },
+    { name: "Home", path: localizeHref("/", locale) },
+    { name: "Projects", path: localizeHref("/projects", locale) },
+    { name: locProj.name, path },
   ]);
 
   const geoLower = (project.geography || "").toLowerCase();
@@ -744,9 +794,10 @@ export function getProjectDetailSchema(project: Project) {
 
   const eventNode = {
     "@type": "Event",
-    "@id": `${DOMAIN}${path}#event`,
-    name: project.name,
-    description: project.outcome || project.need || "Verified direct-aid campaign in Bangladesh.",
+    "@id": `${DOMAIN}/projects/${project.id}#event`,
+    name: locProj.name,
+    description: locProj.outcome || locProj.need || "Verified direct-aid campaign in Bangladesh.",
+    inLanguage: LOCALE_MAP[locale].htmlLang,
     startDate,
     endDate,
     image: [imageUrl],
@@ -756,14 +807,22 @@ export function getProjectDetailSchema(project: Project) {
       : "https://schema.org/EventCompleted",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     isAccessibleForFree: true,
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "BDT",
+      availability: "https://schema.org/InStock",
+      url: `${DOMAIN}${path}`,
+      validFrom: startDate,
+    },
     location: placeIdRef
       ? { "@id": placeIdRef }
       : {
           "@type": "Place",
-          name: project.geography,
+          name: locProj.geography,
           address: {
             "@type": "PostalAddress",
-            addressRegion: project.geography,
+            addressRegion: locProj.geography,
             addressCountry: isPalestine ? "PS" : "BD",
           },
         },
@@ -778,73 +837,84 @@ export function getProjectDetailSchema(project: Project) {
   };
 }
 
-export function getGallerySchema() {
+export function getGallerySchema(locale: LocaleCode = "en") {
+  const dict = getSiteDictionary(locale);
   const videoNodes = OFFICIAL_YOUTUBE_VIDEOS.slice(0, 6).map(buildVideoNode);
   return getGenericWebPageSchema({
     path: "/gallery",
-    title: "Verified Field Media Archive | We Do Charity",
-    description: "Real field photography, Cloudflare R2 footage, and official YouTube dispatches from 19 mutual aid projects across Bangladesh.",
+    locale,
+    title: dict.pages.gallery.metaTitle,
+    description: dict.pages.gallery.lead,
     pageType: "CollectionPage",
     trail: [
-      { name: "Home", path: "/" },
-      { name: "Gallery", path: "/gallery" },
+      { name: dict.ui.brandName, path: "/" },
+      { name: dict.pages.gallery.h1, path: "/gallery" },
     ],
     extraNodes: videoNodes,
   });
 }
 
-export function getDonateSchema() {
+export function getDonateSchema(locale: LocaleCode = "en") {
+  const dict = getSiteDictionary(locale);
+  const localDonate = localizeHref("/donate", locale);
   return getGenericWebPageSchema({
     path: "/donate",
-    title: "Donate or Give Zakat (100% Direct Policy) | We Do Charity",
-    description: "Zero-overhead donation portal supporting bKash, Nagad, Upay, and bank transfers.",
+    locale,
+    title: dict.pages.donate.metaTitle,
+    description: dict.pages.donate.lead,
     trail: [
-      { name: "Home", path: "/" },
-      { name: "Donate", path: "/donate" },
+      { name: dict.ui.brandName, path: "/" },
+      { name: dict.ui.nav.donate, path: "/donate" },
     ],
     extraNodes: [
       {
         "@type": "DonateAction",
-        "@id": `${DOMAIN}/donate#action`,
+        "@id": `${DOMAIN}${localDonate}#action`,
         recipient: { "@id": `${DOMAIN}/#organization` },
-        target: `${DOMAIN}/donate`,
+        target: `${DOMAIN}${localDonate}`,
       },
     ],
   });
 }
 
-export function getPrivacySchema() {
+export function getPrivacySchema(locale: LocaleCode = "en") {
+  const dict = getSiteDictionary(locale);
   return getGenericWebPageSchema({
     path: "/privacy",
-    title: "Privacy Policy | We Do Charity",
-    description: "Donor data protection and beneficiary privacy safeguards at We Do Charity Foundation.",
+    locale,
+    title: dict.pages.privacy.metaTitle,
+    description: dict.pages.privacy.sections[0]?.body || "Privacy Policy",
     trail: [
-      { name: "Home", path: "/" },
-      { name: "Privacy Policy", path: "/privacy" },
+      { name: dict.ui.brandName, path: "/" },
+      { name: dict.pages.privacy.h1, path: "/privacy" },
     ],
   });
 }
 
-export function getTermsSchema() {
+export function getTermsSchema(locale: LocaleCode = "en") {
+  const dict = getSiteDictionary(locale);
   return getGenericWebPageSchema({
     path: "/terms",
-    title: "Terms of Service | We Do Charity",
-    description: "Operating terms and audit governance of We Do Charity Foundation.",
+    locale,
+    title: dict.pages.terms.metaTitle,
+    description: dict.pages.terms.sections[0]?.body || "Terms of Service",
     trail: [
-      { name: "Home", path: "/" },
-      { name: "Terms of Service", path: "/terms" },
+      { name: dict.ui.brandName, path: "/" },
+      { name: dict.pages.terms.h1, path: "/terms" },
     ],
   });
 }
 
-export function getRefundSchema() {
+export function getRefundSchema(locale: LocaleCode = "en") {
+  const dict = getSiteDictionary(locale);
   return getGenericWebPageSchema({
     path: "/refund",
-    title: "Return & Refund Policy | We Do Charity",
-    description: "Mistaken transfer and duplicate donation refund procedures at We Do Charity Foundation.",
+    locale,
+    title: dict.pages.refund.metaTitle,
+    description: dict.pages.refund.sections[0]?.body || "Refund Policy",
     trail: [
-      { name: "Home", path: "/" },
-      { name: "Refund Policy", path: "/refund" },
+      { name: dict.ui.brandName, path: "/" },
+      { name: dict.pages.refund.h1, path: "/refund" },
     ],
   });
 }

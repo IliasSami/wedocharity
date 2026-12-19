@@ -5,29 +5,49 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import WordmarkLogo from "@/components/ui/WordmarkLogo";
 import { ArrowUpRight } from "lucide-react";
+import {
+  LOCALE_MAP,
+  SUPPORTED_LOCALES,
+  getMarkdownSiblingPath,
+  localizeHref,
+  stripLocaleFromPath,
+  type LocaleCode,
+} from "@/lib/i18n/config";
+import type { SiteDictionary } from "@/lib/i18n/dictionaries";
 
-export default function Footer({ config }: { config: any }) {
-  const pathname = usePathname();
+export default function Footer({
+  config,
+  locale = "en",
+  ui,
+}: {
+  config: any;
+  locale?: LocaleCode;
+  ui: SiteDictionary["ui"];
+}) {
+  const pathname = usePathname() || "/";
+  const { basePath } = stripLocaleFromPath(pathname);
 
-  if (pathname === "/atlas") {
+  if (basePath === "/atlas") {
     return null;
   }
+
+  const mdMirrorHref = getMarkdownSiblingPath(basePath, locale);
 
   return (
     <footer className="border-t border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--ink-primary)]">
       <div className="mx-auto max-w-6xl px-6 py-16 lg:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-[var(--border-subtle)]">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-[var(--border-subtle)]">
           {/* Brand & Zero-Overhead Mandate */}
           <div className="lg:col-span-4 space-y-4">
-            <Link href="/" className="inline-block">
-              <WordmarkLogo />
+            <Link href={localizeHref("/", locale)} className="inline-block">
+              <WordmarkLogo label={ui.brandName} />
             </Link>
-            <p className="body-6 text-[var(--ink-secondary)] max-w-sm">
-              Youth-led mutual aid foundation in Bangladesh operating under an audited 100% direct donation policy across Sirajganj, Moulvibazar, Kushtia, Gopalganj, and Dhaka since October 2024.
-            </p>
+            <p className="body-6 text-[var(--ink-secondary)] max-w-sm">{ui.footer.summary}</p>
             <div className="space-y-1 caption-2 text-[var(--ink-secondary)]">
-              <p>West Shewrapara, Mirpur 271, Dhaka 1216, BD</p>
-              <p className="font-mono">+880 1726-021267 • ilias@wedocharity.com</p>
+              <p>{ui.footer.address}</p>
+              <p className="font-mono" dir="ltr">
+                +880 1726-021267 • ilias@wedocharity.com
+              </p>
             </div>
             <div className="flex flex-wrap gap-3 pt-1">
               {config?.socials?.youtube && (
@@ -70,79 +90,159 @@ export default function Footer({ config }: { config: any }) {
                   LinkedIn <ArrowUpRight className="h-3 w-3" />
                 </a>
               )}
-              {config?.socials?.twitter && (
-                <a
-                  href={config.socials.twitter}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="caption-3 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] inline-flex items-center gap-0.5"
-                >
-                  X <ArrowUpRight className="h-3 w-3" />
-                </a>
-              )}
+              <a
+                href="https://github.com/IliasSami/wedocharity"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="caption-3 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] inline-flex items-center gap-0.5"
+              >
+                GitHub Ledger <ArrowUpRight className="h-3 w-3" />
+              </a>
             </div>
           </div>
 
           {/* Column 1: Foundation & Governance */}
           <div className="lg:col-span-2 space-y-3">
             <h2 className="caption-3 uppercase tracking-wider text-[var(--ink-tertiary)]">
-              Foundation
+              {ui.footer.colFoundation}
             </h2>
             <ul className="space-y-2.5 caption-2 text-[var(--ink-secondary)]">
-              <li><Link href="/about" className="hover:text-[var(--ink-primary)]">About Us</Link></li>
-              <li><Link href="/about/team" className="hover:text-[var(--ink-primary)]">Our Team</Link></li>
-              <li><Link href="/about/partnerships" className="hover:text-[var(--ink-primary)]">Partnerships</Link></li>
-              <li><Link href="/about/governance" className="hover:text-[var(--ink-primary)]">Governance Charter</Link></li>
-              <li><Link href="/annual-report" className="hover:text-[var(--ink-primary)]">Annual Report</Link></li>
-              <li><Link href="/dashboard" className="hover:text-[var(--ink-primary)]">Audit Ledger</Link></li>
+              {ui.nav.aboutItems.map((it) => (
+                <li key={it.href}>
+                  <Link
+                    href={localizeHref(it.href, locale)}
+                    className="hover:text-[var(--ink-primary)]"
+                  >
+                    {it.title}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link
+                  href={localizeHref("/dashboard", locale)}
+                  className="hover:text-[var(--ink-primary)]"
+                >
+                  {ui.nav.ledger}
+                </Link>
+              </li>
             </ul>
           </div>
 
           {/* Column 2: Impact Pillars */}
           <div className="lg:col-span-3 space-y-3">
             <h2 className="caption-3 uppercase tracking-wider text-[var(--ink-tertiary)]">
-              Impact Pillars
+              {ui.footer.colPillars}
             </h2>
             <ul className="space-y-2.5 caption-2 text-[var(--ink-secondary)]">
-              <li><Link href="/impact" className="hover:text-[var(--ink-primary)]">All Impact Areas</Link></li>
-              <li><Link href="/impact/community-development-education" className="hover:text-[var(--ink-primary)]">Community &amp; Madrasas</Link></li>
-              <li><Link href="/impact/education-access-opportunity" className="hover:text-[var(--ink-primary)]">Education Access</Link></li>
-              <li><Link href="/impact/climate-resilience-housing" className="hover:text-[var(--ink-primary)]">Climate &amp; Safe Housing</Link></li>
-              <li><Link href="/impact/health-sanitation-wellbeing" className="hover:text-[var(--ink-primary)]">Sanitation &amp; WASH</Link></li>
-              <li><Link href="/impact/equity-dignity-women" className="hover:text-[var(--ink-primary)]">Widows &amp; Household Dignity</Link></li>
-              <li><Link href="/impact/economic-empowerment-mutual-aid" className="hover:text-[var(--ink-primary)]">Food Security &amp; Zakat</Link></li>
+              {ui.nav.impactItems.map((it) => (
+                <li key={it.href}>
+                  <Link
+                    href={localizeHref(it.href, locale)}
+                    className="hover:text-[var(--ink-primary)]"
+                  >
+                    {it.title}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Column 3: Participate & Knowledge */}
           <div className="lg:col-span-3 space-y-3">
             <h2 className="caption-3 uppercase tracking-wider text-[var(--ink-tertiary)]">
-              Knowledge &amp; Action
+              {ui.footer.colKnowledge}
             </h2>
             <ul className="space-y-2.5 caption-2 text-[var(--ink-secondary)]">
-              <li><Link href="/projects" className="hover:text-[var(--ink-primary)]">19 Verified Projects</Link></li>
-              <li><Link href="/blog" className="hover:text-[var(--ink-primary)]">Research Blog (60+)</Link></li>
-              <li><Link href="/news" className="hover:text-[var(--ink-primary)]">Newsroom &amp; Press</Link></li>
-              <li><Link href="/atlas" className="hover:text-[var(--ink-primary)]">3D Spatial Knowledge Atlas</Link></li>
-              <li><Link href="/apply" className="hover:text-[var(--ink-primary)]">Apply / Nominate Family</Link></li>
-              <li><Link href="/apply/micro-grants" className="hover:text-[var(--ink-primary)]">Community Micro-Grants</Link></li>
-              <li><Link href="/zakat" className="hover:text-[var(--ink-primary)]">Zakat Policy</Link></li>
-              <li><Link href="/volunteer" className="hover:text-[var(--ink-primary)]">Volunteer Network</Link></li>
-              <li><Link href="/faq" className="hover:text-[var(--ink-primary)]">FAQ</Link></li>
-              <li><Link href="/contact" className="hover:text-[var(--ink-primary)]">Contact Desk</Link></li>
+              <li>
+                <Link
+                  href={localizeHref("/projects", locale)}
+                  className="hover:text-[var(--ink-primary)]"
+                >
+                  {ui.nav.projects} (19)
+                </Link>
+              </li>
+              {ui.nav.researchItems.map((it) => (
+                <li key={it.href}>
+                  <Link
+                    href={localizeHref(it.href, locale)}
+                    className="hover:text-[var(--ink-primary)]"
+                  >
+                    {it.title}
+                  </Link>
+                </li>
+              ))}
+              {ui.nav.involvedItems.map((it) => (
+                <li key={it.href}>
+                  <Link
+                    href={localizeHref(it.href, locale)}
+                    className="hover:text-[var(--ink-primary)]"
+                  >
+                    {it.title}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 caption-4 text-[var(--ink-tertiary)]">
-          <p>© {new Date().getFullYear()} We Do Charity Foundation. 100% Direct Donation Policy.</p>
+        {/* Crawlable International Editions Bar (Reciprocal SSR Language Links) */}
+        <div className="py-5 border-b border-[var(--border-subtle)] flex flex-wrap items-center gap-x-4 gap-y-2 caption-4 text-[var(--ink-tertiary)]">
+          <span className="font-semibold text-[var(--ink-secondary)]">{ui.nav.languageLabel}:</span>
+          {SUPPORTED_LOCALES.map((code) => {
+            const def = LOCALE_MAP[code];
+            return (
+              <Link
+                key={code}
+                href={localizeHref(basePath, code)}
+                hrefLang={def.hreflang}
+                lang={def.htmlLang}
+                className={
+                  code === locale
+                    ? "text-[var(--accent-emerald)] font-semibold"
+                    : "hover:text-[var(--ink-primary)]"
+                }
+              >
+                {def.nativeLabel}
+              </Link>
+            );
+          })}
+        </div>
+
+        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 caption-4 text-[var(--ink-tertiary)]">
+          <p>
+            © {new Date().getFullYear()} {ui.footer.copyright}
+          </p>
           <div className="flex flex-wrap items-center gap-4">
-            <Link href="/privacy" className="hover:text-[var(--ink-primary)]">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-[var(--ink-primary)]">Terms of Service</Link>
-            <Link href="/refund" className="hover:text-[var(--ink-primary)]">Refund Policy</Link>
-            <Link href="/sitemap.html" className="hover:text-[var(--ink-primary)]">HTML Sitemap</Link>
-            <Link href="/llms.txt" className="hover:text-[var(--ink-primary)] font-mono">llms.txt</Link>
-            <Link href="/api/knowledge-graph" className="hover:text-[var(--ink-primary)] font-mono">Knowledge Graph JSON</Link>
+            <Link
+              href={localizeHref("/privacy", locale)}
+              className="hover:text-[var(--ink-primary)]"
+            >
+              {ui.footer.privacy}
+            </Link>
+            <Link
+              href={localizeHref("/terms", locale)}
+              className="hover:text-[var(--ink-primary)]"
+            >
+              {ui.footer.terms}
+            </Link>
+            <Link
+              href={localizeHref("/refund", locale)}
+              className="hover:text-[var(--ink-primary)]"
+            >
+              {ui.footer.refund}
+            </Link>
+            <Link
+              href={localizeHref("/sitemap.html", locale)}
+              className="hover:text-[var(--ink-primary)]"
+            >
+              {ui.footer.htmlSitemap}
+            </Link>
+            <a href="/sitemap.xml" className="hover:text-[var(--ink-primary)] font-mono">
+              {ui.footer.xmlSitemap}
+            </a>
+            <a href={mdMirrorHref} className="hover:text-[var(--ink-primary)] font-mono">
+              {ui.footer.markdownMirror}
+            </a>
           </div>
         </div>
       </div>

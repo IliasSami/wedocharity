@@ -16,7 +16,12 @@ export function proxy(request: NextRequest) {
   // 1. Agentic Markdown Content Negotiation (Accept: text/markdown)
   // Triggered ONLY when the incoming request carries Accept: text/markdown (see matcher.has below),
   // so 100% of ordinary browser HTML pageviews hit static Edge CDN with zero function invocations.
-  if (!pathname.startsWith("/api/") && !pathname.startsWith("/admin")) {
+  if (
+    !pathname.startsWith("/api/") &&
+    !pathname.startsWith("/admin") &&
+    !pathname.startsWith("/.well-known/") &&
+    !pathname.endsWith(".md")
+  ) {
     const accept = request.headers.get("accept") || "";
     if (accept.includes("text/markdown") && !accept.includes("text/html")) {
       const url = request.nextUrl.clone();
@@ -72,7 +77,7 @@ export const config = {
     // Only invoke proxy for public pages when an AI agent explicitly requests Markdown
     {
       source:
-        "/((?!api|_next/static|_next/image|admin|favicon.ico|.*\\.(?:webp|jpg|jpeg|png|svg|ico|mp4|xml|txt|json)$).*)",
+        "/((?!api|_next/static|_next/image|admin|\\.well-known|favicon.ico|.*\\.(?:webp|jpg|jpeg|png|svg|ico|mp4|xml|txt|json|md)$).*)",
       has: [{ type: "header", key: "accept", value: ".*text/markdown.*" }],
     },
     // Protect admin API routes with no-store & preflight token checks

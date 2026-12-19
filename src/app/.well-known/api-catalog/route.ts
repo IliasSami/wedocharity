@@ -39,6 +39,7 @@ export async function GET() {
     headers: {
       "Content-Type":
         'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"; charset=utf-8',
+      "X-Robots-Tag": "noindex",
       "Cache-Control": "public, max-age=86400, s-maxage=86400",
     },
   });

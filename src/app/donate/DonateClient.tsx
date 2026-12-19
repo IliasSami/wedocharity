@@ -3,6 +3,7 @@
 import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import { 
   Heart, ShieldCheck, ChevronDown, 
@@ -10,7 +11,7 @@ import {
   Building, Clipboard, User, Mail, Phone, Hash, RefreshCw, Upload, Image as ImageIcon
 } from "lucide-react";
 import { Project } from "@/types/project";
-import { useLanguage } from "@/context/LanguageContext";
+import { localizeHref, type LocaleCode } from "@/lib/i18n/config";
 
 interface ManualDonationResult {
   id: string;
@@ -183,10 +184,19 @@ function ProjectQuerySyncer({ onProject }: { onProject: (pid: string) => void })
   return null;
 }
 
-function DonateFormContent({ projects }: { projects: Project[] }) {
-  const { language, translateObject } = useLanguage();
-  const t = localTexts[language];
-  const isBn = language === "bn";
+function DonateFormContent({
+  projects,
+  locale = "en",
+  headingTitle,
+  headingLead,
+}: {
+  projects: Project[];
+  locale?: LocaleCode;
+  headingTitle?: string;
+  headingLead?: string;
+}) {
+  const t = locale === "bn" ? localTexts.bn : localTexts.en;
+  const isBn = locale === "bn";
 
   // Form states
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
@@ -339,7 +349,7 @@ function DonateFormContent({ projects }: { projects: Project[] }) {
     exit: { opacity: 0, y: -8, transition: { duration: 0.15 } }
   };
 
-  const translatedProjects = translateObject(projects);
+  const translatedProjects = projects;
 
   return (
     <div className="flex flex-col min-h-screen bg-[var(--surface-canvas)] font-sans">
@@ -349,15 +359,15 @@ function DonateFormContent({ projects }: { projects: Project[] }) {
       {/* Hero title */}
       <section className="pt-28 pb-12 sm:pt-36 sm:pb-16 px-6 border-b border-[var(--border-subtle)] bg-[var(--surface-card)]">
         <div className="mx-auto max-w-3xl text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--accent-emerald-soft)] caption-3 text-[var(--accent-emerald)]">
-            <Heart className="h-4 w-4" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full surface-card caption-3 text-[var(--ink-secondary)]">
+            <Heart className="h-4 w-4 text-[var(--accent-emerald)]" />
             <span>100% Direct Disbursement • 0% Admin Fee</span>
           </div>
           <h1 className="heading-1 text-[var(--ink-primary)]">
-            {t.title}
+            {headingTitle || t.title}
           </h1>
           <p className="body-3 text-[var(--ink-secondary)] max-w-2xl mx-auto">
-            {t.description}
+            {headingLead || t.description}
           </p>
         </div>
       </section>
@@ -406,12 +416,25 @@ function DonateFormContent({ projects }: { projects: Project[] }) {
                 <AnimatePresence mode="wait">
                   {/* STEP 1: AMOUNT & CAMPAIGN */}
                   {step === 1 && (
-                    <motion.form key="step1" variants={variants} initial="hidden" animate="visible" exit="exit" onSubmit={handleNextStep1} className="space-y-8">
+                    <motion.form
+                      key="step1"
+                      toolname="prepare_direct_donation_step1"
+                      tooldescription="Select target charity campaign and BDT donation amount (0% fee)."
+                      variants={variants}
+                      initial="hidden"
+                      animate="visible"
+                      exit="exit"
+                      onSubmit={handleNextStep1}
+                      className="space-y-8"
+                    >
                       <div className="space-y-3">
-                        <label className="block text-xs font-bold uppercase tracking-wider text-gray-500">
+                        <label htmlFor="donate-project" className="block text-xs font-bold uppercase tracking-wider text-gray-500">
                           {t.campaignLabel}
                         </label>
                         <select
+                          id="donate-project"
+                          name="projectId"
+                          toolparamdescription="Target campaign slug or 'general' for General Support Fund"
                           value={projectId}
                           onChange={(e) => setProjectId(e.target.value)}
                           className="w-full px-5 py-4 rounded-2xl border border-gray-200 dark:border-zinc-700 bg-white dark:bg-black focus:outline-none focus:border-black dark:focus:border-white transition-all text-sm font-semibold shadow-sm appearance-none"
@@ -426,7 +449,7 @@ function DonateFormContent({ projects }: { projects: Project[] }) {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-4">
+                        <label htmlFor="donate-amount" className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-4">
                           {t.selectAmount}
                         </label>
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
@@ -449,6 +472,9 @@ function DonateFormContent({ projects }: { projects: Project[] }) {
                         <div className="relative">
                           <span className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 font-bold text-xl">৳</span>
                           <input
+                            id="donate-amount"
+                            name="amount"
+                            toolparamdescription="Contribution amount in Bangladeshi Taka (BDT)"
                             type="number"
                             min="10"
                             value={amount}
@@ -493,10 +519,13 @@ function DonateFormContent({ projects }: { projects: Project[] }) {
 
                       <div className="space-y-5">
                         <div>
-                          <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-2">{t.donorName}</label>
+                          <label htmlFor="donate-name" className="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-2">{t.donorName}</label>
                           <div className="relative">
                             <User className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
                             <input
+                              id="donate-name"
+                              name="donorName"
+                              toolparamdescription="Donor full name for verification receipt"
                               type="text"
                               required
                               value={name}
@@ -508,10 +537,13 @@ function DonateFormContent({ projects }: { projects: Project[] }) {
                         </div>
 
                         <div>
-                          <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-2">{t.emailAddr}</label>
+                          <label htmlFor="donate-email" className="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-2">{t.emailAddr}</label>
                           <div className="relative">
                             <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
                             <input
+                              id="donate-email"
+                              name="donorEmail"
+                              toolparamdescription="Donor email address for official receipt"
                               type="email"
                               required
                               value={email}
@@ -523,10 +555,13 @@ function DonateFormContent({ projects }: { projects: Project[] }) {
                         </div>
 
                         <div>
-                          <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-2">{t.mobileNum}</label>
+                          <label htmlFor="donate-phone" className="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-2">{t.mobileNum}</label>
                           <div className="relative">
                             <Phone className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
                             <input
+                              id="donate-phone"
+                              name="donorPhone"
+                              toolparamdescription="11-digit Bangladeshi mobile phone number"
                               type="tel"
                               required
                               value={phone}
@@ -632,12 +667,15 @@ function DonateFormContent({ projects }: { projects: Project[] }) {
 
                       {/* Transaction ID input */}
                       <div className="space-y-3">
-                        <label className="block text-xs font-bold uppercase tracking-wider text-gray-500">
+                        <label htmlFor="donate-trxid" className="block text-xs font-bold uppercase tracking-wider text-gray-500">
                           {paymentMethod === "bank" ? t.trxIdLabelBank : t.trxIdLabelMobile}
                         </label>
                         <div className="relative">
                           <Hash className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
                           <input
+                            id="donate-trxid"
+                            name="transactionId"
+                            toolparamdescription="Mobile banking TrxID or bank transfer reference number"
                             type="text"
                             required
                             value={transactionId}
@@ -650,10 +688,10 @@ function DonateFormContent({ projects }: { projects: Project[] }) {
 
                       {/* Screenshot Upload */}
                       <div className="space-y-3">
-                        <label className="block text-xs font-bold uppercase tracking-wider text-gray-500">
+                        <span className="block text-xs font-bold uppercase tracking-wider text-gray-500">
                           {t.screenshotLabel}
-                        </label>
-                        <label className={`relative flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-2xl cursor-pointer transition-colors ${screenshot ? 'border-green-500 bg-green-50/20 dark:bg-green-900/10' : 'border-gray-300 dark:border-zinc-700 hover:border-gray-400 dark:hover:border-zinc-500 bg-white/30 dark:bg-black/30'}`}>
+                        </span>
+                        <label htmlFor="dropzone-file" className={`relative flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-2xl cursor-pointer transition-colors ${screenshot ? 'border-green-500 bg-green-50/20 dark:bg-green-900/10' : 'border-gray-300 dark:border-zinc-700 hover:border-gray-400 dark:hover:border-zinc-500 bg-white/30 dark:bg-black/30'}`}>
                           <div className="flex flex-col items-center justify-center pt-5 pb-6">
                             {screenshot ? (
                               <>
@@ -696,13 +734,9 @@ function DonateFormContent({ projects }: { projects: Project[] }) {
                   {/* STEP 4: SUBMISSION SUCCESS / PENDING BLOCK */}
                   {step === 4 && successData && (
                     <motion.div key="step4" variants={variants} initial="hidden" animate="visible" className="text-center space-y-6 py-8">
-                      <motion.div 
-                        initial={{ scale: 0 }}
-                        animate={{ scale: 1 }}
-                        transition={{ type: "spring", stiffness: 200, damping: 15 }}
-                      >
+                      <div>
                         <CheckCircle2 className="h-20 w-20 text-green-500 mx-auto" />
-                      </motion.div>
+                      </div>
                       
                       <div className="space-y-3">
                         <h2 className="font-extrabold text-3xl">{t.registeredTitle}</h2>
@@ -719,13 +753,13 @@ function DonateFormContent({ projects }: { projects: Project[] }) {
                         <div className="flex justify-between"><span className="text-gray-500">{t.receiptId}</span><span className="font-bold text-gray-900 dark:text-white">{successData.id}</span></div>
                         <div className="flex justify-between"><span className="text-gray-500">{t.trxIdRef}</span><span className="font-bold uppercase text-gray-900 dark:text-white">{successData.transactionId}</span></div>
                         <div className="flex justify-between"><span className="text-gray-500">{t.methodLabel}</span><span className="font-bold uppercase text-gray-900 dark:text-white">{successData.paymentMethod}</span></div>
-                        <div className="flex justify-between"><span className="text-gray-500">{t.targetAllocation}</span><span className="font-bold text-right text-gray-900 dark:text-white">{translateObject({ n: successData.projectName }).n}</span></div>
+                        <div className="flex justify-between"><span className="text-gray-500">{t.targetAllocation}</span><span className="font-bold text-right text-gray-900 dark:text-white">{successData.projectName}</span></div>
                         <div className="flex justify-between mt-4 pt-4 border-t border-gray-200 dark:border-zinc-700"><span className="text-gray-500">{t.bdtAmount}</span><span className="font-bold text-xl text-green-600 dark:text-green-400">৳{successData.amount.toLocaleString()}</span></div>
                       </div>
 
                       <div className="flex flex-col sm:flex-row gap-4 justify-center pt-6 max-w-md mx-auto">
                         <Link 
-                          href="/dashboard"
+                          href={localizeHref("/dashboard", locale)}
                           className="flex-[2] bg-black text-white dark:bg-white dark:text-black py-4 rounded-2xl font-bold text-xs uppercase tracking-wider text-center hover:scale-[1.02] transition-transform shadow-lg"
                         >
                           {t.btnDashboard}
@@ -750,68 +784,74 @@ function DonateFormContent({ projects }: { projects: Project[] }) {
               </div>
             </div>
 
-            {/* Right Side: Trust & FAQs */}
+            {/* Right Side: Real Field Photo, Trust & Native SSR FAQs */}
             <div className="lg:w-5/12 w-full space-y-8">
-              
+              <div className="surface-card rounded-3xl p-2">
+                <div className="relative h-56 w-full rounded-2xl overflow-hidden bg-[var(--surface-subtle)]">
+                  <Image
+                    src="/projects/project-18/122233984802572098.webp"
+                    alt="Verified Ramadan Zakat and field distribution in Sirajganj"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="object-cover"
+                  />
+                </div>
+                <p className="p-3.5 caption-4 text-[var(--ink-secondary)]">
+                  100% direct procurement • Campaign #18 Day-1 Ramadan Zakat Rations (Sirajganj)
+                </p>
+              </div>
+
               {/* Trust badge card */}
-              <div className="bg-white/70 dark:bg-zinc-900/50 backdrop-blur-xl border border-gray-200 dark:border-zinc-800 p-8 rounded-[2rem] space-y-6 shadow-xl">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 border-b pb-4 border-gray-200 dark:border-zinc-800">
+              <div className="surface-card p-8 rounded-3xl space-y-6">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--ink-tertiary)] border-b pb-4 border-[var(--border-subtle)]">
                   {t.trustCheckpoints}
-                </h4>
+                </h2>
                 
                 <div className="flex gap-5">
-                  <div className="bg-green-50 dark:bg-green-950/30 p-3 rounded-2xl h-fit">
-                    <ShieldCheck className="h-6 w-6 text-green-500" />
+                  <div className="bg-[var(--accent-emerald-soft)] p-3 rounded-2xl h-fit">
+                    <ShieldCheck className="h-6 w-6 text-[var(--accent-emerald)]" />
                   </div>
                   <div>
-                    <h5 className="font-bold text-sm mb-1.5 text-gray-900 dark:text-white">{t.coFounderAudit}</h5>
-                    <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+                    <h3 className="font-bold text-sm mb-1.5 text-[var(--ink-primary)]">{t.coFounderAudit}</h3>
+                    <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">
                       {t.coFounderAuditDesc}
                     </p>
                   </div>
                 </div>
 
                 <div className="flex gap-5">
-                  <div className="bg-red-50 dark:bg-red-950/30 p-3 rounded-2xl h-fit">
-                    <Heart className="h-6 w-6 text-red-500" />
+                  <div className="bg-[var(--accent-emerald-soft)] p-3 rounded-2xl h-fit">
+                    <Heart className="h-6 w-6 text-[var(--accent-emerald)]" />
                   </div>
                   <div>
-                    <h5 className="font-bold text-sm mb-1.5 text-gray-900 dark:text-white">{t.zeroAdmin}</h5>
-                    <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+                    <h3 className="font-bold text-sm mb-1.5 text-[var(--ink-primary)]">{t.zeroAdmin}</h3>
+                    <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">
                       {t.zeroAdminDesc}
                     </p>
                   </div>
                 </div>
               </div>
 
-              {/* FAQs Accordion */}
-              <div className="space-y-4">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-6">
+              {/* Native SSR Details FAQs (Works with 0 JS) */}
+              <div className="space-y-3">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--ink-tertiary)] mb-4">
                   {t.manualFaqs}
-                </h4>
+                </h2>
                 
                 {faqs.map((faq, idx) => (
-                  <div key={idx} className="surface-card rounded-2xl overflow-hidden transition-all">
-                    <button
-                      type="button"
-                      onClick={() => setActiveFaq(activeFaq === idx ? null : idx)}
-                      className="w-full p-5 flex justify-between items-center text-left cursor-pointer"
-                    >
+                  <details
+                    key={idx}
+                    open={idx === 0}
+                    className="group surface-card rounded-2xl overflow-hidden"
+                  >
+                    <summary className="list-none p-5 flex justify-between items-center text-left cursor-pointer">
                       <span className="title-4 text-[var(--ink-primary)] pr-4">{faq.q}</span>
-                      <ChevronDown className={`h-4 w-4 text-[var(--ink-tertiary)] transition-transform shrink-0 ${activeFaq === idx ? "rotate-180" : ""}`} />
-                    </button>
-                    <div
-                      className={
-                        activeFaq === idx
-                          ? "px-5 pb-5 body-6 text-[var(--ink-secondary)]"
-                          : "sr-only"
-                      }
-                    >
-                      <div className="pt-2 border-t border-[var(--border-subtle)]">
-                        {faq.a}
-                      </div>
+                      <ChevronDown className="h-4 w-4 text-[var(--ink-tertiary)] transition-transform shrink-0 group-open:rotate-180" />
+                    </summary>
+                    <div className="px-5 pb-5 pt-2 border-t border-[var(--border-subtle)] body-6 text-[var(--ink-secondary)]">
+                      {faq.a}
                     </div>
-                  </div>
+                  </details>
                 ))}
               </div>
 
@@ -824,6 +864,23 @@ function DonateFormContent({ projects }: { projects: Project[] }) {
   );
 }
 
-export default function DonateClient({ projects }: { projects: Project[] }) {
-  return <DonateFormContent projects={projects} />;
+export default function DonateClient({
+  projects,
+  locale = "en",
+  headingTitle,
+  headingLead,
+}: {
+  projects: Project[];
+  locale?: LocaleCode;
+  headingTitle?: string;
+  headingLead?: string;
+}) {
+  return (
+    <DonateFormContent
+      projects={projects}
+      locale={locale}
+      headingTitle={headingTitle}
+      headingLead={headingLead}
+    />
+  );
 }

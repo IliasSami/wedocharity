@@ -3,11 +3,9 @@
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
 @theme {
-  /* Core brand & Apple Ceramic / Obsidian tokens */
   --color-brand-black: #0a0a0a;
   --color-brand-white: #fafafa;
 
-  /* Complete brand-gray scale (prevents unstyled utility classes) */
   --color-brand-gray-50: #f9fafb;
   --color-brand-gray-100: #f3f4f6;
   --color-brand-gray-200: #e5e7eb;
@@ -19,36 +17,36 @@
   --color-brand-gray-800: #1f2937;
   --color-brand-gray-900: #111827;
 
-  /* Restrained single semantic accent */
-  --color-brand-green: #059669;
-  --color-brand-green-hover: #047857;
+  --color-brand-green: #047857;
+  --color-brand-green-hover: #065f46;
 
-  --font-sans: var(--font-geist-sans), var(--font-bengali), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --font-heading: var(--font-geist-sans), var(--font-bengali), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans), var(--font-bengali), -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-heading: var(--font-geist-sans), var(--font-bengali), -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* Daylight Ceramic (Default) */
+/* Daylight Ceramic (WCAG 2.2 AA+ verified contrast ratios >= 4.5:1) */
 :root {
   --surface-canvas: #f5f5f7;
   --surface-card: #ffffff;
   --surface-subtle: #efeff4;
   --surface-elevated: #ffffff;
 
-  --glass-bg: rgba(255, 255, 255, 0.78);
-  --glass-bg-strong: rgba(255, 255, 255, 0.92);
-  --glass-border: rgba(15, 23, 42, 0.08);
+  --glass-bg: rgba(255, 255, 255, 0.82);
+  --glass-bg-strong: rgba(255, 255, 255, 0.95);
+  --glass-border: rgba(15, 23, 42, 0.09);
 
   --ink-primary: #0a0a0a;
-  --ink-secondary: #52525b;
-  --ink-tertiary: #71717a;
+  --ink-secondary: #3f3f46;
+  --ink-tertiary: #52525b;
 
   --border-subtle: rgba(15, 23, 42, 0.08);
-  --border-strong: rgba(15, 23, 42, 0.16);
+  --border-strong: rgba(15, 23, 42, 0.18);
 
-  --accent-emerald: #059669;
-  --accent-emerald-hover: #047857;
-  --accent-emerald-soft: rgba(5, 150, 105, 0.1);
+  --accent-emerald: #047857;
+  --accent-emerald-fill: #047857;
+  --accent-emerald-hover: #065f46;
+  --accent-emerald-soft: rgba(4, 120, 87, 0.1);
 
   --shadow-ambient: 0 8px 30px -8px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
   --shadow-floating: 0 20px 50px -12px rgba(15, 23, 42, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.05);
@@ -59,34 +57,79 @@
   --foreground: var(--ink-primary);
 }
 
-/* Midnight Obsidian (Strict flat dark surfaces: #000000 · #181818 · #1F1F1F · #272727) */
+/* Midnight Obsidian (WCAG 2.2 AA+ verified: #34d399 ink for text = 9.2:1, #047857 fill for white button text = 5.48:1) */
 .dark,
 [data-theme="dark"] {
   --surface-canvas: #000000;
-  --surface-card: #181818;
-  --surface-subtle: #1f1f1f;
-  --surface-elevated: #272727;
+  --surface-card: #161618;
+  --surface-subtle: #1f1f23;
+  --surface-elevated: #27272a;
 
-  --glass-bg: rgba(24, 24, 24, 0.78);
-  --glass-bg-strong: rgba(31, 31, 31, 0.92);
-  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-bg: rgba(22, 22, 24, 0.82);
+  --glass-bg-strong: rgba(31, 31, 35, 0.95);
+  --glass-border: rgba(255, 255, 255, 0.12);
 
   --ink-primary: #fafafa;
-  --ink-secondary: #a1a1aa;
-  --ink-tertiary: #71717a;
+  --ink-secondary: #d4d4d8;
+  --ink-tertiary: #a1a1aa;
 
-  --border-subtle: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.18);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.22);
 
-  --accent-emerald: #10b981;
-  --accent-emerald-hover: #059669;
-  --accent-emerald-soft: rgba(16, 185, 129, 0.14);
+  --accent-emerald: #34d399;
+  --accent-emerald-fill: #047857;
+  --accent-emerald-hover: #065f46;
+  --accent-emerald-soft: rgba(52, 211, 153, 0.14);
 
   --shadow-ambient: 0 12px 36px -8px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
   --shadow-floating: 0 28px 64px -12px rgba(0, 0, 0, 0.75);
 
   --background: var(--surface-canvas);
   --foreground: var(--ink-primary);
+}
+
+/* Accessibility Preference Overrides */
+html[data-font-scale="large"] {
+  font-size: 112.5%;
+}
+html[data-font-scale="xlarge"] {
+  font-size: 125%;
+}
+
+html[data-high-contrast="true"] {
+  --ink-primary: #000000;
+  --ink-secondary: #18181b;
+  --ink-tertiary: #27272a;
+  --border-subtle: rgba(0, 0, 0, 0.35);
+  --border-strong: rgba(0, 0, 0, 0.7);
+}
+html.dark[data-high-contrast="true"],
+html[data-theme="dark"][data-high-contrast="true"] {
+  --ink-primary: #ffffff;
+  --ink-secondary: #f4f4f5;
+  --ink-tertiary: #e4e4e7;
+  --border-subtle: rgba(255, 255, 255, 0.4);
+  --border-strong: rgba(255, 255, 255, 0.8);
+}
+
+html[data-readable-spacing="true"] body {
+  letter-spacing: 0.025em;
+  word-spacing: 0.08em;
+  line-height: 1.8 !important;
+}
+
+html[data-highlight-links="true"] main a {
+  text-decoration: underline !important;
+  text-underline-offset: 4px !important;
+}
+
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }
 
 @layer base {
@@ -115,14 +158,22 @@
     font-style: normal;
   }
 
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] h4 {
+    letter-spacing: 0;
+    line-height: 1.3;
+  }
+
   p,
   li {
     text-wrap: pretty;
   }
 
-  /* Accessible visible keyboard focus ring across all interactive controls */
   a:focus-visible,
   button:focus-visible,
+  summary:focus-visible,
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible,
@@ -132,12 +183,11 @@
   }
 }
 
-/* Named Typography System (ai-design-skills B1 scale steps, zero italics, max semibold/bold) */
 .heading-1 {
-  @apply text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-none;
+  @apply text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.08];
 }
 .heading-2 {
-  @apply text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-none;
+  @apply text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.12];
 }
 .heading-3 {
   @apply text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight;
@@ -212,9 +262,16 @@
   @apply text-xs font-normal;
 }
 
-/* Text-only hero gradient (B5: sole permitted gradient, never on backgrounds) */
+.cta-emerald {
+  background-color: var(--accent-emerald-fill);
+  color: #ffffff;
+}
+.cta-emerald:hover {
+  background-color: var(--accent-emerald-hover);
+}
+
 .hero-ink-gradient {
-  background-image: linear-gradient(90deg, #000000 0%, #666666 100%);
+  background-image: linear-gradient(90deg, #09090b 0%, #3f3f46 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -222,13 +279,12 @@
 
 .dark .hero-ink-gradient,
 [data-theme="dark"] .hero-ink-gradient {
-  background-image: linear-gradient(90deg, #ffffff 0%, #9b9b9b 100%);
+  background-image: linear-gradient(90deg, #ffffff 0%, #a1a1aa 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Spatial Frosted Glass & Bento Surfaces */
 .glass-island {
   background-color: var(--glass-bg);
   backdrop-filter: blur(24px) saturate(180%);
@@ -248,11 +304,10 @@
   transition-duration: 500ms;
 }
 
-/* Structured Editorial & Research Prose */
 .wdc-prose {
   color: var(--ink-secondary);
   font-size: 1rem;
-  line-height: 1.75;
+  line-height: 1.78;
 }
 .wdc-prose h2 {
   color: var(--ink-primary);
@@ -281,7 +336,7 @@
 }
 .wdc-prose ul,
 .wdc-prose ol {
-  padding-left: 1.5rem;
+  padding-inline-start: 1.5rem;
   margin-bottom: 1.5rem;
 }
 .wdc-prose ul {
@@ -305,6 +360,14 @@
   margin: 1.5rem 0;
   color: var(--ink-primary);
   font-style: normal;
+}
+
+/* Native <details> FAQ clean summary disclosure */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

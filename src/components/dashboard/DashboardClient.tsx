@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import ArticleVisualFigure from "@/components/interactive/ArticleVisualFigure";
+import { localizeHref, type LocaleCode } from "@/lib/i18n/config";
 
 interface ProjectItem {
   id: string;
@@ -36,10 +37,26 @@ export default function DashboardClient({
   initialProjects,
   initialRaised,
   initialSpent,
+  locale = "en",
+  h1 = "Live Transparency Ledger",
+  lead = "Every campaign budget, procurement expenditure, and earmarked Zakat reserve is reconciled publicly with zero administrative deduction.",
+  syncLabel = "Verify Online Slips",
+  syncedLabel = "Ledger Verified",
+  raisedLabel = "Raised",
+  spentLabel = "Field Disbursed",
+  auditLabel = "Inspect Audit",
 }: {
   initialProjects: ProjectItem[];
   initialRaised: number;
   initialSpent: number;
+  locale?: LocaleCode;
+  h1?: string;
+  lead?: string;
+  syncLabel?: string;
+  syncedLabel?: string;
+  raisedLabel?: string;
+  spentLabel?: string;
+  auditLabel?: string;
 }) {
   const [projectsList, setProjectsList] = useState<ProjectItem[]>(initialProjects);
   const [totals, setTotals] = useState({ raised: initialRaised, spent: initialSpent });
@@ -103,13 +120,11 @@ export default function DashboardClient({
       <div className="mx-auto max-w-6xl space-y-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-3">
-            <span className="caption-3 uppercase tracking-wider text-[var(--accent-emerald)]">
-              Open Financial Ledger
+            <span className="caption-3 uppercase tracking-wider text-[var(--ink-tertiary)]">
+              Open Financial Ledger • BDT
             </span>
-            <h1 className="heading-1 text-[var(--ink-primary)]">Transparency Dashboard</h1>
-            <p className="body-3 text-[var(--ink-secondary)]">
-              Every campaign budget, procurement expenditure, and earmarked Zakat reserve is reconciled publicly with zero administrative deduction.
-            </p>
+            <h1 className="heading-1 text-[var(--ink-primary)]">{h1}</h1>
+            <p className="body-3 text-[var(--ink-secondary)]">{lead}</p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5 self-start">
             <button
@@ -119,14 +134,14 @@ export default function DashboardClient({
               className="button-sm px-4 py-2.5 rounded-full surface-card text-[var(--ink-primary)] hover:border-[var(--border-strong)] inline-flex items-center gap-2 cursor-pointer"
             >
               <RefreshCw className={`h-3.5 w-3.5 text-[var(--accent-emerald)] ${syncing ? "animate-spin" : ""}`} />
-              <span>{syncing ? "Checking Gateway..." : syncedOnce ? "Gateway Synced" : "Check Pending Online Slips"}</span>
+              <span>{syncing ? "..." : syncedOnce ? syncedLabel : syncLabel}</span>
             </button>
             <Link
-              href="/annual-report"
+              href={localizeHref("/annual-report", locale)}
               className="button-sm px-4 py-2.5 rounded-full bg-[var(--ink-primary)] text-[var(--surface-canvas)] inline-flex items-center gap-2"
             >
               <FileSpreadsheet className="h-4 w-4 text-[var(--accent-emerald)]" />
-              <span>2024–2026 Audit Report</span>
+              <span>2024-2026 Audit Report</span>
             </Link>
           </div>
         </div>
@@ -135,7 +150,7 @@ export default function DashboardClient({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="surface-card rounded-3xl p-6 space-y-2">
             <div className="flex items-center justify-between text-[var(--ink-tertiary)] caption-4">
-              <span>Total Funds Raised</span>
+              <span>{raisedLabel}</span>
               <TrendingUp className="h-4 w-4 text-[var(--accent-emerald)]" />
             </div>
             <p className="heading-4 font-mono text-[var(--ink-primary)]">
@@ -148,7 +163,7 @@ export default function DashboardClient({
 
           <div className="surface-card rounded-3xl p-6 space-y-2">
             <div className="flex items-center justify-between text-[var(--ink-tertiary)] caption-4">
-              <span>Direct Field Disbursed</span>
+              <span>{spentLabel}</span>
               <CheckCircle2 className="h-4 w-4 text-[var(--accent-emerald)]" />
             </div>
             <p className="heading-4 font-mono text-[var(--accent-emerald)]">
@@ -231,7 +246,7 @@ export default function DashboardClient({
                     </td>
                     <td className="p-4 font-semibold text-[var(--ink-primary)]">
                       <Link
-                        href={`/projects/${p.id}`}
+                        href={localizeHref(`/projects/${p.id}`, locale)}
                         className="hover:text-[var(--accent-emerald)]"
                       >
                         {p.name}
@@ -249,10 +264,11 @@ export default function DashboardClient({
                     </td>
                     <td className="p-4 text-right">
                       <Link
-                        href={`/projects/${p.id}`}
+                        href={localizeHref(`/projects/${p.id}`, locale)}
                         className="inline-flex items-center gap-1 caption-3 text-[var(--ink-primary)] hover:text-[var(--accent-emerald)]"
                       >
-                        Inspect <ArrowUpRight className="h-3.5 w-3.5" />
+                        <span>{auditLabel}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
                       </Link>
                     </td>
                   </tr>

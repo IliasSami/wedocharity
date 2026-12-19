@@ -5,32 +5,39 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Film, Image as ImageIcon } from "lucide-react";
 import LazyVideo from "@/components/ui/LazyVideo";
-import { useLanguage } from "@/context/LanguageContext";
+import { localizeHref, type LocaleCode } from "@/lib/i18n/config";
 
 export default function GalleryClient({
   allMedia,
+  locale = "en",
+  h1 = "Verified Field Media Archive",
+  lead = "Inspect 320+ real field photographs and HD video dispatches across all 19 audited campaigns in Sirajganj, Moulvibazar, Kushtia, Gopalganj, and Dhaka.",
+  auditLabel = "Inspect Audit",
 }: {
   allMedia: { src: string; projectName: string; projectId: string }[];
+  locale?: LocaleCode;
+  h1?: string;
+  lead?: string;
+  auditLabel?: string;
 }) {
-  const { t, translateObject } = useLanguage();
   const [filter, setFilter] = useState<"all" | "photos" | "videos">("all");
   const [visibleCount, setVisibleCount] = useState(48);
 
-  const translatedMedia = useMemo(
+  const normalizedMedia = useMemo(
     () =>
       allMedia.map((m) => ({
         ...m,
         isVideo: /\.(mp4|mov)$/i.test(m.src),
-        projectName: translateObject({ n: m.projectName }).n,
+        projectName: (m.projectName || "").replace(/\s*—\s*/g, ": "),
       })),
-    [allMedia, translateObject]
+    [allMedia]
   );
 
   const filtered = useMemo(() => {
-    if (filter === "photos") return translatedMedia.filter((m) => !m.isVideo);
-    if (filter === "videos") return translatedMedia.filter((m) => m.isVideo);
-    return translatedMedia;
-  }, [translatedMedia, filter]);
+    if (filter === "photos") return normalizedMedia.filter((m) => !m.isVideo);
+    if (filter === "videos") return normalizedMedia.filter((m) => m.isVideo);
+    return normalizedMedia;
+  }, [normalizedMedia, filter]);
 
   const displayed = filtered.slice(0, visibleCount);
 
@@ -39,31 +46,24 @@ export default function GalleryClient({
       <div className="mx-auto max-w-6xl space-y-12">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-4">
-            <span className="caption-3 uppercase tracking-wider text-[var(--accent-emerald)]">
+            <span className="caption-3 uppercase tracking-wider text-[var(--ink-tertiary)]">
               Dignity-First Visual Evidence
             </span>
-            <h1 className="heading-1 text-[var(--ink-primary)]">
-              {t("pages.gallery.title", "Field Media Archive")}
-            </h1>
-            <p className="body-3 text-[var(--ink-secondary)]">
-              {t(
-                "pages.gallery.description",
-                "Authentic procurement records, structural renovations, and distribution footage across 19 verified campaigns. Zero AI-generated imagery."
-              )}
-            </p>
+            <h1 className="heading-1 text-[var(--ink-primary)]">{h1}</h1>
+            <p className="body-3 text-[var(--ink-secondary)]">{lead}</p>
           </div>
 
           <div className="inline-flex items-center p-1 rounded-full surface-card self-start">
             {(
               [
-                { id: "all", label: `All (${translatedMedia.length})` },
+                { id: "all", label: `All (${normalizedMedia.length})` },
                 {
                   id: "photos",
-                  label: `Photos (${translatedMedia.filter((m) => !m.isVideo).length})`,
+                  label: `Photos (${normalizedMedia.filter((m) => !m.isVideo).length})`,
                 },
                 {
                   id: "videos",
-                  label: `Videos (${translatedMedia.filter((m) => m.isVideo).length})`,
+                  label: `Videos (${normalizedMedia.filter((m) => m.isVideo).length})`,
                 },
               ] as const
             ).map((tab) => (
@@ -74,7 +74,7 @@ export default function GalleryClient({
                   setFilter(tab.id);
                   setVisibleCount(48);
                 }}
-                className={`px-4 py-2 rounded-full caption-3 transition-colors ${
+                className={`px-4 py-2 rounded-full caption-3 transition-colors cursor-pointer ${
                   filter === tab.id
                     ? "bg-[var(--ink-primary)] text-[var(--surface-canvas)]"
                     : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
@@ -96,7 +96,9 @@ export default function GalleryClient({
                 {media.isVideo ? (
                   <LazyVideo
                     src={media.src}
-                    className="w-full h-auto object-cover"
+                    controls
+                    autoPlay={false}
+                    className="w-full h-56"
                   />
                 ) : (
                   <Image
@@ -120,10 +122,11 @@ export default function GalleryClient({
                   <span className="truncate">{media.projectName}</span>
                 </span>
                 <Link
-                  href={`/projects/${media.projectId}`}
+                  href={localizeHref(`/projects/${media.projectId}`, locale)}
                   className="caption-4 font-mono text-[var(--accent-emerald)] shrink-0 inline-flex items-center gap-0.5"
                 >
-                  Audit <ArrowUpRight className="h-3 w-3" />
+                  <span>{auditLabel}</span>
+                  <ArrowUpRight className="h-3 w-3" />
                 </Link>
               </div>
             </div>
@@ -131,13 +134,13 @@ export default function GalleryClient({
         </div>
 
         {visibleCount < filtered.length && (
-          <div className="flex justify-center pt-4">
+          <div className="text-center pt-4">
             <button
               type="button"
               onClick={() => setVisibleCount((prev) => prev + 48)}
-              className="button-md px-6 py-3 rounded-full surface-card text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] transition-colors"
+              className="button-md px-6 py-3 rounded-full surface-card text-[var(--ink-primary)] hover:border-[var(--border-strong)] cursor-pointer"
             >
-              Load More Field Records ({filtered.length - visibleCount} remaining)
+              Load More Records ({filtered.length - visibleCount} remaining)
             </button>
           </div>
         )}

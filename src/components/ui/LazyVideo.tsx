@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 interface LazyVideoProps {
   src: string;
@@ -11,96 +11,108 @@ interface LazyVideoProps {
   playsInline?: boolean;
   controls?: boolean;
   poster?: string;
+  youtubeHdUrl?: string;
+  youtubeHdLabel?: string;
 }
 
+/**
+ * DevOps-optimized & SSR-first Field Video Player:
+ * 1. Streams directly from Cloudflare R2 (zero Vercel Fast Data Transfer) with preload="none"
+ *    so zero video bytes download until user clicks Play or viewport auto-plays.
+ * 2. Includes native <source src={src} type="video/mp4" /> in SSR HTML so playback works
+ *    even when JavaScript is completely disabled.
+ * 3. Detects portrait (9:16) or standard-definition field clips on metadata load and renders
+ *    them crisp at native pixel density (`object-contain`) over a frosted ambient stage
+ *    rather than stretching 360px portrait clips 300% wide into pixelated macroblocks.
+ */
 export default function LazyVideo({
   src,
   className = "",
-  autoPlay = true,
+  autoPlay = false,
   loop = true,
   muted = true,
   playsInline = true,
-  controls = false,
-  poster = ""
+  controls = true,
+  poster = "",
+  youtubeHdUrl,
+  youtubeHdLabel = "Watch 1080p HD on YouTube",
 }: LazyVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [shouldLoad, setShouldLoad] = useState(false);
-  const playPromiseRef = useRef<Promise<void> | null>(null);
+  const [isPortraitOrSd, setIsPortraitOrSd] = useState<boolean>(false);
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video || !autoPlay) return;
 
-    let timeoutId: NodeJS.Timeout;
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        document.documentElement.dataset.reduceMotion === "true");
+    if (prefersReduced) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setShouldLoad(true);
-            clearTimeout(timeoutId);
-            timeoutId = setTimeout(() => {
-              if (autoPlay && video && video.src) {
-                const promise = video.play();
-                if (promise !== undefined) {
-                  playPromiseRef.current = promise;
-                  promise.catch((err) => {
-                    if (err.name !== 'AbortError') {
-                      console.warn("Autoplay prevented:", err);
-                    }
-                  });
-                }
-              }
-            }, 150);
-          } else {
-            clearTimeout(timeoutId);
-            if (video && !video.paused) {
-              if (playPromiseRef.current !== null) {
-                playPromiseRef.current
-                  .then(() => {
-                    video.pause();
-                  })
-                  .catch(() => {});
-              } else {
-                video.pause();
-              }
-            }
+            video.play().catch(() => {});
+          } else if (!video.paused) {
+            video.pause();
           }
         });
       },
-      { threshold: 0.05, rootMargin: "300px" } // Pre-load slightly before it enters the viewport
+      { threshold: 0.25 }
     );
 
     observer.observe(video);
-    return () => {
-      clearTimeout(timeoutId);
-      if (video) observer.unobserve(video);
-    };
-  }, [src, autoPlay]);
+    return () => observer.disconnect();
+  }, [autoPlay, src]);
 
-  // When shouldLoad turns true and video element is mounted, trigger playing if autoPlay is active
-  useEffect(() => {
-    const video = videoRef.current;
-    if (shouldLoad && video && autoPlay && video.paused) {
-      const promise = video.play();
-      if (promise !== undefined) {
-        playPromiseRef.current = promise;
-        promise.catch(() => {});
-      }
+  const handleLoadedMetadata = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.videoHeight > v.videoWidth || (v.videoWidth > 0 && v.videoWidth < 960)) {
+      setIsPortraitOrSd(true);
     }
-  }, [shouldLoad, autoPlay]);
+  };
 
   return (
-    <video
-      ref={videoRef}
-      src={shouldLoad ? src : undefined}
-      preload={shouldLoad ? "metadata" : "none"}
-      loop={loop}
-      muted={muted}
-      playsInline={playsInline}
-      controls={controls}
-      poster={poster}
-      className={className}
-    />
+    <div className="relative w-full h-full overflow-hidden bg-zinc-950 flex items-center justify-center">
+      {poster && isPortraitOrSd && (
+        <div
+          aria-hidden="true"
+          style={{ backgroundImage: `url(${poster})` }}
+          className="absolute inset-0 bg-cover bg-center opacity-30 blur-xl scale-110 pointer-events-none"
+        />
+      )}
+
+      <video
+        ref={videoRef}
+        preload="none"
+        loop={loop}
+        muted={muted}
+        playsInline={playsInline}
+        controls={controls}
+        poster={poster || undefined}
+        onLoadedMetadata={handleLoadedMetadata}
+        className={`relative z-10 max-h-full ${
+          isPortraitOrSd
+            ? "w-auto h-full max-w-full object-contain shadow-2xl"
+            : className || "w-full h-full object-cover"
+        }`}
+      >
+        <source src={src} type="video/mp4" />
+      </video>
+
+      {youtubeHdUrl && (
+        <a
+          href={youtubeHdUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="absolute top-3 end-3 z-20 px-3 py-1.5 rounded-full bg-black/75 hover:bg-black text-white caption-4 backdrop-blur-md border border-white/15 transition-colors"
+        >
+          {youtubeHdLabel} ↗
+        </a>
+      )}
+    </div>
   );
 }

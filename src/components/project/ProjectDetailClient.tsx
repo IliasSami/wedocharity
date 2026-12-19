@@ -21,6 +21,7 @@ import {
 import { Project } from "@/types/project";
 import LazyVideo from "@/components/ui/LazyVideo";
 import { useLanguage } from "@/context/LanguageContext";
+import { localizeHref, type LocaleCode } from "@/lib/i18n/config";
 
 interface DonationItem {
   projectId: string;
@@ -110,11 +111,15 @@ const localTexts = {
 
 export default function ProjectDetailClient({
   project: initialProject,
+  locale = "en",
+  donateLabel,
 }: {
   project: Project;
+  locale?: LocaleCode;
+  donateLabel?: string;
 }) {
   const { language, translateObject } = useLanguage();
-  const t = localTexts[language];
+  const t = locale === "bn" ? localTexts.bn : localTexts.en;
 
   const [currentProject, setCurrentProject] = useState<Project>(initialProject);
   // Default to "all" so 100% of Story, Financial Ledger, Sub-Projects, and Media are present in SSR HTML!
@@ -155,7 +160,7 @@ export default function ProjectDetailClient({
     fetchProjectDonations();
   }, [initialProject]);
 
-  const project = translateObject(currentProject);
+  const project = locale === "bn" ? translateObject(currentProject) : currentProject;
 
   useEffect(() => {
     let rafId = 0;
@@ -234,7 +239,7 @@ export default function ProjectDetailClient({
         <div className="mx-auto max-w-6xl space-y-8">
           <div className="space-y-4 max-w-4xl">
             <Link
-              href="/projects"
+              href={localizeHref("/projects", locale)}
               className="inline-flex items-center gap-1.5 caption-3 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
@@ -712,10 +717,10 @@ export default function ProjectDetailClient({
               </div>
 
               <Link
-                href="/donate"
-                className="block w-full py-3 rounded-xl bg-[var(--accent-emerald)] text-white text-center button-sm"
+                href={localizeHref(`/donate?projectId=${project.id}`, locale)}
+                className="block w-full py-3 rounded-xl cta-emerald text-center button-sm"
               >
-                {t.btnGeneral}
+                {donateLabel || t.btnGeneral}
               </Link>
             </div>
           </aside>

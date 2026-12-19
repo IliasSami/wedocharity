@@ -5,6 +5,7 @@ import {
   getNews,
   getPillars,
   getProjects,
+  getUpdates,
 } from "@/lib/contentParser";
 
 export const dynamic = "force-static";
@@ -17,37 +18,52 @@ export async function GET() {
   const projects = getProjects();
   const news = getNews();
   const blogs = getBlogs();
+  const updates = getUpdates();
 
   const sections = [
-    `# ${config.organizationName || "We Do Charity Foundation"} — Full Knowledge Corpus`,
-    `Canonical URL: ${baseUrl}`,
+    `# ${config.organizationName || "We Do Charity Foundation"} - Complete Knowledge & Audit Corpus`,
+    `Canonical URL: ${baseUrl} | Entity URI: ${baseUrl}/#organization`,
     `Mission: ${config.mission}`,
-    `Consolidated Ledger: ${stats.total_raised} BDT raised, ${stats.total_spent} BDT disbursed across ${projects.length} completed campaigns (0% overhead).`,
-    `\n## Impact Focus Areas`,
+    `Consolidated Ledger: ${Number(stats.total_raised || 791976).toLocaleString()} BDT raised, ${Number(stats.total_spent || 704236).toLocaleString()} BDT disbursed across ${projects.length} completed campaigns (0% overhead).`,
+    `\n## Six Impact Pillars`,
     ...pillars.map(
       (p) =>
-        `### ${p.title} (${baseUrl}/impact/${p.slug})\n${p.summary}\nEvidence: ${p.evidenceNote}`
+        `### ${p.title.replace(/—/g, "-")} (${baseUrl}/impact/${p.slug})\n${p.summary}\nEvidence: ${p.evidenceNote}`
     ),
-    `\n## Audited Campaigns`,
-    ...projects.map(
-      (p) =>
-        `### #${p.project_number} ${p.name} (${baseUrl}/projects/${p.id})\nGeography: ${p.geography} | Period: ${p.date_range} | Raised: ${p.raised_bdt} BDT | Spent: ${p.spent_bdt} BDT\nOutcome: ${p.outcome || p.need || "Direct mutual aid distribution."}`
-    ),
-    `\n## Newsroom Dispatches`,
+    `\n## 19 Audited Campaigns (Full Breakdown)`,
+    ...projects.map((p) => {
+      const exp = p.expense_breakdown
+        ? Object.entries(p.expense_breakdown)
+            .map(([k, v]) => `${k}: ${v}`)
+            .join(" | ")
+        : "100% direct procurement";
+      return `### #${p.project_number} ${p.name.replace(/—/g, "-")} (${baseUrl}/projects/${p.id})\nGeography: ${p.geography} | Period: ${p.date_range} | Raised: ${p.raised_bdt} BDT | Spent: ${p.spent_bdt} BDT\nExpenses: ${exp}\nOutcome: ${p.outcome || p.need || "Direct mutual aid distribution."}`;
+    }),
+    `\n## 12 Official Newsroom Dispatches`,
     ...news.map(
       (n) =>
         `### ${n.title} (${baseUrl}/news/${n.slug})\nDate: ${n.publishedAt} | Category: ${n.category}\nSummary: ${n.directSummary}`
     ),
-    `\n## Research & Insights Executive Summaries`,
+    `\n## Operational Field Updates`,
+    ...updates.map(
+      (u) => `### ${u.title} (${baseUrl}/updates/${u.slug})\nDate: ${u.date} | Summary: ${u.excerpt}`
+    ),
+    `\n## 64 Empirical Research Studies (Executive Answers & Takeaways)`,
     ...blogs.map(
       (b) =>
-        `### ${b.title} (${baseUrl}/blog/${b.slug})\nCluster: ${b.clusterLabel} | Primary Topic: ${b.primaryKeyword}\nExecutive Answer: ${b.directAnswer}`
+        `### ${b.title} (${baseUrl}/blog/${b.slug})\nCluster: ${b.clusterLabel} | Primary Topic: ${b.primaryKeyword}\nExecutive Answer: ${b.directAnswer}\nTakeaways: ${(b.keyTakeaways || []).join(" ; ")}`
     ),
   ];
 
-  return new Response(sections.join("\n\n"), {
+  const content = sections.join("\n\n");
+  const tokens = Math.ceil(Buffer.byteLength(content, "utf8") / 4);
+
+  return new Response(content, {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
+      "Content-Signal": "search=yes, ai-input=yes, ai-train=no",
+      "X-Markdown-Tokens": String(tokens),
+      "X-Robots-Tag": "noindex",
       "Cache-Control": "public, max-age=3600, s-maxage=86400",
     },
   });

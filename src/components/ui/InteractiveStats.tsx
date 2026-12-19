@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, BookOpen, Home as HomeIcon, Snowflake, HeartHandshake, Check } from "lucide-react";
+import { ArrowUpRight, BookOpen, Check, HeartHandshake, Home as HomeIcon, Snowflake } from "lucide-react";
+import { localizeHref, type LocaleCode } from "@/lib/i18n/config";
 
 interface CategoryData {
   id: string;
@@ -65,7 +66,7 @@ const CATEGORIES: CategoryData[] = [
       "Co-hosted orphan Iftar and Eid gift drive with SSC 2020 classmates",
     ],
     featuredProject: {
-      name: "Omar Faruk — University Enrollment",
+      name: "Omar Faruk: University Enrollment",
       slug: "omar-faruk-university-enrollment",
       description: "Emergency enrollment bridge grant securing admission at Begum Rokeya University.",
     },
@@ -89,7 +90,7 @@ const CATEGORIES: CategoryData[] = [
       "Rebuilt collapsed backyard roof porch for Reshna Begum's household",
     ],
     featuredProject: {
-      name: "Tara Banu — House Repair & Sanitary Toilet",
+      name: "Tara Banu: House Repair & Sanitary Toilet",
       slug: "tara-banu-house-repair-sanitary-toilet",
       description: "Structural floor and foundation stabilization paired with a hygienic latrine.",
     },
@@ -120,23 +121,30 @@ const CATEGORIES: CategoryData[] = [
   },
 ];
 
-export default function InteractiveStats() {
+/**
+ * 100% SSR-Rendered Portfolio Tabs:
+ * Renders ALL four category panels into the initial SSR HTML (using `hidden` attribute on inactive tabs)
+ * so AI crawlers, Googlebot, and screen readers index every statistic and campaign link without JS execution.
+ */
+export default function InteractiveStats({ locale = "en" }: { locale?: LocaleCode }) {
   const [activeId, setActiveId] = useState<string>("winter");
-  const current = CATEGORIES.find((c) => c.id === activeId) || CATEGORIES[0];
 
   return (
     <div className="space-y-8">
-      {/* Apple Segmented Pill Track */}
-      <div className="flex flex-wrap justify-center gap-2">
+      <div role="tablist" aria-label="Portfolio categories" className="flex flex-wrap justify-center gap-2">
         {CATEGORIES.map((cat) => {
           const Icon = cat.icon;
           const active = cat.id === activeId;
           return (
             <button
               key={cat.id}
+              role="tab"
+              id={`tab-${cat.id}`}
+              aria-selected={active}
+              aria-controls={`panel-${cat.id}`}
               type="button"
               onClick={() => setActiveId(cat.id)}
-              className={`px-4 py-2.5 rounded-full button-sm flex items-center gap-2 transition-all duration-300 ${
+              className={`px-4 py-2.5 rounded-full button-sm flex items-center gap-2 transition-all duration-200 cursor-pointer ${
                 active
                   ? "bg-[var(--ink-primary)] text-[var(--surface-card)] shadow-sm"
                   : "surface-card text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
@@ -149,94 +157,104 @@ export default function InteractiveStats() {
         })}
       </div>
 
-      {/* Bento Detail Card */}
-      <div className="surface-card rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-7 space-y-6">
-          <div>
-            <div className="flex items-center gap-3 mb-2">
-              <span className="caption-3 uppercase tracking-wider text-[var(--accent-emerald)]">
-                Verified Portfolio Breakdown
-              </span>
-              <Link
-                href={current.pillarUrl}
-                className="caption-3 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] underline underline-offset-4"
-              >
-                Explore Pillar Hub →
-              </Link>
-            </div>
-            <h3 className="heading-4 text-[var(--ink-primary)]">{current.name}</h3>
-            <p className="body-3 text-[var(--ink-secondary)] mt-2">{current.tagline}</p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            {current.stats.map((s) => (
-              <div
-                key={s.label}
-                className="rounded-2xl bg-[var(--surface-subtle)] border border-[var(--border-subtle)] p-4"
-              >
-                <span className="caption-4 text-[var(--ink-tertiary)] block">{s.label}</span>
-                <span className="title-1 font-mono text-[var(--ink-primary)] mt-1 block">
-                  {s.value}
-                </span>
-                <span className="caption-5 text-[var(--ink-secondary)] mt-1 block">
-                  {s.description}
-                </span>
+      {CATEGORIES.map((cat) => {
+        const isVisible = cat.id === activeId;
+        return (
+          <div
+            key={cat.id}
+            role="tabpanel"
+            id={`panel-${cat.id}`}
+            aria-labelledby={`tab-${cat.id}`}
+            hidden={!isVisible}
+            className={
+              isVisible
+                ? "surface-card rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+                : "sr-only"
+            }
+          >
+            <div className="lg:col-span-7 space-y-6">
+              <div>
+                <div className="flex items-center gap-3 mb-2">
+                  <Link
+                    href={localizeHref(cat.pillarUrl, locale)}
+                    className="caption-3 text-[var(--accent-emerald)] hover:underline"
+                  >
+                    Explore Pillar Hub →
+                  </Link>
+                </div>
+                <h3 className="heading-4 text-[var(--ink-primary)]">{cat.name}</h3>
+                <p className="body-3 text-[var(--ink-secondary)] mt-2">{cat.tagline}</p>
               </div>
-            ))}
-          </div>
 
-          <ul className="space-y-2.5">
-            {current.achievements.map((item) => (
-              <li key={item} className="flex items-start gap-2.5 body-6 text-[var(--ink-secondary)]">
-                <Check className="h-4 w-4 text-[var(--accent-emerald)] shrink-0 mt-0.5" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {cat.stats.map((s) => (
+                  <div
+                    key={s.label}
+                    className="rounded-2xl bg-[var(--surface-subtle)] border border-[var(--border-subtle)] p-4"
+                  >
+                    <span className="caption-4 text-[var(--ink-tertiary)] block">{s.label}</span>
+                    <span className="title-1 font-mono text-[var(--ink-primary)] mt-1 block">
+                      {s.value}
+                    </span>
+                    <span className="caption-5 text-[var(--ink-secondary)] mt-1 block">
+                      {s.description}
+                    </span>
+                  </div>
+                ))}
+              </div>
 
-        <div className="lg:col-span-5 rounded-2xl bg-[var(--surface-subtle)] border border-[var(--border-subtle)] p-6 space-y-5">
-          <div className="grid grid-cols-2 gap-4 pb-5 border-b border-[var(--border-subtle)]">
-            <div>
-              <span className="caption-4 text-[var(--ink-tertiary)] block">Total Raised</span>
-              <span className="title-1 font-mono text-[var(--ink-primary)] mt-1 block">
-                ৳{current.raised.toLocaleString()}
-              </span>
+              <ul className="space-y-2.5">
+                {cat.achievements.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 body-6 text-[var(--ink-secondary)]">
+                    <Check className="h-4 w-4 text-[var(--accent-emerald)] shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div>
-              <span className="caption-4 text-[var(--ink-tertiary)] block">Field Disbursed</span>
-              <span className="title-1 font-mono text-[var(--accent-emerald)] mt-1 block">
-                ৳{current.spent.toLocaleString()}
-              </span>
+
+            <div className="lg:col-span-5 rounded-2xl bg-[var(--surface-subtle)] border border-[var(--border-subtle)] p-6 space-y-5">
+              <div className="grid grid-cols-2 gap-4 pb-5 border-b border-[var(--border-subtle)]">
+                <div>
+                  <span className="caption-4 text-[var(--ink-tertiary)] block">Total Raised</span>
+                  <span className="title-1 font-mono text-[var(--ink-primary)] mt-1 block">
+                    ৳{cat.raised.toLocaleString()}
+                  </span>
+                </div>
+                <div>
+                  <span className="caption-4 text-[var(--ink-tertiary)] block">Field Disbursed</span>
+                  <span className="title-1 font-mono text-[var(--accent-emerald)] mt-1 block">
+                    ৳{cat.spent.toLocaleString()}
+                  </span>
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <span className="caption-4 text-[var(--ink-tertiary)]">Anchor Case Study</span>
+                <h4 className="title-2 text-[var(--ink-primary)]">{cat.featuredProject.name}</h4>
+                <p className="caption-2 text-[var(--ink-secondary)]">
+                  {cat.featuredProject.description}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-3 pt-2">
+                <Link
+                  href={localizeHref(`/projects/${cat.featuredProject.slug}`, locale)}
+                  className="button-sm px-4 py-2.5 rounded-xl bg-[var(--ink-primary)] text-[var(--surface-card)] inline-flex items-center gap-1.5"
+                >
+                  Read Audit Report <ArrowUpRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href={localizeHref(cat.pillarUrl, locale)}
+                  className="button-sm px-4 py-2.5 rounded-xl border border-[var(--border-strong)] text-[var(--ink-primary)] inline-flex items-center gap-1.5"
+                >
+                  Pillar Overview
+                </Link>
+              </div>
             </div>
           </div>
-
-          <div className="space-y-2">
-            <span className="caption-3 uppercase tracking-wider text-[var(--ink-tertiary)]">
-              Anchor Case Study
-            </span>
-            <h4 className="title-2 text-[var(--ink-primary)]">{current.featuredProject.name}</h4>
-            <p className="caption-2 text-[var(--ink-secondary)]">
-              {current.featuredProject.description}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-3 pt-2">
-            <Link
-              href={`/projects/${current.featuredProject.slug}`}
-              className="button-sm px-4 py-2.5 rounded-xl bg-[var(--ink-primary)] text-[var(--surface-card)] inline-flex items-center gap-1.5"
-            >
-              Read Audit Report <ArrowUpRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href={current.pillarUrl}
-              className="button-sm px-4 py-2.5 rounded-xl border border-[var(--border-strong)] text-[var(--ink-primary)] inline-flex items-center gap-1.5"
-            >
-              Pillar Overview
-            </Link>
-          </div>
-        </div>
-      </div>
+        );
+      })}
     </div>
   );
 }

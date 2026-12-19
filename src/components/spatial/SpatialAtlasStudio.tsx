@@ -871,43 +871,11 @@ export default function SpatialAtlasStudio({ seeds }: { seeds: RawAtlasSeedNode[
             >
               <ArrowLeft className="h-4 w-4" />
             </Link>
-            <span className="title-4 text-[var(--ink-primary)] pr-1">WDC Spatial Atlas</span>
-            <div className="hidden sm:flex items-center gap-1 border-l border-[var(--border-subtle)] pl-2.5">
-              <button
-                type="button"
-                onClick={() => setBenchmarkCount(0)}
-                className={`px-2.5 py-1 rounded-full caption-4 ${
-                  benchmarkCount === 0
-                    ? "bg-[var(--ink-primary)] text-[var(--surface-card)]"
-                    : "text-[var(--ink-secondary)]"
-                }`}
-              >
-                Live ({seeds.length})
-              </button>
-              <button
-                type="button"
-                onClick={() => setBenchmarkCount(2500)}
-                className={`px-2.5 py-1 rounded-full caption-4 ${
-                  benchmarkCount === 2500
-                    ? "bg-[var(--ink-primary)] text-[var(--surface-card)]"
-                    : "text-[var(--ink-secondary)]"
-                }`}
-                title="Stress test 2,500 spatial nodes"
-              >
-                2.5k Test
-              </button>
-              <button
-                type="button"
-                onClick={() => setBenchmarkCount(25000)}
-                className={`px-2.5 py-1 rounded-full caption-4 ${
-                  benchmarkCount === 25000
-                    ? "bg-[var(--ink-primary)] text-[var(--surface-card)]"
-                    : "text-[var(--ink-secondary)]"
-                }`}
-                title="Stress test 25,000 spatial nodes"
-              >
-                25k Test
-              </button>
+            <span className="title-4 text-[var(--ink-primary)] pr-1">We Do Charity Atlas</span>
+            <div className="hidden sm:flex items-center gap-1 border-s border-[var(--border-subtle)] ps-2.5">
+              <span className="px-2.5 py-1 rounded-full caption-4 bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)] font-mono">
+                {seeds.length} Verified Entities
+              </span>
             </div>
           </div>
 
@@ -944,6 +912,9 @@ export default function SpatialAtlasStudio({ seeds }: { seeds: RawAtlasSeedNode[
             <Search className="h-3.5 w-3.5 text-[var(--ink-tertiary)]" />
             <input
               ref={searchInputRef}
+              id="atlas-node-filter"
+              name="atlas_query"
+              aria-label="Filter knowledge graph entities"
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}

@@ -7,65 +7,54 @@ interface TaglineRevealProps {
   eyebrow?: string;
 }
 
+/**
+ * SSR-first editorial principle statement.
+ * Renders at 100% full contrast in raw SSR HTML (so crawlers and JS-disabled browsers
+ * never encounter dimmed/ghosted text), and progressively applies subtle scroll cadence
+ * only after hydration when motion is enabled.
+ */
 export default function TaglineReveal({ text, eyebrow }: TaglineRevealProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const words = text.split(/\s+/).filter(Boolean);
-  const [activeCount, setActiveCount] = useState(0);
+  const [enhancedProgress, setEnhancedProgress] = useState<number | null>(null);
 
   useEffect(() => {
     const prefersReduced =
       typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        document.documentElement.dataset.reduceMotion === "true");
 
     if (prefersReduced) {
-      setActiveCount(words.length);
+      setEnhancedProgress(words.length);
       return;
     }
 
     let rafId = 0;
-    let isVisible = false;
-
     const updateProgress = () => {
       rafId = 0;
       const el = containerRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 800;
-      // Trigger progression smoothly as section moves from 82% viewport height to 28% viewport height
-      const start = vh * 0.85;
-      const end = vh * 0.25;
-      const raw = (start - rect.top) / Math.max(1, start - end);
-      const clamped = Math.max(0, Math.min(1, raw));
-      const nextCount = Math.round(clamped * words.length);
-      setActiveCount((prev) => (nextCount > prev ? nextCount : prev));
+      if (rect.top <= vh * 0.88) {
+        const start = vh * 0.88;
+        const end = vh * 0.3;
+        const raw = (start - rect.top) / Math.max(1, start - end);
+        const clamped = Math.max(0.35, Math.min(1, raw));
+        setEnhancedProgress(Math.round(clamped * words.length));
+      }
     };
 
     const onScroll = () => {
-      if (!isVisible || rafId) return;
+      if (rafId) return;
       rafId = window.requestAnimationFrame(updateProgress);
     };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        isVisible = entries.some((e) => e.isIntersecting);
-        if (isVisible) {
-          updateProgress();
-        }
-      },
-      { threshold: [0, 0.15, 0.35, 0.6, 0.85, 1] }
-    );
-
-    if (containerRef.current) {
-      observer.observe(containerRef.current);
-    }
-
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
+    updateProgress();
 
     return () => {
-      observer.disconnect();
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, [words.length]);
@@ -74,29 +63,29 @@ export default function TaglineReveal({ text, eyebrow }: TaglineRevealProps) {
     <section
       ref={containerRef}
       aria-label="Foundation mission statement"
-      className="py-20 md:py-24 px-6 border-y border-[var(--border-subtle)] bg-[var(--surface-card)]"
+      className="py-16 md:py-20 px-6 border-y border-[var(--border-subtle)] bg-[var(--surface-card)]"
     >
-      <div className="mx-auto max-w-[680px]">
+      <div className="mx-auto max-w-[720px]">
         {eyebrow && (
-          <p className="caption-3 uppercase tracking-widest text-[var(--accent-emerald)] mb-6">
+          <p className="caption-3 tracking-wide text-[var(--ink-tertiary)] mb-4">
             {eyebrow}
           </p>
         )}
-        <p className="heading-3 leading-snug">
+        <blockquote className="heading-3 leading-snug text-[var(--ink-primary)]">
           {words.map((word, idx) => {
-            const active = idx < activeCount;
+            const isHighlighted = enhancedProgress === null || idx < enhancedProgress;
             return (
               <span
                 key={`${word}-${idx}`}
-                className={`inline-block mr-[0.28em] transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] text-[var(--ink-primary)] ${
-                  active ? "opacity-100" : "opacity-25"
+                className={`inline-block me-[0.28em] transition-opacity duration-300 ${
+                  isHighlighted ? "opacity-100" : "opacity-55"
                 }`}
               >
                 {word}
               </span>
             );
           })}
-        </p>
+        </blockquote>
       </div>
     </section>
   );

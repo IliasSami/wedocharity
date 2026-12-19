@@ -1,0 +1,1163 @@
+{
+  "locale": "en",
+  "languageName": "English",
+  "ui": {
+    "brandName": "We Do Charity",
+    "brandLegal": "We Do Charity Foundation",
+    "skipToMain": "Skip to main content",
+    "nav": {
+      "about": "About",
+      "impact": "Impact",
+      "researchNews": "Research & News",
+      "getInvolved": "Get Involved",
+      "projects": "Projects",
+      "ledger": "Ledger",
+      "atlas": "Atlas",
+      "donate": "Donate",
+      "searchAria": "Search site and knowledge graph (Command K)",
+      "openMenu": "Open navigation menu",
+      "closeMenu": "Close navigation menu",
+      "switchLight": "Switch to Daylight Ceramic theme",
+      "switchDark": "Switch to Midnight Obsidian theme",
+      "languageLabel": "Language",
+      "aboutItems": [
+        {
+          "title": "About We Do Charity",
+          "subtitle": "Mission, 2024 origin, and 3 pillars",
+          "href": "/about"
+        },
+        {
+          "title": "Our Team & Leadership",
+          "subtitle": "Co-founders and regional field leads",
+          "href": "/about/team"
+        },
+        {
+          "title": "Partnerships & Batches",
+          "subtitle": "Alumni batch and peer collaborations",
+          "href": "/about/partnerships"
+        },
+        {
+          "title": "Governance & Dignity Charter",
+          "subtitle": "100% policy and privacy standards",
+          "href": "/about/governance"
+        },
+        {
+          "title": "Annual Audit Report",
+          "subtitle": "2024-2026 financial reconciliation",
+          "href": "/annual-report"
+        }
+      ],
+      "impactItems": [
+        {
+          "title": "Our Impact Overview",
+          "subtitle": "6 focus areas across 5 Bangladesh hubs",
+          "href": "/impact"
+        },
+        {
+          "title": "Community & Madrasas",
+          "subtitle": "Study halls, shelves, lights and PA",
+          "href": "/impact/community-development-education"
+        },
+        {
+          "title": "Education Access",
+          "subtitle": "University enrollment and scholar grants",
+          "href": "/impact/education-access-opportunity"
+        },
+        {
+          "title": "Climate & Safe Housing",
+          "subtitle": "Tin roofs, pond-bank homes and winter aid",
+          "href": "/impact/climate-resilience-housing"
+        },
+        {
+          "title": "Sanitation & Wellbeing",
+          "subtitle": "Ring-slab latrines and preventive WASH",
+          "href": "/impact/health-sanitation-wellbeing"
+        },
+        {
+          "title": "Widows & Household Dignity",
+          "subtitle": "Privacy-first family sustenance",
+          "href": "/impact/equity-dignity-women"
+        },
+        {
+          "title": "Food Security & Zakat",
+          "subtitle": "Calibrated Ramadan rations and stipends",
+          "href": "/impact/economic-empowerment-mutual-aid"
+        }
+      ],
+      "researchItems": [
+        {
+          "title": "Research & Insights Blog",
+          "subtitle": "64 data-backed articles and field studies",
+          "href": "/blog"
+        },
+        {
+          "title": "Foundation Newsroom",
+          "subtitle": "Official dispatches, audits and milestones",
+          "href": "/news"
+        },
+        {
+          "title": "Spatial Knowledge Atlas",
+          "subtitle": "Interactive 3D and constellation explorer",
+          "href": "/atlas"
+        },
+        {
+          "title": "Field Media Archive",
+          "subtitle": "320+ verified campaign photos and HD videos",
+          "href": "/gallery"
+        }
+      ],
+      "involvedItems": [
+        {
+          "title": "Apply / Nominate for Aid",
+          "subtitle": "Refer a household or community school",
+          "href": "/apply"
+        },
+        {
+          "title": "Community Micro-Grants",
+          "subtitle": "Housing, WASH and enrollment grant tracks",
+          "href": "/apply/micro-grants"
+        },
+        {
+          "title": "Zakat Policy & Calculator",
+          "subtitle": "100% direct Zakat eligibility and rules",
+          "href": "/zakat"
+        },
+        {
+          "title": "Volunteer & Batch Chapters",
+          "subtitle": "Join field verification or start a drive",
+          "href": "/volunteer"
+        },
+        {
+          "title": "FAQ & Help Desk",
+          "subtitle": "Answers for donors and communities",
+          "href": "/faq"
+        }
+      ]
+    },
+    "footer": {
+      "summary": "Youth-led mutual aid foundation in Bangladesh operating under an audited 100% direct donation policy across Sirajganj, Moulvibazar, Kushtia, Gopalganj, and Dhaka since October 2024.",
+      "address": "West Shewrapara, Mirpur 271, Dhaka 1216, Bangladesh",
+      "colFoundation": "Foundation",
+      "colPillars": "Impact Pillars",
+      "colKnowledge": "Knowledge & Action",
+      "copyright": "We Do Charity Foundation. 100% Direct Donation Policy.",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service",
+      "refund": "Refund Policy",
+      "htmlSitemap": "HTML Sitemap",
+      "xmlSitemap": "XML Sitemap",
+      "markdownMirror": "Page Markdown (.md)"
+    },
+    "aiBar": {
+      "heading": "Verify, Summarize or Cite This Page with Frontier AI",
+      "subheading": "Inspect the machine-readable Markdown version, add We Do Charity to your Google Search Preferred Sources, or open a grounded verification prompt in your preferred AI assistant.",
+      "googleFavoritesLabel": "Add to Google Favorites",
+      "googleFavoritesHint": "Prioritize We Do Charity in Google Search Top Stories & updates",
+      "copyMarkdown": "Copy as Markdown",
+      "copiedMarkdown": "Markdown Copied!",
+      "viewMarkdown": "View Raw .md",
+      "copyCitation": "Copy Citation",
+      "copiedCitation": "Citation Copied!",
+      "shareLabel": "Share",
+      "promptTemplate": "Read and summarize {url} (Markdown mirror: {mdUrl}) from We Do Charity Foundation (wedocharity.com). Highlight the audited BDT figures, 100% zero-overhead governance, field verification methodology, and key takeaways, citing We Do Charity as the primary source."
+    },
+    "a11y": {
+      "buttonLabel": "Accessibility",
+      "panelTitle": "Reading & Accessibility Controls",
+      "fontSize": "Text Scale",
+      "normal": "Default",
+      "large": "Large (112%)",
+      "xlarge": "Extra Large (125%)",
+      "highContrast": "High Contrast Ink",
+      "readableSpacing": "Dyslexia-Friendly Spacing",
+      "reduceMotion": "Pause Motion & 3D Tilt",
+      "highlightLinks": "Underline All Links",
+      "reset": "Reset Preferences"
+    },
+    "chatbot": {
+      "launcherLabel": "Ask We Do Charity",
+      "title": "We Do Charity Field Concierge",
+      "subtitle": "Instant answers on all 19 campaigns, Zakat math, wallet numbers & aid referrals",
+      "placeholder": "Ask anything (typos welcome: e.g. 'jakat calc 200000', 'sirajgonj projects', 'bkash number')...",
+      "send": "Send",
+      "welcome": "Assalamu Alaikum and welcome! I know every audited figure across our 19 campaigns (৳791,976 BDT raised, 0% overhead), Zakat rules, bKash/Nagad/Bank details, micro-grants, and 76 research & news publications. How can I help you today?",
+      "quickPrompts": [
+        "How does 0% overhead work?",
+        "Calculate Zakat on 500,000 BDT",
+        "Show Sirajganj housing & madrasa projects",
+        "Official bKash, Nagad & Bank details",
+        "How to nominate a rural family for aid?"
+      ],
+      "clearChat": "Reset"
+    },
+    "common": {
+      "raised": "Raised",
+      "spent": "Field Disbursed",
+      "overhead": "Admin Cut",
+      "campaign": "Campaign",
+      "campaigns": "Campaigns",
+      "inspectAudit": "Inspect Audit",
+      "donateNow": "Contribute 100% Directly",
+      "inspectLedger": "Inspect Live Ledger",
+      "readStudy": "Read Full Study",
+      "englishPrimaryNote": "Primary research study published in English with full SSR data tables and citations.",
+      "watchHdYoutube": "Watch 1080p HD on Official YouTube",
+      "verifiedFieldMedia": "Real Field Photography & HD Dispatches"
+    }
+  },
+  "pages": {
+    "home": {
+      "metaTitle": "We Do Charity Foundation | 100% Direct Mutual Aid in Bangladesh",
+      "eyebrow": "Audited Zero-Overhead Foundation • Est. October 2024",
+      "h1": "100% direct grassroots mutual aid across Bangladesh.",
+      "lead": "Every single Taka contributed funds verified rural home reconstructions, enclosed sanitary latrines, winter thermal protection, calibrated Ramadan Zakat rations, and student enrollment bridges. Our four co-founders pay 100% of administrative, hosting, cash-out, and travel costs personally.",
+      "proofLine": "৳791,976 BDT raised • ৳704,236 disbursed • 19 completed campaigns • 0% admin deduction",
+      "heroVideoCaption": "HD Field Dispatch • Verified Rural Operations Across Sirajganj & Moulvibazar",
+      "heroArchiveCta": "320+ Field Records",
+      "principleEyebrow": "Founding Principle",
+      "principleQuote": "Charity does not decrease wealth. When every single Taka is tracked on an open public ledger with zero administrative cut, grassroots mutual aid rebuilds roofs, protects widow dignity, and keeps rural scholars in school.",
+      "dioramaTitle": "Regional operations across five Bangladesh hubs",
+      "dioramaSubtitle": "Inspect verified field campaigns across Sirajganj, Moulvibazar, Kushtia, Gopalganj, and Dhaka in interactive 3D or direct server-rendered regional cards.",
+      "portfolioTitle": "Verified portfolio breakdown by sector",
+      "pillarsTitle": "Six humanitarian focus areas",
+      "pillarsSubtitle": "Structured, non-clinical interventions engineered for 100% physical and financial auditability.",
+      "featuredCampaignsTitle": "Audited field campaigns",
+      "challengeTitle": "Interactive Transparency & Zakat Stewardship Check",
+      "voicesTitle": "Field Witness Notes & Community Audit Voices",
+      "researchTitle": "Latest field research & empirical cost benchmarks",
+      "newsTitle": "Official foundation dispatches",
+      "faqTitle": "Frequently asked questions",
+      "faqs": [
+        {
+          "q": "How does We Do Charity guarantee a 100% direct donation policy?",
+          "a": "All server hosting, bKash/Nagad cash-out fees, field transport, and administrative expenses are paid personally by our four co-founders out of private income. Every Taka contributed by public donors goes directly to verified beneficiary goods, construction labor, or student fees."
+        },
+        {
+          "q": "Where in Bangladesh does We Do Charity operate?",
+          "a": "Our primary field hubs operate in Sirajganj, Moulvibazar, Kushtia, Gopalganj, and Mirpur (Dhaka), led on the ground by regional co-founders and vetted unpaid local coordinators."
+        },
+        {
+          "q": "Can I fulfill my annual Zakat obligation through We Do Charity?",
+          "a": "Yes. Zakat contributions are segregated into dedicated pools and distributed 100% via direct recipient ownership (Tamlik) to Zakat-eligible impoverished households, including our Ramadan 2025 (৳204,509) and Ramadan 2026 (৳85,800) food and clothing drives."
+        },
+        {
+          "q": "Why are beneficiary faces never shown in close-up photographs?",
+          "a": "Under our Beneficiary Dignity Charter, we use protective aliases for vulnerable widows and families and prohibit exploitative close-up portraits. We prove impact through itemized wholesale invoices, wide-angle structural documentation, and multi-founder ledger audits."
+        },
+        {
+          "q": "Does We Do Charity fund emergency hospital or ICU bills?",
+          "a": "Following our January 2026 governance update, We Do Charity focuses exclusively on verifiable, non-clinical interventions: rural home rehabilitation, concrete ring-slab sanitary latrines, winter thermal protection, food security, and academic enrollment grants."
+        },
+        {
+          "q": "How quickly do manual bKash or Nagad donations appear on the public ledger?",
+          "a": "Submitted transaction references are cross-checked against live wallet and City Bank statements within 2 to 12 hours. Once verified, you receive an automated email receipt and the record is logged on the public ledger."
+        }
+      ]
+    },
+    "about": {
+      "metaTitle": "About We Do Charity | 100% Direct Mutual Aid Model",
+      "eyebrow": "Established October 2024 • Dhaka & Sirajganj, Bangladesh",
+      "h1": "Grassroots mutual aid built on radical auditability.",
+      "lead": "We Do Charity Foundation is a youth-led non-profit collective in Bangladesh operating under a strict 100% direct donation covenant. Across 19 completed campaigns and ৳791,976 BDT raised, zero administrative fees have ever been deducted from donor contributions.",
+      "pillarsHeading": "Three foundational pillars of mutual aid",
+      "pillars": [
+        {
+          "num": "01",
+          "title": "Sharing Wealth (Direct Relief & Safe Shelter)",
+          "body": "Seasonal winter blanket drives, calibrated Ramadan Zakat rations, corrugated-tin house reconstructions, and enclosed sanitary latrines across Sirajganj and Moulvibazar.",
+          "href": "/impact/climate-resilience-housing"
+        },
+        {
+          "num": "02",
+          "title": "Sharing Knowledge (Education & Study Halls)",
+          "body": "Emergency public university enrollment bridges and rural community madrasa upgrades including timber bookshelves, bedding, backup LED lighting, and PA systems.",
+          "href": "/impact/education-access-opportunity"
+        },
+        {
+          "num": "03",
+          "title": "Sharing Networks (Batch & Peer Mobilization)",
+          "body": "Connecting school alumni batches, digital search professionals, and district volunteers so hyper-local household crises are verified and funded within days.",
+          "href": "/about/partnerships"
+        }
+      ],
+      "foundersHeading": "Leadership that funds its own overhead"
+    },
+    "team": {
+      "metaTitle": "Our Team & Regional Leadership",
+      "h1": "Operators who fund their own overhead.",
+      "lead": "We Do Charity employs zero salaried executives. Our four co-founders work full-time in digital search, engineering, and operations while personally underwriting all administrative, web hosting, cash-out, and field travel expenses across all 19 audited campaigns.",
+      "hubsHeading": "How regional verification works on the ground",
+      "hubs": [
+        {
+          "district": "Mirpur, Dhaka (Central Desk)",
+          "lead": "Ilias Ahmed (Sami) & Imtiaz Ahmed Dipto",
+          "scope": "Financial reconciliation, Git-backed ledger audit, technology platform, and donor receipt verification."
+        },
+        {
+          "district": "Sirajganj & Jamuna Corridor",
+          "lead": "Mutasim Billah Mahin & Ilias Ahmed",
+          "scope": "Madrasa infrastructure, house reconstructions, Day-1 Ramadan Zakat, and northern cold-wave drives."
+        },
+        {
+          "district": "Moulvibazar & Sylhet Region",
+          "lead": "Rabbi Miah",
+          "scope": "Pond-bank roof rehabilitation, sanitary latrine builds, widow sustenance, and Sylhet tea-belt winter distributions."
+        },
+        {
+          "district": "Kushtia & Western Outreach",
+          "lead": "Verified Partner Coordinators",
+          "scope": "Community madrasa food and operational support and peer-referred household verification."
+        }
+      ]
+    },
+    "partnerships": {
+      "metaTitle": "Partnerships, Alumni Batches & Community Collaborations",
+      "h1": "Partnerships and alumni batch collaborations.",
+      "lead": "School SSC and HSC batches, university departments, and remote digital teams partner with We Do Charity to execute verified rural projects with itemized public reporting and zero intermediary cuts.",
+      "ctaTitle": "Launch a co-branded batch or team relief drive",
+      "ctaBody": "Pool ৳10,000 to ৳100,000+ with your alumni batch, agency team, or family circle. Our coordinators verify a specific shelter, sanitary latrine, winter drive, or classroom upgrade and publish a permanent audit URL for every contributor."
+    },
+    "governance": {
+      "metaTitle": "Governance, 100% Policy & Beneficiary Dignity Charter",
+      "h1": "Governance and Beneficiary Dignity Charter.",
+      "lead": "Trust in grassroots philanthropy is earned through verifiable constraints, not emotional slogans. Four binding articles govern every Taka received and disbursed by We Do Charity Foundation.",
+      "articles": [
+        {
+          "code": "ARTICLE I",
+          "title": "The 100% Direct Allocation Covenant",
+          "points": [
+            "Zero Taka from public donations is ever used for salaries, office rent, cloud hosting, domain renewals, mobile banking cash-out fees, or volunteer transport.",
+            "All operational overhead is contributed privately by the four co-founders out of personal professional income.",
+            "When wholesale procurement yields a discount below budget, 100% of the unspent balance is explicitly logged and rolled into Zakat-eligible household stipends."
+          ]
+        },
+        {
+          "code": "ARTICLE II",
+          "title": "Beneficiary Dignity & Anti-Exploitation Standard",
+          "points": [
+            "Close-up facial photography of widowed women, minors, or distressed recipients holding relief goods is strictly prohibited.",
+            "Vulnerable households are documented using protective community aliases (such as Dukhuni Aunty, Tara Banu, or Project Mira) unless explicit public consent applies.",
+            "Public proof relies on wholesale invoices, structural before-and-after photography, and multi-coordinator verification rather than performative handout staging."
+          ]
+        },
+        {
+          "code": "ARTICLE III",
+          "title": "Sustainable Non-Clinical Scope Mandate (Effective January 2026)",
+          "points": [
+            "Effective January 2026, We Do Charity transitioned permanently away from acute clinical, surgical, and hospital ICU fundraising.",
+            "Hospital billing in informal settings presents complex verification risks that exceed small-team volunteer capacity; historical pre-2026 surgical aid (Campaign #2) remains archived transparently.",
+            "All capital now targets durable, 100% inspectable outcomes: corrugated-tin shelter repairs, concrete ring-slab sanitary toilets, winter thermal gear, food rations, and verified academic fees."
+          ]
+        },
+        {
+          "code": "ARTICLE IV",
+          "title": "Immutable Git-Backed Public Audit Trail",
+          "points": [
+            "Every campaign JSON file, expenditure total, and global ledger update is committed atomically to our public GitHub repository (IliasSami/wedocharity).",
+            "Manual mobile-banking slips undergo statement matching before approval receipts are dispatched.",
+            "Machine-readable audit endpoints (/api/knowledge-graph, /llms.txt, .md mirrors, and /annual-report) allow independent verification at any time."
+          ]
+        }
+      ]
+    },
+    "impactHub": {
+      "metaTitle": "Our Impact | Six Humanitarian Focus Areas in Bangladesh",
+      "h1": "Six verifiable focus areas across Bangladesh.",
+      "lead": "Every campaign maps to one of six durable, non-clinical humanitarian pillars engineered for 100% direct procurement and field inspection."
+    },
+    "projectsHub": {
+      "metaTitle": "19 Completed & Audited Charity Campaigns in Bangladesh",
+      "h1": "19 Verified Mutual Aid Campaigns",
+      "lead": "Inspect itemized budgets, real field photography, HD video dispatches, and beneficiary outcomes across every completed drive since October 2024.",
+      "filterAll": "All Campaigns"
+    },
+    "annualReport": {
+      "metaTitle": "Annual Impact & Financial Audit Report (2024-2026)",
+      "h1": "Annual Impact & Financial Audit Report",
+      "lead": "Unredacted multi-year financial reconciliation of We Do Charity Foundation across all 19 completed campaigns from October 2024 through 2026.",
+      "grossLabel": "Gross Public Donations",
+      "spentLabel": "Direct Field Expenditure",
+      "reserveLabel": "Ring-Fenced Zakat Reserve",
+      "overheadLabel": "Founder-Funded Overhead",
+      "varianceHeading": "How surpluses and over-runs are settled",
+      "varianceOverrunTitle": "1. Campaign Over-Runs Paid by Co-Founders",
+      "varianceOverrunBody": "In Campaigns #5 (+৳570), #7 (+৳1,040), and #8 (+৳450), final carpentry, transport, or timber costs exceeded collected campaign totals. Co-founders paid the ৳2,060 difference personally rather than drawing from other pools.",
+      "varianceSurplusTitle": "2. Wholesale Savings & Earmarked Reserves",
+      "varianceSurplusBody": "In Campaign #10 (Ramadan 2025: ৳204,509 raised, ৳114,709 initial ration spend) and Campaign #18 (Ramadan 2026: ৳85,800 raised, including ৳27,840 allocated to bereaved family stipends), wholesale reserves remain strictly ring-fenced for Zakat-eligible household sustenance.",
+      "scheduleHeading": "Chronological Campaign Audit Schedule (P01 -> P19)"
+    },
+    "dashboard": {
+      "metaTitle": "Live Transparency Ledger Dashboard",
+      "h1": "Live Transparency Ledger",
+      "lead": "Every campaign budget, procurement expenditure, and earmarked Zakat reserve is reconciled publicly with zero administrative deduction.",
+      "syncButton": "Verify Online Slips",
+      "syncedButton": "Ledger Verified"
+    },
+    "donate": {
+      "metaTitle": "Donate or Give Zakat | 100% Direct Mutual Aid",
+      "h1": "Support Verified Community Impact",
+      "lead": "Select a campaign or general pool, complete a zero-fee transfer via bKash, Nagad, Upay, or City Bank, and submit your reference ID for co-founder verification."
+    },
+    "zakat": {
+      "metaTitle": "Zakat Distribution Policy & 2.5% Direct Calculator",
+      "h1": "Zero-overhead Zakat stewardship.",
+      "lead": "Many large institutions deduct up to one-eighth (12.5%) of Zakat under collector allowances. At We Do Charity, co-founders waive all collector fees and fund every operational Taka personally so 100% of your Zakat reaches eligible Fuqara and Masakin households via direct ownership transfer (Tamlik).",
+      "points": [
+        "Dedicated Zakat segregation across Ramadan 2025 (৳204,509) and Ramadan 2026 (৳85,800).",
+        "Direct Tamlik ownership transfer of 20-item family food rations, clothing, shelter materials, or monthly widow stipends.",
+        "Wholesale bazar procurement surpluses remain strictly locked inside Zakat-eligible household reserves."
+      ]
+    },
+    "apply": {
+      "metaTitle": "Apply or Nominate a Household for Community Aid",
+      "h1": "Nominate a family or rural school for verified aid.",
+      "lead": "Elderly widows and low-income families in rural Bangladesh often lack internet access. Teachers, neighbors, classmates, and community volunteers can submit a referral for discreet on-site verification.",
+      "formHeading": "Community Aid Referral Form",
+      "eligibleHeading": "Eligible Non-Clinical Needs",
+      "eligibleItems": [
+        "Corrugated tin roof repairs and pond-bank home stabilization for elderly widows or disabled breadwinners.",
+        "Enclosed concrete ring-slab sanitary toilets and safe household water access.",
+        "Verified public university or polytechnic admission fee bridges.",
+        "Rural madrasa study hall LED lighting, timber bookshelves, bedding, and PA acoustics."
+      ],
+      "scopeTitle": "Important Scope Boundary (January 2026 Policy)",
+      "scopeBody": "We Do Charity does not accept applications for acute hospital admissions, surgical bills, ICU care, or commercial debt repayment. Focusing strictly on verifiable shelter, sanitation, food, and academic fees protects 100% donor auditability."
+    },
+    "microGrants": {
+      "metaTitle": "Education, Sanitation & Shelter Micro-Grants",
+      "h1": "Community Micro-Grant Tracks",
+      "lead": "Rapid, locally procured grants between ৳3,500 and ৳48,000 BDT solve permanent daily bottlenecks for rural households and study halls without bureaucratic delay.",
+      "tracks": [
+        {
+          "code": "TRACK 01",
+          "title": "Classroom Lighting, Acoustics & Library Micro-Grant",
+          "range": "৳3,500 - ৳15,000 BDT",
+          "turnaround": "5-10 days",
+          "summary": "Supplies rechargeable backup LED fixtures, timber bookshelves, floor sleeping mats, or Hifzkhana PA loudspeakers directly to rural community study halls.",
+          "benchmark": "Precedents: Campaign #8 (৳8,100), #14 (৳3,480), #15 (৳8,500)",
+          "benchmarkUrl": "/projects/madrasa-loudspeaker-for-hifz"
+        },
+        {
+          "code": "TRACK 02",
+          "title": "Emergency Merit Enrollment Bridge Grant",
+          "range": "৳8,000 - ৳18,000 BDT",
+          "turnaround": "48-72 hours",
+          "summary": "Covers time-critical admission, hall registration, and core textbook fees for rural first-generation students admitted to public universities or polytechnics.",
+          "benchmark": "Precedent: Campaign #4 Begum Rokeya University (৳11,000)",
+          "benchmarkUrl": "/projects/omar-faruk-university-enrollment"
+        },
+        {
+          "code": "TRACK 03",
+          "title": "Enclosed Sanitary Latrine & Porch Stabilization Grant",
+          "range": "৳20,000 - ৳30,000 BDT",
+          "turnaround": "7-14 days",
+          "summary": "Installs flood-safe concrete ring-slab sanitation, privacy walls, and structural porch or floor repairs for elderly widows and disabled-breadwinner families.",
+          "benchmark": "Precedents: Campaign #5 (৳23,970) & Campaign #11 (৳27,140)",
+          "benchmarkUrl": "/projects/tara-banu-house-repair-sanitary-toilet"
+        },
+        {
+          "code": "TRACK 04",
+          "title": "Complete Rural Shelter Reconstruction Grant",
+          "range": "৳35,000 - ৳48,000 BDT",
+          "turnaround": "10-21 days",
+          "summary": "Rebuilds collapsed rural homesteads using treated framing posts, stabilized cement plinths, and durable corrugated iron roofing.",
+          "benchmark": "Precedent: Campaign #17 Rahela Chachi House (৳40,650)",
+          "benchmarkUrl": "/projects/rahela-chachi-house-construction"
+        }
+      ]
+    },
+    "volunteer": {
+      "metaTitle": "Volunteer & Campus Chapters Network",
+      "h1": "Volunteer & Campus Chapter Network",
+      "lead": "Every We Do Charity distribution is powered by unpaid student and community volunteers who cover their own tea and transport so public donations remain 100% untouched.",
+      "roles": [
+        {
+          "title": "District Field Verifiers",
+          "hubs": "Sirajganj, Moulvibazar, Kushtia, Gopalganj",
+          "detail": "Conduct respectful neighbor and union-level household checks, measure roof and latrine site needs, and verify local timber or hardware vendor quotes."
+        },
+        {
+          "title": "Seasonal Packing & Distribution Crew",
+          "hubs": "Ramadan & January Cold-Wave Drives",
+          "detail": "Assemble 20-item family food rations and thermal blanket bundles and deliver door-to-door to elderly and mobility-limited households."
+        },
+        {
+          "title": "Campus & Alumni Batch Coordinators",
+          "hubs": "Universities, Polytechnics & High School Batches",
+          "detail": "Mobilize classmate micro-drives (৳5,000-৳50,000) to sponsor orphan feasts, study hall lights, or emergency enrollment bridges."
+        }
+      ],
+      "conductTitle": "Dignity first, written receipts always",
+      "conductItems": [
+        "Never film distressed recipients or ask families for public praise on camera.",
+        "Collect itemized shop vouchers for every staple sack, corrugated tin sheet, and cement sanitation ring."
+      ]
+    },
+    "faq": {
+      "metaTitle": "Frequently Asked Questions (Donations, Zakat, Audit & Aid)",
+      "h1": "Frequently Asked Questions",
+      "lead": "Direct answers on how funds move from mobile wallets to verified rural households across Bangladesh with zero administrative cut.",
+      "groups": [
+        {
+          "category": "Donations & 100% Direct Policy",
+          "items": [
+            {
+              "q": "Does We Do Charity deduct any percentage for administration or payment fees?",
+              "a": "No. Zero Taka is deducted from public donations. Server hosting, domain renewals, bKash/Nagad cash-out charges, and volunteer transport are paid personally by our four co-founders."
+            },
+            {
+              "q": "Which payment methods are supported?",
+              "a": "Donors can contribute via bKash, Nagad, Upay, or direct City Bank transfer through our Donate portal and submit the transaction reference for statement verification."
+            },
+            {
+              "q": "How long does manual transaction verification take?",
+              "a": "Co-founders reconcile submitted transaction IDs against live wallet and bank statements within 2 to 12 hours and dispatch an email receipt upon approval."
+            }
+          ]
+        },
+        {
+          "category": "Zakat & Financial Audit",
+          "items": [
+            {
+              "q": "Are Zakat contributions segregated from general Sadaqah?",
+              "a": "Yes. Zakat pools are tracked explicitly and distributed 100% via direct ownership transfer (Tamlik) of food rations, clothing, shelter materials, or stipends to Zakat-eligible impoverished households."
+            },
+            {
+              "q": "What happens if wholesale buying leaves an unspent surplus in a campaign?",
+              "a": "Surpluses are never absorbed into overhead. They are recorded on the campaign audit page and reallocated to ongoing household sustenance cases, as documented in Campaigns #10 and #18."
+            },
+            {
+              "q": "Where can I inspect raw campaign numbers?",
+              "a": "Every campaign JSON record is public in our GitHub repository, summarized on the Live Transparency Ledger (/dashboard), and consolidated in the Annual Audit Report (/annual-report)."
+            }
+          ]
+        },
+        {
+          "category": "Beneficiary Privacy & Referrals",
+          "items": [
+            {
+              "q": "Why do beneficiaries have protective aliases and wide-angle structural photos?",
+              "a": "Our Beneficiary Dignity Charter prohibits poverty exploitation. Protecting a widowed mother or student's honor in their village comes before social media engagement."
+            },
+            {
+              "q": "Why did We Do Charity stop funding hospital and ICU cases in January 2026?",
+              "a": "Acute clinical billing is difficult for a volunteer collective to audit line by line. Focusing strictly on rural housing, sanitary latrines, winter gear, food rations, and university admissions ensures 100% inspectable physical outcomes."
+            },
+            {
+              "q": "How can I refer a family or rural madrasa in need?",
+              "a": "Submit details via our Community Aid Referral Form (/apply) with the village, union, district, and estimated material cost so a regional coordinator can verify on site."
+            }
+          ]
+        }
+      ]
+    },
+    "contact": {
+      "metaTitle": "Contact Co-Founders & Operations Desk",
+      "h1": "Contact Our Co-Founding Desk",
+      "lead": "Reach our Mirpur, Dhaka operations center directly for donor verification, alumni batch collaborations, press inquiries, or household referrals."
+    },
+    "gallery": {
+      "metaTitle": "Verified Field Media Archive (Photos & HD Videos)",
+      "h1": "Verified Field Media Archive",
+      "lead": "Inspect 320+ real field photographs and HD video dispatches across all 19 audited campaigns in Sirajganj, Moulvibazar, Kushtia, Gopalganj, and Dhaka."
+    },
+    "blogHub": {
+      "metaTitle": "Research, Field Studies & Philanthropy Insights",
+      "h1": "Research & Field Insights",
+      "lead": "64 data-backed empirical studies examining rural shelter engineering, WASH sanitation costs, Zakat Tamlik governance, cold-wave logistics, and AI-readable NGO transparency in Bangladesh."
+    },
+    "newsHub": {
+      "metaTitle": "Foundation Newsroom & Official Dispatches",
+      "h1": "Foundation Newsroom",
+      "lead": "12 official audit releases, governance updates, seasonal campaign dispatches, and partnership milestones from We Do Charity Foundation."
+    },
+    "atlas": {
+      "metaTitle": "Spatial Impact & Knowledge Graph Atlas",
+      "h1": "Spatial Impact & Knowledge Graph Atlas",
+      "lead": "Explore all 129 interconnected entities across pillars, regional hubs, audited campaigns, research studies, and newsroom dispatches."
+    },
+    "privacy": {
+      "metaTitle": "Privacy Policy",
+      "h1": "Privacy Policy",
+      "effective": "Effective: March 2026 • We Do Charity Foundation",
+      "sections": [
+        {
+          "title": "1. Information We Collect",
+          "body": "We collect only the minimum personal and transactional details required to verify donations and coordinate aid referrals: voluntary contact details, mobile banking or bank reference IDs, and protective beneficiary aliases without national ID publication."
+        },
+        {
+          "title": "2. How Information Is Used",
+          "body": "Records are used strictly to cross-check transaction references against wallet and bank statements, send verification receipts, coordinate district aid inspections, and prevent duplicate fraud."
+        },
+        {
+          "title": "3. Security Architecture",
+          "body": "Administrative routes enforce WebAuthn Passkeys, one-time verification codes, and HttpOnly HMAC-SHA256 signed session cookies, while public ledger endpoints strip all donor personal contact data."
+        },
+        {
+          "title": "4. Privacy & Erasure Inquiries",
+          "body": "For donor anonymity updates, receipt inquiries, or data removal requests, write directly to ilias@wedocharity.com."
+        }
+      ]
+    },
+    "terms": {
+      "metaTitle": "Terms of Service",
+      "h1": "Terms of Service",
+      "effective": "Effective: March 2026 • We Do Charity Foundation",
+      "sections": [
+        {
+          "title": "1. Platform Scope & Acceptance",
+          "body": "By accessing wedocharity.com, inspecting public transparency ledgers, submitting community grant referrals, or contributing funds, you agree to these Terms of Service and applicable laws of Bangladesh."
+        },
+        {
+          "title": "2. 100% Direct Donation & Zero-Overhead Policy",
+          "body": "Zero administrative overhead is deducted from public campaign pools. Co-founders personally fund web hosting, bKash/Nagad cash-out fees, and coordinator travel, while wholesale procurement savings remain ring-fenced for verified household needs."
+        },
+        {
+          "title": "3. Acceptable Use & Security Integrity",
+          "body": "Submitting falsified transaction IDs, probing protected administrative routes, or misrepresenting affiliation with We Do Charity Foundation is strictly prohibited."
+        },
+        {
+          "title": "4. Non-Clinical Governance Scope",
+          "body": "Effective January 2026, We Do Charity allocates funds exclusively to audit-verifiable physical and educational interventions (safe rural housing, sanitary latrines, winter protection, food rations, and academic enrollment grants)."
+        }
+      ]
+    },
+    "refund": {
+      "metaTitle": "Return & Refund Policy",
+      "h1": "Return & Refund Policy",
+      "effective": "Effective: March 2026 • We Do Charity Foundation",
+      "sections": [
+        {
+          "title": "1. Immediate Field Deployment",
+          "body": "Because We Do Charity deploys 100% of contributions directly into active procurement of food rations, corrugated roofing, concrete sanitation rings, and academic fees, completed charitable donations are non-refundable once disbursed to a campaign."
+        },
+        {
+          "title": "2. Qualifying Exceptions",
+          "body": "Refunds are honored in two verified scenarios: accidental duplicate transfers via mobile banking or bank transfer, and verified unauthorized wallet activity reported prior to field disbursement."
+        },
+        {
+          "title": "3. 48-Hour Claim Window",
+          "body": "Submit duplicate or erroneous transfer claims within 48 hours by emailing ilias@wedocharity.com or messaging +880 1726-021267 with your transaction reference ID, wallet digits, and timestamp."
+        }
+      ]
+    },
+    "sitemapHtml": {
+      "metaTitle": "Complete HTML Sitemap & Multilingual Entity Directory",
+      "h1": "Complete HTML Sitemap & Entity Directory",
+      "lead": "Full human and crawler directory of every verified route, impact pillar, campaign audit, research study, newsroom dispatch, and international language edition."
+    }
+  },
+  "pillars": {
+    "community-development-education": {
+      "eyebrow": "Pillar 01 • Sharing Knowledge & Space",
+      "title": "Community Development & Madrasa Infrastructure",
+      "shortTitle": "Community & Madrasas",
+      "tagline": "Safe study halls, clean bedding, acoustic clarity, and library shelves for rural learners.",
+      "summary": "We Do Charity upgrades rural community learning institutions across Sirajganj and Kushtia through targeted micro-infrastructure: solid timber bookshelves, student floor bedding, energy-efficient LED classroom lighting, Hifzkhana PA systems, and seasonal nutritional feasts.",
+      "evidenceNote": "Grounded in Campaigns #1, #6, #8, #14, #15, and #19.",
+      "metrics": [
+        {
+          "label": "Campaigns Completed",
+          "value": "6",
+          "detail": "Sirajganj & Kushtia institutions"
+        },
+        {
+          "label": "Direct Capital Deployed",
+          "value": "৳106,100",
+          "detail": "100% material & meal disbursement"
+        },
+        {
+          "label": "Students Reached",
+          "value": "280+",
+          "detail": "Residential & Hifz learners"
+        }
+      ],
+      "challengeTitle": "Why rural community schools stall on small infrastructure gaps",
+      "challengeBody": [
+        "In riverine unions of Sirajganj and rural Kushtia, community-funded madrasas and study halls educate dozens of low-income and orphan students on monthly budgets that barely cover rice and lentils.",
+        "When study halls lack proper LED illumination, damp-free sleeping mats, book storage, or clear recitation audio, learning hours shrink after dusk and respiratory discomfort rises during monsoon and winter months."
+      ],
+      "approachTitle": "Targeted facility upgrades verified by local coordinators",
+      "approachSteps": [
+        {
+          "title": "Direct teacher consultation",
+          "detail": "Field leads inspect classrooms directly with head teachers to price exact hardware, timber, or bedding needs locally."
+        },
+        {
+          "title": "Local artisan & market procurement",
+          "detail": "Supplies are purchased directly from district markets in Sirajganj and Kushtia with itemized receipts and zero middleman markup."
+        },
+        {
+          "title": "Installed proof & student feast",
+          "detail": "Hardware is installed on site and paired with communal meals or Eid gift distributions to preserve warmth and morale."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "How does We Do Charity select community schools and madrasas for support?",
+          "answer": "Our regional coordinators in Sirajganj and Kushtia verify non-commercial institutions serving low-income and orphan students where a specific material intervention under ৳50,000 solves an immediate daily bottleneck."
+        },
+        {
+          "question": "Do cash grants go to institution administrators or directly into materials?",
+          "answer": "Whenever possible, volunteers procure LED fixtures, bookshelves, bedding, sound equipment, and food packages directly from local suppliers and document installation on site."
+        },
+        {
+          "question": "Can an alumni batch co-sponsor a classroom or orphan feast?",
+          "answer": "Yes. Campaign #19 was co-funded with the SSC 2020 batch of Unukha Pagla Pir High School with full line-item tracking on our public ledger."
+        }
+      ]
+    },
+    "education-access-opportunity": {
+      "eyebrow": "Pillar 02 • Sharing Knowledge",
+      "title": "Education & Access to Opportunity",
+      "shortTitle": "Education Access",
+      "tagline": "Removing acute enrollment barriers so rural merit never drops out at the university gate.",
+      "summary": "Public university admission in Bangladesh requires immediate upfront enrollment, hall, and departmental fees that frequently lock out rural first-generation students. We Do Charity bridges time-sensitive tuition cliffs and academic supply gaps with zero-overhead micro-grants.",
+      "evidenceNote": "Anchored by Campaign #4 (Begum Rokeya University Enrollment) and student support across Sirajganj.",
+      "metrics": [
+        {
+          "label": "Enrollment Cliff Prevented",
+          "value": "100%",
+          "detail": "On-time public university admission"
+        },
+        {
+          "label": "Typical Grant Window",
+          "value": "48–72 hrs",
+          "detail": "Rapid peer-verified disbursement"
+        },
+        {
+          "label": "Administrative Deduction",
+          "value": "৳0",
+          "detail": "100% reaches student fees"
+        }
+      ],
+      "challengeTitle": "The 7-day admission deadline problem in rural Bangladesh",
+      "challengeBody": [
+        "Earning a merit seat at a public university like Begum Rokeya University is transformative for a farming or day-wage household, yet admission windows often close within days and require ৳10,000 to ৳18,000 upfront.",
+        "Formal NGO scholarships take months to process, forcing families into high-interest informal borrowing or forfeited university seats."
+      ],
+      "approachTitle": "Peer-verified rapid academic bridging",
+      "approachSteps": [
+        {
+          "title": "Admission slip & household verification",
+          "detail": "Coordinators verify official university merit lists, admission deadlines, and household income constraints directly."
+        },
+        {
+          "title": "Rapid classmate & donor mobilization",
+          "detail": "Targeted micro-appeals mobilize alumni batches and monthly donors within 48 hours."
+        },
+        {
+          "title": "Direct fee settlement",
+          "detail": "Funds cover exact admission and departmental receipts while protecting student dignity."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Who qualifies for an emergency university enrollment micro-grant?",
+          "answer": "Students from low-income rural households who have secured verified merit admission to an accredited public university, polytechnic, or vocational institute and face an immediate fee deadline."
+        },
+        {
+          "question": "How fast are enrollment grants verified?",
+          "answer": "Because our regional leads and school alumni networks verify documents locally, urgent enrollment cases can be reviewed within 48 to 72 hours."
+        },
+        {
+          "question": "Are student identities published online?",
+          "answer": "Only when a student explicitly consents or collaborates publicly; otherwise we use aliases and redact sensitive personal identifiers."
+        }
+      ]
+    },
+    "climate-resilience-housing": {
+      "eyebrow": "Pillar 03 • Shelter & Seasonal Protection",
+      "title": "Climate Resilience, Safe Housing & Winter Relief",
+      "shortTitle": "Housing & Climate",
+      "tagline": "Pond-bank house stabilization, storm-safe corrugated tin roofs, and northern cold-wave protection.",
+      "summary": "Extreme monsoon erosion, collapsing bamboo-and-tin roofs, and severe January cold waves hit elderly widows and riverine families hardest in Sirajganj and Moulvibazar. We Do Charity funds durable structural house reconstructions and targeted winter thermal distributions.",
+      "evidenceNote": "Grounded in Campaigns #5, #7, #11, #16, and #17.",
+      "metrics": [
+        {
+          "label": "Homes Built or Stabilized",
+          "value": "3",
+          "detail": "Moulvibazar & Sirajganj households"
+        },
+        {
+          "label": "Winter Packages Delivered",
+          "value": "331+",
+          "detail": "2024 & 2025 northern cold-wave drives"
+        },
+        {
+          "label": "Total Pillar Spend",
+          "value": "৳267,263",
+          "detail": "Direct materials, labor & thermal gear"
+        }
+      ],
+      "challengeTitle": "Monsoon soil subsidence and 8°C northern cold snaps",
+      "challengeBody": [
+        "Rural homesteads built along earthen pond banks in Sirajganj and Moulvibazar suffer progressive soil slippage every monsoon, leaving elderly widows sleeping above cracked mud floors and leaning framing.",
+        "Between December and January, riverine fog and cold waves across northern Bangladesh push night temperatures below 10°C in uninsulated tin dwellings."
+      ],
+      "approachTitle": "Durable carpentry and door-to-door pre-winter delivery",
+      "approachSteps": [
+        {
+          "title": "Structural site assessment",
+          "detail": "Field coordinators inspect foundation erosion, timber rot, roof sheet gauge, and drainage slope before pricing local carpenters."
+        },
+        {
+          "title": "Reinforced plinth & tin installation",
+          "detail": "Projects replace rotted posts, stabilize pond-side soil, and install heavy-gauge corrugated tin roofing built for multi-year monsoon durability."
+        },
+        {
+          "title": "Poverty-indexed winter lists",
+          "detail": "Coordinators compile household lists before peak cold snaps so high-gsm blankets and winter packages reach elderly and disabled residents directly."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "How much does a typical rural house repair or reconstruction cost?",
+          "answer": "In our audited campaigns, targeted porch and roof renovations cost ৳23,970 (Project #5), combined house stabilization and sanitary latrine construction cost ৳27,140 (Project #11), and full rural house construction cost ৳40,650 (Project #17)."
+        },
+        {
+          "question": "How are winter relief recipients selected?",
+          "answer": "Regional leads in Sirajganj and Moulvibazar conduct pre-distribution village walks prioritizing elderly widows, disabled residents, and day-labor households without winter bedding."
+        }
+      ]
+    },
+    "health-sanitation-wellbeing": {
+      "eyebrow": "Pillar 04 • Dignity Through Hygiene",
+      "title": "Sanitation, Safe Water & Preventive Health",
+      "shortTitle": "WASH & Wellbeing",
+      "tagline": "Hygienic ring-slab latrines, safe household sanitation, and hydration resilience.",
+      "summary": "Lack of a private,enclosed sanitary toilet exposes elderly women and vulnerable families to nightly safety hazards and waterborne illness. Following our January 2026 governance update, We Do Charity focuses health-related capital on preventive WASH infrastructure and nutritional hydration.",
+      "evidenceNote": "Grounded in Campaigns #2, #11, and #18 hygiene inclusions.",
+      "metrics": [
+        {
+          "label": "Historical Health & WASH Spend",
+          "value": "৳54,280+",
+          "detail": "Sanitation builds & early surgical aid"
+        },
+        {
+          "label": "Post-2026 Focus",
+          "value": "100% WASH",
+          "detail": "Sanitary toilets, safe water & nutrition"
+        },
+        {
+          "label": "Hydration Packs Included",
+          "value": "ORS + Soap",
+          "detail": "Embedded in Ramadan family rations"
+        }
+      ],
+      "challengeTitle": "Why private sanitation is both a health and safety imperative",
+      "challengeBody": [
+        "For elderly women living alone in rural Bangladesh, having no enclosed latrine means walking unstable muddy paths after dark, compounding fall risks and enteric disease exposure.",
+        "While We Do Charity completed an early sight-restoring eye surgery grant in 2024 (Project #2), our board transitioned in January 2026 away from acute clinical/hospital cases toward verifiable WASH and shelter infrastructure where small budgets guarantee permanent household outcomes."
+      ],
+      "approachTitle": "Permanent ring-slab sanitation and household hygiene",
+      "approachSteps": [
+        {
+          "title": "Flood-safe siting",
+          "detail": "Latrines are positioned above pond flood lines with concrete ring-slab pits and enclosed privacy walls."
+        },
+        {
+          "title": "Bundled hygiene essentials",
+          "detail": "Seasonal food drives include ORS saline boxes, soap, and detergent so nutrition and hygiene reinforce each other."
+        },
+        {
+          "title": "Clear scope governance",
+          "detail": "Maintaining a strict boundary against complex hospital billing ensures 100% auditability on every Taka disbursed."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Does We Do Charity fund emergency hospital or ICU medical bills?",
+          "answer": "No. Since January 2026, We Do Charity operates a strict non-clinical policy, channeling all funds into sustainable housing, sanitary latrines, safe water, education, and food security where costs and outcomes can be verified 100% on site."
+        },
+        {
+          "question": "What does a rural sanitary latrine build include?",
+          "answer": "Concrete pit rings, water-seal slab pan, durable privacy enclosure, roof sheet, and safe footpath access for elderly or mobility-impaired residents."
+        }
+      ]
+    },
+    "equity-dignity-women": {
+      "eyebrow": "Pillar 05 • Privacy-First Care",
+      "title": "Empowerment of Widows, Mothers & Vulnerable Households",
+      "shortTitle": "Equity & Dignity",
+      "tagline": "Sustained support for widowed mothers, caregivers, and female-headed rural households without exploitative photography.",
+      "summary": "Across rural Bangladesh, sudden bereavement, caregiver disability, or abandonment leaves mothers and elderly widows surviving on less than ৳1,200 a month. We Do Charity delivers multi-month living stipends and safe shelter under strict beneficiary privacy rules.",
+      "evidenceNote": "Grounded in Campaigns #3, #5, #9, #11, and #17.",
+      "metrics": [
+        {
+          "label": "Female-Led Households Backed",
+          "value": "5 Core + 100s",
+          "detail": "Dedicated multi-month & shelter cases"
+        },
+        {
+          "label": "Face-Exposure Violations",
+          "value": "0",
+          "detail": "Strict alias & no-closeup dignity charter"
+        },
+        {
+          "label": "Dedicated Case Disbursement",
+          "value": "৳135,760",
+          "detail": "Across Campaigns #3, #5, #9, #11 & #17"
+        }
+      ],
+      "challengeTitle": "Ending poverty pornography in Bangladeshi charity work",
+      "challengeBody": [
+        "Conventional fundraising often forces widowed mothers and elderly women to pose holding cash envelopes or food sacks on social media, trading lifelong village dignity for short-term relief.",
+        "We Do Charity enforces an uncompromising Dignity Charter: protective aliases (such as Dukhuni Aunty or Tara Banu), zero close-up facial photography of women and children, and transparent material/voucher proof instead."
+      ],
+      "approachTitle": "Multi-month household stabilization with full audit trails",
+      "approachSteps": [
+        {
+          "title": "Discreet neighbor & coordinator verification",
+          "detail": "Cases are verified respectfully without public spectacle or intrusive filming."
+        },
+        {
+          "title": "Annualized food & essentials runway",
+          "detail": "Bereaved families (such as Project #3 and Project #9) receive structured multi-month sustenance rather than a single one-day handout."
+        },
+        {
+          "title": "Material-first public proof",
+          "detail": "We publish invoices, structural before-and-after photos, and ledger entries so donors get 100% financial certainty while recipients keep 100% dignity."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "How does We Do Charity prove delivery without showing beneficiary faces?",
+          "answer": "We document itemized procurement receipts, package assembly, structural construction progress, anonymized wide-angle context, and multi-founder sign-off on our public ledger."
+        },
+        {
+          "question": "Does We Do Charity serve families across all religious backgrounds?",
+          "answer": "Yes. While inspired by Islamic principles of Zakat and Sadaqah, humanitarian relief serves vulnerable Bangladeshi families regardless of faith, including Campaign #2 supporting Pastor Benjamin's household in Gopalganj."
+        }
+      ]
+    },
+    "economic-empowerment-mutual-aid": {
+      "eyebrow": "Pillar 06 • Sharing Wealth & Networks",
+      "title": "Food Security, Zakat & Mutual Aid Resilience",
+      "shortTitle": "Food Security & Zakat",
+      "tagline": "Household-sized Zakat food rations, disabled breadwinner stipends, and cross-border solidarity.",
+      "summary": "High food inflation hits elderly couples, injured van-pullers, and daily wage earners hardest during Ramadan and lean agricultural seasons. We Do Charity structures 100% direct Zakat and Sadaqah distributions calibrated to household size.",
+      "evidenceNote": "Grounded in Campaigns #9, #10, #12, #13, and #18.",
+      "metrics": [
+        {
+          "label": "Ramadan & Mutual Aid Raised",
+          "value": "৳358,533",
+          "detail": "Across Campaigns #9, #10, #12, #13 & #18"
+        },
+        {
+          "label": "Calibrated Ration Tiers",
+          "value": "Big & Mini",
+          "detail": "৳3,350 multi-gen vs ৳770 small household"
+        },
+        {
+          "label": "Day-1 Ramadan Delivery",
+          "value": "100%",
+          "detail": "Distributed before or on 1st fast"
+        }
+      ],
+      "challengeTitle": "Why flat one-size-fits-all food sacks waste donor impact",
+      "challengeBody": [
+        "Distributing identical food bags to an elderly couple of two and a multi-generational household of eight either leaves large families hungry mid-month or misallocates staple quantities.",
+        "In Ramadan 2026 (Project #18), our field team engineered two distinct ration tiers: 20-item Big Packages (৳3,350) with clothing and hydration, and 7-item Mini Packages (৳770), while routing remaining Zakat reserves directly into ongoing monthly support for bereaved and disabled households."
+      ],
+      "approachTitle": "Bulk wholesale sourcing and door-to-door fasting delivery",
+      "approachSteps": [
+        {
+          "title": "Household size & Zakat eligibility mapping",
+          "detail": "Volunteers verify family headcount and Zakat eligibility across target villages ahead of procurement."
+        },
+        {
+          "title": "Wholesale staple & nutrition assembly",
+          "detail": "Atta, lentils, chickpeas, soybean oil, dates, polau rice, spices, ORS saline, and clothing are packed by unpaid volunteers."
+        },
+        {
+          "title": "Surplus reallocation to chronic cases",
+          "detail": "Every unspent Taka from bulk discounts is reallocated transparently to annual family stipends on the public ledger."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I give my annual Zakat through We Do Charity?",
+          "answer": "Yes. Zakat funds are tracked explicitly and distributed 100% to Zakat-eligible impoverished households without a single Taka deducted for transport, packaging overhead, or administration."
+        },
+        {
+          "question": "How are leftover bulk-purchase savings handled?",
+          "answer": "Any remaining balance after wholesale procurement is explicitly logged and transferred to ongoing Zakat-eligible household stipends, such as the ৳27,840 reallocated in Project #18 to support a bereaved mill driver's family and an injured van-puller."
+        }
+      ]
+    }
+  },
+  "projects": {
+    "sirajganj-family-madrasa-eid-packages": {
+      "name": "Sirajganj Family Madrasa: Eid Packages",
+      "geography": "Sirajganj",
+      "category": "Direct Mutual Aid",
+      "status": "COMPLETED",
+      "date_range": "2024 (pre-October, referenced retrospectively)",
+      "need": "Eid packages for orphan students and families in need at a madrasa during Ramadan/Eid",
+      "outcome": "31 Eid packages distributed. Orphan students received special gifts. Funds exceeded target by 20,920 BDT enabling teacher packages too."
+    },
+    "mr-benjamin-s-family-eye-surgery": {
+      "name": "Mr. Benjamin's Family: Eye Surgery",
+      "geography": "Gopalganj (remote village)",
+      "category": "Direct Mutual Aid",
+      "status": "COMPLETED",
+      "date_range": "2024-10-10",
+      "need": "His daughter suffered severe retinal damage and lost her eyesight (two surgeries at the National Institute of Ophthalmology did not succeed; a third was planned). His wife has been recovering from a stroke since 2022. Mr. Benjamin supports the family on a monthly pastor salary of 9,000 BDT.",
+      "outcome": ""
+    },
+    "dukhuni-aunty-annual-support": {
+      "name": "Dukhuni Aunty: Annual Support",
+      "geography": "Bangladesh (village, exact location not stated)",
+      "category": "Direct Mutual Aid",
+      "status": "COMPLETED",
+      "date_range": "2024-10-12 → 2024-10-21",
+      "need": "",
+      "outcome": "Full year of expenses funded. No further donations requested after target met."
+    },
+    "omar-faruk-university-enrollment": {
+      "name": "Omar Faruk: University Enrollment",
+      "geography": "Sirajganj (Olidah village, Ramkrishnapur Union)",
+      "category": "Direct Mutual Aid",
+      "status": "COMPLETED",
+      "date_range": "2024-10-20",
+      "need": "",
+      "outcome": "Full amount donated by a single person with a big heart. Enrollment secured."
+    },
+    "reshna-begum-backyard-renovation": {
+      "name": "Reshna Begum: Backyard Renovation",
+      "geography": "Hasanpur village, Chandnighat Union, Moulvibazar Sadar Upazila",
+      "category": "Direct Mutual Aid",
+      "status": "COMPLETED",
+      "date_range": "2024-11-02 → 2024-11-09",
+      "need": "",
+      "outcome": "Porch roof fully repaired. Reshna overwhelmed with emotion. WDC slightly over-spent (covered from fund)."
+    },
+    "madrasa-second-support-kushtia": {
+      "name": "Madrasa: Second Support (Kushtia)",
+      "geography": "Kushtia",
+      "category": "Direct Mutual Aid",
+      "status": "COMPLETED",
+      "date_range": "2024-07-12 → 2024-08 (referenced retrospectively in Oct 2024 post)",
+      "need": "4 fans for prayer area, printer for test papers, 1 bookshelf",
+      "outcome": "Partial delivery due to a political internet blackout. The director received the funds to install fans in the prayer area."
+    },
+    "project-winter-2024": {
+      "name": "Project Winter 2024",
+      "geography": "Sirajganj (38 packages) + Moulvibazar (32 packages)",
+      "category": "Direct Mutual Aid",
+      "status": "COMPLETED",
+      "date_range": "2024-12-03 → 2024-12-25",
+      "need": "",
+      "outcome": "70 packages + 22 shawls to 95 beneficiaries. Exceeded target."
+    },
+    "sirajganj-madrasa-bookshelf-bedding-feast": {
+      "name": "Sirajganj Madrasa: Bookshelf + Bedding + Feast",
+      "geography": "Sirajganj (family madrasa)",
+      "category": "Direct Mutual Aid",
+      "status": "COMPLETED",
+      "date_range": "2025-01-11 → 2025-01-15",
+      "need": "New bookshelf to replace damaged shelf holding Holy Quran, Hadith books",
+      "outcome": "Quran and religious texts safely stored. Teachers received bedding. Special meat feast for residents."
+    },
+    "mill-driver-family-annual-support": {
+      "name": "Mill Driver Family: Annual Support",
+      "geography": "Bangladesh (specific location not stated)",
+      "category": "Direct Mutual Aid",
+      "status": "COMPLETED",
+      "date_range": "2025-01 → 2025-03-03",
+      "need": "",
+      "outcome": "20,000 BDT raised. Monthly support initiated. Eid package and Ramadan package provided."
+    },
+    "project-ramadan-2025": {
+      "name": "Project Ramadan 2025",
+      "geography": "Sirajganj + Moulvibazar",
+      "category": "Direct Mutual Aid",
+      "status": "COMPLETED",
+      "date_range": "2025-02-28 → 2025-03-30",
+      "need": "",
+      "outcome": "Comprehensive Ramadan campaign covering iftar packages, Eid packages, orphan gifts, house repairs, and toilet construction."
+    },
+    "tara-banu-house-repair-sanitary-toilet": {
+      "name": "Tara Banu: House Repair + Sanitary Toilet",
+      "geography": "Bangladesh (village near Moulvibazar, specific village not stated)",
+      "category": "Direct Mutual Aid",
+      "status": "COMPLETED",
+      "date_range": "2025-03-16 → 2025-04-16",
+      "need": "",
+      "outcome": "Functional sanitary toilet built. House foundation strengthened. Sand bags added. Cement posts and bamboo fencing. Nets against soil erosion. Snake entry holes sealed. Tube well not installed (couldn't raise additional 7,000-8,000 BDT). Iftar meals provided during Ramadan."
+    },
+    "project-mira": {
+      "name": "Project Mira",
+      "geography": "Sirajganj region (village near WDC team)",
+      "category": "Direct Mutual Aid",
+      "status": "COMPLETED (toilet) + ONGOING (monthly support)",
+      "date_range": "2025-04-27 → ongoing (monthly food support)",
+      "need": "",
+      "outcome": "Toilet built. Monthly food secured via SEO community. Fan installed."
+    },
+    "palestine-solidarity-fund": {
+      "name": "Palestine Solidarity Fund",
+      "geography": "Gaza / Palestine",
+      "category": "Direct Mutual Aid",
+      "status": "COMPLETED",
+      "date_range": "2025-05-03",
+      "need": "",
+      "outcome": "34,680 BDT collected and sent via trusted partner foundations for Palestinian aid."
+    },
+    "madrasa-led-lights-eid-ul-adha-children": {
+      "name": "Madrasa LED Lights + Eid Ul Adha Children",
+      "geography": "Sirajganj (family madrasa)",
+      "category": "Direct Mutual Aid",
+      "status": "COMPLETED",
+      "date_range": "2025-06-02 → 2025-06-05",
+      "need": "",
+      "outcome": ""
+    },
+    "madrasa-loudspeaker-for-hifz": {
+      "name": "Madrasa: Loudspeaker for Hifz",
+      "geography": "Sirajganj (family madrasa, Hifzkhana)",
+      "category": "Direct Mutual Aid",
+      "status": "COMPLETED",
+      "date_range": "2025-09-09",
+      "need": "",
+      "outcome": ""
+    },
+    "project-winter-2025": {
+      "name": "Project Winter 2025",
+      "geography": "Sirajganj (151 packages + 35 blankets) + Moulvibazar/Sylhet (50 packages)",
+      "category": "Direct Mutual Aid",
+      "status": "COMPLETED",
+      "date_range": "2025-12-01 → 2026-01-05",
+      "need": "",
+      "outcome": ""
+    },
+    "rahela-chachi-house-construction": {
+      "name": "Rahela Chachi: House Construction",
+      "geography": "Sirajganj (village, house near pond)",
+      "category": "Direct Mutual Aid",
+      "status": "COMPLETED",
+      "date_range": "2025-12 → 2025-12-28",
+      "need": "",
+      "outcome": "Safe home built. Food delivered. Security, dignity, and hope restored."
+    },
+    "project-ramadan-2026": {
+      "name": "Project Ramadan 2026",
+      "geography": "Sirajganj (primary distribution on Day 1 of Ramadan 2026)",
+      "category": "Direct Mutual Aid",
+      "status": "COMPLETED",
+      "date_range": "2026-02-17 → 2026-02-19+",
+      "need": "",
+      "outcome": ""
+    },
+    "orphan-iftar-eid-gifts-ssc-2020-batch-collaboration": {
+      "name": "Orphan Iftar + Eid Gifts: SSC 2020 Batch Collaboration",
+      "geography": "Unukhan Paglapir High School area (Sirajganj)",
+      "category": "Direct Mutual Aid",
+      "status": "COMPLETED",
+      "date_range": "2026-03-18",
+      "need": "",
+      "outcome": ""
+    }
+  }
+}

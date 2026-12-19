@@ -98,10 +98,13 @@ export default function SpotlightCommandModal({
           <Search className="h-4 w-4 text-[var(--ink-tertiary)] shrink-0" />
           <input
             ref={inputRef}
+            id="wdc-spotlight-search"
+            name="query"
             type="search"
+            aria-label="Search campaigns, research studies, and audit ledger"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search 19 projects, 60+ research articles, 12+ news dispatches, Zakat, audit ledger..."
+            placeholder="Search 19 projects, 64 research articles, 12 news dispatches, Zakat, audit ledger..."
             className="w-full bg-transparent text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-tertiary)] focus:outline-none"
           />
           <span className="caption-4 font-mono text-[var(--ink-tertiary)] shrink-0">

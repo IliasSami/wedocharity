@@ -1,19 +1,15 @@
-"use client";
-
 import React from "react";
 
-export default function WordmarkLogo() {
+/**
+ * Pure typographic We Do Charity wordmark (no separate 'W' box icon).
+ * Renders cleanly in both SSR and client contexts across LTR and RTL locales.
+ */
+export default function WordmarkLogo({ label = "We Do Charity" }: { label?: string }) {
   return (
-    <div className="flex items-center gap-2.5 select-none">
-      <span
-        aria-hidden="true"
-        className="h-7 w-7 rounded-lg bg-[var(--ink-primary)] text-[var(--surface-card)] flex items-center justify-center font-mono text-xs font-semibold tracking-tight"
-      >
-        W
+    <span className="inline-flex items-center gap-2 select-none">
+      <span className="text-[17px] sm:text-[18px] font-semibold tracking-[-0.03em] text-[var(--ink-primary)] leading-none">
+        {label}
       </span>
-      <span className="text-base sm:text-lg font-semibold tracking-tight text-[var(--ink-primary)]">
-        We Do Charity
-      </span>
-    </div>
+    </span>
   );
 }

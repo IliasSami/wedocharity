@@ -87,7 +87,13 @@ export default function ApplyNominationForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5">
+    <form
+      id="wdc-apply-form"
+      toolname="nominate_household_for_aid"
+      tooldescription="Submit a community mutual aid or micro-grant referral for field verification in Bangladesh after user review."
+      onSubmit={onSubmit}
+      className="space-y-5"
+    >
       {error && (
         <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/20 caption-1 text-red-600 dark:text-red-400">
           {error}
@@ -101,6 +107,8 @@ export default function ApplyNominationForm({
           </label>
           <input
             id="aid-name"
+            name="applicantName"
+            toolparamdescription="Full name of referrer or applicant"
             type="text"
             required
             minLength={2}
@@ -116,6 +124,8 @@ export default function ApplyNominationForm({
           </label>
           <select
             id="aid-role"
+            name="applicantRole"
+            toolparamdescription="Role of person submitting referral"
             value={form.applicantRole}
             onChange={(e) => setForm({ ...form, applicantRole: e.target.value })}
             className="w-full px-4 py-3 rounded-xl bg-[var(--surface-subtle)] border border-[var(--border-subtle)] text-sm text-[var(--ink-primary)]"
@@ -136,6 +146,8 @@ export default function ApplyNominationForm({
           </label>
           <input
             id="aid-phone"
+            name="phone"
+            toolparamdescription="11-digit Bangladeshi mobile number"
             type="tel"
             required
             value={form.phone}
@@ -150,6 +162,8 @@ export default function ApplyNominationForm({
           </label>
           <input
             id="aid-email"
+            name="email"
+            toolparamdescription="Optional contact email address"
             type="email"
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
@@ -166,6 +180,8 @@ export default function ApplyNominationForm({
           </label>
           <input
             id="aid-district"
+            name="district"
+            toolparamdescription="Bangladesh district name (e.g. Sirajganj, Moulvibazar)"
             type="text"
             required
             value={form.district}
@@ -180,6 +196,8 @@ export default function ApplyNominationForm({
           </label>
           <input
             id="aid-union"
+            name="villageOrUnion"
+            toolparamdescription="Village and Union name for field verification"
             type="text"
             required
             value={form.villageOrUnion}
@@ -197,6 +215,8 @@ export default function ApplyNominationForm({
           </label>
           <select
             id="aid-track"
+            name="track"
+            toolparamdescription="Non-clinical micro-grant intervention track"
             value={form.track}
             onChange={(e) => setForm({ ...form, track: e.target.value })}
             className="w-full px-4 py-3 rounded-xl bg-[var(--surface-subtle)] border border-[var(--border-subtle)] text-sm text-[var(--ink-primary)]"
@@ -214,6 +234,8 @@ export default function ApplyNominationForm({
           </label>
           <input
             id="aid-bdt"
+            name="estimatedNeedBdt"
+            toolparamdescription="Estimated material cost in BDT"
             type="number"
             min={500}
             max={500000}
@@ -231,6 +253,8 @@ export default function ApplyNominationForm({
         </label>
         <textarea
           id="aid-summary"
+          name="householdSummary"
+          toolparamdescription="Household or school need description (at least 20 characters)"
           rows={5}
           required
           minLength={20}

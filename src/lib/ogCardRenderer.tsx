@@ -10,10 +10,12 @@ export function renderBrandedOgCard(opts: {
   badgeLeft: string;
   badgeRight: string;
 }) {
+  const cleanTitle = opts.title.replace(/—/g, "-");
+  const cleanSub = opts.subtitle.replace(/—/g, "-");
   const safeTitle =
-    opts.title.length > 92 ? `${opts.title.slice(0, 90)}…` : opts.title;
+    cleanTitle.length > 92 ? `${cleanTitle.slice(0, 90)}...` : cleanTitle;
   const safeSub =
-    opts.subtitle.length > 150 ? `${opts.subtitle.slice(0, 148)}…` : opts.subtitle;
+    cleanSub.length > 155 ? `${cleanSub.slice(0, 152)}...` : cleanSub;
 
   return new ImageResponse(
     (
@@ -27,12 +29,12 @@ export function renderBrandedOgCard(opts: {
           padding: "64px 72px",
           backgroundColor: "#09090B",
           backgroundImage:
-            "radial-gradient(circle at 88% 16%, rgba(16, 185, 129, 0.22), transparent 45%), radial-gradient(circle at 12% 88%, rgba(16, 185, 129, 0.10), transparent 40%)",
+            "radial-gradient(circle at 88% 16%, rgba(16, 185, 129, 0.20), transparent 45%), radial-gradient(circle at 12% 88%, rgba(16, 185, 129, 0.08), transparent 40%)",
           color: "#FAFAFA",
           fontFamily: "sans-serif",
         }}
       >
-        {/* Top Brand Row */}
+        {/* Top Pure Typographic Wordmark Row (Zero 'W' Box Icon) */}
         <div
           style={{
             display: "flex",
@@ -40,31 +42,13 @@ export function renderBrandedOgCard(opts: {
             justifyContent: "space-between",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-            <div
-              style={{
-                width: "38px",
-                height: "38px",
-                borderRadius: "11px",
-                backgroundColor: "#10B981",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontWeight: 700,
-                fontSize: "18px",
-                color: "#052E16",
-              }}
-            >
-              W
-            </div>
-            <div style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ fontSize: "20px", fontWeight: 700, letterSpacing: "-0.02em" }}>
-                We Do Charity Foundation
-              </span>
-              <span style={{ fontSize: "13px", color: "#A1A1AA" }}>
-                wedocharity.com • Audited Grassroots Mutual Aid in Bangladesh
-              </span>
-            </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+            <span style={{ fontSize: "24px", fontWeight: 700, letterSpacing: "-0.03em", color: "#FFFFFF" }}>
+              We Do Charity
+            </span>
+            <span style={{ fontSize: "13px", color: "#A1A1AA" }}>
+              wedocharity.com • Audited Grassroots Mutual Aid in Bangladesh
+            </span>
           </div>
 
           <div
@@ -111,8 +95,8 @@ export function renderBrandedOgCard(opts: {
             style={{
               fontSize: "21px",
               lineHeight: 1.42,
-              color: "#A1A1AA",
-              maxWidth: "920px",
+              color: "#D4D4D8",
+              maxWidth: "940px",
             }}
           >
             {safeSub}
@@ -126,7 +110,7 @@ export function renderBrandedOgCard(opts: {
             alignItems: "center",
             justifyContent: "space-between",
             paddingTop: "24px",
-            borderTop: "1px solid rgba(255,255,255,0.12)",
+            borderTop: "1px solid rgba(255,255,255,0.14)",
             fontSize: "15px",
             color: "#D4D4D8",
           }}

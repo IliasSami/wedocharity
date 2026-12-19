@@ -5,44 +5,47 @@ import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import Link from "next/link";
 import ProjectCard from "@/components/ui/ProjectCard";
 import { ArrowUpRight, ShieldCheck } from "lucide-react";
+import { localizeHref, type LocaleCode } from "@/lib/i18n/config";
+import type { Project } from "@/types/project";
 
-const getProjectCategories = (p: { name: string }) => {
-  const name = p.name.toLowerCase();
+const getProjectCategories = (p: { id: string; name: string }) => {
+  const key = `${p.id} ${p.name}`.toLowerCase();
   const categories = ["all-projects"];
-  if (name.includes("winter")) categories.push("winter");
+  if (key.includes("winter")) categories.push("winter");
   if (
-    name.includes("madrasa") ||
-    name.includes("school") ||
-    name.includes("university") ||
-    name.includes("loudspeaker") ||
-    name.includes("enrollment") ||
-    name.includes("hifz")
+    key.includes("madrasa") ||
+    key.includes("school") ||
+    key.includes("university") ||
+    key.includes("loudspeaker") ||
+    key.includes("enrollment") ||
+    key.includes("hifz")
   ) {
     categories.push("education");
   }
   if (
-    name.includes("driver") ||
-    name.includes("dukhuni") ||
-    name.includes("mira") ||
-    name.includes("benjamin") ||
-    name.includes("palestine")
+    key.includes("driver") ||
+    key.includes("dukhuni") ||
+    key.includes("mira") ||
+    key.includes("benjamin") ||
+    key.includes("palestine")
   ) {
     categories.push("family");
   }
   if (
-    name.includes("repair") ||
-    name.includes("house") ||
-    name.includes("rahela") ||
-    name.includes("reshna") ||
-    name.includes("toilet")
+    key.includes("repair") ||
+    key.includes("house") ||
+    key.includes("rahela") ||
+    key.includes("reshna") ||
+    key.includes("tara-banu") ||
+    key.includes("toilet")
   ) {
     categories.push("shelter");
   }
   if (
-    name.includes("ramadan") ||
-    name.includes("eid") ||
-    name.includes("iftar") ||
-    name.includes("adha")
+    key.includes("ramadan") ||
+    key.includes("eid") ||
+    key.includes("iftar") ||
+    key.includes("adha")
   ) {
     categories.push("ramadan");
   }
@@ -62,7 +65,25 @@ function CategoryParamSyncer({
   return null;
 }
 
-export default function ProjectsClient({ projects }: { projects: any[] }) {
+export default function ProjectsClient({
+  projects,
+  locale = "en",
+  h1 = "19 Verified Mutual Aid Campaigns",
+  lead = "Inspect itemized budgets, real field photography, HD video dispatches, and beneficiary outcomes across every completed drive since October 2024.",
+  filterAllLabel = "All Campaigns",
+  governanceTitle = "Governance & Dignity Charter",
+  spentLabel = "Field Disbursed",
+  auditLabel = "Inspect Audit",
+}: {
+  projects: Project[];
+  locale?: LocaleCode;
+  h1?: string;
+  lead?: string;
+  filterAllLabel?: string;
+  governanceTitle?: string;
+  spentLabel?: string;
+  auditLabel?: string;
+}) {
   const router = useRouter();
   const pathname = usePathname();
   const [activeFilter, setActiveFilter] = useState("all-projects");
@@ -82,12 +103,12 @@ export default function ProjectsClient({ projects }: { projects: any[] }) {
   }, [projects, activeFilter]);
 
   const filters = [
-    { id: "all-projects", label: `All (${projects.length})` },
-    { id: "winter", label: "Winter Relief" },
-    { id: "education", label: "Education & Madrasas" },
+    { id: "all-projects", label: `${filterAllLabel} (${projects.length})` },
+    { id: "winter", label: "Winter" },
+    { id: "education", label: "Education & Madrasa" },
     { id: "shelter", label: "Shelter & WASH" },
     { id: "ramadan", label: "Ramadan & Zakat" },
-    { id: "family", label: "Household Sustenance" },
+    { id: "family", label: "Household" },
   ];
 
   return (
@@ -99,27 +120,23 @@ export default function ProjectsClient({ projects }: { projects: any[] }) {
       <div className="mx-auto max-w-6xl space-y-12">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-3">
-            <span className="caption-3 uppercase tracking-wider text-[var(--accent-emerald)]">
+            <span className="caption-3 uppercase tracking-wider text-[var(--ink-tertiary)]">
               Verified Field Archive
             </span>
-            <h1 className="heading-1 text-[var(--ink-primary)]">
-              {projects.length} Completed Campaigns
-            </h1>
-            <p className="body-3 text-[var(--ink-secondary)]">
-              Every project below includes original field photography, regional verification notes, and line-item BDT disbursements under our 100% direct policy.
-            </p>
+            <h1 className="heading-1 text-[var(--ink-primary)]">{h1}</h1>
+            <p className="body-3 text-[var(--ink-secondary)]">{lead}</p>
           </div>
           <Link
-            href="/about/governance"
+            href={localizeHref("/about/governance", locale)}
             className="surface-card rounded-2xl p-4 max-w-sm flex items-start gap-3 hover:border-[var(--border-strong)] transition-colors"
           >
             <ShieldCheck className="h-5 w-5 text-[var(--accent-emerald)] shrink-0 mt-0.5" />
             <div>
               <span className="title-4 text-[var(--ink-primary)] flex items-center gap-1">
-                Governance &amp; Dignity Charter <ArrowUpRight className="h-3.5 w-3.5" />
+                {governanceTitle} <ArrowUpRight className="h-3.5 w-3.5" />
               </span>
               <span className="caption-5 text-[var(--ink-secondary)] block mt-0.5">
-                Strict alias protection and sustainable non-clinical mandate since Jan 2026.
+                100% direct policy • Alias dignity protection • Non-clinical scope
               </span>
             </div>
           </Link>
@@ -148,7 +165,13 @@ export default function ProjectsClient({ projects }: { projects: any[] }) {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredProjects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+            <ProjectCard
+              key={project.id}
+              project={project}
+              locale={locale}
+              spentLabel={spentLabel}
+              auditLabel={auditLabel}
+            />
           ))}
         </div>
       </div>
