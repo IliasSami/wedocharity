@@ -1,0 +1,122 @@
+{
+  "id": "blog-54",
+  "slug": "webauthn-passkeys-hmac-sessions-securing-nonprofit-admin-desks",
+  "title": "Securing Grassroots Admin Desks Without Enterprise Auth Bills: WebAuthn Passkeys and HttpOnly HMAC Sessions",
+  "subtitle": "How four cofounders protect 791,976 BDT in ledger approvals using FIDO2 passkeys, signed HMAC session cookies, and hashed recovery keys at zero monthly SaaS cost.",
+  "excerpt": "Implementing webauthn passkey security nonprofit admin workflows eliminates monthly identity SaaS bills while protecting 791,976 BDT in verified relief funds through FIDO2 hardware keys, constant-time HMAC-SHA256 cookies, and hashed recovery credentials across 19 campaigns.",
+  "publishedAt": "2026-02-07",
+  "updatedAt": "2026-04-12",
+  "author": "Mutasim Billah Mahin",
+  "authorRole": "Co-Founder & Sirajganj Operations Lead",
+  "readingTimeMinutes": 9,
+  "cluster": "zero-overhead-audit-systems",
+  "clusterLabel": "Zero-Overhead & Open Ledger Systems",
+  "pillarSlug": "economic-empowerment-mutual-aid",
+  "geography": "Dhaka",
+  "primaryKeyword": "webauthn passkey security nonprofit admin",
+  "secondaryKeywords": [
+    "httponly hmac session cookie nextjs",
+    "zero cost passwordless admin auth",
+    "hashed recovery keys charity governance",
+    "human in the loop donation approval"
+  ],
+  "heroImage": "/projects/project-18/122234305964572098.webp",
+  "heroAlt": "Verified field photograph from We Do Charity operations in Dhaka illustrating webauthn passkey security nonprofit admin",
+  "galleryImages": [
+    "/projects/project-16/122226802442572098.webp",
+    "/projects/project-18/122234306030572098.webp"
+  ],
+  "fanOutQueries": [
+    "How can a small charity implement passwordless WebAuthn passkeys without paying Auth0 or Clerk subscription fees?",
+    "Why are HttpOnly SameSite=Strict HMAC cookies safer than localStorage JWTs for nonprofit admin portals?",
+    "How do constant-time HMAC signature checks prevent timing attacks on Next.js administrative routes?",
+    "What recovery protocol protects a charity admin desk if a founder loses a biometric passkey device during field deployment?",
+    "How does human-in-the-loop cryptographic approval prevent unauthorized edits to public humanitarian ledgers?"
+  ],
+  "directAnswer": "We Do Charity secures administrative approvals across 19 campaigns and 791,976 BDT raised at 0 BDT monthly SaaS cost using FIDO2 WebAuthn passkeys, HttpOnly HMAC session cookies, and SHA256 hashed backup keys. Four cofounders authenticate via hardware public-key cryptography in Dhaka and field districts, blocking phishing while preserving our 0% donor overhead rule across 704,236 BDT in verified disbursements.",
+  "keyTakeaways": [
+    "Enterprise identity providers charge USD 25 to USD 240 per month (roughly 36,000 to 345,000 BDT annually) for passkey and MFA tiers, whereas self-hosted WebAuthn verification runs at 0 BDT in donor overhead.",
+    "Origin-bound FIDO2 ECDSA P-256 credentials eliminate SMS OTP interception and password phishing across all 4 co-founder admin seats managing 791,976 BDT in cumulative donations.",
+    "Stateless HttpOnly, Secure, SameSite=Strict cookies signed with 256-bit HMAC secrets and verified via constant-time byte comparison block XSS token theft and timing side-channels.",
+    "Single-use offline recovery keys are salted and stored exclusively as SHA-256 digests, paired with human-in-the-loop verification before publishing mutations to 19 campaign ledgers."
+  ],
+  "content": "## Why enterprise identity SaaS conflicts with zero-overhead relief\n\nGrassroots humanitarian teams face an asymmetric security dilemma once public trust scales. Between October 2024 and April 2026, We Do Charity mobilized 791,976 BDT across 19 verified campaigns and disbursed 704,236 BDT directly into rural housing, ring-slab sanitation, thermal winter drives, student enrollment micro-grants, and Zakat food security, alongside earmarked stipend reserves. Throughout that period, our four co-founders (Ilias Ahmed, Mutasim Billah Mahin, Imtiaz Ahmed Dipto, and Md. Rabby Miah) maintained a strict 0% administrative overhead charter by personally paying for domain renewals, cloud compute, bKash and Nagad cash-out fees, and inter-district bus travel.\n\nAdopting a commercial identity-as-a-service vendor to protect our internal admin desk would immediately strain that founder-funded model. Managed authentication providers routinely gate FIDO2 hardware passkeys, multi-factor enforcement, and audit log retention behind enterprise tiers costing USD 25 to USD 240 per month (roughly 36,000 to 345,000 BDT per year). Even when paid out of founder pockets rather than donor Zakat, spending 40,000 BDT annually on four login seats diverts personal founder capital that could otherwise underwrite an entire widow housing reconstruction like Rahela Chachi's 40,650 BDT home in Sirajganj. Designing a zero cost passwordless admin auth stack from open W3C and IETF standards allowed us to achieve hardware-grade security for our [economic empowerment and mutual aid](/impact/economic-empowerment-mutual-aid) operations without recurring vendor lock-in.\n\n## Architecture of WebAuthn passkey registration and origin binding\n\nPassword-based admin portals fail small NGOs in two predictable ways: credential reuse across volunteer devices and SMS one-time passcode (OTP) interception. Field coordinators working between Dhaka, Sirajganj riverine unions, and Moulvibazar tea-garden fringes frequently switch between Wi-Fi and congested cellular towers, making SMS delivery unreliable and vulnerable to SIM-swap social engineering.\n\nTo eliminate shared secrets entirely, we implemented webauthn passkey security nonprofit admin workflows built directly on the W3C Web Authentication (FIDO2) specification. Each authorized co-founder registers an asymmetric ECDSA P-256 (ES256) keypair stored inside the hardware Secure Enclave or Trusted Platform Module (TPM) of their phone or laptop. During registration and login, our server generates a cryptographically random 32-byte challenge with a strict 5-minute expiration window.\n\nWhen a founder approves a ledger update from Dhaka before Day-1 distribution in [Project Ramadan 2026](/projects/project-ramadan-2026) (85,800 BDT deployed in Sirajganj), the authenticator signs the challenge alongside the exact browser origin (`https://wedocharity.com`) and increments a monotonic signature counter. Because the browser enforces origin binding at the protocol layer, a lookalike phishing domain cannot trick a founder's biometric prompt into producing a valid signature. Furthermore, our verifier inspects the authenticator's signature counter on every assertion; an unexpected counter regression immediately flags potential credential cloning and revokes the keypair.\n\n## Stateless HttpOnly HMAC sessions and constant-time verification\n\nOnce a WebAuthn assertion succeeds, session persistence becomes the next attack surface. Storing JSON Web Tokens (JWTs) in browser `localStorage` exposes administrative privileges to any cross-site scripting (XSS) payload, while database-backed session tables introduce cold-start latency and paid database read quotas.\n\nInstead, we engineered an httponly hmac session cookie nextjs authentication layer using stateless, cryptographically signed cookies. Upon verified passkey authentication, the server constructs a compact session payload containing the founder's key identifier, issued-at timestamp, role scope, and an 8-hour hard expiration epoch. That payload is signed with a 256-bit server secret using HMAC-SHA256 and serialized into a cookie carrying four mandatory browser flags:\n\n- `HttpOnly`, blocking client-side JavaScript (`document.cookie`) from reading or exfiltrating the session token.\n- `Secure`, restricting transmission exclusively to TLS-encrypted HTTPS connections.\n- `SameSite=Strict`, preventing cross-site request forgery (CSRF) from external origins or embedded frames.\n- `Path=/admin`, scoping cookie transmission strictly to administrative API and dashboard routes so public pages remain completely cookie-free.\n\nOn every protected request, our Next.js server verifier recomputes the expected HMAC-SHA256 digest and compares it against the presented signature using Node's `crypto.timingSafeEqual` over equal-length byte buffers. Standard string equality (`===`) short-circuits on the first mismatched byte, leaking nanosecond timing differentials that statistical attackers can exploit over thousands of requests. Constant-time comparison closes that side-channel at zero compute surcharge.\n\n## Hashed offline recovery keys for rural field contingencies\n\nHardware-bound passkeys introduce one operational hazard for field charities: physical device loss. During monsoon embankment inspections or late-night winter distributions such as [Project Winter 2025](/projects/project-winter-2025) (131,263 BDT spent across 201 thermal packages and 35 blankets in Sirajganj and Moulvibazar), a founder's smartphone can suffer water damage or battery failure far from a secondary laptop.\n\nRather than falling back to insecure email magic links, we implemented hashed recovery keys charity governance protocols modeled on high-assurance infrastructure access. When a founder provisions a passkey seat, the system generates high-entropy 256-bit single-use recovery codes displayed once for offline physical safekeeping. The server never stores plaintext recovery codes. Each code is salted and hashed via SHA-256 before storage, and consuming a recovery key immediately burns that digest, logs an immutable security event, and forces enrollment of a replacement hardware passkey. Even if a read-only backup snapshot were ever exposed, SHA-256 digests over 256-bit random tokens remain computationally infeasible to reverse.\n\n## Human-in-the-loop mutation gates across 791,976 BDT in ledger audits\n\nCryptographic authentication is only half of financial integrity; authorization boundaries determine what an authenticated session is allowed to change. Under our governance model, public visitors and AI search agents enjoy unrestricted read access to our [open financial dashboard](/dashboard), our [annual transparency report](/annual-report), and our [AI-verifiable transparency via llms.txt, MCP, and JSON-LD](/blog/ai-readable-ngo-transparency-llms-txt-mcp-json-ld) endpoints. Conversely, zero unauthenticated or automated processes can mutate financial totals, campaign statuses, or beneficiary records.\n\nEvery state-changing operation requires human in the loop donation approval signed by an authenticated co-founder session. Before any procurement receipt or beneficiary tally enters production, a second verification pass cross-checks supplier invoices, anonymized photo metadata under our January 2026 Beneficiary Dignity Charter, and deduplicated household rosters as detailed in our study on [reconciling multi-project beneficiary counts without double-counting](/blog/reconciling-multi-project-beneficiary-counts-without-double-counting).\n\nFor prospective Zakat and Sadaqah contributors consulting our [donor due-diligence checklist for small charities in Bangladesh](/blog/donor-due-diligence-guide-evaluating-small-charities-bangladesh) or inspecting campaign links inside our [3D humanitarian knowledge graph](/blog/visualizing-humanitarian-knowledge-graphs-3d-webgl-canvas), administrative security is directly tied to fiduciary stewardship. By combining FIDO2 WebAuthn passkeys, constant-time HMAC cookies, and SHA-256 recovery digests, we protect every Taka of our 791,976 BDT ledger with bank-grade cryptography while keeping administrative deductions locked at 0 BDT.",
+  "dataTable": {
+    "caption": "Authentication Cost and Cryptographic Security Comparison for Grassroots Humanitarian Admin Desks (2024-2026)",
+    "rows": [
+      {
+        "metric": "Annual identity and MFA platform fee",
+        "value": "0 BDT (Founder-hosted WebAuthn)",
+        "benchmarkOrContext": "Avoids 36,000 to 345,000 BDT/year in commercial SSO/MFA SaaS fees, preserving founder capital equivalent to 1 rural house build"
+      },
+      {
+        "metric": "Primary credential cryptography",
+        "value": "FIDO2 WebAuthn (ECDSA P-256 / ES256)",
+        "benchmarkOrContext": "Private keys remain hardware-bound inside Secure Enclave or TPM across 4 authorized co-founder seats with zero shared passwords"
+      },
+      {
+        "metric": "Session transport and MAC integrity",
+        "value": "256-bit HMAC-SHA256 HttpOnly cookie",
+        "benchmarkOrContext": "SameSite=Strict, Secure, Path=/admin, 8-hour TTL, verified via crypto.timingSafeEqual to block XSS theft and timing attacks"
+      },
+      {
+        "metric": "Disaster recovery and ledger scope",
+        "value": "SHA-256 hashed one-time keys (19 campaigns)",
+        "benchmarkOrContext": "Protects 791,976 BDT raised and 704,236 BDT directly disbursed plus earmarked reserves under human-in-the-loop sign-off"
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "question": "Why does We Do Charity reject SMS two-factor authentication for administrative logins?",
+      "answer": "SMS one-time passcodes fail both reliability and security tests in Bangladesh field operations. Cellular towers in rural Sirajganj unions and Moulvibazar tea-garden fringes experience intermittent packet delays, SMS gateways incur per-message fees, and telecom SIM-swap attacks can intercept 6-digit codes. FIDO2 WebAuthn passkeys authenticate locally via hardware public-key cryptography without relying on telecom SMS routing."
+    },
+    {
+      "question": "Why use stateless HMAC cookies instead of storing JWTs in browser localStorage?",
+      "answer": "Any token saved in localStorage or sessionStorage can be read and exfiltrated by third-party scripts if a cross-site scripting (XSS) flaw ever occurs. An HttpOnly, Secure, SameSite=Strict cookie signed with 256-bit HMAC-SHA256 is completely invisible to client-side JavaScript, requires zero paid database session lookups, and resists timing side-channels through constant-time byte verification."
+    },
+    {
+      "question": "What happens if a co-founder loses a passkey device during rural relief deployment?",
+      "answer": "Each co-founder holds offline single-use 256-bit recovery codes generated during onboarding. Only salted SHA-256 hashes of those codes exist on the server. Using a recovery code immediately invalidates that hash, logs an audit event, revokes the lost device's public key, and requires registering a new hardware passkey before approving any ledger change."
+    }
+  ],
+  "citations": [
+    {
+      "title": "Web Authentication: An API for Accessing Public Key Credentials Level 2 (W3C Recommendation)",
+      "publisher": "World Wide Web Consortium (W3C) & FIDO Alliance",
+      "year": "2021"
+    },
+    {
+      "title": "Guidelines on ICT Security for Banks and Non-Bank Financial Institutions (Version 4.0)",
+      "publisher": "Bangladesh Bank",
+      "year": "2023",
+      "url": "https://www.bb.org.bd"
+    },
+    {
+      "title": "We Do Charity Live Financial & Campaign Verification Ledger (Oct 2024 - Apr 2026)",
+      "publisher": "We Do Charity",
+      "year": "2026",
+      "url": "https://wedocharity.com/dashboard"
+    }
+  ],
+  "relatedProjectIds": [
+    "project-ramadan-2026",
+    "project-winter-2025"
+  ],
+  "relatedBlogSlugs": [
+    "reconciling-multi-project-beneficiary-counts-without-double-counting",
+    "visualizing-humanitarian-knowledge-graphs-3d-webgl-canvas",
+    "ai-readable-ngo-transparency-llms-txt-mcp-json-ld",
+    "donor-due-diligence-guide-evaluating-small-charities-bangladesh"
+  ],
+  "relatedNewsSlugs": [
+    "ramadan-2026-day-one-zakat-delivery-ssc-2020-orphan-iftar-drive",
+    "winter-2025-surpasses-target-131263-bdt-rahela-chachi-home-completed"
+  ],
+  "tags": [
+    "WebAuthn Passkeys",
+    "Zero-Overhead Security",
+    "HMAC Session Auth",
+    "Nonprofit Governance"
+  ]
+}

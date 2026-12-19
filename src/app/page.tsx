@@ -1,33 +1,39 @@
 import { Metadata } from "next";
 import HomeClient from "./HomeClient";
 import { getHomeSchema } from "@/lib/schemaGenerator";
-import { getConfig, getProjects } from "@/lib/contentParser";
+import {
+  getBlogs,
+  getConfig,
+  getGlobalStats,
+  getNews,
+  getPillars,
+  getProjects,
+} from "@/lib/contentParser";
 
-export const metadata: Metadata = {
-  title: "100% Transparent Mutual Aid in Bangladesh",
-  description: "We Do Charity is a transparent, youth-led mutual aid collective in Bangladesh. Operating since 2024 with a strict 100% donation policy, we disburse every Taka directly to beneficiaries for winter relief, local education grants, sanitary toilet construction, and home rehabilitation.",
-  alternates: {
-    canonical: "https://wedocharity.com"
-  },
-  openGraph: {
-    title: "100% Transparent Mutual Aid in Bangladesh",
-    description: "We Do Charity is a transparent, youth-led mutual aid collective in Bangladesh. Operating since 2024 with a strict 100% donation policy, we disburse every Taka directly to beneficiaries for winter relief, local education grants, sanitary toilet construction, and home rehabilitation.",
-    url: "https://wedocharity.com",
-    images: [{ url: "/wedocharity_og_cover_branded.jpg", width: 1200, height: 630, alt: "We Do Charity Impact" }],
-    type: "website"
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "100% Transparent Mutual Aid in Bangladesh",
-    description: "We Do Charity is a transparent, youth-led mutual aid collective in Bangladesh. Operating since 2024 with a strict 100% donation policy, we disburse every Taka directly to beneficiaries for winter relief, local education grants, sanitary toilet construction, and home rehabilitation.",
-    images: ["/wedocharity_og_cover_branded.jpg"]
-  }
-};
+import { buildPageMetadata } from "@/lib/seoMetadata";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "We Do Charity Foundation | 100% Direct Mutual Aid in Bangladesh",
+  absoluteTitle: true,
+  description:
+    "Audited 100% direct-donation mutual aid collective in Bangladesh. Explore 19 verified campaigns, 6 impact focus areas, 3D spatial operations, Zakat food rations, and rural infrastructure.",
+  path: "/",
+  keywords: [
+    "we do charity bangladesh",
+    "100 percent direct donation charity",
+    "zero overhead ngo bangladesh",
+    "zakat and mutual aid sirajganj moulvibazar",
+  ],
+});
 
 export default function Home() {
   const homeSchema = getHomeSchema();
   const config = getConfig();
+  const stats = getGlobalStats();
   const projects = getProjects();
+  const pillars = getPillars();
+  const latestBlogs = getBlogs().slice(0, 6);
+  const latestNews = getNews().slice(0, 3);
 
   return (
     <>
@@ -35,7 +41,14 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeSchema) }}
       />
-      <HomeClient config={config} projects={projects} />
+      <HomeClient
+        config={config}
+        stats={stats}
+        projects={projects}
+        pillars={pillars}
+        latestBlogs={latestBlogs}
+        latestNews={latestNews}
+      />
     </>
   );
 }

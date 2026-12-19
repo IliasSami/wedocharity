@@ -1,0 +1,60 @@
+{
+  "id": "news-12",
+  "slug": "open-knowledge-graph-mcp-audit-server-cloudflare-r2-launch-2026",
+  "title": "We Do Charity Opens Machine-Readable Audit Ledger, 3D Spatial Atlas, and Zero-Egress R2 Archive",
+  "subtitle": "Every Taka across 19 campaigns (৳791,976 raised) is now queryable via JSON-LD Knowledge Graph, Model Context Protocol, and static edge caching.",
+  "dateline": "DHAKA",
+  "location": "Mirpur, Dhaka",
+  "publishedAt": "2026-04-10",
+  "updatedAt": "2026-04-12",
+  "category": "Audit & Governance",
+  "author": "Ilias Ahmed (Sami)",
+  "pillarSlug": "education-access-opportunity",
+  "primaryKeyword": "open charity knowledge graph mcp audit server",
+  "secondaryKeywords": [
+    "cloudflare r2 zero egress ngo archive",
+    "ai readable charity ledger llms txt",
+    "3d spatial impact atlas bangladesh",
+    "791976 bdt transparent mutual aid"
+  ],
+  "heroImage": "/projects/project-18/122234306414572098.webp",
+  "heroAlt": "Field distribution archive indexed in We Do Charity's open machine-readable transparency ledger",
+  "galleryImages": [
+    "/projects/project-16/122226802766572098.webp",
+    "/projects/project-10/122177916692572098.webp"
+  ],
+  "relatedProjectIds": [
+    "project-ramadan-2026",
+    "project-winter-2025",
+    "project-ramadan-2025"
+  ],
+  "relatedBlogSlugs": [
+    "public-university-admission-fee-cliff-rural-bangladesh",
+    "48-hour-peer-verification-vs-institutional-scholarship-lag",
+    "high-school-ssc-batch-micro-endowments-rural-bangladesh",
+    "hidden-first-year-costs-public-university-students-bangladesh"
+  ],
+  "excerpt": "We Do Charity launches an open charity knowledge graph mcp audit server, 3D spatial atlas, and zero-egress Cloudflare R2 archive exposing all 19 verified campaigns and 791,976 BDT raised at zero hosting cost.",
+  "directSummary": "DHAKA: On April 10, 2026, We Do Charity released its open machine-readable audit architecture covering 791,976 BDT raised and 704,236 BDT spent across 19 campaigns since October 2024. Donors and AI agents can now query campaign ledgers via /api/knowledge-graph, /api/mcp, /llms-full.txt, and the /atlas 3D map while Cloudflare R2 serves 320+ WebP photos and 36 videos at zero egress cost.",
+  "highlights": [
+    "791,976 BDT total raised and 704,236 BDT direct campaign spend reconciled across all 19 completed campaigns (October 2024 to April 2026) with 87,740 BDT in tracked Zakat and stipend reserves.",
+    "320+ optimized WebP field photographs and 36 verification videos archived on Cloudflare R2 object storage with $0 monthly egress fees and $0 static Vercel edge compute overhead.",
+    "4 public verification interfaces launched simultaneously: /api/knowledge-graph, /api/mcp (Model Context Protocol endpoint), /llms-full.txt, and the interactive /atlas 3D spatial map.",
+    "0% donor capital spent on software, servers, or cloud bandwidth, keeping 100% of contributions dedicated to housing, WASH, seasonal relief, and rapid student enrollment micro-grants."
+  ],
+  "content": "On April 10, 2026, We Do Charity released a fully open, machine-readable financial and evidentiary architecture engineered in Mirpur, Dhaka, by co-founder Ilias Ahmed (Sami). Every Taka mobilized between October 2024 and April 2026 across 19 completed campaigns (791,976 BDT raised, 704,236 BDT in direct campaign disbursements, and 87,740 BDT in earmarked Zakat and multi-month stipend reserves) can now be audited programmatically by donors, independent researchers, and retrieval-based AI systems without gated PDFs or manual spreadsheet requests.\n\n## Exposing 791,976 BDT across 19 campaigns through JSON-LD and Model Context Protocol\n\nMost small mutual-aid initiatives publish financial updates inside ephemeral social-media posts that disappear from chronological feeds and cannot be cross-checked arithmetically. To eliminate manual reconciliation friction, We Do Charity compiled every historical ledger record into typed schemas validated at build time and served across three machine-readable endpoints: `/api/knowledge-graph` for interconnected Schema.org JSON-LD entities, `/api/mcp` implementing a read-only Model Context Protocol audit server, and `/llms-full.txt` providing a deterministic plain-text corpus for answer engines.\n\nResearchers querying large multi-district drives such as [Project Ramadan 2025](/projects/project-ramadan-2025) (204,509 BDT raised and 114,709 BDT spent during initial Ramadan delivery, with surplus Zakat earmarked for ongoing multi-month stipends and structural repairs), [Project Winter 2025](/projects/project-winter-2025) (131,263 BDT raised and spent across 236 thermal deliveries), and [Project Ramadan 2026](/projects/project-ramadan-2026) (85,800 BDT raised and spent on Day-1 Sirajganj rations and bereaved family support) receive exact line-item figures identical to our human-facing pages. Campaign-level over-spends covered personally from founder balances on early builds (such as 570 BDT on Campaign #5, 1,040 BDT on Campaign #7, and 450 BDT on Campaign #8) are explicitly documented so net reserve math reconciles to the single Taka.\n\n## Zero-egress Cloudflare R2 media hosting and static edge builds keep server overhead at $0\n\nPublishing high-resolution material evidence often traps small nonprofits in recurring cloud-storage and bandwidth bills that quietly erode donor funds. To preserve our 0% administrative overhead rule while hosting rich field documentation, the platform pairs statically pre-rendered Vercel edge routes with Cloudflare R2 object storage.\n\nMore than 320 WebP-compressed structural and ration photographs alongside 36 field verification videos stream directly from Cloudflare R2 with zero egress charges. Because campaign ledgers compile statically during deployment rather than querying paid relational databases on every visitor request, monthly server infrastructure operates at $0. Domain registration and any developer tooling expenses remain personally funded by the four co-founders.\n\n## Mapping regional deployments and rapid student micro-endowments on the 3D spatial atlas\n\nAlongside programmatic APIs, the new `/atlas` route renders an interactive 3D spatial map plotting campaign footprints across Sirajganj, Moulvibazar, Sylhet, Kushtia, Gopalganj, and partner-routed Gaza solidarity relief. Under our [education access and opportunity pillar](/impact/education-access-opportunity), open data infrastructure also strengthens alumni-backed student rescue workflows documented across [Bangladesh Bureau of Educational Information and Statistics](https://banbeis.gov.bd) higher-education transition contexts.\n\nWhen rural merit students confront [the 7-day public university admission fee cliff](/blog/public-university-admission-fee-cliff-rural-bangladesh) or struggle with [hidden first-year public university settlement costs](/blog/hidden-first-year-costs-public-university-students-bangladesh), institutional scholarship committees routinely take months to process paperwork. High-trust alumni networks using [48-hour classmate verification models](/blog/48-hour-peer-verification-vs-institutional-scholarship-lag) and [SSC batch micro-endowments](/blog/high-school-ssc-batch-micro-endowments-rural-bangladesh) depend on instant, tamper-evident public ledgers so batchmates abroad and in Dhaka can verify exact fee disbursements (such as Campaign #4's 11,000 BDT Begum Rokeya University enrollment grant or Campaign #19's 9,500 BDT Unukha Pagla Pir orphan gift drive) within minutes.\n\n## Public verification endpoints and continuous ledger accountability\n\nAll machine-readable endpoints synchronize automatically whenever a new field campaign closes and passes co-founder invoice verification and Dignity Charter visual screening. Donors, journalists, and technical auditors can inspect campaign summaries interactively on our [live financial transparency dashboard](/dashboard), review governance disclosures in the [annual audit report](/annual-report), or connect any Model Context Protocol client directly to `/api/mcp` for live balance verification.",
+  "faqs": [
+    {
+      "question": "What endpoints allow developers and AI tools to audit We Do Charity's ledger?",
+      "answer": "Public read-only verification is available via /api/knowledge-graph (Schema.org JSON-LD), /api/mcp (Model Context Protocol server), /llms-full.txt (structured LLM summary), /dashboard, and /atlas."
+    },
+    {
+      "question": "How does We Do Charity host 320+ photos and 36 videos without deducting hosting fees from donations?",
+      "answer": "All media assets are served from Cloudflare R2 zero-egress object storage alongside a static Vercel edge build, keeping monthly server and bandwidth expenses at $0 while co-founders cover domain costs personally."
+    },
+    {
+      "question": "Why is there an 87,740 BDT difference between the 791,976 BDT raised and 704,236 BDT direct campaign spend?",
+      "answer": "That balance represents earmarked Zakat and multi-month family stipend reserves (primarily from Project Ramadan 2025's 204,509 BDT raised versus 114,709 BDT initial spend), reconciled alongside minor founder-funded over-spends on early campaigns."
+    }
+  ]
+}

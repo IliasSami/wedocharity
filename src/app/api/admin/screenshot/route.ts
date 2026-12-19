@@ -1,24 +1,22 @@
 import { NextResponse } from "next/server";
 import { getScreenshot, getDonations } from "@/lib/donationsDb";
-import { checkSessionError } from "@/lib/sessionDb";
+import { requireAdminSession } from "@/lib/sessionDb";
 
 export async function GET(req: Request) {
   try {
-    const { searchParams } = new URL(req.url);
-    const token = searchParams.get("token");
-    const id = searchParams.get("id");
-
-    if (!token || !id) {
-      return NextResponse.json({ error: "Missing parameters" }, { status: 400 });
+    const auth = requireAdminSession(req);
+    if (!auth.ok) {
+      return NextResponse.json({ error: `Unauthorized: ${auth.error}` }, { status: 401 });
     }
 
-    const errReason = checkSessionError(token);
-    if (errReason !== null) {
-      return NextResponse.json({ error: `Unauthorized: ${errReason}` }, { status: 401 });
+    const { searchParams } = new URL(req.url);
+    const id = searchParams.get("id");
+    if (!id) {
+      return NextResponse.json({ error: "Missing receipt ID" }, { status: 400 });
     }
 
     const donations = getDonations();
-    const donation = donations.find(d => d.id === id);
+    const donation = donations.find((d) => d.id === id);
 
     if (!donation || !donation.screenshotFile) {
       return NextResponse.json({ error: "Screenshot not found" }, { status: 404 });

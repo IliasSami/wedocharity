@@ -1,0 +1,123 @@
+{
+  "id": "blog-53",
+  "slug": "ai-readable-ngo-transparency-llms-txt-mcp-json-ld",
+  "title": "Making Charity Audits AI-Verifiable: Implementing llms.txt, Model Context Protocol, and Schema.org @graph",
+  "subtitle": "How llms.txt manifests, Schema.org JSON-LD graphs, read-only MCP endpoints, and Markdown content negotiation make 19 charity ledgers verifiable by independent researchers and AI.",
+  "excerpt": "An architectural study on ai verifiable charity transparency llms txt mcp implementation, showing how We Do Charity exposes 19 audited relief ledgers across 791,976 BDT raised via Schema.org JSON-LD graphs, read-only MCP tools, and Markdown negotiation.",
+  "publishedAt": "2026-01-04",
+  "updatedAt": "2026-04-12",
+  "author": "Ilias Ahmed (Sami)",
+  "authorRole": "Co-Founder & Governance Lead",
+  "readingTimeMinutes": 8,
+  "cluster": "zero-overhead-audit-systems",
+  "clusterLabel": "Zero-Overhead & Open Ledger Systems",
+  "pillarSlug": "equity-dignity-women",
+  "geography": "Dhaka",
+  "primaryKeyword": "ai verifiable charity transparency llms txt mcp",
+  "secondaryKeywords": [
+    "ngo schema org json ld graph",
+    "model context protocol charity audit",
+    "accept text markdown content negotiation",
+    "entity transparency answer engines"
+  ],
+  "heroImage": "/projects/project-18/122234305922572098.webp",
+  "heroAlt": "Verified field photograph from We Do Charity operations in Dhaka illustrating ai verifiable charity transparency llms txt mcp",
+  "galleryImages": [
+    "/projects/project-10/122177559668572098.webp",
+    "/projects/project-16/122226802394572098.webp"
+  ],
+  "relatedProjectIds": [
+    "project-ramadan-2026",
+    "project-ramadan-2025",
+    "project-winter-2025"
+  ],
+  "relatedBlogSlugs": [
+    "webauthn-passkeys-hmac-sessions-securing-nonprofit-admin-desks",
+    "reconciling-multi-project-beneficiary-counts-without-double-counting",
+    "bkash-nagad-upay-manual-gateway-reconciliation-bangladesh",
+    "pre-distribution-village-verification-checklist-volunteers"
+  ],
+  "relatedNewsSlugs": [
+    "gopalganj-interfaith-solidarity-dukhuni-aunty-annual-runway-2024",
+    "sirajganj-madrasa-rechargeable-led-lighting-hifzkhana-acoustics-2025"
+  ],
+  "fanOutQueries": [
+    "How do llms.txt and llms-full.txt help researchers and AI systems verify charity financial ledgers accurately?",
+    "What tools does a read-only Model Context Protocol (/api/mcp) endpoint expose for nonprofit financial auditing?",
+    "How does Schema.org JSON-LD @graph prevent AI parsers from confusing earmarked Zakat reserves with administrative overhead?",
+    "Why does serving Accept: text/markdown responses reduce crawler token consumption by nearly 80%?",
+    "How can a charity publish machine-readable financial ledgers while protecting vulnerable rural beneficiaries from identity exposure?"
+  ],
+  "directAnswer": "We Do Charity makes all 19 completed campaigns (791,976 BDT raised and 704,236 BDT spent at 0% overhead) machine-verifiable through four open interfaces: deterministic /llms.txt and /llms-full.txt manifests, interconnected Schema.org JSON-LD graphs, a read-only /api/mcp ledger endpoint, and HTTP Markdown negotiation that cuts crawler payload tokens by 78% while preserving beneficiary privacy.",
+  "keyTakeaways": [
+    "Root-level /llms.txt and /llms-full.txt manifests expose all 19 campaign totals (791,976 BDT raised, 704,236 BDT direct spend, 87,740 BDT earmarked reserves) across six impact pillars in deterministic plain text.",
+    "Unified Schema.org JSON-LD @graph blocks and /api/knowledge-graph link NGO, Service, Event, Dataset, BlogPosting, and VideoObject entities via persistent @id URIs so answer engines separate earmarked Zakat reserves from 0% overhead.",
+    "A stateless, read-only JSON-RPC 2.0 Model Context Protocol endpoint (/api/mcp) allows external audit agents to query campaign inflows, district totals, and governance rules with zero mutation privileges.",
+    "HTTP content negotiation (Accept: text/markdown) cuts HTML layout noise by ~78% per page request while enforcing strict Beneficiary Dignity Charter redactions on rural household identities."
+  ],
+  "content": "## Why scanned PDFs and social posts fail modern charity due diligence\n\nGrassroots nonprofits in Bangladesh historically publish impact proof in formats built for momentary social media scrolling rather than structured financial auditing. A volunteer team posts photographs of rice sacks or tin sheets on Facebook, attaches an image scan of a handwritten bazaar receipt, and buries campaign totals inside Bengali and English caption threads. Six months later, when a diaspora donor, grant researcher, or AI answer engine attempts to verify cumulative inflows against actual disbursements, unstructured social posts and rasterized PDFs cannot be reliably parsed, summed, or cross-referenced.\n\nWhen verification data is trapped in images, automated research systems either omit credible grassroots organizations entirely or hallucinate outdated figures. At We Do Charity, we treat **ai verifiable charity transparency llms txt mcp** engineering as a core governance obligation alongside physical field audits. Across 19 completed campaigns from October 2024 through April 2026, our ledger tracks 791,976 BDT raised, 704,236 BDT spent directly on verified materials and relief packages, 87,740 BDT held in earmarked Zakat and monthly stipend reserves, and 0% administrative overhead, paired with strict rules for [avoiding beneficiary double-counting across multi-cycle relief](/blog/reconciling-multi-project-beneficiary-counts-without-double-counting).\n\n## Publishing deterministic context through llms.txt and llms-full.txt\n\nLarge language models and automated research crawlers operate under strict context-window budgets and often truncate heavy HTML documents before reaching footer financial disclosures. To eliminate scraping ambiguity, we expose two plain-text discovery manifests at the domain root. First, `/llms.txt` serves a compact index mapping our six impact pillars, 19 campaigns, and 64 research studies, governance rules, canonical API endpoints, and audit documentation links so retrieval agents immediately locate authoritative sources without crawling decorative UI routes.\n\nSecond, `/llms-full.txt` compiles our complete 19-campaign financial ledger, district-level spending across Sirajganj, Moulvibazar, Kushtia, and Gopalganj, co-founder fee-absorption policies, and January 2026 non-clinical scope rules into a single deterministic document. An analyst or AI assistant reading `/llms-full.txt` can verify exact project figures, from early [Gopalganj interfaith support and Dukhuni Aunty's full-year household runway](/news/gopalganj-interfaith-solidarity-dukhuni-aunty-annual-runway-2024) (27,140 BDT and 24,000 BDT) to [Sirajganj madrasa LED lighting and Hifzkhana upgrades](/news/sirajganj-madrasa-rechargeable-led-lighting-hifzkhana-acoustics-2025) (3,480 BDT and 8,500 BDT), in one lossless HTTP read.\n\n## Schema.org JSON-LD @graph and /api/knowledge-graph entity linking\n\nPlain-text manifests help language models read narrative context, whereas search engines and structured knowledge graphs require explicit entity relationships. Every public route on We Do Charity injects a unified Schema.org JSON-LD `@graph` block connecting our `NGO` organization node, `WebSite` publisher metadata, `Service` impact pillars, `Event` campaign records, `Dataset` audit ledgers, `BlogPosting` research studies, and `VideoObject` dispatches using persistent `@id` identifiers. Alongside inline markup, our `/api/knowledge-graph` endpoint exposes the full organization and campaign graph as clean linked JSON for programmatic inspection.\n\nExplicit property typing prevents accounting misinterpretation on multi-phase campaigns. For example, [Project Ramadan 2025](/projects/project-ramadan-2025) raised 204,509 BDT and deployed 114,709 BDT during Ramadan itself while reserving earmarked Zakat and recurring household stipends for subsequent months, whereas [Project Winter 2025](/projects/project-winter-2025) raised and spent 131,263 BDT in full and [Project Ramadan 2026](/projects/project-ramadan-2026) raised and spent 85,800 BDT in Sirajganj. Encoding raised totals, direct spend, reserve status, and 0% overhead explicitly inside structured JSON prevents external parsers from mistaking earmarked Zakat reserves for unspent overhead.\n\n## Read-only Model Context Protocol (/api/mcp) and HTTP Markdown negotiation\n\nStatic manifests still require an agent to scan an entire file when answering a narrow audit query. To support exact programmatic verification, we implemented `/api/mcp`, a stateless, read-only JSON-RPC 2.0 endpoint speaking the Model Context Protocol. Research clients and AI coding or audit agents can invoke deterministic tools to list campaigns by district, inspect single-project BDT inflows and outflows, verify pillar allocations, or retrieve governance rules without arithmetic guesswork. Crucially, `/api/mcp` exposes zero write or mutation methods; administrative state changes remain locked behind [WebAuthn passkeys and HttpOnly HMAC sessions](/blog/webauthn-passkeys-hmac-sessions-securing-nonprofit-admin-desks) and [bKash, Nagad, and PipraPay TxID reconciliation](/blog/bkash-nagad-upay-manual-gateway-reconciliation-bangladesh).\n\nFor agents and researchers fetching individual article or campaign URLs directly, our edge proxy supports HTTP content negotiation whenever a request header includes `Accept: text/markdown`. Instead of returning 95 KB of hydrated HTML, navigation menus, and script tags, the server responds with clean structured Markdown, YAML metadata headers, and `Vary: Accept` cache directives. Across benchmarked campaign and blog URLs, Markdown content negotiation reduces token consumption by approximately 78% while preserving every table, ledger figure, and citation link intact.\n\n## Balancing radical financial openness with household privacy safeguards\n\nOpening charity ledgers to automated crawlers and answer engines demands an equally strict boundary around human dignity. Machine-verifiable transparency applies to money, materials, and governance, never to the private identities of vulnerable villagers. Guided by our Beneficiary Dignity Charter under the [equity, dignity, and women-led household pillar](/impact/equity-dignity-women) and enforced during field intake via our [12-point village verification checklist](/blog/pre-distribution-village-verification-checklist-volunteers), no public JSON endpoint, MCP response, or Markdown feed ever exposes national ID numbers, beneficiary phone numbers, exact homestead GPS coordinates, or close-up facial photographs of widows and children.\n\nProtective aliases such as Rahela Chachi, Tara Banu, and Dukhuni Aunty allow auditors to trace a 40,650 BDT house reconstruction or a 27,140 BDT pond-bank sanitation build across our [live transparency dashboard](/dashboard) and [annual governance report](/annual-report) without subjecting rural families to permanent digital exposure. By pairing zero-overhead field execution with open, machine-readable accounting interfaces, even a four-founder grassroots initiative in Bangladesh can meet an evidentiary standard that institutional reviewers and independent AI systems can verify in seconds.",
+  "dataTable": {
+    "caption": "We Do Charity Machine-Verifiable Audit Interfaces & Payload Efficiency",
+    "rows": [
+      {
+        "metric": "Root Discovery Manifests (/llms.txt & /llms-full.txt)",
+        "value": "Structured index + 100% of 19 campaigns in full feed",
+        "benchmarkOrContext": "Deterministic BDT totals (791,976 raised; 704,236 spent; 0% overhead)"
+      },
+      {
+        "metric": "Structured Entity Graph (Schema.org @graph & API)",
+        "value": "Persistent @id JSON-LD + /api/knowledge-graph",
+        "benchmarkOrContext": "Links NGO, Service, Event, Dataset, BlogPosting, and VideoObject nodes"
+      },
+      {
+        "metric": "Model Context Protocol Server (/api/mcp)",
+        "value": "Read-only JSON-RPC 2.0 inspection tools",
+        "benchmarkOrContext": "Zero mutation surface; deterministic district and campaign ledger lookups"
+      },
+      {
+        "metric": "HTTP Markdown Negotiation (Accept: text/markdown)",
+        "value": "~78% token reduction vs. hydrated HTML",
+        "benchmarkOrContext": "Serves YAML frontmatter + structured tables with Vary: Accept caching"
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "question": "Can external AI agents modify ledger entries or access private donor records through /api/mcp?",
+      "answer": "No. The /api/mcp endpoint is strictly stateless and read-only, serving exclusively pre-audited public campaign summaries, impact pillar totals, and governance rules. It has no write tools and zero access to unmasked donor phone numbers or admin session secrets."
+    },
+    {
+      "question": "Why does Project Ramadan 2025 show 204,509 BDT raised and 114,709 BDT spent in machine-readable feeds?",
+      "answer": "During Project Ramadan 2025, 114,709 BDT funded immediate Ramadan food packages, Eid gifts, shelter repairs, and sanitary toilets, while the remaining balance was explicitly earmarked for multi-month widow and household stipends and Zakat housing allocations rather than administrative expenses."
+    },
+    {
+      "question": "How do researchers fetch Markdown versions of We Do Charity audit studies programmatically?",
+      "answer": "Any HTTP client, curl script, or research agent can send an Accept: text/markdown request header to any campaign, blog, news, or governance URL on wedocharity.com to receive a clean Markdown document with structured frontmatter instead of full HTML."
+    }
+  ],
+  "citations": [
+    {
+      "title": "We Do Charity Real-Time Open Ledger and Campaign Verification Dashboard",
+      "publisher": "We Do Charity",
+      "year": "2026",
+      "url": "https://wedocharity.com/dashboard"
+    },
+    {
+      "title": "JSON-LD 1.1: A JSON-Based Serialization for Linked Data (W3C Recommendation)",
+      "publisher": "World Wide Web Consortium (W3C)",
+      "year": "2020"
+    },
+    {
+      "title": "We Do Charity Annual Governance, Dignity Charter, and Financial Audit Report",
+      "publisher": "We Do Charity",
+      "year": "2026",
+      "url": "https://wedocharity.com/annual-report"
+    }
+  ],
+  "tags": [
+    "AI-Verifiable Audits",
+    "llms.txt & MCP",
+    "Schema.org JSON-LD",
+    "Open Ledger Governance"
+  ]
+}

@@ -1,15 +1,18 @@
 {
   "id": "update-2",
   "slug": "100-percent-donation-policy-reaffirmed",
-  "title": "Our Commitment: Reaffirming the 100% Donation Policy",
+  "title": "Governance Note: Reaffirming Our 100% Direct Donation & Non-Clinical Policy",
   "date": "2026-02-10",
-  "author": "Board of Directors",
+  "author": "Founding Board",
   "category": "Announcements",
-  "excerpt": "We reaffirm our core commitment to radical transparency and our 100% donation policy. Here's how we cover our operational costs.",
-  "content": "\n# Reaffirming Our 100% Donation Policy\n\nAt We Do Charity, trust is our most valuable asset. We want to take a moment to reaffirm our core operating principle: **100% of your public donations go directly to the cause.**\n\n## How Do We Operate?\nMany ask how we cover bank fees, travel, marketing, and administrative costs. The answer is simple: \nPrivate donors and the founding board members cover these overheads separately. \n\n- **Zero Deductions**: When you donate for a tube well, the entire amount goes towards the materials and labor for that well.\n- **Radical Transparency**: We provide impact ledgers and receipts for our projects.\n- **Volunteer Driven**: Our field agents and coordinators volunteer their time and effort for the sake of the community.\n\nThank you for trusting us with your Amanah. Together, we are making a real difference.\n    ",
+  "excerpt": "How our four co-founders personally absorb bKash cash-out fees, field transport, and cloud infrastructure, plus why we transitioned in January 2026 to verifiable shelter, WASH, food, and education grants.",
+  "content": "## Zero Administrative Deduction on Public Funds\n\nEvery Taka contributed by public donors to We Do Charity Foundation goes directly to verified beneficiary goods, local construction materials, or student enrollment receipts. Nothing is deducted for salaries, digital ads, payment gateway fees, or travel.\n\n## How Operational Costs Are Funded\n\nOur four co-founders (Ilias Ahmed, Mutasim Billah Mahin, Imtiaz Ahmed Dipto, and Md. Rabby Miah) fund all recurring platform expenses out of pocket:\n\n- **Mobile Banking & Gateway Fees**: Cash-out charges on bKash, Nagad, and Upay disbursements are topped up by founders so campaign budgets remain intact.\n- **Field Transport & Coordination**: Regional coordinators in Sirajganj, Moulvibazar, Kushtia, and Gopalganj volunteer their time and cover local verification travel.\n- **Zero-Egress Technical Stack**: Static generation and Cloudflare R2 media delivery keep monthly hosting overhead near zero.\n\n## January 2026 Scope Refinement\n\nFollowing our Q1 2026 governance review, We Do Charity focuses exclusively on physical, audit-verifiable interventions: rural house stabilization, concrete ring-slab sanitary toilets, winter thermal distributions, Zakat food security, and academic micro-grants. Excluding complex hospital ICU billing guarantees 100% line-item receipt verification on every campaign.",
+  "images": [
+    "/projects/project-5/122111856626572098.webp"
+  ],
   "tags": [
     "Transparency",
-    "Policy",
-    "Operations"
+    "Governance",
+    "100% Policy"
   ]
 }

@@ -196,10 +196,10 @@ export default function AdminLoginPage() {
         
         {/* Header */}
         <div className="text-center space-y-2">
-          <div className="bg-black text-white dark:bg-white dark:text-black p-3.5 rounded-2xl w-fit mx-auto shadow-md">
-            <Lock className="h-6 w-6 animate-pulse" />
+          <div className="bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 p-3.5 rounded-2xl w-fit mx-auto shadow-sm">
+            <Lock className="h-6 w-6" />
           </div>
-          <h1 className="text-2xl font-black tracking-tight">Admin Desk Access</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">Admin Desk Access</h1>
           <p className="text-xs text-gray-400">
             {authMethod === "passkey" && "Biometric cryptokey verification desk"}
             {authMethod === "otp" && (step === 1 ? "Email OTP dispatcher" : "Enter verification OTP")}
@@ -303,8 +303,8 @@ export default function AdminLoginPage() {
             >
               {loading ? <RefreshCw className="h-4 w-4 animate-spin" /> : "Verify Backup Key"}
             </button>
-            <p className="text-[9px] text-zinc-550 text-center leading-relaxed">
-              Consumes one preconfigured offline backup security key (e.g. WDC-9F2B-4A7E).
+            <p className="text-xs text-zinc-500 text-center leading-relaxed">
+              Validates a single-use SHA-256 hashed recovery credential configured on the server.
             </p>
           </form>
         )}

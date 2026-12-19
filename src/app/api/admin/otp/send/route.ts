@@ -1,51 +1,65 @@
 import { NextResponse } from "next/server";
-import { generateOTP } from "@/lib/sessionDb";
+import { ADMIN_EMAIL, generateOTP } from "@/lib/sessionDb";
 import { Resend } from "resend";
 
 export async function POST(req: Request) {
   try {
     const { email } = await req.json();
+    const normalized = String(email || "").trim().toLowerCase();
 
-    if (!email || email.trim().toLowerCase() !== "ilias@wedocharity.com") {
-      return NextResponse.json({ error: "Access denied. Only the master admin can log in." }, { status: 403 });
+    if (normalized !== ADMIN_EMAIL) {
+      return NextResponse.json(
+        { error: "Access denied. Only the registered foundation administrator can sign in." },
+        { status: 403 }
+      );
     }
 
-    const { code, signature } = generateOTP(email.trim().toLowerCase());
+    const resendKey = process.env.RESEND_API_KEY;
+    if (!resendKey) {
+      return NextResponse.json(
+        {
+          error:
+            "Email OTP service is not configured on this environment (missing RESEND_API_KEY). Sign in with your enrolled Passkey or configure RESEND_API_KEY in Vercel.",
+        },
+        { status: 503 }
+      );
+    }
 
-    const resendKey = process.env.RESEND_API_KEY || "re_AQ36i5vi_C5yrUEU5R5Ug1RnCb9ohquBj";
+    const { code, signature } = generateOTP(normalized);
     const resend = new Resend(resendKey);
 
     const { error } = await resend.emails.send({
       from: "We Do Charity Security <security@wedocharity.com>",
-      to: [email.trim().toLowerCase()],
-      subject: `Admin Login Verification Code: ${code}`,
+      to: [normalized],
+      subject: `We Do Charity Admin Verification Code: ${code}`,
       html: `
-        <div style="font-family: sans-serif; max-width: 500px; margin: 0 auto; padding: 30px; border: 1px solid #eaeaea; border-radius: 12px; background-color: #ffffff;">
-          <div style="text-align: center; margin-bottom: 20px;">
-            <span style="font-weight: 900; font-size: 20px; letter-spacing: -0.5px;">We Do Charity</span>
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 480px; margin: 0 auto; padding: 32px; border: 1px solid #e5e7eb; border-radius: 16px; background-color: #ffffff;">
+          <p style="font-weight: 600; font-size: 16px; color: #0f172a; margin: 0 0 8px;">We Do Charity Foundation</p>
+          <h2 style="color: #0f172a; font-size: 20px; font-weight: 600; margin: 0 0 12px;">Admin verification code</h2>
+          <p style="color: #475569; font-size: 14px; line-height: 1.6; margin: 0 0 24px;">Enter this one time verification code in the Admin Desk. It expires in 5 minutes.</p>
+          <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; padding: 20px; border-radius: 12px; text-align: center; margin-bottom: 24px;">
+            <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 30px; font-weight: 700; letter-spacing: 6px; color: #0f172a;">${code}</span>
           </div>
-          <h2 style="color: #111111; font-size: 20px; font-weight: bold; margin-bottom: 10px; text-align: center;">Verification Code</h2>
-          <p style="color: #666666; font-size: 14px; text-align: center; margin-bottom: 24px;">Use the following One-Time Password (OTP) to log into the Admin Desk. This code expires in 5 minutes.</p>
-          
-          <div style="background-color: #f5f5f5; padding: 20px; border-radius: 8px; text-align: center; margin-bottom: 24px;">
-            <span style="font-family: monospace; font-size: 32px; font-weight: 950; letter-spacing: 6px; color: #111111;">${code}</span>
-          </div>
-
-          <p style="color: #999999; font-size: 11px; text-align: center; line-height: 1.5;">If you did not attempt to access the We Do Charity Admin Panel, please ignore this email or contact support if you suspect unauthorized access.</p>
+          <p style="color: #94a3b8; font-size: 12px; line-height: 1.5; margin: 0;">If you did not request this login, no action is needed.</p>
         </div>
       `,
     });
 
     if (error) {
-      console.error("Resend API code send error:", error);
-      return NextResponse.json({ 
-        error: `Failed to dispatch code: ${error.message} (Code: ${error.name})` 
-      }, { status: 500 });
+      console.error("Resend OTP error:", error);
+      return NextResponse.json(
+        { error: `Failed dispatching verification email: ${error.message}` },
+        { status: 502 }
+      );
     }
 
-    return NextResponse.json({ success: true, message: "Verification code sent to registered inbox.", signature });
-  } catch (error: any) {
+    return NextResponse.json({
+      success: true,
+      message: "Verification code sent to your registered inbox.",
+      signature,
+    });
+  } catch (error: unknown) {
     console.error("OTP send error:", error);
-    return NextResponse.json({ error: `Internal Server Error: ${error.message || error}` }, { status: 500 });
+    return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
   }
 }

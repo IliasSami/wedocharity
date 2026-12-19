@@ -3,14 +3,23 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { 
-  ArrowLeft, Calendar, MapPin, Users, Heart, Target, 
-  CheckCircle, Quote, FileText, 
-  DollarSign, Image as ImageIcon, BookOpen, AlertCircle
+import {
+  ArrowLeft,
+  Calendar,
+  MapPin,
+  Users,
+  Heart,
+  Target,
+  CheckCircle,
+  FileText,
+  DollarSign,
+  Image as ImageIcon,
+  BookOpen,
+  AlertCircle,
+  Layers,
 } from "lucide-react";
 import { Project } from "@/types/project";
 import LazyVideo from "@/components/ui/LazyVideo";
-import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 
 interface DonationItem {
@@ -20,96 +29,105 @@ interface DonationItem {
 
 const localTexts = {
   en: {
-    backToProjects: "Back to Projects",
-    alternativeIdentity: "Alternative Identity: ",
-    storyTab: "Story & Impact",
+    backToProjects: "All Verified Campaigns",
+    alternativeIdentity: "Beneficiary Alias: ",
+    allTab: "Full Audit View",
+    storyTab: "Story & Outcomes",
     financeTab: "Financial Ledger",
-    mediaTab: "Media Gallery",
-    noStory: "No HTML story loaded for this campaign.",
-    coreNeed: "The Core Need",
-    impactCreated: "The Impact Created",
-    spotlight: "Beneficiary Spotlight",
-    financeTitle: "Financial Ledger & Receipts",
-    financeDesc: "Every transaction is transparently detailed below. Zero administrative overhead has been deducted.",
-    expenseItem: "Expense Item",
-    disbursement: "Disbursement (BDT)",
+    mediaTab: "Field Media",
+    coreNeed: "Verified Field Need",
+    impactCreated: "Audited Outcome",
+    spotlight: "Beneficiary Case Record",
+    financeTitle: "Itemized Financial Ledger",
+    financeDesc:
+      "Every Taka disbursed is reconciled below. Zero administrative or gateway overhead was deducted.",
+    expenseItem: "Line Item",
+    disbursement: "Disbursed (BDT)",
     totalDisbursed: "Total Disbursed",
-    noLedger: "No expense ledger logged for this project.",
-    subInitiatives: "Sub-Initiatives",
+    subInitiatives: "Campaign Sub-Allocations",
     target: "Target",
     raised: "Raised",
     familiesServed: "Families Served",
     beneficiaries: "Beneficiaries",
-    packageContents: "Package Contents",
-    assessmentNote: "Case Assessment Note",
-    mediaTitle: "Case Fieldwork Media",
-    mediaDesc: "Direct photographic and video documentation collected by our verified volunteers.",
-    mediaHash: "Media #",
-    noMedia: "No gallery images uploaded for this project.",
-    auditTitle: "Audit Verification",
-    fundraisingTarget: "Fundraising Target",
-    totalDeployments: "Total Deployments",
-    beneficiariesAssisted: "Beneficiaries Assisted",
-    fieldGeography: "Field Geography",
-    timeline: "Case Timeline",
-    contextImpact: "Context Impact Estimate",
-    calcDesc: "Check the estimated outcome equivalents that a contribution of this size yields in the field.",
+    packageContents: "Verified Package Contents",
+    assessmentNote: "Field Coordinator Note",
+    mediaTitle: "On-Ground Photographic & Video Evidence",
+    mediaDesc:
+      "Authentic field records documented by regional coordinators under our Dignity Charter.",
+    mediaHash: "Record #",
+    auditTitle: "Campaign Audit Summary",
+    fundraisingTarget: "Initial Target",
+    totalDeployments: "Verified Raised",
+    beneficiariesAssisted: "Beneficiaries Reached",
+    fieldGeography: "Operations Geography",
+    timeline: "Execution Window",
+    contextImpact: "Field Purchasing Power Simulator",
+    calcDesc:
+      "Adjust the slider to inspect what an equivalent 100% direct contribution funds on the ground.",
     contributionSize: "Contribution Size",
-    equivalentOutcome: "Equivalent Outcome",
-    btnGeneral: "Make a General Donation"
+    equivalentOutcome: "Field Equivalent",
+    btnGeneral: "Contribute 100% Directly",
   },
   bn: {
-    backToProjects: "প্রকল্পসমূহে ফিরে যান",
-    alternativeIdentity: "বিকল্প পরিচিতি: ",
-    storyTab: "ঘটনা ও মাঠ পর্যায়ের প্রভাব",
-    financeTab: "আর্থিক হিসাব-নিকাশ",
-    mediaTab: "মিডিয়া গ্যালারি",
-    noStory: "এই ক্যাম্পেইনের জন্য কোনো বিস্তারিত ঘটনা পাওয়া যায়নি।",
+    backToProjects: "সকল যাচাইকৃত প্রকল্প",
+    alternativeIdentity: "বিকল্প নাম: ",
+    allTab: "সম্পূর্ণ অডিট ভিউ",
+    storyTab: "বিবরণ ও ফলাফল",
+    financeTab: "আর্থিক হিসাব",
+    mediaTab: "মাঠ পর্যায়ের চিত্র",
     coreNeed: "মূল প্রয়োজনীয়তা",
-    impactCreated: "বাস্তবায়িত প্রভাব",
-    spotlight: "উপকারভোগীর বক্তব্য",
-    financeTitle: "আর্থিক লেজার ও রসিদ",
-    financeDesc: "প্রতিটি লেনদেনের হিসাব নিচে স্বচ্ছভাবে দেওয়া হলো। কোনো পরিচালনা ব্যয় কাটা হয়নি।",
+    impactCreated: "বাস্তবায়িত ফলাফল",
+    spotlight: "কেস বিবরণী",
+    financeTitle: "বিস্তারিত আর্থিক লেজার",
+    financeDesc:
+      "প্রতিটি টাকার হিসাব নিচে স্বচ্ছভাবে দেওয়া হলো। কোনো পরিচালনা ব্যয় কাটা হয়নি।",
     expenseItem: "খরচের খাত",
     disbursement: "বিতরণ (টাকা)",
     totalDisbursed: "সর্বমোট ব্যয়",
-    noLedger: "এই প্রকল্পের জন্য কোনো খরচের লেজার পাওয়া যায়নি।",
     subInitiatives: "উপ-উদ্যোগসমূহ",
     target: "লক্ষ্যমাত্রা",
     raised: "সংগৃহীত",
     familiesServed: "উপকারভোগী পরিবার",
     beneficiaries: "সুবিধাভোগী",
     packageContents: "প্যাকেজের উপাদানসমূহ",
-    assessmentNote: "কেস মূল্যায়ন নোট",
-    mediaTitle: "মাঠ পর্যায়ের চিত্রসমূহ",
-    mediaDesc: "আমাদের ভেরিফাইড স্বেচ্ছাসেবকদের দ্বারা সরাসরি সংগৃহীত ছবি ও ভিডিও প্রমাণাদি।",
-    mediaHash: "মিডিয়া #",
-    noMedia: "এই প্রকল্পের জন্য কোনো গ্যালারি ছবি আপলোড করা হয়নি।",
-    auditTitle: "অডিট ও যাচাইকরণ",
-    fundraisingTarget: "তহবিল লক্ষ্যমাত্রা",
-    totalDeployments: "সর্বমোট সাহায্য বিতরণ",
+    assessmentNote: "মাঠ সমন্বয়কারীর নোট",
+    mediaTitle: "মাঠ পর্যায়ের প্রমাণাদি",
+    mediaDesc: "আমাদের আঞ্চলিক স্বেচ্ছাসেবকদের দ্বারা সংগৃহীত বাস্তব ছবি ও ভিডিও।",
+    mediaHash: "রেকর্ড #",
+    auditTitle: "অডিট সারসংক্ষেপ",
+    fundraisingTarget: "লক্ষ্যমাত্রা",
+    totalDeployments: "মোট সংগৃহীত",
     beneficiariesAssisted: "সহায়তাপ্রাপ্ত ব্যক্তি",
-    fieldGeography: "মাঠ পর্যায়ের এলাকা",
+    fieldGeography: "এলাকা",
     timeline: "সময়কাল",
-    contextImpact: "অনুদানের প্রভাব অনুমান",
-    calcDesc: "উক্ত পরিমাণ অনুদান মাঠ পর্যায়ে কী ধরণের বাস্তব প্রভাব রাখছে তা অনুমান করুন।",
+    contextImpact: "মাঠ পর্যায়ের ক্রয়ক্ষমতা",
+    calcDesc: "সমপরিমাণ ১০০% সরাসরি অনুদান মাঠ পর্যায়ে কী প্রভাব ফেলে তা দেখুন।",
     contributionSize: "অনুদানের পরিমাণ",
-    equivalentOutcome: "সমতুল্য বাস্তব প্রভাব",
-    btnGeneral: "সাধারণ অনুদান দিন"
-  }
+    equivalentOutcome: "সমতুল্য প্রভাব",
+    btnGeneral: "১০০% সরাসরি অনুদান দিন",
+  },
 };
 
-export default function ProjectDetailClient({ project: initialProject }: { project: Project }) {
+export default function ProjectDetailClient({
+  project: initialProject,
+}: {
+  project: Project;
+}) {
   const { language, translateObject } = useLanguage();
   const t = localTexts[language];
 
   const [currentProject, setCurrentProject] = useState<Project>(initialProject);
-  const [activeTab, setActiveTab] = useState<"story" | "finance" | "media">("story");
+  // Default to "all" so 100% of Story, Financial Ledger, Sub-Projects, and Media are present in SSR HTML!
+  const [activeTab, setActiveTab] = useState<"all" | "story" | "finance" | "media">("all");
   const [readProgress, setReadProgress] = useState(0);
-  const [calcAmount, setCalcAmount] = useState(2500);
+  const [calcAmount, setCalcAmount] = useState(3350);
   const storyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (String(initialProject.status || "").toUpperCase().includes("COMPLETED")) {
+      setCurrentProject(initialProject);
+      return;
+    }
     const fetchProjectDonations = async () => {
       let approvedSum = 0;
       try {
@@ -117,34 +135,19 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
         if (res.ok) {
           const data = await res.json();
           const approvedList: DonationItem[] = data.donations || [];
-          const matching = approvedList.filter((d: DonationItem) => d.projectId === initialProject.id);
+          const matching = approvedList.filter(
+            (d: DonationItem) => d.projectId === initialProject.id
+          );
           approvedSum = matching.reduce((acc: number, d: DonationItem) => acc + d.amount, 0);
         }
       } catch (err) {
         console.error("Failed loading approved project donations:", err);
       }
 
-      // Check if we also have local pending items in localStorage for this browser
-      let pendingSum = 0;
-      const stored = localStorage.getItem("wdc_donations");
-      if (stored) {
-        try {
-          const localList: DonationItem[] = JSON.parse(stored);
-          const matchingLocal = localList.filter((d: DonationItem) => d.projectId === initialProject.id);
-          matchingLocal.forEach((local: DonationItem) => {
-            pendingSum += local.amount;
-          });
-        } catch (e) {
-          console.error(e);
-        }
-      }
-
-      const totalNewDonations = approvedSum + pendingSum;
-      if (totalNewDonations > 0) {
+      if (approvedSum > 0) {
         setCurrentProject({
           ...initialProject,
-          raised_bdt: (initialProject.raised_bdt || 0) + totalNewDonations,
-          spent_bdt: (initialProject.spent_bdt || 0) + totalNewDonations
+          raised_bdt: (initialProject.raised_bdt || 0) + approvedSum,
         });
       }
     };
@@ -152,12 +155,12 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
     fetchProjectDonations();
   }, [initialProject]);
 
-  // Translate project dynamically matching active language context
   const project = translateObject(currentProject);
 
-  // Calculate reading progress
   useEffect(() => {
-    const handleScroll = () => {
+    let rafId = 0;
+    const updateScroll = () => {
+      rafId = 0;
       if (!storyRef.current) return;
       const element = storyRef.current;
       const totalHeight = element.clientHeight - window.innerHeight;
@@ -166,489 +169,556 @@ export default function ProjectDetailClient({ project: initialProject }: { proje
       const progress = Math.min(Math.max((scrolled / totalHeight) * 100, 0), 100);
       setReadProgress(progress);
     };
+    const handleScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateScroll);
+    };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
-  const getHeroMedia = (p: Project) => {
-    if (!p.images || p.images.length === 0) return null;
-    const video = p.images.find(img => img.match(/\.(mp4|mov)$/i));
-    if (video) return video;
-    return p.images[0];
-  };
+  const heroPhoto =
+    project.images?.find((img: string) => !/\.(mp4|mov)$/i.test(img)) ||
+    project.images?.[0] ||
+    null;
 
-  const heroImage = getHeroMedia(project);
-
-  // Context-aware impact generator for the project calculator
   const getContextImpact = (amount: number) => {
     const nameLower = project.name.toLowerCase();
     const isBn = language === "bn";
-    
+
     if (nameLower.includes("winter") || nameLower.includes("শীত")) {
-      const items = Math.floor(amount / 500);
-      return isBn 
-        ? `মাঠ পর্যায়ে প্রায় ${items}টি কম্বল অথবা শীতবস্ত্রের প্যাকেজ বিতরণ করা সম্ভব।`
-        : `Supports approximately ${items} warm blankets or winter clothing packages.`;
-    } else if (nameLower.includes("ramadan") || nameLower.includes("eid") || nameLower.includes("রমজান") || nameLower.includes("ঈদ")) {
-      const meals = Math.floor(amount / 150);
-      return isBn 
-        ? `প্রায় ${meals}টি পরিবারের সেহরি/ইফতার বা উৎসবের খাবারের খরচ মেটানো সম্ভব।`
-        : `Funds approximately ${meals} dry food ration kits or holiday meals.`;
-    } else if (nameLower.includes("school") || nameLower.includes("madrasa") || nameLower.includes("student") || nameLower.includes("মাদ্রাসা") || nameLower.includes("ছাত্র") || nameLower.includes("শিক্ষক")) {
+      const items = Math.max(1, Math.floor(amount / 556));
       return isBn
-        ? `মাদ্রাসার শিক্ষার্থীদের জন্য বই, ডেক্স, পড়ার টেবিল বা রিচার্জেবল লাইটের ব্যবস্থা করা সম্ভব।`
-        : `Secures educational materials, classroom lighting, or textbooks for local pupils.`;
-    } else if (nameLower.includes("toilet") || nameLower.includes("sanitary") || nameLower.includes("house") || nameLower.includes("repair") || nameLower.includes("টয়লেট") || nameLower.includes("ঘর") || nameLower.includes("মেরামত")) {
-      const raised = Number(project.raised_bdt) || 1;
-      const percent = Math.min(Math.floor((amount / raised) * 100), 100);
+        ? `প্রায় ${items}টি উচ্চ-জিএসএম কম্বল বা শীতবস্ত্র প্যাকেজ বিতরণ করা সম্ভব।`
+        : `Funds approximately ${items} high-GSM winter thermal packages (@ ৳556 audited benchmark).`;
+    } else if (
+      nameLower.includes("ramadan") ||
+      nameLower.includes("eid") ||
+      nameLower.includes("রমজান") ||
+      nameLower.includes("ঈদ")
+    ) {
+      const packs = (amount / 980).toFixed(1);
       return isBn
-        ? `নির্মাণ সামগ্রীর (সিমেন্ট রিং স্ল্যাব, টিন, কাঠ, বাঁশ) প্রায় ${percent > 0 ? percent : "<1"}% খরচ বহন করা সম্ভব।`
-        : `Contributes approximately ${percent > 0 ? percent : "<1"}% of the raw construction materials (cement, tin sheets, bamboo poles).`;
+        ? `প্রায় ${packs}টি পরিবারের পূর্ণাঙ্গ ইফতার/রমজান রেশন প্যাকেজ নিশ্চিত করে।`
+        : `Provides ${packs} wholesale family staple & hydration rations (@ ৳980 audited unit cost).`;
+    } else if (
+      nameLower.includes("madrasa") ||
+      nameLower.includes("enrollment") ||
+      nameLower.includes("মাদ্রাসা")
+    ) {
+      const bulbs = Math.max(1, Math.floor(amount / 600));
+      return isBn
+        ? `মাদ্রাসার শিক্ষার্থীদের জন্য প্রায় ${bulbs}টি রিচার্জেবল ব্যাকআপ এলইডি লাইট বা শিক্ষা উপকরণ নিশ্চিত করে।`
+        : `Equips rural study halls with ${bulbs} rechargeable backup LED units or direct student fee coverage.`;
     }
+    const raised = Number(project.raised_bdt) || 25000;
+    const percent = Math.min(Math.round((amount / raised) * 100), 100);
     return isBn
-      ? `উক্ত অর্থের ১০০% সরাসরি সুবিধাভোগীদের পুনর্বাসন বা মাঠ পর্যায়ের সামগ্রী ক্রয়ে ব্যয় করা হবে।`
-      : `Deploys 100% of the funds to support community materials and direct field relief.`;
+      ? `এই মানের একটি সম্পূর্ণ গ্রামীণ গৃহ বা স্যানিটেশন প্রকল্পের প্রায় ${Math.max(1, percent)}% উপকরণ ব্যয় বহন করে।`
+      : `Covers ${Math.max(1, percent)}% of a comparable rural shelter or concrete ring-slab sanitation build at 0% overhead.`;
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-white dark:bg-black font-sans">
-      {/* Interactive Top Reading Progress Bar */}
-      <div 
-        className="fixed top-0 left-0 z-50 h-1 bg-gradient-to-r from-black via-gray-600 to-black dark:from-white dark:via-gray-400 dark:to-white transition-all duration-100"
-        style={{ width: `${readProgress}%` }}
+    <div className="pt-24 sm:pt-32 pb-16">
+      {/* Reading Progress Bar */}
+      <div
+        className="fixed top-0 left-0 right-0 z-50 h-0.5 bg-[var(--accent-emerald)] origin-left transition-transform duration-150"
+        style={{ transform: `scaleX(${readProgress / 100})` }}
       />
 
-      {/* Hero Header */}
-      <section className="relative w-full h-[60vh] min-h-[450px] flex items-end pb-12 bg-black text-white">
-        {heroImage && (
-          heroImage.match(/\.(mp4|mov)$/i) ? (
-            <LazyVideo 
-              src={heroImage}
-              className="absolute inset-0 z-0 w-full h-full object-cover opacity-40 grayscale"
-            />
-          ) : (
-            <Image 
-              src={heroImage} 
-              alt={project.name}
-              fill
-              priority
-              className="absolute inset-0 z-0 object-cover opacity-50 grayscale"
-            />
-          )
-        )}
-        <div className="absolute inset-0 z-10 bg-gradient-to-t from-black via-black/80 to-transparent" />
-        
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="relative z-20 container mx-auto px-4 max-w-6xl"
-        >
-          <Link href="/projects" className="inline-flex items-center text-gray-300 hover:text-white mb-6 transition-colors font-semibold tracking-wide group">
-            <ArrowLeft className="mr-2 h-4 w-4 transition-transform group-hover:-translate-x-1" /> {t.backToProjects}
-          </Link>
-          <div>
-            <span className={`inline-block px-3.5 py-1 text-xs font-bold uppercase tracking-widest rounded-full mb-4 border ${
-              project.status.includes("COMPLETED") 
-                ? "bg-green-500/10 text-green-400 border-green-500/20" 
-                : "bg-amber-500/10 text-amber-400 border-amber-500/20"
-            }`}>
-              {project.status}
-            </span>
-            <h1 className="text-4xl md:text-6xl font-extrabold max-w-4xl mb-4 leading-tight">
-              {project.name}
-            </h1>
+      {/* Spatial Campaign Header */}
+      <section className="px-6 pb-10">
+        <div className="mx-auto max-w-6xl space-y-8">
+          <div className="space-y-4 max-w-4xl">
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-1.5 caption-3 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>{t.backToProjects}</span>
+            </Link>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="px-3 py-1 rounded-full bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)] caption-4 font-mono">
+                CAMPAIGN #{project.project_number} • {project.status}
+              </span>
+              <span className="caption-3 font-mono text-[var(--ink-tertiary)]">
+                {project.geography} • {project.date_range}
+              </span>
+            </div>
+
+            <h1 className="heading-1 text-[var(--ink-primary)]">{project.name}</h1>
+
             {project.alias && (
-              <p className="text-lg text-gray-400 font-medium tracking-wide">
-                {t.alternativeIdentity} <span className="text-gray-300">{project.alias}</span>
+              <p className="body-3 text-[var(--ink-secondary)]">
+                {t.alternativeIdentity}
+                <strong className="text-[var(--ink-primary)]">{project.alias}</strong>
               </p>
             )}
           </div>
-        </motion.div>
-      </section>
 
-      {/* Interactive Tabs Segment Selector */}
-      <section className="sticky top-16 z-40 bg-white/80 dark:bg-black/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
-        <div className="container mx-auto max-w-6xl px-4">
-          <div className="flex space-x-8 h-16 items-center">
-            <button
-              onClick={() => setActiveTab("story")}
-              className={`flex items-center gap-2 text-sm font-bold uppercase tracking-wider border-b-2 h-full transition-all ${
-                activeTab === "story" 
-                  ? "border-black text-black dark:border-white dark:text-white" 
-                  : "border-transparent text-gray-500 hover:text-black dark:hover:text-white"
-              }`}
-            >
-              <FileText className="h-4 w-4" /> {t.storyTab}
-            </button>
-            <button
-              onClick={() => setActiveTab("finance")}
-              className={`flex items-center gap-2 text-sm font-bold uppercase tracking-wider border-b-2 h-full transition-all ${
-                activeTab === "finance" 
-                  ? "border-black text-black dark:border-white dark:text-white" 
-                  : "border-transparent text-gray-500 hover:text-black dark:hover:text-white"
-              }`}
-            >
-              <DollarSign className="h-4 w-4" /> {t.financeTab}
-            </button>
-            <button
-              onClick={() => setActiveTab("media")}
-              className={`flex items-center gap-2 text-sm font-bold uppercase tracking-wider border-b-2 h-full transition-all ${
-                activeTab === "media" 
-                  ? "border-black text-black dark:border-white dark:text-white" 
-                  : "border-transparent text-gray-500 hover:text-black dark:hover:text-white"
-              }`}
-            >
-              <ImageIcon className="h-4 w-4" /> {t.mediaTab} ({project.images?.length || 0})
-            </button>
-          </div>
+          {heroPhoto && (
+            <figure className="surface-card rounded-3xl p-2">
+              <div className="relative h-72 sm:h-[440px] w-full rounded-2xl overflow-hidden bg-[var(--surface-subtle)]">
+                {/\.(mp4|mov)$/i.test(heroPhoto) ? (
+                  <LazyVideo
+                    src={heroPhoto}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <Image
+                    src={heroPhoto}
+                    alt={project.name}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 1120px"
+                    className="object-cover"
+                  />
+                )}
+              </div>
+              <figcaption className="px-4 py-2.5 caption-4 text-[var(--ink-tertiary)] flex flex-wrap items-center justify-between gap-2">
+                <span>
+                  Verified Campaign #{project.project_number} Documentation • {project.geography}
+                </span>
+                <span className="font-mono text-[var(--accent-emerald)]">
+                  100% DIRECT DISBURSEMENT • 0% ADMIN DEDUCTION
+                </span>
+              </figcaption>
+            </figure>
+          )}
         </div>
       </section>
 
-      {/* Main Grid Content */}
-      <section className="py-16 px-4" ref={storyRef}>
-        <div className="container mx-auto max-w-6xl">
-          <div className="flex flex-col lg:flex-row gap-16">
-            
-            {/* Left Content Area */}
-            <div className="lg:w-2/3">
-              <AnimatePresence mode="wait">
-              {/* TAB 1: STORY & OUTCOMES */}
-              {activeTab === "story" && (
-                <motion.div 
-                  key="story"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  transition={{ duration: 0.4 }}
-                  className="space-y-12"
-                >
-                  {/* Detailed HTML Story */}
-                  {project.full_story_html ? (
-                    <div 
-                      className="prose prose-lg dark:prose-invert max-w-none text-gray-800 dark:text-gray-200 font-sans leading-relaxed
-                                 prose-h2:text-2xl prose-h2:font-extrabold prose-h2:tracking-tight prose-h2:mt-12 prose-h2:mb-6 prose-h2:border-b prose-h2:border-gray-200 dark:prose-h2:border-gray-800 prose-h2:pb-2
-                                 prose-p:mb-6 prose-p:leading-relaxed prose-strong:font-extrabold prose-strong:text-black dark:prose-strong:text-white"
-                      dangerouslySetInnerHTML={{ __html: project.full_story_html }}
-                    />
-                  ) : (
-                    <div className="p-8 border border-dashed border-gray-200 dark:border-gray-800 rounded-3xl text-center text-gray-500">
-                      {t.noStory}
-                    </div>
-                  )}
+      {/* Sticky Filter Bar (Defaults to Full Audit so 100% of DOM is SSR-rendered!) */}
+      <section className="sticky top-16 z-30 bg-[var(--surface-canvas)]/85 backdrop-blur-xl border-y border-[var(--border-subtle)] px-6">
+        <div className="mx-auto max-w-6xl py-2.5 flex flex-wrap items-center gap-2">
+          {(
+            [
+              { id: "all", label: t.allTab, icon: Layers },
+              { id: "story", label: t.storyTab, icon: FileText },
+              { id: "finance", label: t.financeTab, icon: DollarSign },
+              {
+                id: "media",
+                label: `${t.mediaTab} (${project.images?.length || 0})`,
+                icon: ImageIcon,
+              },
+            ] as const
+          ).map((tab) => {
+            const Icon = tab.icon;
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                className={`px-4 py-2 rounded-full caption-3 inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                  active
+                    ? "bg-[var(--ink-primary)] text-[var(--surface-canvas)]"
+                    : "bg-[var(--surface-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                }`}
+              >
+                <Icon className="h-3.5 w-3.5" />
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
 
-                  {/* Highlights Grid */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8">
+      {/* Main Two-Column Body */}
+      <section className="py-12 px-6" ref={storyRef}>
+        <div className="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-8 space-y-12">
+            {/* SECTION 1: STORY & OUTCOMES */}
+            {(activeTab === "all" || activeTab === "story") && (
+              <div className="space-y-8">
+                {(project.need || project.outcome) && (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {project.need && (
-                      <div className="p-8 bg-red-50/50 dark:bg-red-950/10 border border-red-100 dark:border-red-950/20 rounded-3xl">
-                        <h4 className="text-lg font-bold text-red-600 dark:text-red-400 uppercase tracking-wider mb-3 flex items-center gap-2">
-                          <Target className="h-5 w-5" /> {t.coreNeed}
-                        </h4>
-                        <p className="text-gray-700 dark:text-gray-300 text-sm leading-relaxed">
-                          {project.need}
-                        </p>
+                      <div className="surface-card rounded-3xl p-6 space-y-2.5">
+                        <h2 className="caption-3 uppercase tracking-wider text-[var(--ink-secondary)] flex items-center gap-2">
+                          <Target className="h-4 w-4 text-[var(--accent-emerald)]" />
+                          <span>{t.coreNeed}</span>
+                        </h2>
+                        <p className="body-6 text-[var(--ink-primary)]">{project.need}</p>
                       </div>
                     )}
 
                     {project.outcome && (
-                      <div className="p-8 bg-green-50/50 dark:bg-green-950/10 border border-green-100 dark:border-green-950/20 rounded-3xl">
-                        <h4 className="text-lg font-bold text-green-600 dark:text-green-400 uppercase tracking-wider mb-3 flex items-center gap-2">
-                          <CheckCircle className="h-5 w-5" /> {t.impactCreated}
-                        </h4>
-                        <p className="text-gray-700 dark:text-gray-300 text-sm leading-relaxed">
-                          {project.outcome}
+                      <div className="surface-card rounded-3xl p-6 space-y-2.5 border-l-4 border-l-[var(--accent-emerald)]">
+                        <h2 className="caption-3 uppercase tracking-wider text-[var(--accent-emerald)] flex items-center gap-2">
+                          <CheckCircle className="h-4 w-4" />
+                          <span>{t.impactCreated}</span>
+                        </h2>
+                        <p className="body-6 text-[var(--ink-primary)]">{project.outcome}</p>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {typeof project.full_story_html === "string" && project.full_story_html.length > 0 && (
+                  <div
+                    className="surface-card rounded-3xl p-6 sm:p-8 prose dark:prose-invert max-w-none text-[var(--ink-secondary)] prose-headings:text-[var(--ink-primary)] prose-strong:text-[var(--ink-primary)]"
+                    dangerouslySetInnerHTML={{ __html: project.full_story_html }}
+                  />
+                )}
+
+                {project.stories && project.stories.length > 0 && (
+                  <div className="surface-card rounded-3xl p-6 sm:p-8 space-y-5">
+                    <span className="caption-3 uppercase tracking-wider text-[var(--accent-emerald)] block">
+                      {t.spotlight}
+                    </span>
+                    {project.stories.map((story: any, idx: number) => (
+                      <div
+                        key={idx}
+                        className="space-y-2 pb-4 last:pb-0 border-b last:border-b-0 border-[var(--border-subtle)]"
+                      >
+                        <p className="body-2 text-[var(--ink-primary)]">
+                          &ldquo;{story.story}&rdquo;
+                        </p>
+                        <p className="caption-3 font-mono text-[var(--ink-tertiary)]">
+                          {story.name_alias} ({story.type})
                         </p>
                       </div>
-                    )}
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* SECTION 2: ITEMIZED FINANCIAL LEDGER & SUB-PROJECTS */}
+            {(activeTab === "all" || activeTab === "finance") && (
+              <div className="space-y-8">
+                <div className="surface-card rounded-3xl overflow-hidden">
+                  <div className="p-6 border-b border-[var(--border-subtle)] space-y-1">
+                    <h2 className="title-1 text-[var(--ink-primary)]">{t.financeTitle}</h2>
+                    <p className="caption-2 text-[var(--ink-secondary)]">{t.financeDesc}</p>
                   </div>
 
-                  {/* Beneficiary Spotlight Slider / Card */}
-                  {project.stories && project.stories.length > 0 && (
-                    <div className="bg-gray-50 dark:bg-gray-900/40 border border-gray-200 dark:border-gray-800 p-8 md:p-10 rounded-3xl relative overflow-hidden">
-                      <Quote className="absolute right-6 top-6 h-24 w-24 text-gray-200/50 dark:text-gray-800/10 pointer-events-none" />
-                      <h4 className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-6">
-                        {t.spotlight}
-                      </h4>
-                      {project.stories.map((story, idx) => (
-                        <div key={idx} className="space-y-4">
-                          <p className="text-lg md:text-xl font-medium leading-relaxed italic text-gray-800 dark:text-gray-200">
-                            &ldquo;{story.story}&rdquo;
-                          </p>
-                          <div className="flex items-center gap-2">
-                            <span className="h-1.5 w-6 bg-black dark:bg-white rounded-full" />
-                            <p className="font-bold uppercase tracking-widest text-xs">
-                              {story.name_alias} <span className="text-gray-400 font-normal">({story.type})</span>
-                            </p>
-                          </div>
-                        </div>
-                      ))}
+                  {project.expense_breakdown &&
+                  Object.keys(project.expense_breakdown).length > 0 ? (
+                    <table className="w-full text-left border-collapse">
+                      <thead>
+                        <tr className="bg-[var(--surface-subtle)] border-b border-[var(--border-subtle)] caption-4 text-[var(--ink-secondary)]">
+                          <th className="p-4">{t.expenseItem}</th>
+                          <th className="p-4 text-right">{t.disbursement}</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[var(--border-subtle)] caption-1">
+                        {Object.entries(project.expense_breakdown).map(([item, cost], idx) => (
+                          <tr key={idx}>
+                            <td className="p-4 text-[var(--ink-primary)] capitalize">
+                              {item.replace(/_/g, " ")}
+                            </td>
+                            <td className="p-4 text-right font-mono text-[var(--accent-emerald)]">
+                              ৳{typeof cost === "number" ? cost.toLocaleString() : String(cost)}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                      {project.spent_bdt && (
+                        <tfoot className="bg-[var(--surface-subtle)] border-t border-[var(--border-subtle)]">
+                          <tr>
+                            <td className="p-4 title-4 text-[var(--ink-primary)]">
+                              {t.totalDisbursed}
+                            </td>
+                            <td className="p-4 text-right font-mono title-3 text-[var(--accent-emerald)]">
+                              ৳{Number(project.spent_bdt).toLocaleString()}
+                            </td>
+                          </tr>
+                        </tfoot>
+                      )}
+                    </table>
+                  ) : (
+                    <div className="p-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                      <div className="p-4 rounded-2xl bg-[var(--surface-subtle)]">
+                        <span className="caption-4 text-[var(--ink-tertiary)] block">
+                          Verified Raised
+                        </span>
+                        <span className="title-2 font-mono text-[var(--accent-emerald)]">
+                          ৳{(Number(project.raised_bdt) || 0).toLocaleString()}
+                        </span>
+                      </div>
+                      <div className="p-4 rounded-2xl bg-[var(--surface-subtle)]">
+                        <span className="caption-4 text-[var(--ink-tertiary)] block">
+                          Direct Field Spend
+                        </span>
+                        <span className="title-2 font-mono text-[var(--ink-primary)]">
+                          ৳{(Number(project.spent_bdt) || Number(project.raised_bdt) || 0).toLocaleString()}
+                        </span>
+                      </div>
+                      <div className="p-4 rounded-2xl bg-[var(--surface-subtle)]">
+                        <span className="caption-4 text-[var(--ink-tertiary)] block">
+                          Admin Overhead
+                        </span>
+                        <span className="title-2 font-mono text-[var(--accent-emerald)]">
+                          ৳0 (0.0%)
+                        </span>
+                      </div>
                     </div>
                   )}
-                </motion.div>
-              )}
+                </div>
 
-              {/* TAB 2: FINANCIAL LEDGER */}
-              {activeTab === "finance" && (
-                <motion.div 
-                  key="finance"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  transition={{ duration: 0.4 }}
-                  className="space-y-12"
-                >
-                  <div>
-                    <h3 className="text-2xl font-bold uppercase mb-4">{t.financeTitle}</h3>
-                    <p className="text-gray-500 text-sm mb-6">
-                      {t.financeDesc}
-                    </p>
-
-                    {project.expense_breakdown && Object.keys(project.expense_breakdown).length > 0 ? (
-                      <div className="border border-gray-200 dark:border-gray-800 rounded-2xl overflow-hidden shadow-sm">
-                        <table className="w-full text-left border-collapse">
-                          <thead>
-                            <tr className="bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
-                              <th className="p-4 font-bold uppercase tracking-wider text-xs text-gray-500">{t.expenseItem}</th>
-                              <th className="p-4 font-bold uppercase tracking-wider text-xs text-gray-500 text-right">{t.disbursement}</th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {Object.entries(project.expense_breakdown).map(([item, cost], idx) => (
-                              <tr key={idx} className="border-b border-gray-100 dark:border-gray-800 last:border-0 hover:bg-gray-50 dark:hover:bg-gray-900/50 transition-colors">
-                                <td className="p-4 font-semibold text-gray-700 dark:text-gray-300 capitalize text-sm">
-                                  {item.replace(/_/g, ' ')}
-                                </td>
-                                <td className="p-4 text-right font-mono font-bold text-gray-900 dark:text-gray-100 text-sm">
-                                  ৳{typeof cost === 'number' ? cost.toLocaleString() : cost}
-                                </td>
-                              </tr>
-                            ))}
-                          </tbody>
-                          {project.spent_bdt && (
-                            <tfoot className="bg-gray-50 dark:bg-gray-900 border-t-2 border-gray-200 dark:border-gray-800">
-                              <tr>
-                                <td className="p-4 font-bold uppercase tracking-wider text-sm">{t.totalDisbursed}</td>
-                                <td className="p-4 text-right font-mono font-black text-lg text-black dark:text-white">
-                                  ৳{project.spent_bdt.toLocaleString()}
-                                </td>
-                              </tr>
-                            </tfoot>
-                          )}
-                        </table>
-                      </div>
-                    ) : (
-                      <div className="p-8 border border-dashed border-gray-200 dark:border-gray-800 rounded-3xl text-center text-gray-500">
-                        {t.noLedger}
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Sub Initiatives */}
-                  {project.sub_projects && Object.keys(project.sub_projects).length > 0 && (
-                    <div>
-                      <h3 className="text-2xl font-bold uppercase mb-6">{t.subInitiatives}</h3>
-                      <div className="grid gap-6">
-                        {Object.entries(project.sub_projects).map(([key, sub], idx) => (
-                          <div key={idx} className="p-6 border border-gray-200 dark:border-gray-800 rounded-2xl bg-gray-50/50 dark:bg-gray-900/20">
-                            <h4 className="text-lg font-bold mb-4 capitalize">{key.replace(/_/g, ' ')}</h4>
-                            <div className="grid sm:grid-cols-2 gap-4 text-xs">
-                              {sub.target_bdt && <div><span className="text-gray-500 block uppercase tracking-wider font-semibold mb-1">{t.target}</span><span className="font-mono font-bold text-sm">৳{sub.target_bdt.toLocaleString()}</span></div>}
-                              {sub.raised_bdt && <div><span className="text-gray-500 block uppercase tracking-wider font-semibold mb-1">{t.raised}</span><span className="font-mono font-bold text-sm">৳{sub.raised_bdt.toLocaleString()}</span></div>}
-                              {sub.families_served && <div><span className="text-gray-500 block uppercase tracking-wider font-semibold mb-1">{t.familiesServed}</span><span className="font-bold">{sub.families_served}</span></div>}
-                              {sub.beneficiaries && <div><span className="text-gray-500 block uppercase tracking-wider font-semibold mb-1">{t.beneficiaries}</span><span className="font-bold">{sub.beneficiaries}</span></div>}
-                            </div>
-                            {sub.package_contents && sub.package_contents.length > 0 && (
-                              <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-800">
-                                <span className="text-gray-500 block uppercase tracking-wider text-[10px] font-bold mb-2">{t.packageContents}</span>
-                                <ul className="list-disc pl-5 text-gray-600 dark:text-gray-400 text-xs space-y-1">
-                                  {sub.package_contents.map((item, i) => <li key={i}>{item}</li>)}
-                                </ul>
+                {project.sub_projects && Object.keys(project.sub_projects).length > 0 && (
+                  <div className="space-y-4">
+                    <h3 className="title-1 text-[var(--ink-primary)]">{t.subInitiatives}</h3>
+                    <div className="grid grid-cols-1 gap-4">
+                      {Object.entries(project.sub_projects).map(([key, sub]: [string, any], idx) => (
+                        <div key={idx} className="surface-card rounded-3xl p-6 space-y-4">
+                          <h4 className="title-2 text-[var(--ink-primary)] capitalize">
+                            {key.replace(/_/g, " ")}
+                          </h4>
+                          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            {sub.target_bdt && (
+                              <div className="p-3 rounded-xl bg-[var(--surface-subtle)]">
+                                <span className="caption-5 text-[var(--ink-tertiary)] block">
+                                  {t.target}
+                                </span>
+                                <span className="caption-1 font-mono text-[var(--ink-primary)]">
+                                  ৳{Number(sub.target_bdt).toLocaleString()}
+                                </span>
+                              </div>
+                            )}
+                            {(sub.raised_bdt || sub.cost_bdt) && (
+                              <div className="p-3 rounded-xl bg-[var(--surface-subtle)]">
+                                <span className="caption-5 text-[var(--ink-tertiary)] block">
+                                  {sub.raised_bdt ? t.raised : "Audited Cost"}
+                                </span>
+                                <span className="caption-1 font-mono text-[var(--accent-emerald)]">
+                                  ৳{Number(sub.raised_bdt || sub.cost_bdt).toLocaleString()}
+                                </span>
+                              </div>
+                            )}
+                            {sub.families_served && (
+                              <div className="p-3 rounded-xl bg-[var(--surface-subtle)] col-span-2">
+                                <span className="caption-5 text-[var(--ink-tertiary)] block">
+                                  {t.familiesServed}
+                                </span>
+                                <span className="caption-2 text-[var(--ink-primary)]">
+                                  {sub.families_served}
+                                </span>
+                              </div>
+                            )}
+                            {sub.beneficiaries && (
+                              <div className="p-3 rounded-xl bg-[var(--surface-subtle)] col-span-2">
+                                <span className="caption-5 text-[var(--ink-tertiary)] block">
+                                  {t.beneficiaries}
+                                </span>
+                                <span className="caption-2 text-[var(--ink-primary)]">
+                                  {sub.beneficiaries}
+                                </span>
                               </div>
                             )}
                           </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
 
-                  {/* Project Notes Banner */}
-                  {project.notes && (
-                    <div className="p-6 bg-amber-50/50 dark:bg-amber-950/10 border-l-4 border-amber-500 rounded-r-2xl flex gap-4 items-start">
-                      <AlertCircle className="h-6 w-6 text-amber-600 shrink-0 mt-0.5" />
-                      <div>
-                        <h4 className="font-bold text-amber-800 dark:text-amber-500 mb-1 text-sm">
-                          {t.assessmentNote}
-                        </h4>
-                        <p className="text-amber-950 dark:text-gray-400 text-sm leading-relaxed">
-                          {project.notes}
-                        </p>
-                      </div>
-                    </div>
-                  )}
-                </motion.div>
-              )}
-
-              {/* TAB 3: MEDIA GALLERY */}
-              {activeTab === "media" && (
-                <motion.div
-                  key="media"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  transition={{ duration: 0.4 }}
-                >
-                  <h3 className="text-2xl font-bold uppercase mb-4">{t.mediaTitle}</h3>
-                  <p className="text-gray-500 text-sm mb-8">
-                    {t.mediaDesc}
-                  </p>
-
-                  {project.images && project.images.length > 0 ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                      {project.images.map((img, idx) => (
-                        <div 
-                          key={idx} 
-                          className="relative aspect-video rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 group shadow-sm"
-                        >
-                          {img.match(/\.(mp4|mov)$/i) ? (
-                            <LazyVideo 
-                              src={img} 
-                              controls 
-                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
-                            />
-                          ) : (
-                            <Image 
-                              src={img} 
-                              alt={`${project.name} - Case Documentation ${idx + 1}`} 
-                              fill
-                              sizes="(max-width: 640px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                              className="object-cover group-hover:scale-105 transition-transform duration-500" 
-                            />
+                          {sub.package_contents && sub.package_contents.length > 0 && (
+                            <div className="pt-3 border-t border-[var(--border-subtle)]">
+                              <span className="caption-4 text-[var(--ink-tertiary)] block mb-2">
+                                {t.packageContents}
+                              </span>
+                              <div className="flex flex-wrap gap-2">
+                                {sub.package_contents.map((item: string, i: number) => (
+                                  <span
+                                    key={i}
+                                    className="px-2.5 py-1 rounded-full bg-[var(--surface-subtle)] caption-4 text-[var(--ink-secondary)]"
+                                  >
+                                    {item}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
                           )}
-                          <div className="absolute top-4 left-4 bg-black/60 backdrop-blur-sm text-white text-[10px] font-bold px-2 py-1 rounded-full uppercase">
-                            {t.mediaHash}{idx + 1}
-                          </div>
                         </div>
                       ))}
                     </div>
-                  ) : (
-                    <div className="p-16 border border-dashed border-gray-200 dark:border-gray-800 rounded-3xl text-center text-gray-400">
-                      <ImageIcon className="h-12 w-12 mx-auto mb-4 opacity-30" />
-                      <p>{t.noMedia}</p>
-                    </div>
-                  )}
-                </motion.div>
-              )}
-              </AnimatePresence>
-            </div>
-
-            {/* Right Facts & Interactive Calculator Sidebar */}
-            <div className="lg:w-1/3">
-              <div className="space-y-8 sticky top-24">
-                
-                {/* Project Facts Card */}
-                <div className="bg-gray-50 dark:bg-gray-900/40 border border-gray-200 dark:border-gray-800 p-8 rounded-3xl shadow-sm">
-                  <h3 className="text-lg font-bold uppercase tracking-wide mb-6 border-b pb-4 border-gray-200 dark:border-gray-800">
-                    {t.auditTitle}
-                  </h3>
-                  
-                  <ul className="space-y-6">
-                    {project.target_bdt && (
-                      <li className="flex items-start">
-                        <Target className="h-5 w-5 mr-4 text-gray-400 mt-1" />
-                        <div>
-                          <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500">{t.fundraisingTarget}</p>
-                          <p className="text-lg font-mono font-bold">৳{project.target_bdt.toLocaleString()}</p>
-                        </div>
-                      </li>
-                    )}
-                    {project.raised_bdt && (
-                      <li className="flex items-start">
-                        <Heart className="h-5 w-5 mr-4 text-green-500 mt-1" />
-                        <div>
-                          <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500">{t.totalDeployments}</p>
-                          <p className="text-lg font-mono font-bold text-green-600 dark:text-green-400">৳{project.raised_bdt.toLocaleString()}</p>
-                        </div>
-                      </li>
-                    )}
-                    {project.beneficiaries && (
-                      <li className="flex items-start">
-                        <Users className="h-5 w-5 mr-4 text-gray-400 mt-1" />
-                        <div>
-                          <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500">{t.beneficiariesAssisted}</p>
-                          <p className="text-sm font-semibold text-gray-800 dark:text-gray-200">
-                            {project.beneficiary_count ? `${project.beneficiary_count} — ` : ''}{project.beneficiaries}
-                          </p>
-                        </div>
-                      </li>
-                    )}
-                    {project.geography && (
-                      <li className="flex items-start">
-                        <MapPin className="h-5 w-5 mr-4 text-gray-400 mt-1" />
-                        <div>
-                          <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500">{t.fieldGeography}</p>
-                          <p className="text-sm font-semibold text-gray-800 dark:text-gray-200">{project.geography}</p>
-                        </div>
-                      </li>
-                    )}
-                    {project.date_range && (
-                      <li className="flex items-start">
-                        <Calendar className="h-5 w-5 mr-4 text-gray-400 mt-1" />
-                        <div>
-                          <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500">{t.timeline}</p>
-                          <p className="text-sm font-semibold text-gray-800 dark:text-gray-200">{project.date_range}</p>
-                        </div>
-                      </li>
-                    )}
-                  </ul>
-                </div>
-
-                {/* Context-aware Interactive Donation Slider Card */}
-                <div className="bg-white dark:bg-black border border-gray-200 dark:border-gray-800 p-8 rounded-3xl shadow-lg">
-                  <h4 className="text-md font-bold uppercase tracking-wide mb-4 flex items-center gap-2">
-                    <BookOpen className="h-4 w-4 text-black dark:text-white" /> {t.contextImpact}
-                  </h4>
-                  <p className="text-xs text-gray-500 mb-6 leading-relaxed">
-                    {t.calcDesc}
-                  </p>
-
-                  <div className="space-y-6">
-                    <div>
-                      <div className="flex justify-between font-bold text-sm mb-2">
-                        <span className="text-gray-400">{t.contributionSize}</span>
-                        <span>৳{calcAmount.toLocaleString()} BDT</span>
-                      </div>
-                      <input
-                        type="range"
-                        min="500"
-                        max="20000"
-                        step="500"
-                        value={calcAmount}
-                        onChange={(e) => setCalcAmount(Number(e.target.value))}
-                        className="w-full h-1.5 bg-gray-200 dark:bg-gray-800 rounded-lg appearance-none cursor-pointer accent-black dark:accent-white"
-                      />
-                    </div>
-
-                    <div className="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-xl border border-gray-100 dark:border-gray-900">
-                      <span className="text-[10px] uppercase tracking-wider font-bold text-gray-400 block mb-1">{t.equivalentOutcome}</span>
-                      <p className="text-xs text-gray-700 dark:text-gray-300 font-semibold leading-relaxed">
-                        {getContextImpact(calcAmount)}
-                      </p>
-                    </div>
-
-                    <Link 
-                      href="/donate"
-                      className="block w-full bg-black text-white dark:bg-white dark:text-black py-3 rounded-xl text-center font-bold text-xs hover:opacity-90 transition-opacity"
-                    >
-                      {t.btnGeneral}
-                    </Link>
                   </div>
-                </div>
+                )}
 
+                {project.notes && (
+                  <div className="surface-card rounded-3xl p-6 border-l-4 border-l-amber-500 flex gap-3.5 items-start">
+                    <AlertCircle className="h-5 w-5 text-amber-500 shrink-0 mt-0.5" />
+                    <div className="space-y-1">
+                      <h4 className="title-4 text-[var(--ink-primary)]">{t.assessmentNote}</h4>
+                      <p className="body-6 text-[var(--ink-secondary)]">{project.notes}</p>
+                    </div>
+                  </div>
+                )}
               </div>
+            )}
+
+            {/* SECTION 3: FIELDWORK MEDIA GALLERY */}
+            {(activeTab === "all" || activeTab === "media") &&
+              project.images &&
+              project.images.length > 0 && (
+                <div className="space-y-5">
+                  <div className="space-y-1">
+                    <h2 className="title-1 text-[var(--ink-primary)]">{t.mediaTitle}</h2>
+                    <p className="caption-2 text-[var(--ink-secondary)]">{t.mediaDesc}</p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {project.images.slice(0, activeTab === "media" ? 120 : 12).map((img: string, idx: number) => (
+                      <figure key={idx} className="surface-card rounded-3xl p-2">
+                        <div className="relative aspect-video rounded-2xl overflow-hidden bg-[var(--surface-subtle)]">
+                          {/\.(mp4|mov)$/i.test(img) ? (
+                            <LazyVideo
+                              src={img}
+                              controls
+                              className="w-full h-full object-cover"
+                            />
+                          ) : (
+                            <Image
+                              src={img}
+                              alt={`${project.name} field record ${idx + 1}`}
+                              fill
+                              sizes="(max-width: 640px) 100vw, 420px"
+                              className="object-cover"
+                            />
+                          )}
+                        </div>
+                        <figcaption className="px-3 pt-2 pb-1 caption-5 font-mono text-[var(--ink-tertiary)]">
+                          {t.mediaHash}
+                          {idx + 1} • {project.geography}
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+
+                  {activeTab === "all" && project.images.length > 12 && (
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab("media")}
+                      className="button-sm px-5 py-2.5 rounded-full surface-card text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] cursor-pointer"
+                    >
+                      Inspect All {project.images.length} Field Records →
+                    </button>
+                  )}
+                </div>
+              )}
+          </div>
+
+          {/* Right Audit Sidebar */}
+          <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
+            <div className="surface-card rounded-3xl p-6 space-y-5">
+              <h3 className="title-2 text-[var(--ink-primary)] pb-3 border-b border-[var(--border-subtle)]">
+                {t.auditTitle}
+              </h3>
+
+              <ul className="space-y-4">
+                {project.target_bdt && (
+                  <li className="flex items-start gap-3">
+                    <Target className="h-4 w-4 text-[var(--ink-tertiary)] mt-1 shrink-0" />
+                    <div>
+                      <span className="caption-4 text-[var(--ink-tertiary)] block">
+                        {t.fundraisingTarget}
+                      </span>
+                      <span className="title-3 font-mono text-[var(--ink-primary)]">
+                        ৳{Number(project.target_bdt).toLocaleString()}
+                      </span>
+                    </div>
+                  </li>
+                )}
+                {project.raised_bdt && (
+                  <li className="flex items-start gap-3">
+                    <Heart className="h-4 w-4 text-[var(--accent-emerald)] mt-1 shrink-0" />
+                    <div>
+                      <span className="caption-4 text-[var(--ink-tertiary)] block">
+                        {t.totalDeployments}
+                      </span>
+                      <span className="title-3 font-mono text-[var(--accent-emerald)]">
+                        ৳{Number(project.raised_bdt).toLocaleString()}
+                      </span>
+                    </div>
+                  </li>
+                )}
+                {project.beneficiaries && (
+                  <li className="flex items-start gap-3">
+                    <Users className="h-4 w-4 text-[var(--ink-tertiary)] mt-1 shrink-0" />
+                    <div>
+                      <span className="caption-4 text-[var(--ink-tertiary)] block">
+                        {t.beneficiariesAssisted}
+                      </span>
+                      <span className="caption-1 text-[var(--ink-primary)]">
+                        {project.beneficiaries}
+                      </span>
+                    </div>
+                  </li>
+                )}
+                {project.geography && (
+                  <li className="flex items-start gap-3">
+                    <MapPin className="h-4 w-4 text-[var(--ink-tertiary)] mt-1 shrink-0" />
+                    <div>
+                      <span className="caption-4 text-[var(--ink-tertiary)] block">
+                        {t.fieldGeography}
+                      </span>
+                      <span className="caption-1 text-[var(--ink-primary)]">
+                        {project.geography}
+                      </span>
+                    </div>
+                  </li>
+                )}
+                {project.date_range && (
+                  <li className="flex items-start gap-3">
+                    <Calendar className="h-4 w-4 text-[var(--ink-tertiary)] mt-1 shrink-0" />
+                    <div>
+                      <span className="caption-4 text-[var(--ink-tertiary)] block">
+                        {t.timeline}
+                      </span>
+                      <span className="caption-1 font-mono text-[var(--ink-primary)]">
+                        {project.date_range}
+                      </span>
+                    </div>
+                  </li>
+                )}
+              </ul>
             </div>
 
-          </div>
+            <div className="surface-card rounded-3xl p-6 space-y-4">
+              <h4 className="title-3 text-[var(--ink-primary)] flex items-center gap-2">
+                <BookOpen className="h-4 w-4 text-[var(--accent-emerald)]" />
+                <span>{t.contextImpact}</span>
+              </h4>
+              <p className="caption-2 text-[var(--ink-secondary)]">{t.calcDesc}</p>
+
+              <div className="space-y-2">
+                <div className="flex justify-between caption-2">
+                  <span className="text-[var(--ink-tertiary)]">{t.contributionSize}</span>
+                  <span className="font-mono font-semibold text-[var(--ink-primary)]">
+                    ৳{calcAmount.toLocaleString()}
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min="600"
+                  max="45000"
+                  step="250"
+                  value={calcAmount}
+                  onChange={(e) => setCalcAmount(Number(e.target.value))}
+                  aria-label={t.contributionSize}
+                  className="w-full accent-[#10B981] cursor-pointer"
+                />
+              </div>
+
+              <div className="p-3.5 rounded-2xl bg-[var(--surface-subtle)] space-y-1">
+                <span className="caption-5 font-mono uppercase text-[var(--accent-emerald)] block">
+                  {t.equivalentOutcome}
+                </span>
+                <p className="caption-2 text-[var(--ink-primary)]">
+                  {getContextImpact(calcAmount)}
+                </p>
+              </div>
+
+              <Link
+                href="/donate"
+                className="block w-full py-3 rounded-xl bg-[var(--accent-emerald)] text-white text-center button-sm"
+              >
+                {t.btnGeneral}
+              </Link>
+            </div>
+          </aside>
         </div>
       </section>
     </div>

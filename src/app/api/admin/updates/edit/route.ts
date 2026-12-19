@@ -1,44 +1,58 @@
-import { NextResponse } from 'next/server';
-import { createGitTransaction, FileMutation } from '@/lib/cmsDb';
-import { UpdateSchema } from '@/lib/schemaValidator';
-import { checkSessionError } from "@/lib/sessionDb";
+import { NextResponse } from "next/server";
+import { createGitTransaction, FileMutation } from "@/lib/cmsDb";
+import { UpdateSchema } from "@/lib/schemaValidator";
+import { requireAdminSession } from "@/lib/sessionDb";
+import { invalidateContentCache } from "@/lib/contentParser";
+import path from "path";
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
     const { githubToken, updateData, token: sessionToken } = body;
 
-    if (!sessionToken || checkSessionError(sessionToken) !== null) {
-      return NextResponse.json({ error: "Unauthorized session" }, { status: 401 });
+    const auth = requireAdminSession(request, sessionToken);
+    if (!auth.ok) {
+      return NextResponse.json({ error: `Unauthorized: ${auth.error}` }, { status: 401 });
     }
 
     const token = process.env.GITHUB_CMS_PAT || githubToken;
-
     if (!token || !updateData) {
       return NextResponse.json(
-        { error: 'Missing GitHub Token or updateData' },
+        { error: "Missing GitHub Token or updateData" },
         { status: 400 }
       );
     }
 
-    // Validation
-    try {
-      UpdateSchema.parse(updateData);
-    } catch (valErr: any) {
-      return NextResponse.json({ error: 'Schema validation failed', details: valErr.errors }, { status: 400 });
+    const cleanSlug = path
+      .basename(String(updateData.slug || ""))
+      .replace(/[^a-zA-Z0-9_-]/g, "");
+    if (!cleanSlug) {
+      return NextResponse.json({ error: "Invalid slug" }, { status: 400 });
     }
 
-    const slug = String(updateData.slug);
+    const parsed = UpdateSchema.safeParse({ ...updateData, slug: cleanSlug });
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: "Schema validation failed", details: parsed.error.issues },
+        { status: 400 }
+      );
+    }
+
     const mutations: FileMutation[] = [
       {
-        path: `content/updates/${slug}.json`,
-        content: JSON.stringify(updateData, null, 2)
-      }
+        path: `content/updates/${cleanSlug}.json`,
+        content: JSON.stringify(parsed.data, null, 2),
+      },
     ];
 
-    await createGitTransaction(mutations, `CMS: Edit Update ${slug}`, token);
-    return NextResponse.json({ success: true, message: 'Update updated successfully' });
+    await createGitTransaction(mutations, `CMS: Edit Update ${cleanSlug}`, token);
+    invalidateContentCache();
+
+    return NextResponse.json({ success: true, message: "Update edited successfully" });
   } catch (error: any) {
-    return NextResponse.json({ error: error.message || 'Failed to save update' }, { status: 500 });
+    return NextResponse.json(
+      { error: error.message || "Failed to edit update" },
+      { status: 500 }
+    );
   }
 }

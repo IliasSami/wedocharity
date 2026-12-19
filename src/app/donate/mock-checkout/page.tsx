@@ -22,39 +22,43 @@ function MockCheckoutContent() {
   const [pin, setPin] = useState("");
   const [loading, setLoading] = useState(false);
   const [trxId, setTrxId] = useState("");
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const handleWalletSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!walletNumber.match(/^01[3-9]\d{8}$/)) {
-      alert("Please enter a valid 11-digit Bangladeshi mobile number.");
+      setErrorMsg("Please enter a valid 11-digit Bangladeshi mobile number.");
       return;
     }
+    setErrorMsg(null);
     setLoading(true);
     setTimeout(() => {
       setLoading(false);
       setStep(2);
-    }, 1000);
+    }, 800);
   };
 
   const handleOtpSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (otp.length < 4) {
-      alert("Please enter the verification code sent to your mobile.");
+      setErrorMsg("Please enter the verification code sent to your mobile.");
       return;
     }
+    setErrorMsg(null);
     setLoading(true);
     setTimeout(() => {
       setLoading(false);
       setStep(3);
-    }, 800);
+    }, 600);
   };
 
   const handlePinSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (pin.length < 4) {
-      alert("Please enter your wallet PIN.");
+      setErrorMsg("Please enter your wallet PIN.");
       return;
     }
+    setErrorMsg(null);
     setLoading(true);
     setTimeout(() => {
       setLoading(false);
@@ -95,6 +99,11 @@ function MockCheckoutContent() {
 
           {/* Checkout Steps */}
           <div className="p-6 md:p-8">
+            {errorMsg && (
+              <div className="mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/25 text-red-600 dark:text-red-400 text-xs font-medium">
+                {errorMsg}
+              </div>
+            )}
             
             {/* Step 1: Wallet Input & Payment Selection */}
             {step === 1 && (

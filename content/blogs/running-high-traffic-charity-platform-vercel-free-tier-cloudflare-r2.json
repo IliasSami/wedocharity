@@ -1,0 +1,122 @@
+{
+  "id": "blog-51",
+  "slug": "running-high-traffic-charity-platform-vercel-free-tier-cloudflare-r2",
+  "title": "Zero-Dollar Cloud Infrastructure: Running a Media-Rich Charity Platform Within Vercel Free Limits and Cloudflare R2",
+  "subtitle": "How static route pre-rendering, scoped proxy matchers, offline WebP compression, and Cloudflare R2 storage serve 320+ photos and 36 audit videos at zero monthly cost.",
+  "excerpt": "A technical breakdown of zero cost charity hosting vercel cloudflare r2 architecture, detailing how We Do Charity serves 320+ pre-compressed WebP field photographs and 36 MP4 audit videos at $0/month while preserving 0% donor overhead.",
+  "publishedAt": "2026-03-24",
+  "updatedAt": "2026-04-12",
+  "author": "Md. Rabby Miah",
+  "authorRole": "Co-Founder & Moulvibazar Operations Lead",
+  "readingTimeMinutes": 10,
+  "cluster": "zero-overhead-audit-systems",
+  "clusterLabel": "Zero-Overhead & Open Ledger Systems",
+  "pillarSlug": "climate-resilience-housing",
+  "geography": "Dhaka",
+  "primaryKeyword": "zero cost charity hosting vercel cloudflare r2",
+  "secondaryKeywords": [
+    "static generation ssg ngo website",
+    "cloudflare r2 zero egress video hosting",
+    "eliminating serverless function burn",
+    "pre compressed webp field archive"
+  ],
+  "heroImage": "/projects/project-16/122225002076572098.webp",
+  "heroAlt": "Verified field photograph from We Do Charity operations in Dhaka illustrating zero cost charity hosting vercel cloudflare r2",
+  "galleryImages": [
+    "/projects/project-18/122234305814572098.webp",
+    "/projects/project-12/cover.jpg"
+  ],
+  "relatedProjectIds": [
+    "project-winter-2025",
+    "project-ramadan-2026",
+    "project-mira"
+  ],
+  "relatedBlogSlugs": [
+    "bkash-nagad-upay-manual-gateway-reconciliation-bangladesh",
+    "ai-readable-ngo-transparency-llms-txt-mcp-json-ld",
+    "git-backed-json-ledgers-immutable-ngo-accounting",
+    "kushtia-gopalganj-rapid-verification-remote-districts"
+  ],
+  "relatedNewsSlugs": [
+    "project-winter-2024-sirajganj-moulvibazar-distribution-audit",
+    "tara-banu-pond-erosion-stabilization-project-mira-sanitary-latrine"
+  ],
+  "fanOutQueries": [
+    "How can a media-heavy charity website stay inside Vercel Hobby bandwidth and function limits?",
+    "Why does Cloudflare R2 eliminate video bandwidth bills for nonprofit field verification clips?",
+    "How do Next.js proxy header matchers prevent unnecessary serverless function invocations on static pages?",
+    "What image compression pipeline reduces smartphone field photographs by over 95% while removing GPS metadata?",
+    "How does We Do Charity fund domain renewals if 0% of donations go toward hosting overhead?"
+  ],
+  "directAnswer": "We Do Charity runs its public audit portal at $0.00 monthly cloud cost by pairing static HTML pre-rendering on Vercel with Cloudflare R2 zero-egress storage. Offline compression shrinks 320+ field photos to 46.5 MB of WebP files, while R2 streams 36 MP4 proof videos (1.84 GB) with zero bandwidth charges, protecting 791,976 BDT raised from hosting overhead.",
+  "keyTakeaways": [
+    "Offline cwebp preprocessing compresses 320+ field verification images from 1.21 GB of raw smartphone JPEGs down to 46.5 MB of EXIF-stripped WebP files (96.2% reduction), avoiding paid runtime image optimization.",
+    "Hosting 36 H.264 MP4 field proof videos (1.84 GB combined) on Cloudflare R2 delivers HTTP 206 byte-range streaming at $0.00 egress within R2's free 10 GB storage and 10 million Class B monthly read quota.",
+    "Build-time static route compilation and header-scoped proxy matchers keep monthly serverless compute under 2.4 GB-hours (2.4% of the 100 GB-hour free cap) and origin transfer under 6.8 GB/month.",
+    "Maintaining $0.00 recurring cloud bills preserves 100% of 791,976 BDT raised across 19 campaigns (704,236 BDT direct spend plus earmarked Zakat and stipend reserves) with domain costs paid personally by the four co-founders."
+  ],
+  "content": "## Why grassroots transparency portals burn donor funds on cloud bandwidth\n\nSmall humanitarian foundations face an uncomfortable infrastructure trap when they commit to radical visual proof. Publishing plain-text summary tables costs almost nothing to host, yet donors funding rural shelter reconstruction, concrete ring-slab latrines, and winter thermal distributions rightly expect verifiable evidence: timber and corrugated tin invoices, warehouse loading videos, and post-installation structural photographs. When a grassroots team uploads hundreds of high-resolution smartphone images and dozens of field videos to a conventional cloud stack, dynamic image resizing bills, database connection pools, and CDN egress charges quickly consume 8% to 15% of recurring micro-donations.\n\nAt We Do Charity, deducting server bills from relief budgets is prohibited by charter. Across 19 completed campaigns between October 2024 and April 2026, our team raised 791,976 BDT and deployed 704,236 BDT directly into verified field work plus earmarked Zakat and stipend reserves at 0% administrative overhead, while our four co-founders personally paid domain renewals, bKash cash-out fees, and transport expenses. Achieving **zero cost charity hosting vercel cloudflare r2** performance during burst traffic events like [Project Winter 2025](/projects/project-winter-2025) (131,263 BDT distributed across Sirajganj and Moulvibazar) and [Project Ramadan 2026](/projects/project-ramadan-2026) (85,800 BDT deployed starting Day 1 of Ramadan) required eliminating runtime compute waste at every layer.\n\n## Build-time static route pre-rendering and flat-file content compilation\n\nMost nonprofit websites run dynamic server-rendered CMS platforms where every visitor click triggers database queries, template hydration, and serverless CPU billing. During seasonal campaign peaks, when hundreds of donors open project audit links shared in WhatsApp groups or Facebook threads simultaneously, uncached server-side rendering burns through free-tier compute allowances within days. Instead of provisioning a managed SQL cluster for public page reads, our Next.js App Router build compiles every campaign dossier, impact pillar, field dispatch, and research study into static HTML and React Server Component payloads ahead of deployment using deterministic `generateStaticParams` routines.\n\nBecause verified campaign records live inside [Git-backed JSON ledgers](/blog/git-backed-json-ledgers-immutable-ngo-accounting) rather than an external paid database, public visitors browsing our [open financial dashboard](/dashboard) or reading district audit histories consume zero runtime database reads and zero serverless execution seconds. Serverless functions wake up exclusively for stateful operational actions: creating donation checkout intents, validating mobile payment webhooks, and authenticating passkey-protected admin sessions. Across a typical 30-day cycle, active function execution stays below 2.4 GB-hours against Vercel Hobby limits of 100 GB-hours, leaving 97.6% headroom for sudden Ramadan or cold-wave traffic spikes.\n\n## Strict proxy header matchers that prevent serverless invocation drift\n\nPre-rendering static pages at build time is not enough if an overly broad edge middleware or request proxy intercepts every incoming asset request. A common misconfiguration in modern React deployments is attaching a global request matcher that runs on `.webp` images, CSS stylesheets, font files, and client JavaScript bundles. Even when the proxy function simply calls `NextResponse.next()`, invoking runtime logic across 25 static sub-requests per page view multiplies invocation counts twenty-five-fold and risks overriding immutable CDN cache headers whenever crawler user-agents vary.\n\nTo prevent invocation drift, our request proxy uses two strict filters: a negative path regex that bypasses `/_next/static`, `/_next/image`, `/projects`, favicon files, and static media extensions, paired with a header condition that activates rewrites only when a client explicitly sends `Accept: text/markdown` for [AI-verifiable charity audits](/blog/ai-readable-ngo-transparency-llms-txt-mcp-json-ld). Standard browser sessions never touch runtime proxy code on public pages. Every pre-rendered HTML route and hashed asset serves straight from edge cache nodes with `Cache-Control: public, max-age=31536000, immutable` on static bundles, keeping total origin transfer under 6.8 GB per month against a 100 GB free ceiling.\n\n## Offline WebP transcoding and Cloudflare R2 zero-egress MP4 streaming\n\nCloud platforms frequently monetize static sites through on-demand image optimization quotas and video egress surcharges. Serving raw 3.8 MB smartphone JPEGs captured during low-light village inspections, such as the ring-slab toilet installation and fan setup in [Project Mira](/projects/project-mira) (13,544 BDT spent in Sirajganj), would either exhaust Vercel's 1,000 monthly on-demand image optimizations or bloat mobile page loads on rural 3G networks. Before committing any campaign gallery, our media verification lead runs an offline `cwebp` and `exiftool` pipeline that strips GPS coordinates and camera serial metadata (enforcing our Beneficiary Dignity Charter) while compressing 320+ photographs to a 1600-pixel ceiling at quality 78.\n\nThat local preprocessing shrinks average image weight from 3.8 MB to 142 KB, reducing our entire 320-photo archive from 1.21 GB to 46.5 MB (a 96.2% payload reduction) so `next/image` can run in `unoptimized` static mode at zero transformation cost. Video evidence requires a separate storage boundary: hosting 36 H.264 MP4 field verification clips (1.84 GB combined) inside Git or Vercel origin transfer would cap out bandwidth after roughly 1,400 full plays. Offloading all 36 MP4 files to Cloudflare R2 with `faststart` moov-atom placement enables HTTP 206 byte-range streaming at $0.00 egress cost within R2's free 10 GB storage and 10 million monthly Class B read tier.\n\n## Operational resilience during seasonal campaign surges and audit reviews\n\nSplitting static HTML and compressed WebP photographs onto Vercel edge caching while routing byte-range MP4 streams through Cloudflare R2 creates a durable, zero-bill architecture tailored for Bangladeshi mutual aid. Whether donors inspect pond-bank stabilization materials under our [climate-resilience and rural housing pillar](/impact/climate-resilience-housing), review earlier [pond-bank erosion and rural latrine dispatches](/news/tara-banu-pond-erosion-stabilization-project-mira-sanitary-latrine), verify cross-district relief in [Kushtia and Gopalganj](/blog/kushtia-gopalganj-rapid-verification-remote-districts), cross-check [bKash and Nagad TxID reconciliation](/blog/bkash-nagad-upay-manual-gateway-reconciliation-bangladesh), or audit our [annual operations report](/annual-report), page loads remain fast on entry-level Android phones without generating SaaS hosting debt. In field tests across Dhaka and Sirajganj mobile connections, median Largest Contentful Paint stays below 1.4 seconds on 4G handsets while monthly infrastructure invoices hold steady at $0.00. Every taka contributed by our community stays locked to physical materials, winter blankets, food packages, and dignified rural infrastructure rather than recurring cloud subscriptions.",
+  "dataTable": {
+    "caption": "We Do Charity Cloud Resource Consumption vs. Free-Tier Platform Ceilings (2026 Audit)",
+    "rows": [
+      {
+        "metric": "Field Photo Archive Weight (320+ WebP Files)",
+        "value": "46.5 MB total (142 KB mean)",
+        "benchmarkOrContext": "96.2% smaller than 1.21 GB raw smartphone JPEGs; zero runtime resizing cost"
+      },
+      {
+        "metric": "Field Verification Video Storage & Egress (36 MP4s)",
+        "value": "1.84 GB on Cloudflare R2 ($0.00/GB egress)",
+        "benchmarkOrContext": "18.4% of R2 10 GB free storage cap; unlimited egress bandwidth"
+      },
+      {
+        "metric": "Monthly Origin Bandwidth Transfer (Vercel)",
+        "value": "4.2 GB normal / 6.8 GB campaign peak",
+        "benchmarkOrContext": "Under 7% of Vercel 100 GB monthly Fast Origin Transfer limit"
+      },
+      {
+        "metric": "Monthly Serverless Function Compute",
+        "value": "2.4 GB-hours/month ($0.00 billed)",
+        "benchmarkOrContext": "Scoped strictly to donation webhooks, admin auth, and Markdown negotiation"
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "question": "What happens if a viral Ramadan campaign drives tens of thousands of concurrent readers to the audit pages?",
+      "answer": "Because every campaign page, blog study, and ledger summary is pre-rendered into static HTML and cached at CDN edge nodes with immutable asset headers, concurrent readers do not trigger database queries or serverless CPU execution. Video playback traffic routes directly to Cloudflare R2, which charges $0.00 for outbound egress."
+    },
+    {
+      "question": "Why disable on-demand Next.js image optimization instead of using default dynamic resizing?",
+      "answer": "Free cloud tiers cap on-demand image transformations at roughly 1,000 source images per month, after which galleries either fail to render or require paid upgrades. Pre-compressing all 320+ photos locally with cwebp to 142 KB average size while stripping GPS EXIF tags delivers fast mobile loading and privacy compliance at zero runtime cost."
+    },
+    {
+      "question": "Who pays for the wedocharity.com domain registration if monthly hosting is $0.00?",
+      "answer": "Annual domain registration fees, along with bKash and Nagad cash-out fees and volunteer field travel expenses, are paid personally out of pocket by the four co-founders (Ilias Ahmed, Mutasim Billah Mahin, Imtiaz Ahmed Dipto, and Md. Rabby Miah), maintaining 0% administrative deductions from donor funds."
+    }
+  ],
+  "citations": [
+    {
+      "title": "We Do Charity Annual Financial and Zero-Overhead Infrastructure Audit (2024-2026)",
+      "publisher": "We Do Charity",
+      "year": "2026",
+      "url": "https://wedocharity.com/annual-report"
+    },
+    {
+      "title": "Cloudflare R2 Object Storage: Free Tier Quotas and Zero-Egress Bandwidth Specification",
+      "publisher": "Cloudflare",
+      "year": "2026"
+    },
+    {
+      "title": "Vercel Hobby Plan Limits: Fast Origin Transfer, Static Asset Caching, and Function Execution",
+      "publisher": "Vercel",
+      "year": "2026"
+    }
+  ],
+  "tags": [
+    "Zero-Overhead Infrastructure",
+    "Cloudflare R2",
+    "Static Site Generation",
+    "Nonprofit Engineering"
+  ]
+}

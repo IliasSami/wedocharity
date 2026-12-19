@@ -1,0 +1,123 @@
+{
+  "id": "blog-50",
+  "slug": "git-backed-json-ledgers-immutable-ngo-accounting",
+  "title": "Git-Backed JSON Ledgers: Why Flat-File Version Control Beats Expensive SaaS CRMs for Small Foundations",
+  "subtitle": "How replacing $100-per-month nonprofit CRMs with schema-validated JSON files in Git saves 145,000 BDT annually while creating a cryptographic audit trail for every Taka.",
+  "excerpt": "A technical engineering study on git backed json ledger charity transparency, showing how flat-file version control eliminates $1,200+ annual SaaS database bills while auditing 791,976 BDT across 19 campaigns with immutable Git commit diffs.",
+  "publishedAt": "2026-02-21",
+  "updatedAt": "2026-04-12",
+  "author": "Mutasim Billah Mahin",
+  "authorRole": "Co-Founder & Sirajganj Operations Lead",
+  "readingTimeMinutes": 9,
+  "cluster": "zero-overhead-audit-systems",
+  "clusterLabel": "Zero-Overhead & Open Ledger Systems",
+  "pillarSlug": "education-access-opportunity",
+  "geography": "Dhaka",
+  "primaryKeyword": "git backed json ledger charity transparency",
+  "secondaryKeywords": [
+    "flat file version controlled ngo audit",
+    "zero database cost charity website",
+    "cryptographic commit history donations",
+    "open source mutual aid accounting"
+  ],
+  "heroImage": "/projects/project-18/122234305760572098.webp",
+  "heroAlt": "Verified field photograph from We Do Charity operations in Dhaka illustrating git backed json ledger charity transparency",
+  "galleryImages": [
+    "/projects/project-16/122224492292572098.webp",
+    "/projects/project-10/122170306058572098.webp"
+  ],
+  "fanOutQueries": [
+    "Why do commercial nonprofit CRMs and cloud SQL databases waste money for grassroots foundations in Bangladesh?",
+    "How does Git commit hashing prevent silent retroactive edits to charity financial ledgers?",
+    "How are bKash and Nagad donor phone numbers kept private in a public Git-backed JSON repository?",
+    "Can flat-file JSON ledgers scale to hundreds of campaigns without slowing down a Next.js website?",
+    "How do build-time schema checks prevent arithmetic reconciliation errors across charity campaigns?"
+  ],
+  "directAnswer": "Storing charity campaign accounts in schema-validated, Git-tracked JSON files eliminates $100 to $300 per month (145,000 to 435,000 BDT annually) in SaaS CRM and managed database fees. At We Do Charity, flat-file Git ledgers verify 791,976 BDT raised and 704,236 BDT spent across 19 campaigns with cryptographic commit histories, zero runtime database vulnerabilities, and 0 BDT monthly infrastructure cost.",
+  "keyTakeaways": [
+    "One month of a $100 SaaS nonprofit CRM subscription (~12,100 BDT) exceeds the entire 11,000 BDT grant that secured a public university admission seat in Campaign #4.",
+    "Every update across 19 campaigns (791,976 BDT raised, 704,236 BDT direct spend, 89,800 BDT reserves) produces an immutable, timestamped Git diff signed by co-founder review.",
+    "Compile-time TypeScript and Zod schema gates block deployment if campaign totals, surplus allocations, or media references fail strict structural validation.",
+    "Static JSON compilation eliminates SQL injection surfaces and runtime database outages during peak Ramadan and winter cold-wave donation surges."
+  ],
+  "content": "## The humanitarian opportunity cost of $100-per-month nonprofit software\n\nSoftware vendors market cloud donor-management CRMs and managed relational databases to small charities as essential modernization. In Western currencies, a $100 to $250 monthly SaaS stack (combining donor CRM seats, managed PostgreSQL hosting, and automated reporting plugins) looks modest. Converted into Bangladeshi field purchasing power at ~121 BDT per US dollar, however, $1,200 to $3,000 per year equals 145,000 to 363,000 BDT in recurring overhead.\n\nMeasured against verified grassroots unit costs in rural Bangladesh, that software bill represents a severe opportunity cost. Under our [education access and opportunity](/impact/education-access-opportunity) pillar, securing Md. Omar Faruk's public university admission seat at Begum Rokeya University in October 2024 required an exact grant of 11,000 BDT. Constructing a complete rural home for Rahela Chachi in Sirajganj in December 2025 cost 40,650 BDT. Paying a commercial SaaS vendor $100 every month destroys the financial equivalent of one public university enrollment every 28 days, or three complete rural widow homes every year. Under our [founder-funded 0% overhead model](/blog/founder-funded-zero-overhead-charity-architecture), we refused both deducting software bills from donations and burning founder capital on idle database servers when flat-file version control delivers stronger cryptographic integrity for 0 BDT.\n\n## Why spreadsheets fail tamper-evidence and SaaS CRMs obscure public diffs\n\nGrassroots collectives that avoid paid CRMs typically publish a view-only Google Sheet or an HTML summary table backed by a WordPress database. Both approaches suffer from an audit flaw: mutability without public history. An administrator with edit credentials can alter a historical collection figure, reclassify an unspent surplus, or delete a duplicate entry, and external donors viewing the live URL see only the latest state with zero visibility into when or why the numbers changed.\n\nGit solves ledger mutability using content-addressable storage. Every time a structured JSON file inside our repository is created or updated, Git computes a cryptographic hash over the exact file tree, parent commit hash, author identity, and timestamp. Nobody can silently rewrite a February disbursement figure in April without altering every downstream commit hash on the main branch. Any correction, reserve reallocation, or newly closed campaign appears as an explicit, color-coded line diff showing exact additions and deletions.\n\n## How schema-validated JSON and Git commits govern 791,976 BDT in aid\n\nRather than storing unstructured notes, We Do Charity enforces strict TypeScript and Zod validation schemas across every JSON file in our repository at compile time. Before any commit deploys to production, automated build checks verify required keys, data types, campaign identifiers, media paths, and cross-references across all 19 completed campaigns (791,976 BDT raised and 704,236 BDT direct campaign spend through April 2026). If a JSON comma is misplaced, a mandatory audit field is blank, or a project slug fails to resolve, the static build halts immediately and refuses deployment.\n\nComplex multi-phase campaigns benefit most from version-controlled JSON accounting. Consider [Project Ramadan 2025](/projects/project-ramadan-2025), where public collections reached 204,509 BDT while immediate Ramadan food packs, tailored orphan garments, and urgent house repairs consumed 114,709 BDT. As documented in our [Ramadan 2025 surplus reallocation audit](/news/ramadan-2025-audit-204509-bdt-food-tailoring-surplus-reallocation), tracking the remaining 89,800 BDT as earmarked Zakat and stipend reserves alongside 2,060 BDT in founder-covered overspends across earlier campaigns requires transparent state tracking over time. High-volume seasonal drives like [Project Winter 2025](/projects/project-winter-2025) (131,263 BDT raised and spent across 201 packages and 35 blankets in Sirajganj and Moulvibazar) and [Project Ramadan 2026](/projects/project-ramadan-2026) (85,800 BDT deployed on Day 1 of Ramadan) follow the exact same pull-request workflow: field receipts are verified first, JSON ledger entries are committed second, and the static site rebuilds automatically.\n\nWhen field leads coordinate simultaneously across districts, such as matching Sirajganj distributions with cold-wave and shelter work covered in our [Moulvibazar Sadar and Sylhet tea-belt field guide](/blog/moulvibazar-sadar-sylhet-tea-belt-humanitarian-field-guide), Git branches prevent conflicting ledger edits. Each co-founder submits campaign figures with attached receipt hashes, and another co-founder reviews the diff before merging to main.\n\n## Privacy boundaries between raw MFS webhooks and public repository commits\n\nImmutable version control demands strict discipline around personally identifiable information (PII). Once a phone number, national ID, or home GPS coordinate enters a public Git commit, purging it requires rewriting repository history. Under our January 2026 Beneficiary Dignity Charter and donor privacy rules, raw payment logs never touch Git.\n\nAs detailed in our guide on [reconciling bKash, Nagad, Upay, and PipraPay gateways](/blog/bkash-nagad-upay-manual-gateway-reconciliation-bangladesh), co-founders deduplicate incoming mobile Transaction IDs (TxIDs) and sender digits in an encrypted offline staging sheet first. Only sanitized aggregates, masked verification references, protective recipient aliases (such as \"Dukhuni Aunty\" or \"Rahela Chachi\"), union-level location tags, and stamped vendor invoice pointers are committed into the public JSON ledger. Heavy photographic evidence (wholesale `arat` memos, concrete ring-slab installations, and counted ration rows) is stored separately in WebP format on zero-egress object storage, keeping the entire text ledger repository lightweight, cloneable in seconds, and free of binary bloat.\n\n## Serving static dashboards, 3D graphs, and AI audit queries at zero runtime cost\n\nStoring structured campaign records as flat JSON files inside the application codebase unlocks three technical advantages simultaneously:\n\n1. **Zero runtime failure or SQL attack surface:** Because Next.js compiles all JSON ledgers into static pages and pre-computed JSON endpoints at build time, there is no live SQL connection pool to crash when thousands of visitors inspect a Ramadan appeal simultaneously, and zero database port exposed to credential-stuffing or injection attacks. Pairing Git ledgers with [Vercel free-tier builds and Cloudflare R2](/blog/running-high-traffic-charity-platform-vercel-free-tier-cloudflare-r2) keeps monthly server bills at 0 BDT.\n2. **Instant cross-platform visualization:** The exact same canonical JSON files power our [live financial reconciliation dashboard](/dashboard), annual report tables, and interactive spatial knowledge graph without duplicate data entry or API latency.\n3. **Machine-readable verification:** As announced in our [open knowledge graph and MCP audit server launch](/news/open-knowledge-graph-mcp-audit-server-cloudflare-r2-launch-2026), deterministic JSON schemas allow independent auditors, journalists, and AI answer engines to verify every Taka raised and spent directly from structured source files rather than scraping opaque PDF scans.",
+  "dataTable": {
+    "caption": "Architectural Comparison: Git-Backed Flat-File JSON Ledgers vs SaaS Nonprofit CRMs & Shared Spreadsheets",
+    "rows": [
+      {
+        "metric": "Annual Software & Database Cost",
+        "value": "0 BDT / year (Git + static JSON)",
+        "benchmarkOrContext": "$1,200-$3,600/yr (145,000-435,000 BDT) for SaaS nonprofit CRMs and managed Postgres instances"
+      },
+      {
+        "metric": "Audit Trail & Tamper Evidence",
+        "value": "Cryptographic Git commit hashes & line diffs",
+        "benchmarkOrContext": "Google Sheets and SaaS admin panels permit silent cell overwrites invisible to external donors"
+      },
+      {
+        "metric": "Runtime Security & Peak Uptime",
+        "value": "Zero live database; CDN-cached static JSON",
+        "benchmarkOrContext": "Zero connection-pool exhaustion or SQL injection attack surface during Ramadan traffic spikes"
+      },
+      {
+        "metric": "Humanitarian Opportunity Cost Saved",
+        "value": "13+ public university seats / year preserved",
+        "benchmarkOrContext": "Saving 145,000 BDT/yr in CRM fees equals thirteen 11,000 BDT university enrollment rescues"
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "question": "Does putting a charity ledger in Git expose donor mobile numbers or vulnerable family addresses?",
+      "answer": "Never. Raw mobile banking logs containing phone numbers are reconciled offline before commit. Only masked transaction references, verified BDT totals, union-level geography, protective beneficiary aliases, and Cloudflare R2 invoice image paths enter the public JSON repository."
+    },
+    {
+      "question": "What happens if a typo is discovered in a published campaign total?",
+      "answer": "Unlike a spreadsheet where an administrator can quietly overwrite a number, fixing an error in a Git-backed JSON ledger requires a dedicated correction commit with an explicit commit message showing the exact old line, new line, author, and timestamp permanently in repository history."
+    },
+    {
+      "question": "At what transaction volume would a charity outgrow flat-file JSON ledgers?",
+      "answer": "A static Next.js build easily compiles tens of thousands of structured JSON records in seconds while keeping historical repository size under 20 megabytes (since photos live on Cloudflare R2). Small and mid-sized foundations running dozens of annual campaigns never hit a technical ceiling."
+    }
+  ],
+  "citations": [
+    {
+      "title": "We Do Charity Open Ledger & Machine-Readable Campaign Reconciliation Dashboard",
+      "publisher": "We Do Charity",
+      "year": "2026",
+      "url": "https://wedocharity.com/dashboard"
+    },
+    {
+      "title": "Pro Git (2nd Edition): Git Internals, Content-Addressable Objects, and Cryptographic Integrity",
+      "publisher": "Apress / Git SCM Documentation",
+      "year": "2024"
+    },
+    {
+      "title": "We Do Charity Annual Financial & Technical Governance Report (2024-2026)",
+      "publisher": "We Do Charity",
+      "year": "2026",
+      "url": "https://wedocharity.com/annual-report"
+    }
+  ],
+  "tags": [
+    "Git Accounting",
+    "JSON Open Ledger",
+    "Zero Overhead Tech",
+    "NGO Audit Transparency"
+  ],
+  "relatedProjectIds": [
+    "project-ramadan-2026",
+    "project-winter-2025",
+    "project-ramadan-2025"
+  ],
+  "relatedBlogSlugs": [
+    "running-high-traffic-charity-platform-vercel-free-tier-cloudflare-r2",
+    "bkash-nagad-upay-manual-gateway-reconciliation-bangladesh",
+    "founder-funded-zero-overhead-charity-architecture",
+    "moulvibazar-sadar-sylhet-tea-belt-humanitarian-field-guide"
+  ],
+  "relatedNewsSlugs": [
+    "open-knowledge-graph-mcp-audit-server-cloudflare-r2-launch-2026",
+    "ramadan-2025-audit-204509-bdt-food-tailoring-surplus-reallocation"
+  ]
+}

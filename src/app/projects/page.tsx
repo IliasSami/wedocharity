@@ -1,30 +1,20 @@
 import { Metadata } from "next";
 import { getProjects } from "@/lib/contentParser";
 import { getProjectsListSchema } from "@/lib/schemaGenerator";
+import { buildPageMetadata } from "@/lib/seoMetadata";
 import ProjectsClient from "./ProjectsClient";
 
-export const metadata: Metadata = {
-  title: "Completed Projects | We Do Charity",
-  description: "Explore our completed mutual aid projects across Bangladesh. 100% transparency in every initiative.",
-  alternates: {
-    canonical: "https://wedocharity.com/projects"
-  },
-  openGraph: {
-    title: "Humanitarian Projects & Impact Ledger",
-    description: "Browse We Do Charity's completed humanitarian projects across Bangladesh. Explore our transparent impact ledger for winter relief, education, and home repairs.",
-    url: "https://wedocharity.com/projects",
-    images: [{ url: "/wedocharity_og_cover_branded.jpg", width: 1200, height: 630, alt: "We Do Charity Impact" }],
-    type: "website"
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Humanitarian Projects & Impact Ledger",
-    description: "Browse We Do Charity's completed humanitarian projects across Bangladesh. Explore our transparent impact ledger for winter relief, education, and home repairs.",
-    images: ["/wedocharity_og_cover_branded.jpg"]
-  }
-};
-
-import { Suspense } from "react";
+export const metadata: Metadata = buildPageMetadata({
+  title: "19 Completed & Audited Charity Campaigns",
+  description:
+    "Explore all 19 verified mutual aid campaigns executed by We Do Charity Foundation across Sirajganj, Moulvibazar, Kushtia, Gopalganj, and Gaza with 100% direct disbursement.",
+  path: "/projects",
+  keywords: [
+    "we do charity completed projects",
+    "audited charity campaigns bangladesh",
+    "sirajganj moulvibazar mutual aid archive",
+  ],
+});
 
 export default function ProjectsPage() {
   const projects = getProjects();
@@ -36,9 +26,7 @@ export default function ProjectsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(projectsSchema) }}
       />
-      <Suspense fallback={<div>Loading projects...</div>}>
-        <ProjectsClient projects={projects} />
-      </Suspense>
+      <ProjectsClient projects={projects} />
     </>
   );
 }

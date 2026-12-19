@@ -1,18 +1,20 @@
 {
   "id": "update-1",
   "slug": "q1-2026-field-report",
-  "title": "Q1 2026 Field Report: Expanded Education Initiatives",
-  "date": "2026-04-15",
-  "author": "We Do Charity Team",
+  "title": "Q1 2026 Field Report: Winter 2025 Completion, Day-1 Ramadan Zakat & SSC 2020 Batch Drive",
+  "date": "2026-03-25",
+  "author": "We Do Charity Field Desk",
   "category": "Field Report",
-  "excerpt": "A comprehensive look at our newly expanded education initiatives across rural Bangladesh, including new madrasa enrollments and facility upgrades.",
-  "content": "\n# Q1 2026 Field Report\n\nWe are thrilled to share our progress for the first quarter of 2026. Thanks to our generous donors, we have expanded our educational footprint significantly.\n\n## Key Highlights\n- **New Enrollments**: We successfully enrolled 50 new orphans into fully-funded Hifz programs.\n- **Facility Upgrades**: Two existing madrasas received brand new sanitation facilities and safe drinking water tube wells.\n- **Winter Relief Wrap-up**: Our final distributions for the winter season reached an additional 500 families in the northern regions.\n\n> \"Education is the most powerful weapon which you can use to change the world.\" \n\nOur focus remains on sustainable, long-term impact. By investing in these children, we are investing in the future of their communities.\n\n### Financial Overview\nAs always, we maintain our strict 100% donation policy. Every single Taka donated has gone directly to these initiatives. We will be publishing a detailed financial breakdown in our upcoming annual report.\n    ",
+  "excerpt": "Audited summary of Q1 2026 operations across Sirajganj and Moulvibazar, covering ৳131,263 in winter thermal distributions, ৳85,800 in Day-1 Ramadan Zakat rations, and the ৳9,500 SSC 2020 orphan collaboration.",
+  "content": "## Verified Q1 2026 Disbursements\n\nBetween January and March 2026, regional coordinators in Sirajganj and Moulvibazar closed three major field cycles with 100% direct disbursement:\n\n- **Project Winter 2025 Wrap-Up (Campaign #16)**: Completed on January 5, 2026 with **৳131,263** raised and spent (exceeding the initial ৳90,000 target), delivering 151 winter packages and 35 blankets in Sirajganj alongside 50 packages across Moulvibazar and Sylhet.\n- **Project Ramadan 2026 (Campaign #18)**: Deployed **৳85,800** starting Day 1 of Ramadan in Sirajganj using household-calibrated Big Packages (৳3,350) and Mini Packages (৳770), plus emergency support for a bereaved mill driver's family and a disabled former van-puller.\n- **SSC 2020 Batch Orphan Collaboration (Campaign #19)**: Co-funded **৳9,500** on March 18, 2026 in the Unukha Pagla Pir High School area of Sirajganj, providing Iftar and Eid gifts for 6 orphan students.\n\n## Ledger & Media Verification\n\nAll item receipts, package compositions, and 85+ new field photographs and video clips from Campaigns #16, #18, and #19 are archived permanently in the [Live Transparency Ledger](/dashboard) and [Campaign Directory](/projects).",
   "images": [
-    "/wedocharity_og_cover_branded.jpg"
+    "/projects/project-18/122234305370572098.webp"
   ],
   "tags": [
-    "Education",
+    "Field Report",
+    "Ramadan 2026",
     "Winter Relief",
-    "Sanitation"
-  ]
+    "Sirajganj"
+  ],
+  "projectId": "project-ramadan-2026"
 }

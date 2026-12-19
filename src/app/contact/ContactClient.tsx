@@ -1,225 +1,228 @@
 "use client";
 
-import { useState } from "react";
-import { 
-  Phone, Mail, MapPin, Send, CheckCircle, 
-  MessageSquare, HelpCircle 
-} from "lucide-react";
+import React, { useState } from "react";
+import { Phone, Mail, MapPin, Send, CheckCircle2, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { useLanguage } from "@/context/LanguageContext";
 
 export default function ContactClient({ config }: { config: any }) {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     subject: "",
-    message: ""
+    message: "",
   });
   const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [referenceId, setReferenceId] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setError(null);
 
-    // Simulate contact form submission
-    setTimeout(() => {
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(data.error || "Unable to submit message. Please verify your email and message length.");
+      } else {
+        setReferenceId(data.referenceId || "INQ-VERIFIED");
+        setFormData({ name: "", email: "", subject: "", message: "" });
+      }
+    } catch {
+      setError("Network error reaching the foundation desk. You can also email ilias@wedocharity.com directly.");
+    } finally {
       setLoading(false);
-      setSuccess(true);
-      setFormData({ name: "", email: "", subject: "", message: "" });
-    }, 1500);
+    }
   };
 
   return (
-    <>
-      <div className="flex flex-col min-h-screen bg-white dark:bg-black font-sans">
-      {/* Hero Header */}
-      <section className="pt-32 pb-16 md:pt-40 md:pb-24 px-4 bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
-        <div className="container mx-auto max-w-6xl">
-          <h1 className="text-4xl md:text-6xl font-black uppercase mb-6 flex items-center">
-            <MessageSquare className="mr-4 h-10 w-10 md:h-14 md:w-14" /> Contact Us
-          </h1>
-          <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-400 max-w-3xl font-medium leading-relaxed">
-            Have questions about our transparency report, project audit trails, or how to get involved? Get in touch with our co-founders directly.
+    <div className="pt-28 sm:pt-36 pb-20 px-6">
+      <div className="mx-auto max-w-6xl space-y-16">
+        <div className="max-w-2xl space-y-4">
+          <span className="caption-3 uppercase tracking-wider text-[var(--accent-emerald)]">
+            Direct Co-Founder Desk
+          </span>
+          <h1 className="heading-1 text-[var(--ink-primary)]">Contact We Do Charity</h1>
+          <p className="body-3 text-[var(--ink-secondary)]">
+            Questions regarding campaign receipts, Zakat allocation, batch partnerships, or field volunteering go directly to our co-founders with zero intermediary support desk.
           </p>
         </div>
-      </section>
 
-      {/* Main Grid Content */}
-      <section className="py-24 px-4 bg-white dark:bg-black">
-        <div className="container mx-auto max-w-6xl">
-          <div className="flex flex-col lg:flex-row gap-16">
-            
-            {/* Contact Form Card */}
-            <div className="lg:w-2/3">
-              <div className="bg-gray-50 dark:bg-gray-900/40 border border-gray-200 dark:border-gray-800 rounded-3xl p-8 md:p-12 shadow-xl">
-                <h2 className="text-2xl font-extrabold uppercase mb-8">Send a Message</h2>
-                
-                {success ? (
-                  <div className="p-8 bg-green-50/50 dark:bg-green-950/10 border border-green-200 dark:border-green-800/20 rounded-2xl text-center space-y-4">
-                    <CheckCircle className="h-16 w-16 text-green-600 mx-auto animate-bounce" />
-                    <h3 className="text-xl font-bold">Message Sent Successfully!</h3>
-                    <p className="text-gray-600 dark:text-gray-400 text-sm max-w-md mx-auto">
-                      Thank you for reaching out. A co-founder from We Do Charity will review your request and get back to you shortly.
-                    </p>
-                    <button 
-                      onClick={() => setSuccess(false)}
-                      className="mt-4 bg-black text-white dark:bg-white dark:text-black py-2.5 px-6 rounded-full text-xs font-bold uppercase tracking-wider"
-                    >
-                      Send Another Message
-                    </button>
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="space-y-6">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Your Name</label>
-                        <input 
-                          type="text" 
-                          required 
-                          value={formData.name}
-                          onChange={(e) => setFormData({...formData, name: e.target.value})}
-                          placeholder="Anisur Rahman"
-                          className="w-full px-4 py-3 text-sm rounded-xl border border-gray-200 dark:border-gray-800 bg-transparent focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white transition-all"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Email Address</label>
-                        <input 
-                          type="email" 
-                          required 
-                          value={formData.email}
-                          onChange={(e) => setFormData({...formData, email: e.target.value})}
-                          placeholder="anis@example.com"
-                          className="w-full px-4 py-3 text-sm rounded-xl border border-gray-200 dark:border-gray-800 bg-transparent focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white transition-all"
-                        />
-                      </div>
-                    </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div className="lg:col-span-7 surface-card rounded-3xl p-6 sm:p-10">
+            <h2 className="heading-5 text-[var(--ink-primary)] mb-6">Send a verified inquiry</h2>
 
-                    <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Subject</label>
-                      <input 
-                        type="text" 
-                        required 
-                        value={formData.subject}
-                        onChange={(e) => setFormData({...formData, subject: e.target.value})}
-                        placeholder="Inquiry about Project 12 / Transparency details"
-                        className="w-full px-4 py-3 text-sm rounded-xl border border-gray-200 dark:border-gray-800 bg-transparent focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white transition-all"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Message</label>
-                      <textarea 
-                        rows={6}
-                        required 
-                        value={formData.message}
-                        onChange={(e) => setFormData({...formData, message: e.target.value})}
-                        placeholder="Please write details about your query or feedback..."
-                        className="w-full px-4 py-3 text-sm rounded-xl border border-gray-200 dark:border-gray-800 bg-transparent focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white transition-all"
-                      />
-                    </div>
-
-                    <button 
-                      type="submit"
-                      disabled={loading}
-                      className="w-full bg-black text-white dark:bg-white dark:text-black py-4 rounded-xl font-bold text-sm hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2"
-                    >
-                      {loading ? "Sending Message..." : <><Send className="h-4 w-4" /> Send Message</>}
-                    </button>
-                  </form>
-                )}
+            {error && (
+              <div className="mb-6 p-4 rounded-2xl bg-red-500/10 border border-red-500/20 caption-1 text-red-600 dark:text-red-400">
+                {error}
               </div>
-            </div>
+            )}
 
-            {/* Sidebar info */}
-            <div className="lg:w-1/3 space-y-8">
-              <div className="bg-gray-50 dark:bg-gray-900/40 border border-gray-200 dark:border-gray-800 p-8 rounded-3xl shadow-sm">
-                <h2 className="text-lg font-bold uppercase tracking-wide mb-6 border-b pb-4 border-gray-200 dark:border-gray-800">
-                  Co-Founder Desk
-                </h2>
-                
-                <ul className="space-y-6">
-                  <li className="flex items-start">
-                    <Phone className="h-5 w-5 mr-4 text-gray-400 mt-1" />
-                    <div>
-                      <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500">Contact Number</p>
-                      <p className="text-md font-semibold text-gray-800 dark:text-gray-200">+880 1726-021267</p>
-                    </div>
-                  </li>
-                  <li className="flex items-start">
-                    <Mail className="h-5 w-5 mr-4 text-gray-400 mt-1" />
-                    <div>
-                      <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500">Email Address</p>
-                      <p className="text-md font-semibold text-gray-800 dark:text-gray-200">ilias@wedocharity.com</p>
-                    </div>
-                  </li>
-                  <li className="flex items-start">
-                    <MapPin className="h-5 w-5 mr-4 text-gray-400 mt-1" />
-                    <div>
-                      <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500">Office Location</p>
-                      <p className="text-sm font-semibold text-gray-800 dark:text-gray-200 leading-relaxed">
-                        West Shewrapara, Mirpur 271,<br />
-                        Dhaka 1216, Bangladesh
-                      </p>
-                    </div>
-                  </li>
-                </ul>
+            {referenceId ? (
+              <div className="p-8 rounded-2xl bg-[var(--accent-emerald-soft)] border border-emerald-500/20 text-center space-y-4">
+                <CheckCircle2 className="h-10 w-10 text-[var(--accent-emerald)] mx-auto" />
+                <h3 className="title-1 text-[var(--ink-primary)]">Inquiry logged ({referenceId})</h3>
+                <p className="body-6 text-[var(--ink-secondary)] max-w-md mx-auto">
+                  Your message has been routed to the co-founder desk at ilias@wedocharity.com. Expect a direct response within 24 hours.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setReferenceId(null)}
+                  className="button-sm px-5 py-2.5 rounded-full bg-[var(--ink-primary)] text-[var(--surface-card)]"
+                >
+                  Send Another Message
+                </button>
               </div>
-
-              {/* FAQ box */}
-              <div className="bg-gray-50 dark:bg-gray-900/40 border border-gray-200 dark:border-gray-800 p-8 rounded-3xl shadow-sm">
-                <h2 className="text-md font-bold uppercase tracking-wide mb-4 flex items-center gap-2">
-                  <HelpCircle className="h-4 w-4 text-black dark:text-white" /> Quick Questions
-                </h2>
-                <div className="space-y-4 text-xs leading-relaxed text-gray-600 dark:text-gray-400">
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <p className="font-bold text-gray-800 dark:text-gray-200 mb-1">Q: How can I verify transaction reports?</p>
-                    <p>A: Go to our transparent <Link href="/dashboard" className="underline font-semibold hover:text-black dark:hover:text-white">Ledger Dashboard</Link> which outlines raised and spent budgets for all campaigns.</p>
+                    <label htmlFor="contact-name" className="caption-3 text-[var(--ink-secondary)] block mb-2">
+                      Full Name
+                    </label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      required
+                      minLength={2}
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      placeholder="Anisur Rahman"
+                      className="w-full px-4 py-3 rounded-xl bg-[var(--surface-subtle)] border border-[var(--border-subtle)] text-sm text-[var(--ink-primary)]"
+                    />
                   </div>
                   <div>
-                    <p className="font-bold text-gray-800 dark:text-gray-200 mb-1">Q: Can I join as a fieldwork volunteer?</p>
-                    <p>A: Yes! Send us a message with your geography details and we will connect you to our district lead coordinator.</p>
+                    <label htmlFor="contact-email" className="caption-3 text-[var(--ink-secondary)] block mb-2">
+                      Email Address
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      required
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      placeholder="anis@example.com"
+                      className="w-full px-4 py-3 rounded-xl bg-[var(--surface-subtle)] border border-[var(--border-subtle)] text-sm text-[var(--ink-primary)]"
+                    />
                   </div>
                 </div>
-              </div>
+
+                <div>
+                  <label htmlFor="contact-subject" className="caption-3 text-[var(--ink-secondary)] block mb-2">
+                    Subject
+                  </label>
+                  <input
+                    id="contact-subject"
+                    type="text"
+                    required
+                    minLength={2}
+                    value={formData.subject}
+                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                    placeholder="Audit question, Zakat inquiry, or alumni collaboration"
+                    className="w-full px-4 py-3 rounded-xl bg-[var(--surface-subtle)] border border-[var(--border-subtle)] text-sm text-[var(--ink-primary)]"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="contact-message" className="caption-3 text-[var(--ink-secondary)] block mb-2">
+                    Message
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    rows={5}
+                    required
+                    minLength={10}
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    placeholder="Share full context so our regional or operations lead can assist promptly..."
+                    className="w-full px-4 py-3 rounded-xl bg-[var(--surface-subtle)] border border-[var(--border-subtle)] text-sm text-[var(--ink-primary)]"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full button-md py-3.5 rounded-xl bg-[var(--accent-emerald)] hover:bg-[var(--accent-emerald-hover)] text-white transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                >
+                  <Send className="h-4 w-4" />
+                  <span>{loading ? "Submitting Inquiry..." : "Send to Co-Founder Desk"}</span>
+                </button>
+              </form>
+            )}
+          </div>
+
+          <div className="lg:col-span-5 space-y-6">
+            <div className="surface-card rounded-3xl p-6 sm:p-8 space-y-6">
+              <h2 className="heading-6 text-[var(--ink-primary)]">Operations Coordinates</h2>
+              <ul className="space-y-5">
+                <li className="flex items-start gap-3.5">
+                  <Mail className="h-5 w-5 text-[var(--accent-emerald)] shrink-0 mt-0.5" />
+                  <div>
+                    <span className="caption-4 text-[var(--ink-tertiary)] block">Executive Email</span>
+                    <a
+                      href="mailto:ilias@wedocharity.com"
+                      className="body-4 font-mono text-[var(--ink-primary)] hover:text-[var(--accent-emerald)]"
+                    >
+                      ilias@wedocharity.com
+                    </a>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3.5">
+                  <Phone className="h-5 w-5 text-[var(--accent-emerald)] shrink-0 mt-0.5" />
+                  <div>
+                    <span className="caption-4 text-[var(--ink-tertiary)] block">Verification Line</span>
+                    <p className="body-4 font-mono text-[var(--ink-primary)]">
+                      {config?.contact?.phone || "+880 1726-021267"}
+                    </p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3.5">
+                  <MapPin className="h-5 w-5 text-[var(--accent-emerald)] shrink-0 mt-0.5" />
+                  <div>
+                    <span className="caption-4 text-[var(--ink-tertiary)] block">Central Hub</span>
+                    <p className="body-5 text-[var(--ink-primary)]">
+                      West Shewrapara, Mirpur 271, Dhaka 1216, Bangladesh
+                    </p>
+                  </div>
+                </li>
+              </ul>
             </div>
 
+            <div className="surface-card rounded-3xl p-6 sm:p-8 space-y-4">
+              <h3 className="title-2 text-[var(--ink-primary)]">Need to nominate a family for aid?</h3>
+              <p className="body-6 text-[var(--ink-secondary)]">
+                For rural housing repairs, sanitary latrines, or emergency university enrollment bridges, use our structured community referral form.
+              </p>
+              <Link
+                href="/apply"
+                className="button-sm text-[var(--accent-emerald)] hover:underline inline-flex items-center gap-1"
+              >
+                Open Aid Nomination Form <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
         </div>
-      </section>
 
-      {/* Interactive Location Map */}
-      <section className="py-16 px-4 bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800">
-        <div className="container mx-auto max-w-6xl">
-          <div className="mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-            <div>
-              <h2 className="text-xl font-bold uppercase">Our Physical Desk Location</h2>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Mirpur, Dhaka - Physical Verification Hub & Operations Center</p>
-            </div>
-            <a 
-              href="https://www.google.com/maps/place/We+Do+Charity/@23.506657,90.3443647,7z/data=!3m1!4b1!4m6!3m5!1s0x87ab067ecba0839b:0x804a050c7fccc3!8m2!3d23.506657!4d90.3443647!16s%2Fg%2F11wmj3wrvh?entry=ttu"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold uppercase border border-black dark:border-white rounded-full hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
-            >
-              View on Google Maps
-            </a>
-          </div>
-          <div className="relative w-full h-[450px] rounded-3xl overflow-hidden shadow-lg border border-gray-200 dark:border-gray-800 bg-gray-100 dark:bg-gray-950">
-            <iframe 
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3747160.1251429403!2d87.70380692293791!3d23.484402043545963!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x87ab067ecba0839b%3A0x804a050c7fccc3!2sWe%20Do%20Charity!5e0!3m2!1sen!2sbd!4v1783933512255!5m2!1sen!2sbd" 
-              width="100%" 
-              height="100%" 
-              style={{ border: 0 }} 
-              allowFullScreen={true}
-              loading="lazy" 
+        <div className="surface-card rounded-3xl p-2 overflow-hidden">
+          <div className="relative w-full h-[380px] rounded-2xl overflow-hidden bg-[var(--surface-subtle)]">
+            <iframe
+              title="We Do Charity Mirpur Dhaka Operations Map"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3747160.1251429403!2d87.70380692293791!3d23.484402043545963!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x87ab067ecba0839b%3A0x804a050c7fccc3!2sWe%20Do%20Charity!5e0!3m2!1sen!2sbd!4v1783933512255!5m2!1sen!2sbd"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin"
             />
           </div>
         </div>
-      </section>
+      </div>
     </div>
-    </>
   );
 }

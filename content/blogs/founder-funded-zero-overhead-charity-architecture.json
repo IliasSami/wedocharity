@@ -1,0 +1,124 @@
+{
+  "id": "blog-49",
+  "slug": "founder-funded-zero-overhead-charity-architecture",
+  "title": "Inside the Founder-Funded 0% Overhead Model: Absorbing Cash-Out Fees, Hosting, and Field Travel",
+  "subtitle": "How four co-founders personally fund 1.85% mobile cash-out fees, rural field transport, domain bills, and campaign budget overruns across 791,976 BDT in audited donations.",
+  "excerpt": "An accounting breakdown of the founder funded zero overhead charity model at We Do Charity, detailing how four co-founders absorb bKash cash-out fees, rural CNG travel, cloud costs, and 2,060 BDT in campaign deficit top-ups.",
+  "publishedAt": "2026-01-18",
+  "updatedAt": "2026-04-12",
+  "author": "Ilias Ahmed (Sami)",
+  "authorRole": "Co-Founder & Governance Lead",
+  "readingTimeMinutes": 8,
+  "cluster": "zero-overhead-audit-systems",
+  "clusterLabel": "Zero-Overhead & Open Ledger Systems",
+  "pillarSlug": "community-development-education",
+  "geography": "Dhaka, Sirajganj & Moulvibazar",
+  "primaryKeyword": "founder funded zero overhead charity model",
+  "secondaryKeywords": [
+    "absorbing bkash cashout fees charity",
+    "100 percent donation guarantee mechanics",
+    "covering overspend from founder pocket",
+    "campaign 5 and 7 deficit top up"
+  ],
+  "heroImage": "/projects/project-10/122170306016572098.webp",
+  "heroAlt": "Verified field photograph from We Do Charity operations in Dhaka, Sirajganj & Moulvibazar illustrating founder funded zero overhead charity model",
+  "galleryImages": [
+    "/projects/project-16/122224492256572098.webp",
+    "/projects/project-18/122234305712572098.webp"
+  ],
+  "fanOutQueries": [
+    "How does a charity in Bangladesh deliver 100% of a bKash or Nagad donation when agents charge up to 1.85% cash-out fees?",
+    "Who pays for website hosting, domain renewals, and rural rickshaw or CNG travel at We Do Charity?",
+    "What happens at We Do Charity when construction or winter blanket costs exceed the amount raised from donors?",
+    "How much have We Do Charity co-founders contributed to cover campaign deficits and payment friction since October 2024?",
+    "Can a founder-funded 0% overhead charity scale without hiring salaried office administrators?"
+  ],
+  "directAnswer": "Under We Do Charity's founder-funded 0% overhead architecture, all four co-founders personally pay every operational expense outside direct beneficiary materials. Across 19 completed campaigns totaling 791,976 BDT raised and 704,236 BDT deployed (plus 89,800 BDT in earmarked reserves), founders absorbed 10,493 to 13,028 BDT in mobile cash-out charges, all rural transport, domain renewals, and 2,060 BDT in campaign overruns.",
+  "keyTakeaways": [
+    "Four co-founders (Ilias Ahmed, Mutasim Billah Mahin, Imtiaz Ahmed Dipto, and Md. Rabby Miah) personally reimburse 1.49% to 1.85% bKash and Nagad withdrawal fees, preserving 10,493 to 13,028 BDT across 704,236 BDT in field disbursements.",
+    "When material invoices exceeded campaign collections in Campaigns #5 (+570 BDT), #7 (+1,040 BDT), and #8 (+450 BDT), founders covered the full 2,060 BDT variance rather than cutting project scope.",
+    "Replacing commercial SaaS CRMs and paid cloud databases with static Git-backed JSON ledgers, Vercel free-tier builds, and Cloudflare R2 keeps recurring software overhead at 0 BDT per month.",
+    "Home-union field presence in Sirajganj and Moulvibazar Sadar eliminates hotel per diems and vehicle rentals, leaving only local van and CNG fares paid directly out of founder pockets."
+  ],
+  "content": "## Why \"low overhead\" still leaks donor money in grassroots Bangladeshi relief\n\nMost small humanitarian initiatives in Bangladesh promise minimal administrative costs, yet informal cash leakage quietly erodes 8% to 15% of every campaign before a single corrugated tin sheet, blanket, or sack of rice reaches a village household. Even without salaried directors or Dhaka office rent, grassroots drives routinely pay mobile money agent withdrawal charges, inter-union auto-rickshaw fares, banner printing, packaging twine, and volunteer tea bills out of the same collection pool that holds public donations.\n\nWhen We Do Charity formalized our [October 2024 zero-overhead founding charter](/news/we-do-charity-founding-october-2024-zero-overhead-charter), the four co-founders (Ilias Ahmed, Mutasim Billah Mahin, Imtiaz Ahmed Dipto, and Md. Rabby Miah) established a strict structural boundary between donor capital and operational friction. Public funds may purchase beneficiary goods, construction materials, direct masonry labor on a recipient's home, or verified student fees exclusively. Every ancillary cost required to move, verify, document, or host those transactions is paid privately by the four co-founders. Across 19 audited campaigns from October 2024 through April 2026 under our [community development and mutual aid](/impact/community-development-education) framework, 791,976 BDT was raised and 704,236 BDT was deployed directly into field interventions alongside 89,800 BDT in safeguarded Zakat and stipend reserves, with exactly 0 BDT deducted for overhead.\n\n## Absorbing the 1.49% to 1.85% mobile financial service cash-out tax\n\nIn Bangladesh, grassroots fundraising runs overwhelmingly on Mobile Financial Services (MFS) such as bKash, Nagad, and Upay. While digital collection is instant, rural hardware merchants, bamboo traders, brick-kiln owners, and district rice wholesalers in Sirajganj and Moulvibazar settle invoices in physical currency to avoid retail merchant fees. Converting digital balances into physical banknotes at local MFS agents triggers a regulated withdrawal tariff ranging from 1.49% on designated app-linked agents up to 1.85% at standard cash counters.\n\nIn conventional student or community relief drives, collecting 100,000 BDT in a bKash wallet leaves only 98,150 BDT to 98,510 BDT on the table after cash-out. Donors who intended to give exact Zakat obligations unknowingly underpay by nearly 2%, or beneficiary rations shrink to absorb the difference. Under our protocol, ledger entries record the gross Taka figure sent by the donor. When a field lead withdraws campaign cash prior to bazaar procurement, the exact withdrawal fee is topped up in physical currency from the co-founders' personal wallet. Across 704,236 BDT in cumulative direct disbursements, including 131,263 BDT deployed during [Project Winter 2025](/projects/project-winter-2025) and 85,800 BDT during [Project Ramadan 2026](/projects/project-ramadan-2026), co-founders absorbed between 10,493 BDT and 13,028 BDT in MFS conversion friction so every campaign ledger stayed 100% intact.\n\n## Covering field overruns from founder pockets in Campaigns #5, #7, and #8\n\nReal-world rural procurement rarely lands on round numbers. Timber prices shift between initial inspection and purchase day, a collapsed porch requires two extra bundles of galvanized wire, or an additional destitute household appears on a winter verification list after public fundraising has closed. Rather than leaving structural repairs incomplete or reopening small nuisance appeals, our co-founders backstop minor campaign deficits directly.\n\nThree completed audits illustrate how deficit absorption works in practice:\n\n1. **Reshna Begum's backyard porch renovation (Campaign #5, Moulvibazar Sadar, November 2024):** Donors contributed 23,400 BDT against a 21,000 BDT initial estimate to rebuild a collapsed tin porch roof for a family supporting a visually impaired husband. Final corrugated tin, timber framing, and carpenter charges totaled 23,970 BDT. Co-founders covered the 570 BDT overrun immediately so construction finished before November rains.\n2. **Project Winter 2024 thermal distribution (Campaign #7, Sirajganj and Moulvibazar, December 2024):** Donors raised 43,200 BDT against a 38,430 BDT target. Field leads Md. Rabby Miah and Mutasim Billah Mahin procured 70 heavy thermal packages and 22 shawls for 95 verified beneficiaries at a final invoice cost of 44,240 BDT, absorbing the 1,040 BDT variance internally rather than dropping two elderly recipients from the list.\n3. **Sirajganj Madrasa bookshelf, bedding, and feast (Campaign #8, January 2025):** Collections closed at 7,650 BDT toward an 8,000 BDT goal to protect Quran and Hadith volumes, supply teacher bedding, and host a resident meal. Final vendor receipts reached 8,100 BDT, with the remaining 450 BDT topped up internally.\n\nCombined across those three interventions, 2,060 BDT in over-budget expenditure was absorbed without touching earmarked reserves from other campaigns such as [Project Ramadan 2025](/projects/project-ramadan-2025), where 204,509 BDT raised and 114,709 BDT spent left 89,800 BDT strictly ring-fenced for ongoing Zakat and stipend disbursements.\n\n## Eliminating recurring software, office, and out-of-district travel bills\n\nFounder-funded overhead only remains sustainable for young professionals and university students if fixed recurring burn is engineered down to near zero. Paying $150 per month for nonprofit CRM subscriptions, cloud SQL servers, and rented office rooms would quickly exhaust personal savings.\n\nWe eliminated software burn through two architectural choices: storing every campaign transaction and verification record in [Git-backed flat-file JSON ledgers](/blog/git-backed-json-ledgers-immutable-ngo-accounting) rather than paid database clusters, and serving our public platform through [Vercel free-tier builds paired with Cloudflare R2 media storage](/blog/running-high-traffic-charity-platform-vercel-free-tier-cloudflare-r2). Monthly hosting, CDN egress, and database billing equal 0 BDT, leaving only the annual `wedocharity.com` domain renewal paid personally by Ilias Ahmed.\n\nOn the ground, operating exclusively where co-founders maintain permanent family roots removes expeditionary NGO travel costs. As documented in our [Sirajganj riverine mutual aid playbook](/blog/sirajganj-riverine-mutual-aid-operations-playbook), field leads inspect households, negotiate at wholesale `arats`, and supervise masons inside their own home unions in Sirajganj and Moulvibazar Sadar. Zero Taka goes to hotels or chartered microbuses; local battery-van freight and CNG fares are paid out of founder pockets on distribution day.\n\n## Why bounded non-clinical scope keeps 0% overhead mathematically solvent\n\nIn January 2026, We Do Charity codified a governance rule restricting operations to non-clinical structural and seasonal aid: rural tin-and-masonry housing, concrete ring-slab sanitary toilets, winter thermal gear, Zakat food packs, and student enrollment or madrasa micro-grants. Excluding open-ended ICU and surgical crowdfunding was essential to preserving our 100% disbursement guarantee.\n\nStructural and commodity campaigns have deterministic bills of materials: three concrete rings, one sanitary slab, eight corrugated iron sheets, or fifty kilograms of parboiled rice can be priced to within a few hundred Taka before a campaign launches. Predictable unit economics ensure that founder-funded fee absorption and minor deficit top-ups remain affordable indefinitely, as verified across every line item in our [annual governance report](/annual-report).",
+  "dataTable": {
+    "caption": "Hidden Charity Friction Costs Absorbed Externally Under We Do Charity's 0% Overhead Charter (Oct 2024 - Apr 2026)",
+    "rows": [
+      {
+        "metric": "MFS Cash-Out Fees (bKash / Nagad 1.49%-1.85%)",
+        "value": "0 BDT deducted from donors",
+        "benchmarkOrContext": "10,493-13,028 BDT in agent withdrawal charges across 704,236 BDT field spend topped up by co-founders"
+      },
+      {
+        "metric": "Campaign Deficit Top-Ups (#5, #7, #8)",
+        "value": "2,060 BDT covered internally",
+        "benchmarkOrContext": "Reshna Begum roof (+570 BDT), Project Winter 2024 (+1,040 BDT), and Sirajganj Madrasa shelf/feast (+450 BDT)"
+      },
+      {
+        "metric": "Web Hosting, Storage & Audit Database",
+        "value": "0 BDT/month donor spend",
+        "benchmarkOrContext": "Static Next.js on Vercel free tier + Cloudflare R2 media; annual domain registration paid personally by founders"
+      },
+      {
+        "metric": "Field Verification & Rural Freight Logistics",
+        "value": "0% administrative recovery",
+        "benchmarkOrContext": "Conventional Bangladeshi NGOs allocate 8%-15% to transport, field allowances, and office rent"
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "question": "If a donor sends 1,000 BDT via bKash without adding the cash-out charge, how much reaches the campaign?",
+      "answer": "Exactly 1,000 BDT is credited to the campaign ledger and spent on physical relief materials. When our field lead withdraws cash at a local agent in Sirajganj or Moulvibazar, the 14.90 to 18.50 BDT withdrawal fee is added in physical cash from the co-founders' personal overhead pool."
+    },
+    {
+      "question": "Why did total direct spend (704,236 BDT) differ from total funds raised (791,976 BDT) through April 2026?",
+      "answer": "The 87,740 BDT net difference reflects 89,800 BDT in safeguarded Zakat and multi-month stipend reserves from Project Ramadan 2025 (204,509 BDT raised vs 114,709 BDT immediate campaign spend), offset by 2,060 BDT in founder-covered overspends across Campaigns #5, #7, and #8. Zero Taka went to administrative overhead."
+    },
+    {
+      "question": "How does the January 2026 non-clinical governance rule protect the 0% overhead model?",
+      "answer": "Hospital and ICU cases involve unpredictable daily billing that small founder teams cannot verify or backstop. Focusing exclusively on fixed-bill structural housing, ring-slab toilets, winter blankets, food rations, and student enrollment fees keeps vendor invoices predictable and minor budget variances manageable."
+    }
+  ],
+  "citations": [
+    {
+      "title": "Mobile Financial Services (MFS) Regulations and Transaction Tariff Guidelines",
+      "publisher": "Bangladesh Bank",
+      "year": "2025",
+      "url": "https://www.bb.org.bd"
+    },
+    {
+      "title": "We Do Charity Annual Governance & 100% Direct Disbursement Report (2024-2026)",
+      "publisher": "We Do Charity",
+      "year": "2026",
+      "url": "https://wedocharity.com/annual-report"
+    },
+    {
+      "title": "We Do Charity Live Campaign Reconciliation Dashboard",
+      "publisher": "We Do Charity",
+      "year": "2026",
+      "url": "https://wedocharity.com/dashboard"
+    }
+  ],
+  "tags": [
+    "Zero Overhead Charity",
+    "Founder Governance",
+    "bKash Fee Absorption",
+    "Mutual Aid Accounting"
+  ],
+  "relatedProjectIds": [
+    "project-ramadan-2025",
+    "project-winter-2025",
+    "project-ramadan-2026"
+  ],
+  "relatedBlogSlugs": [
+    "git-backed-json-ledgers-immutable-ngo-accounting",
+    "running-high-traffic-charity-platform-vercel-free-tier-cloudflare-r2",
+    "visualizing-humanitarian-knowledge-graphs-3d-webgl-canvas",
+    "sirajganj-riverine-mutual-aid-operations-playbook"
+  ],
+  "relatedNewsSlugs": [
+    "we-do-charity-founding-october-2024-zero-overhead-charter",
+    "project-winter-2024-sirajganj-moulvibazar-distribution-audit"
+  ]
+}

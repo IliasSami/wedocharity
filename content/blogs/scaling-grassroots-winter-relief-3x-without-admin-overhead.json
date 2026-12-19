@@ -1,0 +1,139 @@
+{
+  "id": "blog-21",
+  "slug": "scaling-grassroots-winter-relief-3x-without-admin-overhead",
+  "title": "Scaling Winter Relief 3x Year-Over-Year: Operational Lessons from Winter 2024 to Winter 2025",
+  "subtitle": "How wholesale component unbundling, decentralized district coordinators, and founder-subsidized fees grew seasonal thermal aid from 44,240 BDT to 131,263 BDT at zero donor overhead.",
+  "excerpt": "An empirical ledger breakdown of scaling volunteer winter relief bangladesh operations 2.97x in twelve months, expanding from 92 thermal items to 236 targeted deliveries without administrative deductions.",
+  "publishedAt": "2025-09-12",
+  "updatedAt": "2026-04-12",
+  "author": "Ilias Ahmed (Sami)",
+  "authorRole": "Co-Founder & Governance Lead",
+  "readingTimeMinutes": 8,
+  "cluster": "climate-housing-winter",
+  "clusterLabel": "Climate Shelter & Winter Relief",
+  "pillarSlug": "climate-resilience-housing",
+  "geography": "Sirajganj & Sylhet",
+  "primaryKeyword": "scaling volunteer winter relief bangladesh",
+  "secondaryKeywords": [
+    "winter 2024 vs winter 2025 charity metrics",
+    "bulk blanket procurement sirajganj sylhet",
+    "zero overhead seasonal logistics",
+    "131263 bdt winter campaign breakdown"
+  ],
+  "fanOutQueries": [
+    "How did We Do Charity triple winter relief disbursements between 2024 and 2025 without hiring staff?",
+    "Why did unit package cost drop from 549 BDT in Winter 2024 to 450 BDT in Winter 2025?",
+    "How do volunteer teams manage cold-wave distributions across Sirajganj and Moulvibazar simultaneously?",
+    "Who pays for bKash cash-out fees and transport when a Bangladeshi charity claims 0% overhead?",
+    "What happens when surplus winter donations arrive after primary blanket packages are assembled?"
+  ],
+  "directAnswer": "Between December 2024 and December 2025, We Do Charity scaled seasonal thermal expenditure 2.97x, rising from 44,240 BDT (70 hoodie packages plus 22 shawls) to 131,263 BDT (201 five-item blanket packages plus 35 heavy blankets across Sirajganj and Moulvibazar). Unbundling wholesale sourcing cut per-package costs from 549 BDT to 450 BDT while preserving 0% donor overhead.",
+  "keyTakeaways": [
+    "Total winter campaign deployment expanded 2.97x year-over-year, growing from 44,240 BDT in December 2024 to 131,263 BDT across December 2025 and January 2026.",
+    "Primary thermal unit volume rose 2.57x from 92 distributed units (70 packages and 22 shawls) to 236 core deliveries (201 full packages and 35 bonus heavy blankets), reaching 246 total individuals.",
+    "Switching from custom-stitched hoodie kits (549 BDT) to wholesale blanket-and-extremity bundles (450 BDT budgeted, 416.50 BDT base assembly) reduced unit cost by 18% while increasing sleep-hour insulation.",
+    "Decentralized execution across Sirajganj and Moulvibazar kept administrative overhead at 0%, with co-founders personally absorbing transport, hosting, and mobile financial cash-out costs."
+  ],
+  "heroImage": "/projects/project-16/122224372028572098.webp",
+  "heroAlt": "Verified field photograph from We Do Charity operations in Sirajganj & Sylhet illustrating scaling volunteer winter relief bangladesh",
+  "galleryImages": [
+    "/projects/project-7/122132438828572098.webp",
+    "/projects/project-16/122224372070572098.webp"
+  ],
+  "content": "## Why grassroots groups break when seasonal budgets triple\n\nMost informal mutual-aid collectives in Bangladesh hit an operational wall the moment seasonal collections cross 100,000 BDT. At a 35,000 to 45,000 BDT budget, two friends can buy retail bundles from a district bazaar, load them onto a battery-run auto-rickshaw, and distribute them in a single afternoon. Tripling that volume exposes three structural bottlenecks: retail markup leakage, single-coordinator fatigue, and mobile financial service (MFS) cash-out erosion.\n\nIn Bangladesh Meteorological Department (BMD) tracking, mild to moderate cold waves push night temperatures between 6.0°C and 10.0°C across the Jamuna floodplain in Sirajganj and the tea-garden valleys of Moulvibazar. According to the Bangladesh Bureau of Statistics Household Income and Expenditure Survey (HIES 2022), rural poverty stands at 20.5%, leaving landless day-laborers and widowed seniors without liquid savings when winter fog halts agricultural wage days. Addressing **scaling volunteer winter relief bangladesh** demands disciplined supply-chain engineering rather than ad-hoc charity drives.\n\nUnder our [climate resilience and rural housing pillar](/impact/climate-resilience-housing), We Do Charity treated our first two winter cycles as a controlled operational experiment. Comparing [Project Winter 2024](/projects/project-winter-2024) against [Project Winter 2025](/projects/project-winter-2025) demonstrates how a volunteer-run organization expanded capital deployment 2.97x while improving thermal utility per Taka.\n\n## Baseline audit: what Winter 2024 taught us at 44,240 BDT\n\nLaunched on December 3, 2024, against an initial fundraising target of 38,430 BDT, Project Winter 2024 raised 43,200 BDT and disbursed 44,240 BDT by December 25, 2024 (with the 1,040 BDT deficit covered from internal reserves). As documented in our [Winter 2024 Sirajganj and Moulvibazar distribution audit](/news/project-winter-2024-sirajganj-moulvibazar-distribution-audit), field leads Md. Rabby Miah and Mutasim Billah Mahin verified 95 low-income recipients across Sirajganj (38 packages) and Moulvibazar (32 packages).\n\nThe 2024 ledger split across three exact line items:\n\n* **70 wearable winter packages (38,700 BDT):** Priced at 549 BDT per standard kit (plus three custom-sized hoodie orders), containing one heavy fleece hoodie, one pair of socks, one winter earcap, and one petroleum jelly tub produced with manufacturing support from Koushik Ahmed Turjo.\n* **22 heavy winter shawls (4,840 BDT):** Procured at 220 BDT per unit using surplus donations above the initial campaign target.\n* **Logged transaction costs (700 BDT):** Early-stage MFS settlement charges prior to full founder-subsidized fee absorption.\n\nWhile the 2024 hoodie-based kit worked well for daytime outdoor mobility, post-distribution follow-ups revealed a nocturnal gap. Elderly widows sleeping inside uninsulated corrugated tin cottages needed full-body bed covering between midnight and dawn, where indoor air temperatures equalize with outdoor river wind.\n\n## Winter 2025 architecture: deploying 131,263 BDT without staff\n\nFor the cycle running December 1, 2025, through January 5, 2026, we set a 90,000 BDT target and mobilized 131,263 BDT from our recurring donor network, primarily Bangladeshi SEO and digital professionals. Instead of scaling headcount or renting storage, we redesigned procurement around unbundled wholesale lots for 200 baseline kits before allocating surplus tranches.\n\n### Component unbundling and unit-cost compression\n\nBuying pre-packed charity bags from retail traders embeds a 15% to 22% assembly margin. By sourcing each item separately in 200-unit wholesale lots, our core campaign spend of 83,300 BDT achieved a base landed assembly cost of 416.50 BDT per five-item set (budgeted at 450 BDT with local last-mile handling):\n\n* **200 warm winter blankets:** 40,000 BDT (200 BDT wholesale unit rate)\n* **200 extremity sets (socks, earcap, and neck muffler):** 38,000 BDT (190 BDT per three-piece bundle)\n* **200 petroleum jelly containers:** 4,800 BDT (24 BDT per unit to prevent painful winter skin cracking on bare feet and hands)\n* **Bulk packaging sacks:** 500 BDT (2.50 BDT per unit)\n\nReplacing the 549 BDT custom hoodie kit with a 450 BDT blanket-plus-extremities configuration lowered unit cost by 99 BDT (18.0%) while upgrading nocturnal core insulation. Detailed fabric density trade-offs behind this shift are analyzed in our technical procurement study on [blanket GSM, heavy shawls, and thermal layering](/blog/choosing-blanket-gsm-shawls-thermal-packages-bangladesh).\n\n### Staggered two-hub field execution\n\nConcentrating 236 deliveries under one person would have stalled logistics when co-founder Ilias Ahmed sat for university examinations between December 14 and December 21, 2025. Splitting inventory across two autonomous regional cells prevented cold-wave delays:\n\n1. **Sirajganj cell (151 packages + 35 heavy blankets):** Ilias Ahmed, Mutasim Billah Mahin, Jihadi Hasan Jion, Md. Abdul Momin, and local volunteers delivered 122 packages in Wave 1 before exams, completed the remaining 29 Sirajganj package allocations immediately after December 21, and executed a bonus round of 35 heavy blankets (procured at 290 BDT each for 10,150 BDT) for extreme-poverty households.\n2. **Moulvibazar and Sylhet cell (50 packages):** Co-founder Md. Rabby Miah independently executed household verification and door-to-door handovers across tea-belt and lowland villages without waiting for Dhaka or Sirajganj sign-off.\n\nRather than staging public crowd queues that exclude frail seniors, both cells relied on [door-to-door poverty indexing for winter blanket targeting](/blog/poverty-indexed-village-walks-winter-blanket-targeting), walking union wards ahead of distribution to register widows, disabled breadwinners, and chronically ill residents while strictly observing our Beneficiary Dignity Charter (zero facial photography of women and young females).\n\n## Ledger governance and surplus capital routing\n\nScaling 3x also meant confronting operational friction honestly. In December 2025, a lost phone briefly disrupted field photo backups, temporary social account restrictions paused fundraising posts, and inactive early volunteers required formal roster pruning on December 22 so only active field operators retained coordination roles.\n\nCrucially, pre-winter household walks in Sirajganj surfaced acute structural hazards that a blanket alone cannot solve, including crumbling mud plinths and roof rot documented in our study of [floor fissures, monsoon seepage, and snake intrusion](/blog/snake-intrusion-monsoon-flooding-elderly-rural-widows). That field intelligence directly triggered a parallel December 2025 shelter build (40,650 BDT for Rahela Chachi's house construction and winter rations) while keeping every Taka of the 131,263 BDT winter ledger reconciled on our [public financial dashboard](/dashboard).\n\nWhen secondary scope items exceed single-campaign liquidity, we log unbuilt elements explicitly rather than masking gaps, a standard detailed in our review of [honest budget reporting and deferred WASH scope](/blog/honest-budget-reporting-deferred-tube-well-tara-banu). Across all 19 verified campaigns (791,976 BDT raised), 100% of donor capital stays in materials and direct aid because the four co-founders personally fund web infrastructure, inter-district travel, and MFS cash-out charges.",
+  "dataTable": {
+    "caption": "Audited Year-Over-Year Winter Campaign Comparison (2024 vs. 2025-2026)",
+    "rows": [
+      {
+        "metric": "Total Campaign Spend",
+        "value": "44,240 BDT → 131,263 BDT",
+        "benchmarkOrContext": "2.97x capital expansion across two consecutive northern and northeastern cold-wave cycles"
+      },
+      {
+        "metric": "Core Thermal Deliveries",
+        "value": "92 units → 236 units",
+        "benchmarkOrContext": "70 packages + 22 shawls (2024) vs. 201 packages + 35 heavy blankets (2025), reaching 246 people"
+      },
+      {
+        "metric": "Standard Package Unit Cost",
+        "value": "549 BDT → 450 BDT",
+        "benchmarkOrContext": "18.0% unit-cost reduction via 200-unit wholesale unbundling (416.50 BDT base assembly)"
+      },
+      {
+        "metric": "Geographic Distribution Split",
+        "value": "Sirajganj 186 / Sylhet-Moulvibazar 50",
+        "benchmarkOrContext": "Expanded from 38 Sirajganj + 32 Moulvibazar packages in 2024 using autonomous district leads"
+      },
+      {
+        "metric": "Donor Administrative Overhead",
+        "value": "0% (Co-Founder Subsidized)",
+        "benchmarkOrContext": "Compare against typical 12% to 20% NGO seasonal logistics, warehousing, and MFS fee deductions"
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "question": "How did unit package cost drop from 549 BDT to 450 BDT despite inflation?",
+      "answer": "In Winter 2024, packages relied on custom-produced fleece hoodies at smaller 70-unit volume (549 BDT per kit). In Winter 2025, buying 200 blankets (40,000 BDT), 200 sock-muffler-earcap sets (38,000 BDT), and 200 petroleum jellies (4,800 BDT) directly at wholesale compressed base assembly cost to 416.50 BDT and landed cost to 450 BDT."
+    },
+    {
+      "question": "How does We Do Charity verify elderly widows without taking facial photographs?",
+      "answer": "Regional leads conduct pre-distribution village walks in Sirajganj and Moulvibazar to verify shelter condition and household income directly. Under our Beneficiary Dignity Charter, young women and widows are never photographed close-up; public proof relies on wholesale invoices, batch assembly counts, and anonymized wide-angle field records."
+    },
+    {
+      "question": "What happened when university exams overlapped with the December 2025 cold wave?",
+      "answer": "Volunteers delivered 122 Sirajganj packages and 50 Moulvibazar packages before mid-December exams began, then distributed the remaining Sirajganj packages and 35 bonus heavy blankets immediately after December 21 so cold-wave protection reached households without renting storage or hiring temporary staff."
+    },
+    {
+      "question": "How are bKash and Nagad cash-out charges handled in a zero-overhead campaign?",
+      "answer": "Standard Bangladeshi MFS agent cash-out fees run roughly 1.49% to 1.85% (15 to 18.50 BDT per 1,000 BDT). Under We Do Charity governance, the four co-founders personally reimburse MFS cash-out deductions, website hosting, and personal travel so 100% of recorded donor contributions purchase relief materials."
+    }
+  ],
+  "relatedProjectIds": [
+    "project-winter-2025",
+    "project-winter-2024"
+  ],
+  "relatedBlogSlugs": [
+    "snake-intrusion-monsoon-flooding-elderly-rural-widows",
+    "choosing-blanket-gsm-shawls-thermal-packages-bangladesh",
+    "poverty-indexed-village-walks-winter-blanket-targeting",
+    "honest-budget-reporting-deferred-tube-well-tara-banu"
+  ],
+  "relatedNewsSlugs": [
+    "project-winter-2024-sirajganj-moulvibazar-distribution-audit",
+    "open-knowledge-graph-mcp-audit-server-cloudflare-r2-launch-2026"
+  ],
+  "citations": [
+    {
+      "title": "We Do Charity Open Campaign Ledger: Project #7 (Winter 2024) and Project #16 (Winter 2025)",
+      "publisher": "We Do Charity Foundation",
+      "year": "2026",
+      "url": "https://wedocharity.com/dashboard"
+    },
+    {
+      "title": "Household Income and Expenditure Survey (HIES) 2022 Final Report",
+      "publisher": "Bangladesh Bureau of Statistics (BBS)",
+      "year": "2023",
+      "url": "https://bbs.gov.bd"
+    },
+    {
+      "title": "Seasonal Cold Wave Classification and Minimum Temperature Bulletins",
+      "publisher": "Bangladesh Meteorological Department (BMD)",
+      "year": "2025",
+      "url": "https://bmd.gov.bd"
+    },
+    {
+      "title": "Mobile Financial Services (MFS) Comparative Summary Statement",
+      "publisher": "Bangladesh Bank",
+      "year": "2025",
+      "url": "https://www.bb.org.bd"
+    }
+  ],
+  "tags": [
+    "Winter Relief Logistics",
+    "Zero Overhead Governance",
+    "Wholesale Aid Procurement",
+    "Sirajganj Field Operations",
+    "Moulvibazar Mutual Aid"
+  ]
+}

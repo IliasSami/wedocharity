@@ -3,26 +3,19 @@ import AboutClient from "./AboutClient";
 import { Metadata } from "next";
 import { getConfig, getProjects } from "@/lib/contentParser";
 
-export const metadata: Metadata = {
-  title: "About Us | We Do Charity",
-  description: "Learn about We Do Charity, our mission, transparency model, and the team driving mutual aid in Bangladesh.",
-  alternates: {
-    canonical: "https://wedocharity.com/about"
-  },
-  openGraph: {
-    title: "About",
-    description: "Learn about We Do Charity's mission, vision, and the dedicated youth-led team driving 100% transparent mutual aid and philanthropy in Bangladesh.",
-    url: "https://wedocharity.com/about",
-    images: [{ url: "/wedocharity_og_cover_branded.jpg", width: 1200, height: 630, alt: "We Do Charity Impact" }],
-    type: "website"
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "About",
-    description: "Learn about We Do Charity's mission, vision, and the dedicated youth-led team driving 100% transparent mutual aid and philanthropy in Bangladesh.",
-    images: ["/wedocharity_og_cover_branded.jpg"]
-  }
-};
+import { buildPageMetadata } from "@/lib/seoMetadata";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "About Our 100% Direct Mutual Aid Model",
+  description:
+    "Learn about We Do Charity Foundation's origin, zero-overhead covenant, regional verification hubs, and the four co-founders driving mutual aid across Bangladesh.",
+  path: "/about",
+  keywords: [
+    "about we do charity foundation",
+    "youth led charity bangladesh",
+    "100 percent donation model",
+  ],
+});
 
 export default function AboutPage() {
   const siteData = getConfig();

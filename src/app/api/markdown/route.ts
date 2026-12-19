@@ -1,107 +1,259 @@
 import { NextRequest } from "next/server";
-import { getProjects } from "@/lib/contentParser";
+import {
+  getBlogBySlug,
+  getBlogs,
+  getConfig,
+  getGlobalStats,
+  getNews,
+  getNewsBySlug,
+  getPillarBySlug,
+  getPillars,
+  getProjectById,
+  getProjects,
+  getUpdates,
+} from "@/lib/contentParser";
+
+function withFrontmatter(title: string, path: string, body: string): string {
+  const safeTitle = title.replace(/"/g, "'");
+  return `---
+title: "${safeTitle}"
+url: "https://wedocharity.com${path === "/" ? "" : path}"
+organization: "We Do Charity Foundation"
+overhead_policy: "0% administrative deduction (100% direct)"
+---
+
+${body.trim()}
+`;
+}
 
 export async function GET(request: NextRequest) {
-  const originalPath = request.nextUrl.searchParams.get("originalPath") || "/";
-  let markdown = "";
+  const rawPath = request.nextUrl.searchParams.get("originalPath") || "/";
+  const originalPath = rawPath.replace(/\/+$/, "") || "/";
+
+  const config = getConfig();
+  const stats = getGlobalStats();
   const projects = getProjects();
+  const pillars = getPillars();
+  const updates = getUpdates();
 
-  if (originalPath === "/" || originalPath === "") {
-    const totalRaised = projects.reduce((sum: any, p: any) => sum + (Number(p.raised_bdt) || 0), 0);
-    markdown = `# We Do Charity - Mutual Aid & Transparency Collective
+  let title = "We Do Charity Foundation";
+  let body = "";
 
-A youth-led non-profit organization in Bangladesh pioneering 100% transparent, zero-overhead philanthropy since 2024.
+  if (originalPath === "/") {
+    title = "We Do Charity Foundation — 100% Direct Mutual Aid in Bangladesh";
+    body = `# ${title}
 
-## Key Facts & Figures
-- **Total Campaigns Completed**: ${projects.length}
-- **Total Funds Raised & Spent**: ${totalRaised.toLocaleString()} BDT
-- **Operating Deductions**: 0 BDT (100% efficiency)
-- **Primary Locations**: Sirajganj, Moulvibazar, Kushtia, Dhaka
+> ${config.mission}
 
-## Our Core Pillars
-1. **Sharing Wealth**: Providing financial support, home repairs, and sanitary facilities to vulnerable families.
-2. **Sharing Knowledge**: Supporting student development, Madrasa study halls, and lights/PA systems for classrooms.
-3. **Sharing Networks**: Mobilizing classmate batch collaborations and grassroots volunteer circles.
+## Verified Key Figures
+- **Campaigns Completed**: ${projects.length}
+- **Total Funds Raised**: ${Number(stats.total_raised || 791976).toLocaleString()} BDT
+- **Direct Field Disbursed**: ${Number(stats.total_spent || 704236).toLocaleString()} BDT
+- **Administrative Overhead**: 0 BDT (0%)
+- **Operating Hubs**: Sirajganj, Moulvibazar, Kushtia, Gopalganj, Mirpur (Dhaka)
 
-## Featured Projects
-${projects.slice(0, 5).map(p => `- **[${p.name}](/projects/${p.id})** (${p.date_range}): ${p.outcome || p.need}`).join("\n")}
+## Six Impact Pillars
+${pillars.map((p) => `- **[${p.title}](/impact/${p.slug})**: ${p.tagline}`).join("\n")}
 
----
-**Contact**: +880 1726-021267 | West Shewrapara, Mirpur 271, Dhaka 1216, Bangladesh
-`;
-  } else if (originalPath === "/about") {
-    const totalRaised = projects.reduce((sum, p) => sum + (Number(p.raised_bdt) || 0), 0);
-    markdown = `# About We Do Charity
+## Recent Campaigns
+${projects.slice(0, 6).map((p) => `- **[#${p.project_number} ${p.name}](/projects/${p.id})** (${p.geography}): ${p.outcome || p.need}`).join("\n")}`;
+  } else if (originalPath === "/about" || originalPath.startsWith("/about/")) {
+    title = `About & Governance (${originalPath})`;
+    body = `# ${title}
 
-We Do Charity is a transparent, youth-led mutual aid collective in Bangladesh providing zero-overhead winter relief, local education grants, and home rehabilitation.
+${config.mission}
 
-## Tagline
-> "Charity does not decrease wealth."
+## Co-Founding Board
+${(config.founders || []).map((f: any) => `- **${f.name}** (${f.title}): ${f.description}`).join("\n")}
 
-## Operating Principles
-- **100% Donation Policy**: Zero administration costs or transactional overhead are deducted from donations.
-- **Dignity & Privacy**: Recipient names are masked using aliases, and close-ups of vulnerable beneficiaries (widows, young children) are never published.
-- **No Medical Cases Policy (Post-Jan 2026)**: Shifted entirely to sustainable housing, sanitation, and education.
+## Binding Governance Covenants
+1. **100% Direct Allocation**: Co-founders cover all hosting, cash-out, and transport costs privately.
+2. **Beneficiary Dignity Charter**: Protective aliases and zero exploitative close-up facial photography.
+3. **Non-Clinical Scope (Post-Jan 2026)**: Focused strictly on rural shelter, sanitary latrines, winter protection, food rations, and verified tuition fees.`;
+  } else if (originalPath === "/impact") {
+    title = "Our Impact & Six Focus Areas";
+    body = `# ${title}
 
-## Core Impact
-To date, We Do Charity has completed ${projects.length} projects, raising and deploying over ${totalRaised.toLocaleString()} BDT to support orphans, widows, students, and refugees.
-`;
+${pillars.map((p) => `## [${p.title}](/impact/${p.slug})\n${p.summary}\n- ${p.evidenceNote}`).join("\n\n")}`;
+  } else if (originalPath.startsWith("/impact/")) {
+    const slug = originalPath.split("/")[2];
+    const pil = getPillarBySlug(slug);
+    if (pil) {
+      title = pil.title;
+      body = `# ${pil.title}
 
-  } else if (originalPath === "/projects" || originalPath.startsWith("/projects/")) {
-    const projectId = originalPath.split("/")[2];
-    const project = projects.find(p => p.id === projectId);
+> ${pil.tagline}
 
-    if (project) {
-      markdown = `# ${project.name}
+${pil.summary}
 
-- **Date Range**: ${project.date_range}
-- **Geography**: ${project.geography}
-- **Status**: ${project.status}
-- **Funds Raised**: ${Number(project.raised_bdt).toLocaleString()} BDT
-- **Funds Spent**: ${Number(project.spent_bdt).toLocaleString()} BDT
+## Root Challenge: ${pil.challengeTitle}
+${pil.challengeBody.join("\n\n")}
 
-## The Story & Outcomes
-${project.outcome || project.need || "Providing vital community aid in Bangladesh."}
+## Execution Protocol: ${pil.approachTitle}
+${pil.approachSteps.map((s, i) => `${i + 1}. **${s.title}**: ${s.detail}`).join("\n")}
 
-### Financial Transparency
-All funds raised were fully utilized for materials and local labor with ${project.budget && Object.keys(project.budget).length > 0 ? Object.entries(project.budget).map(([item, cost]: [string, any]) => `\n- **${item.replace(/_/g, " ")}**: ${cost.toLocaleString()} BDT`).join("") : "0 BDT deducted."}
-`;
-    } else {
-      markdown = `# Completed Projects Catalog
-
-We Do Charity has executed ${projects.length} distinct mutual aid initiatives since 2024.
-
-## Projects List
-${projects.map(p => `- **[P${p.project_number}: ${p.name}](/projects/${p.id})** (${p.status}) - Raised: ${Number(p.raised_bdt).toLocaleString()} BDT`).join("\n")}
-`;
+## Frequently Asked Questions
+${pil.faqs.map((f) => `### ${f.question}\n${f.answer}`).join("\n\n")}`;
     }
-  } else if (originalPath === "/dashboard") {
-    const totalRaised = projects.reduce((sum, p) => sum + (Number(p.raised_bdt) || 0), 0);
-    markdown = `# Transparency & Financial Ledger
+  } else if (originalPath === "/projects") {
+    title = "19 Verified Mutual Aid Campaigns";
+    body = `# ${title}
 
-We Do Charity is dedicated to absolute auditability. Zero administrative overhead.
+${projects.map((p) => `- **[#${p.project_number}: ${p.name}](/projects/${p.id})** | ${p.geography} | Raised: ${Number(p.raised_bdt || 0).toLocaleString()} BDT | Spent: ${Number(p.spent_bdt || 0).toLocaleString()} BDT`).join("\n")}`;
+  } else if (originalPath.startsWith("/projects/")) {
+    const id = originalPath.split("/")[2];
+    const project = getProjectById(id);
+    if (project) {
+      title = `Campaign #${project.project_number}: ${project.name}`;
+      const breakdown = project.expense_breakdown
+        ? Object.entries(project.expense_breakdown)
+            .map(([k, v]) => `- **${k.replace(/_/g, " ")}**: ${v}`)
+            .join("\n")
+        : "- 100% direct procurement with 0 BDT administrative deduction.";
 
-## Aggregate Financials
-- **Total Collections**: ${totalRaised.toLocaleString()} BDT
-- **Total Disbursements**: ${totalRaised.toLocaleString()} BDT
-- **Overhead Cost**: 0 BDT (100% donation efficiency)
+      body = `# ${title}
 
-## Campaign Ledger
-| ID | Campaign | Geography | Raised (BDT) | Spent (BDT) | Status |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-${projects.map(p => `| P${p.project_number} | [${p.name}](/projects/${p.id}) | ${p.geography} | ${Number(p.raised_bdt).toLocaleString()} | ${Number(p.spent_bdt).toLocaleString()} | ${p.status} |`).join("\n")}
-`;
-  } else {
-    markdown = `# We Do Charity
+- **Geography**: ${project.geography}
+- **Timeline**: ${project.date_range}
+- **Status**: ${project.status}
+- **Raised**: ${Number(project.raised_bdt || 0).toLocaleString()} BDT
+- **Spent**: ${Number(project.spent_bdt || 0).toLocaleString()} BDT
 
-Requested path: ${originalPath}
-`;
+## Outcome & Field Summary
+${project.outcome || project.need || "Verified direct distribution."}
+
+## Expense Breakdown
+${breakdown}`;
+    }
+  } else if (originalPath === "/blog") {
+    const blogs = getBlogs();
+    title = `Research & Field Studies (${blogs.length} Articles)`;
+    body = `# ${title}
+
+${blogs.map((b) => `- **[${b.title}](/blog/${b.slug})** (${b.clusterLabel}): ${b.directAnswer}`).join("\n")}`;
+  } else if (originalPath.startsWith("/blog/")) {
+    const slug = originalPath.split("/")[2];
+    const b = getBlogBySlug(slug);
+    if (b) {
+      title = b.title;
+      body = `# ${b.title}
+
+> **Executive Answer**: ${b.directAnswer}
+
+- **Author**: ${b.author} (${b.authorRole})
+- **Published**: ${b.publishedAt} | **Updated**: ${b.updatedAt}
+- **Cluster**: ${b.clusterLabel}
+
+${b.content}
+
+## Frequently Asked Questions
+${b.faqs.map((f) => `### ${f.question}\n${f.answer}`).join("\n\n")}`;
+    }
+  } else if (originalPath === "/news") {
+    const news = getNews();
+    title = `Foundation Newsroom (${news.length} Releases)`;
+    body = `# ${title}
+
+${news.map((n) => `- **[${n.title}](/news/${n.slug})** (${n.publishedAt} • ${n.category}): ${n.directSummary}`).join("\n")}`;
+  } else if (originalPath.startsWith("/news/")) {
+    const slug = originalPath.split("/")[2];
+    const n = getNewsBySlug(slug);
+    if (n) {
+      title = n.title;
+      body = `# ${n.title}
+
+**${n.dateline}** (${n.publishedAt}): ${n.directSummary}
+
+${n.content}
+
+## Dispatch Q&A
+${n.faqs.map((f) => `### ${f.question}\n${f.answer}`).join("\n\n")}`;
+    }
+  } else if (originalPath === "/updates") {
+    title = "Operational Field Updates";
+    body = `# ${title}
+
+${updates.map((u) => `- **[${u.title}](/updates/${u.slug})** (${u.date} • ${u.category}): ${u.excerpt}`).join("\n")}`;
+  } else if (originalPath.startsWith("/updates/")) {
+    const slug = originalPath.split("/")[2];
+    const u = updates.find((x) => x.slug === slug);
+    if (u) {
+      title = u.title;
+      body = `# ${u.title}
+
+- **Date**: ${u.date} | **Author**: ${u.author} | **Category**: ${u.category}
+
+${u.content}`;
+    }
+  } else if (originalPath === "/dashboard" || originalPath === "/annual-report") {
+    title = `Audited Financial Ledger (${originalPath})`;
+    body = `# ${title}
+
+- **Total Raised**: ${Number(stats.total_raised || 791976).toLocaleString()} BDT
+- **Direct Disbursed**: ${Number(stats.total_spent || 704236).toLocaleString()} BDT
+- **Administrative Overhead**: 0 BDT (0%)
+
+| # | Campaign | Geography | Raised (BDT) | Spent (BDT) |
+| :--- | :--- | :--- | :--- | :--- |
+${projects.map((p) => `| P${p.project_number} | [${p.name}](/projects/${p.id}) | ${p.geography} | ${Number(p.raised_bdt || 0).toLocaleString()} | ${Number(p.spent_bdt || 0).toLocaleString()} |`).join("\n")}`;
+  } else if (originalPath === "/zakat") {
+    title = "100% Direct Zakat Stewardship & Calculator";
+    body = `# ${title}
+
+We Do Charity segregates Zakat pools and distributes 100% via direct recipient ownership (Tamlik) of food rations, clothing, shelter materials, or stipends to verified Fuqara and Masakin households in Bangladesh. Co-founders waive all collector allowances and absorb all MFS/hosting costs privately.`;
+  } else if (originalPath === "/apply" || originalPath === "/apply/micro-grants") {
+    title = "Community Aid Nomination & Micro-Grant Tracks";
+    body = `# ${title}
+
+Eligible non-clinical micro-grant tracks (3,500 to 48,000 BDT):
+1. **Classroom Lighting, Acoustics & Library Micro-Grant** (3,500 to 15,000 BDT)
+2. **Emergency Merit Enrollment Bridge Grant** (8,000 to 18,000 BDT; 48-72h review)
+3. **Enclosed Sanitary Latrine & Porch Stabilization Grant** (20,000 to 30,000 BDT)
+4. **Complete Rural Shelter Reconstruction Grant** (35,000 to 48,000 BDT)`;
+  } else if (originalPath === "/faq") {
+    title = "Frequently Asked Questions";
+    body = `# ${title}
+
+- **0% Overhead**: Founders pay hosting, bKash/Nagad cash-out fees, and field travel out of pocket.
+- **Verification Window**: Manual mobile banking transfers are cross-checked against wallet statements within 2 to 12 hours.
+- **Dignity Charter**: Protective aliases and zero close-up facial photography of widows and children.
+- **Non-Clinical Scope**: Effective January 2026, funds go strictly to verifiable housing, WASH, seasonal food/thermal aid, and academic fees.`;
+  } else if (originalPath === "/volunteer") {
+    title = "Volunteer & Campus Chapters Network";
+    body = `# ${title}
+
+Unpaid regional verifiers, seasonal ration packers, and campus batch coordinators operate across Sirajganj, Moulvibazar, Kushtia, Gopalganj, and Dhaka.`;
+  } else if (originalPath === "/contact") {
+    title = "Contact Co-Founder Desk";
+    body = `# ${title}
+
+- **Operations HQ**: West Shewrapara, Mirpur 271, Dhaka 1216, Bangladesh
+- **Email**: ilias@wedocharity.com
+- **Helpline**: +880-1726-021267
+- **Google Business Profile**: https://www.google.com/maps?cid=36110182563957955`;
+  } else if (originalPath === "/gallery") {
+    title = "Field Media Archive";
+    body = `# ${title}
+
+320+ real WebP field photographs and 36 Cloudflare R2 video dispatches across 19 verified campaigns, alongside official YouTube dispatches at https://www.youtube.com/@wedocharitywork.`;
+  } else if (originalPath === "/privacy" || originalPath === "/terms" || originalPath === "/refund") {
+    title = `Governance & Legal Policy (${originalPath})`;
+    body = `# ${title}
+
+We Do Charity Foundation protects donor privacy, enforces beneficiary alias protections, deploys 100% of donations directly to field goods, and honors 48-hour duplicate transfer claims via ilias@wedocharity.com.`;
   }
 
-  return new Response(markdown, {
+  if (!body) {
+    body = `# We Do Charity Foundation (${originalPath})
+
+Explore the full directory at https://wedocharity.com/llms.txt or https://wedocharity.com/sitemap.html.`;
+  }
+
+  return new Response(withFrontmatter(title, originalPath, body), {
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
-      "x-markdown-tokens": "2048",
+      Vary: "Accept",
+      "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
     },
   });
 }

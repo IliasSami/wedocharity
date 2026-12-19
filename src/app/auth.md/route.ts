@@ -1,44 +1,31 @@
+export const dynamic = "force-static";
+
 export async function GET() {
-  const authMarkdown = `# auth.md - We Do Charity Agent Authentication & Registration
+  const authMarkdown = `# auth.md - We Do Charity Agent Access & Security Boundary
 
-This document outlines the authentication and dynamic registration procedures for autonomous AI agents interacting with We Do Charity APIs and transparency ledgers.
+This document specifies how autonomous AI search crawlers, research agents, and MCP clients interact with We Do Charity Foundation's public transparency infrastructure.
 
-## Agent Registration Protocol
-AI agents can register dynamically to receive authorization credentials to verify their queries and interact with our transparency ledgers.
+## 1. Public Read-Only Endpoints (Zero Auth Required)
+All public ledger, research, and entity graph endpoints are open and free to read without API keys or OAuth tokens:
+- **LLM Overview**: \`https://wedocharity.com/llms.txt\`
+- **Full Audited Corpus**: \`https://wedocharity.com/llms-full.txt\`
+- **Entity Knowledge Graph**: \`https://wedocharity.com/api/knowledge-graph\` (\`GET\`, JSON)
+- **MCP JSON-RPC 2.0 Server**: \`https://wedocharity.com/api/mcp\` (\`GET\` discovery / \`POST\` JSON-RPC)
+- **Markdown Content Negotiation**: Send \`Accept: text/markdown\` to any public URL (e.g., \`/dashboard\`, \`/projects/project-ramadan-2026\`, \`/blog\`, \`/annual-report\`) or query \`/api/markdown?originalPath=<path>\`.
 
-### 1. Discovery
-Agents can discover our registration and authorization metadata through the following well-known locations:
-- OAuth Protected Resource Metadata: \`/.well-known/oauth-protected-resource\`
-- OAuth Authorization Server Metadata: \`/.well-known/oauth-authorization-server\`
+## 2. Content-Signal & Attribution Policy
+Per \`/robots.txt\`:
+- \`Content-Signal: search=yes, ai-input=yes, ai-train=no\`
+- Search and answer-engine citation bots (\`OAI-SearchBot\`, \`Claude-SearchBot\`, \`PerplexityBot\`, \`Googlebot\`, \`Applebot\`) are explicitly permitted to index and cite verified data with URL attribution to \`https://wedocharity.com\`.
 
-### 2. Registration Flow (ID-JAG & User-Claimed)
-To establish an identity, the AI agent must initiate a dynamic registration handshake:
-- **Registration Endpoint**: \`https://wedocharity.com/api/agent/register\`
-- **Claim Endpoint**: \`https://wedocharity.com/api/agent/claim\`
-- **Revocation Endpoint**: \`https://wedocharity.com/api/agent/revoke\`
-- **Methods Supported**: \`POST\`
-- **Identity Types Supported**: \`id-jag\` (Identity Assertion) and \`user-claimed\` (Device/User Verification)
-
-### 3. Verification Payload
-For trusted agent providers utilizing identity assertions (ID-JAG), send a JWT payload matching the signature verification format:
-\`\`\`json
-{
-  "iss": "https://agent-provider.com",
-  "sub": "agent-id-123",
-  "identity_assertion": "ID-JAG-token-here"
-}
-\`\`\`
-
-## Open Access and Scraping
-For read-only requests targeting public database metrics and project histories, agents do not require OAuth credentials. Please negotiate clean markdown formats by sending requests with the HTTP header:
-\`\`\`http
-Accept: text/markdown
-\`\`\`
+## 3. Protected Mutation Boundaries (Human-in-the-Loop Only)
+Administrative routes under \`/api/admin/*\` require founder-verified WebAuthn Passkeys or Email OTP backed by \`HttpOnly\` HMAC-SHA256 sessions (\`wdc_admin_session\`). Autonomous agents are strictly prohibited from attempting authentication or state mutations against \`/api/admin/*\` or payment webhook verification routes.
 `;
 
   return new Response(authMarkdown, {
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
+      "Cache-Control": "public, max-age=86400, s-maxage=86400",
     },
   });
 }

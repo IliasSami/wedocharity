@@ -1,74 +1,149 @@
 "use client";
 
+import React from "react";
 import Link from "next/link";
-import { ArrowUpRight, MapPin, Mail, Sparkles, Heart } from "lucide-react";
+import { usePathname } from "next/navigation";
 import WordmarkLogo from "@/components/ui/WordmarkLogo";
-import { useLanguage } from "@/context/LanguageContext";
+import { ArrowUpRight } from "lucide-react";
 
-export default function Footer({ config }: { config?: any }) {
-  const { t, translateObject } = useLanguage();
-  const data = translateObject(config);
+export default function Footer({ config }: { config: any }) {
+  const pathname = usePathname();
+
+  if (pathname === "/atlas") {
+    return null;
+  }
 
   return (
-    <footer className="bg-gray-50 dark:bg-black border-t border-gray-200 dark:border-gray-800 mt-auto">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          <div className="col-span-1 md:col-span-2">
-            <Link href="/">
+    <footer className="border-t border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--ink-primary)]">
+      <div className="mx-auto max-w-6xl px-6 py-16 lg:py-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-[var(--border-subtle)]">
+          {/* Brand & Zero-Overhead Mandate */}
+          <div className="lg:col-span-4 space-y-4">
+            <Link href="/" className="inline-block">
               <WordmarkLogo />
             </Link>
-            <p className="mt-4 text-sm text-gray-600 dark:text-gray-400 max-w-md">
-              {data.mission}
+            <p className="body-6 text-[var(--ink-secondary)] max-w-sm">
+              Youth-led mutual aid foundation in Bangladesh operating under an audited 100% direct donation policy across Sirajganj, Moulvibazar, Kushtia, Gopalganj, and Dhaka since October 2024.
             </p>
-            <div className="mt-6 flex space-x-4">
-              <a href={data.socials.facebook} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-black dark:hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white rounded">
-                <span className="sr-only">Facebook</span>
-                <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.543 21.128 22 16.991 22 12z"/></svg>
-              </a>
-              <a href={data.socials.twitter} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-black dark:hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white rounded">
-                <span className="sr-only">Twitter</span>
-                <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
-              </a>
-              <a href={data.socials.linkedin} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-black dark:hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white rounded">
-                <span className="sr-only">LinkedIn</span>
-                <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-              </a>
+            <div className="space-y-1 caption-2 text-[var(--ink-secondary)]">
+              <p>West Shewrapara, Mirpur 271, Dhaka 1216, BD</p>
+              <p className="font-mono">+880 1726-021267 • ilias@wedocharity.com</p>
+            </div>
+            <div className="flex flex-wrap gap-3 pt-1">
+              {config?.socials?.youtube && (
+                <a
+                  href={config.socials.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="caption-3 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] inline-flex items-center gap-0.5"
+                >
+                  YouTube <ArrowUpRight className="h-3 w-3" />
+                </a>
+              )}
+              {config?.socials?.facebook && (
+                <a
+                  href={config.socials.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="caption-3 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] inline-flex items-center gap-0.5"
+                >
+                  Facebook <ArrowUpRight className="h-3 w-3" />
+                </a>
+              )}
+              {config?.socials?.gbp && (
+                <a
+                  href={config.socials.gbp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="caption-3 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] inline-flex items-center gap-0.5"
+                >
+                  Google Maps HQ <ArrowUpRight className="h-3 w-3" />
+                </a>
+              )}
+              {config?.socials?.linkedin && (
+                <a
+                  href={config.socials.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="caption-3 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] inline-flex items-center gap-0.5"
+                >
+                  LinkedIn <ArrowUpRight className="h-3 w-3" />
+                </a>
+              )}
+              {config?.socials?.twitter && (
+                <a
+                  href={config.socials.twitter}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="caption-3 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] inline-flex items-center gap-0.5"
+                >
+                  X <ArrowUpRight className="h-3 w-3" />
+                </a>
+              )}
             </div>
           </div>
-          
-          <div>
-            <h3 className="text-sm tracking-wider uppercase mb-4">
-              {t("footer.quickLinks", "Quick Links")}
-            </h3>
-            <ul className="space-y-3">
-              <li><Link href="/" className="text-sm text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white">{t("nav.home", "Home")}</Link></li>
-              <li><Link href="/about" className="text-sm text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white">{t("nav.about", "About Us")}</Link></li>
-              <li><Link href="/projects" className="text-sm text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white">{t("nav.projects", "Completed Projects")}</Link></li>
-              <li><Link href="/gallery" className="text-sm text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white">{t("nav.gallery", "Media Gallery")}</Link></li>
-              <li><Link href="/contact" className="text-sm text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white">{t("nav.contact", "Contact Us")}</Link></li>
-              <li><Link href="/dashboard" className="text-sm text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white">{t("nav.dashboard", "Transparency Dashboard")}</Link></li>
-              <li><Link href="/sitemap.html" className="text-sm text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white">{t("footer.sitemap", "HTML Sitemap")}</Link></li>
+
+          {/* Column 1: Foundation & Governance */}
+          <div className="lg:col-span-2 space-y-3">
+            <h2 className="caption-3 uppercase tracking-wider text-[var(--ink-tertiary)]">
+              Foundation
+            </h2>
+            <ul className="space-y-2.5 caption-2 text-[var(--ink-secondary)]">
+              <li><Link href="/about" className="hover:text-[var(--ink-primary)]">About Us</Link></li>
+              <li><Link href="/about/team" className="hover:text-[var(--ink-primary)]">Our Team</Link></li>
+              <li><Link href="/about/partnerships" className="hover:text-[var(--ink-primary)]">Partnerships</Link></li>
+              <li><Link href="/about/governance" className="hover:text-[var(--ink-primary)]">Governance Charter</Link></li>
+              <li><Link href="/annual-report" className="hover:text-[var(--ink-primary)]">Annual Report</Link></li>
+              <li><Link href="/dashboard" className="hover:text-[var(--ink-primary)]">Audit Ledger</Link></li>
             </ul>
           </div>
 
-          <div>
-            <h3 className="text-sm tracking-wider uppercase mb-4">
-              {t("footer.legal", "Legal")}
-            </h3>
-            <ul className="space-y-3">
-              <li><Link href="/privacy" className="text-sm text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white">{t("footer.privacy", "Privacy Policy")}</Link></li>
-              <li><Link href="/terms" className="text-sm text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white">{t("footer.terms", "Terms of Service")}</Link></li>
-              <li><Link href="/refund" className="text-sm text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white">{t("footer.refund", "Return & Refund Policy")}</Link></li>
+          {/* Column 2: Impact Pillars */}
+          <div className="lg:col-span-3 space-y-3">
+            <h2 className="caption-3 uppercase tracking-wider text-[var(--ink-tertiary)]">
+              Impact Pillars
+            </h2>
+            <ul className="space-y-2.5 caption-2 text-[var(--ink-secondary)]">
+              <li><Link href="/impact" className="hover:text-[var(--ink-primary)]">All Impact Areas</Link></li>
+              <li><Link href="/impact/community-development-education" className="hover:text-[var(--ink-primary)]">Community &amp; Madrasas</Link></li>
+              <li><Link href="/impact/education-access-opportunity" className="hover:text-[var(--ink-primary)]">Education Access</Link></li>
+              <li><Link href="/impact/climate-resilience-housing" className="hover:text-[var(--ink-primary)]">Climate &amp; Safe Housing</Link></li>
+              <li><Link href="/impact/health-sanitation-wellbeing" className="hover:text-[var(--ink-primary)]">Sanitation &amp; WASH</Link></li>
+              <li><Link href="/impact/equity-dignity-women" className="hover:text-[var(--ink-primary)]">Widows &amp; Household Dignity</Link></li>
+              <li><Link href="/impact/economic-empowerment-mutual-aid" className="hover:text-[var(--ink-primary)]">Food Security &amp; Zakat</Link></li>
+            </ul>
+          </div>
+
+          {/* Column 3: Participate & Knowledge */}
+          <div className="lg:col-span-3 space-y-3">
+            <h2 className="caption-3 uppercase tracking-wider text-[var(--ink-tertiary)]">
+              Knowledge &amp; Action
+            </h2>
+            <ul className="space-y-2.5 caption-2 text-[var(--ink-secondary)]">
+              <li><Link href="/projects" className="hover:text-[var(--ink-primary)]">19 Verified Projects</Link></li>
+              <li><Link href="/blog" className="hover:text-[var(--ink-primary)]">Research Blog (60+)</Link></li>
+              <li><Link href="/news" className="hover:text-[var(--ink-primary)]">Newsroom &amp; Press</Link></li>
+              <li><Link href="/atlas" className="hover:text-[var(--ink-primary)]">3D Spatial Knowledge Atlas</Link></li>
+              <li><Link href="/apply" className="hover:text-[var(--ink-primary)]">Apply / Nominate Family</Link></li>
+              <li><Link href="/apply/micro-grants" className="hover:text-[var(--ink-primary)]">Community Micro-Grants</Link></li>
+              <li><Link href="/zakat" className="hover:text-[var(--ink-primary)]">Zakat Policy</Link></li>
+              <li><Link href="/volunteer" className="hover:text-[var(--ink-primary)]">Volunteer Network</Link></li>
+              <li><Link href="/faq" className="hover:text-[var(--ink-primary)]">FAQ</Link></li>
+              <li><Link href="/contact" className="hover:text-[var(--ink-primary)]">Contact Desk</Link></li>
             </ul>
           </div>
         </div>
-        <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-gray-500 text-sm">
-            &copy; {new Date().getFullYear()} {data.organizationName}. {t("footer.allRightsReserved", "All rights reserved.")}
-          </p>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-4 md:mt-0 font-medium italic">
-            &ldquo;{data.tagline}&rdquo;
-          </p>
+
+        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 caption-4 text-[var(--ink-tertiary)]">
+          <p>© {new Date().getFullYear()} We Do Charity Foundation. 100% Direct Donation Policy.</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/privacy" className="hover:text-[var(--ink-primary)]">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-[var(--ink-primary)]">Terms of Service</Link>
+            <Link href="/refund" className="hover:text-[var(--ink-primary)]">Refund Policy</Link>
+            <Link href="/sitemap.html" className="hover:text-[var(--ink-primary)]">HTML Sitemap</Link>
+            <Link href="/llms.txt" className="hover:text-[var(--ink-primary)] font-mono">llms.txt</Link>
+            <Link href="/api/knowledge-graph" className="hover:text-[var(--ink-primary)] font-mono">Knowledge Graph JSON</Link>
+          </div>
         </div>
       </div>
     </footer>

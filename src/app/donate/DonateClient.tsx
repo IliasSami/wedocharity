@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, Suspense } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { motion, AnimatePresence, Variants } from "framer-motion";
@@ -174,17 +174,24 @@ const localTexts = {
   }
 };
 
+function ProjectQuerySyncer({ onProject }: { onProject: (pid: string) => void }) {
+  const searchParams = useSearchParams();
+  const p = searchParams.get("projectId");
+  useEffect(() => {
+    if (p) onProject(p);
+  }, [p, onProject]);
+  return null;
+}
+
 function DonateFormContent({ projects }: { projects: Project[] }) {
   const { language, translateObject } = useLanguage();
   const t = localTexts[language];
   const isBn = language === "bn";
 
-  const searchParams = useSearchParams();
-
   // Form states
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [amount, setAmount] = useState<number | "">("");
-  const [projectId, setProjectId] = useState(() => searchParams.get("projectId") || "general");
+  const [projectId, setProjectId] = useState("general");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -196,6 +203,7 @@ function DonateFormContent({ projects }: { projects: Project[] }) {
   const [loading, setLoading] = useState(false);
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
   const [successData, setSuccessData] = useState<ManualDonationResult | null>(null);
+  const [inlineNotice, setInlineNotice] = useState<{ kind: "ok" | "err"; msg: string } | null>(null);
 
   const presets = [500, 1000, 5000, 10000];
 
@@ -215,22 +223,23 @@ function DonateFormContent({ projects }: { projects: Project[] }) {
 
   const copyToClipboard = (text: string, label: string) => {
     navigator.clipboard.writeText(text);
-    alert(label === "Wallet Number" ? t.walletCopied : t.accNumCopied);
+    setInlineNotice({ kind: "ok", msg: label === "Wallet Number" ? t.walletCopied : t.accNumCopied });
   };
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
-      if (file.size > 5 * 1024 * 1024) { // 5MB limit
-        alert(t.errLargeFile);
+      if (file.size > 5 * 1024 * 1024) {
+        setInlineNotice({ kind: "err", msg: t.errLargeFile });
         return;
       }
       try {
         const b64 = await fileToBase64(file);
         setScreenshot(b64);
         setScreenshotName(file.name);
+        setInlineNotice(null);
       } catch {
-        alert(t.errProcessFile);
+        setInlineNotice({ kind: "err", msg: t.errProcessFile });
       }
     }
   };
@@ -238,37 +247,40 @@ function DonateFormContent({ projects }: { projects: Project[] }) {
   const handleNextStep1 = (e: React.FormEvent) => {
     e.preventDefault();
     if (!amount || amount <= 0) {
-      alert(t.errSelectAmount);
+      setInlineNotice({ kind: "err", msg: t.errSelectAmount });
       return;
     }
+    setInlineNotice(null);
     setStep(2);
   };
 
   const handleNextStep2 = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name || !email || !phone) {
-      alert(t.errContactDetails);
+      setInlineNotice({ kind: "err", msg: t.errContactDetails });
       return;
     }
     if (!phone.match(/^01[3-9]\d{8}$/)) {
-      alert(t.errValidPhone);
+      setInlineNotice({ kind: "err", msg: t.errValidPhone });
       return;
     }
+    setInlineNotice(null);
     setStep(3);
   };
 
   const handleSubmitDonation = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!transactionId.trim()) {
-      alert(t.errTrxId);
+      setInlineNotice({ kind: "err", msg: t.errTrxId });
       return;
     }
     if (!screenshot) {
-      alert(t.errScreenshot);
+      setInlineNotice({ kind: "err", msg: t.errScreenshot });
       return;
     }
 
     setLoading(true);
+    setInlineNotice(null);
     try {
       const res = await fetch("/api/donations/submit", {
         method: "POST",
@@ -291,10 +303,10 @@ function DonateFormContent({ projects }: { projects: Project[] }) {
         setSuccessData(data.donation);
         setStep(4);
       } else {
-        alert(data.error || "Submission failed. Please try again.");
+        setInlineNotice({ kind: "err", msg: data.error || "Submission failed. Please check your entries." });
       }
     } catch {
-      alert(t.errConnectPortal);
+      setInlineNotice({ kind: "err", msg: t.errConnectPortal });
     } finally {
       setLoading(false);
     }
@@ -322,47 +334,53 @@ function DonateFormContent({ projects }: { projects: Project[] }) {
   ];
 
   const variants: Variants = {
-    hidden: { opacity: 0, y: 10 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.3, ease: "easeOut" } },
-    exit: { opacity: 0, y: -10, transition: { duration: 0.2 } }
+    hidden: { opacity: 1, y: 0 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.25, ease: "easeOut" } },
+    exit: { opacity: 0, y: -8, transition: { duration: 0.15 } }
   };
 
   const translatedProjects = translateObject(projects);
 
   return (
-    <div className="flex flex-col min-h-screen bg-white dark:bg-black font-sans">
+    <div className="flex flex-col min-h-screen bg-[var(--surface-canvas)] font-sans">
+      <Suspense fallback={null}>
+        <ProjectQuerySyncer onProject={setProjectId} />
+      </Suspense>
       {/* Hero title */}
-      <section className="pt-32 pb-12 md:pt-36 md:pb-16 px-4 bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
-          className="container mx-auto max-w-6xl text-center"
-        >
-          <div className="inline-flex items-center justify-center p-4 bg-red-50 dark:bg-red-950/30 rounded-full mb-6">
-            <Heart className="h-10 w-10 text-red-500" fill="currentColor" />
+      <section className="pt-28 pb-12 sm:pt-36 sm:pb-16 px-6 border-b border-[var(--border-subtle)] bg-[var(--surface-card)]">
+        <div className="mx-auto max-w-3xl text-center space-y-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--accent-emerald-soft)] caption-3 text-[var(--accent-emerald)]">
+            <Heart className="h-4 w-4" />
+            <span>100% Direct Disbursement • 0% Admin Fee</span>
           </div>
-          <h1 className="text-4xl md:text-6xl font-black uppercase mb-6 text-gray-900 dark:text-white">
+          <h1 className="heading-1 text-[var(--ink-primary)]">
             {t.title}
           </h1>
-          <p className="text-md md:text-lg text-gray-500 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
+          <p className="body-3 text-[var(--ink-secondary)] max-w-2xl mx-auto">
             {t.description}
           </p>
-        </motion.div>
+        </div>
       </section>
 
       {/* Grid wrapper */}
-      <section className="py-16 px-4 bg-white dark:bg-black relative overflow-hidden">
-        {/* Abstract background blur elements */}
-        <div className="absolute top-0 left-0 w-96 h-96 bg-red-500/10 dark:bg-red-900/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
-        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-green-500/10 dark:bg-green-900/10 rounded-full blur-3xl translate-x-1/3 translate-y-1/3 pointer-events-none" />
-
-        <div className="container mx-auto max-w-6xl relative z-10">
+      <section className="py-16 px-6 relative">
+        <div className="mx-auto max-w-6xl relative z-10">
           <div className="flex flex-col lg:flex-row gap-16 items-start">
             
             {/* Step Wizard Card */}
             <div className="lg:w-7/12 w-full">
-              <div className="bg-white/70 dark:bg-zinc-900/50 backdrop-blur-xl border border-gray-200 dark:border-zinc-800 rounded-[2rem] p-8 md:p-10 shadow-2xl relative overflow-hidden">
+              <div className="surface-card rounded-3xl p-8 md:p-10 relative overflow-hidden">
+                {inlineNotice && (
+                  <div
+                    className={`mb-6 p-3.5 rounded-xl text-xs font-medium border ${
+                      inlineNotice.kind === "ok"
+                        ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20"
+                        : "bg-red-500/10 text-red-700 dark:text-red-300 border-red-500/20"
+                    }`}
+                  >
+                    {inlineNotice.msg}
+                  </div>
+                )}
                 
                 {/* Step indicator header */}
                 {step < 4 && (
@@ -372,14 +390,13 @@ function DonateFormContent({ projects }: { projects: Project[] }) {
                     </span>
                     <div className="flex space-x-2">
                       {[1, 2, 3].map((s) => (
-                        <motion.span 
+                        <span
                           key={s}
-                          initial={false}
-                          animate={{ 
-                            backgroundColor: s <= step ? (typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches ? "#ffffff" : "#000000") : (typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches ? "#27272a" : "#e5e7eb"),
-                            width: s === step ? 32 : 16
-                          }}
-                          className="h-1.5 rounded-full transition-colors"
+                          className={`h-1.5 rounded-full transition-all duration-300 ${
+                            s <= step
+                              ? "bg-[var(--accent-emerald)]"
+                              : "bg-[var(--surface-subtle)]"
+                          } ${s === step ? "w-8" : "w-4"}`}
                         />
                       ))}
                     </div>
@@ -444,7 +461,7 @@ function DonateFormContent({ projects }: { projects: Project[] }) {
                       </div>
 
                       <motion.div 
-                        initial={{ opacity: 0, y: 10 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         className="p-6 bg-green-50/50 dark:bg-green-950/20 border border-green-100 dark:border-green-900/30 rounded-2xl flex gap-5 items-start"
                       >
@@ -567,7 +584,7 @@ function DonateFormContent({ projects }: { projects: Project[] }) {
 
                       {/* bKash/Nagad/Upay Details */}
                       {paymentMethod !== "bank" && (
-                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="p-6 sm:p-8 bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-700/50 rounded-[2rem] space-y-4">
+                        <motion.div initial={false} animate={{ opacity: 1 }} className="p-6 sm:p-8 bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-700/50 rounded-[2rem] space-y-4">
                           <div className="flex justify-between items-center">
                             <div>
                               <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500">{t.walletLabel}</span>
@@ -591,7 +608,7 @@ function DonateFormContent({ projects }: { projects: Project[] }) {
 
                       {/* Bank Details */}
                       {paymentMethod === "bank" && (
-                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="p-6 sm:p-8 bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-700/50 rounded-[2rem] space-y-5">
+                        <motion.div initial={false} animate={{ opacity: 1 }} className="p-6 sm:p-8 bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-700/50 rounded-[2rem] space-y-5">
                           <div className="flex items-center gap-3 pb-4 border-b border-gray-200 dark:border-zinc-700">
                             <Building className="h-6 w-6 text-blue-500" />
                             <span className="text-sm font-bold uppercase tracking-wider text-gray-900 dark:text-gray-100">{t.bankAccountDetails}</span>
@@ -774,29 +791,26 @@ function DonateFormContent({ projects }: { projects: Project[] }) {
                 </h4>
                 
                 {faqs.map((faq, idx) => (
-                  <div key={idx} className="bg-white/70 dark:bg-zinc-900/50 backdrop-blur-md border border-gray-200 dark:border-zinc-800 rounded-2xl overflow-hidden shadow-sm transition-all">
+                  <div key={idx} className="surface-card rounded-2xl overflow-hidden transition-all">
                     <button
+                      type="button"
                       onClick={() => setActiveFaq(activeFaq === idx ? null : idx)}
-                      className="w-full p-5 flex justify-between items-center text-left hover:bg-gray-50/50 dark:hover:bg-zinc-800/50 transition-colors"
+                      className="w-full p-5 flex justify-between items-center text-left cursor-pointer"
                     >
-                      <span className="font-bold text-sm text-gray-800 dark:text-zinc-200 pr-4">{faq.q}</span>
-                      <ChevronDown className={`h-4 w-4 text-gray-400 transition-transform shrink-0 ${activeFaq === idx ? "rotate-180" : ""}`} />
+                      <span className="title-4 text-[var(--ink-primary)] pr-4">{faq.q}</span>
+                      <ChevronDown className={`h-4 w-4 text-[var(--ink-tertiary)] transition-transform shrink-0 ${activeFaq === idx ? "rotate-180" : ""}`} />
                     </button>
-                    <AnimatePresence>
-                      {activeFaq === idx && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.2 }}
-                          className="px-5 pb-5 text-sm text-gray-500 dark:text-gray-400 leading-relaxed"
-                        >
-                          <div className="pt-2 border-t border-gray-100 dark:border-zinc-800">
-                            {faq.a}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                    <div
+                      className={
+                        activeFaq === idx
+                          ? "px-5 pb-5 body-6 text-[var(--ink-secondary)]"
+                          : "sr-only"
+                      }
+                    >
+                      <div className="pt-2 border-t border-[var(--border-subtle)]">
+                        {faq.a}
+                      </div>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -811,15 +825,5 @@ function DonateFormContent({ projects }: { projects: Project[] }) {
 }
 
 export default function DonateClient({ projects }: { projects: Project[] }) {
-  return (
-    <>
-      <Suspense fallback={
-        <div className="min-h-screen bg-white dark:bg-black flex items-center justify-center">
-          <RefreshCw className="h-8 w-8 animate-spin text-gray-500" />
-        </div>
-      }>
-        <DonateFormContent projects={projects} />
-      </Suspense>
-    </>
-  );
+  return <DonateFormContent projects={projects} />;
 }

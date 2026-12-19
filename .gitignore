@@ -40,6 +40,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# local runtime databases
+/src/data
+
 # Media files offloaded to Cloudflare R2
 *.mp4
 *.mov

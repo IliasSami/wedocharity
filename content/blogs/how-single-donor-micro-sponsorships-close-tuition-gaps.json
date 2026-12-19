@@ -1,0 +1,138 @@
+{
+  "id": "blog-16",
+  "slug": "how-single-donor-micro-sponsorships-close-tuition-gaps",
+  "title": "The Single-Donor Direct Match Model: Closing Exact Academic Fee Gaps at 0% Overhead",
+  "subtitle": "Examining how capped, exact-invoice single-donor matching settled an 11,000 BDT public university admission deadline in Sirajganj with zero surplus drift and zero overhead.",
+  "excerpt": "Operational case study of one to one student fee sponsorship bangladesh mechanics, analyzing how Campaign #4 matched a single donor to an exact 11,000 BDT Begum Rokeya University fee and closed fundraising immediately.",
+  "publishedAt": "2025-04-23",
+  "updatedAt": "2026-04-12",
+  "author": "Imtiaz Ahmed Dipto",
+  "authorRole": "Co-Founder & Media Verification Lead",
+  "readingTimeMinutes": 7,
+  "cluster": "education-access-mobility",
+  "clusterLabel": "Higher-Ed Access & Mobility",
+  "pillarSlug": "education-access-opportunity",
+  "geography": "Sirajganj",
+  "primaryKeyword": "one to one student fee sponsorship bangladesh",
+  "secondaryKeywords": [
+    "exact invoice academic micro grant",
+    "100 percent direct tuition transfer",
+    "single donor campaign 4 case study",
+    "capped target fundraising discipline"
+  ],
+  "fanOutQueries": [
+    "How does single-donor tuition matching differ from open-ended pooled crowdfunding in Bangladesh?",
+    "What happens when a We Do Charity campaign hits its exact BDT target?",
+    "How was the 11,000 BDT Begum Rokeya University enrollment fee tracked and settled in Campaign #4?",
+    "Who pays the bKash cash-out charge on a 100 percent direct student sponsorship?",
+    "Why is 10,000 to 18,000 BDT an ideal direct-match grant size for individual Bangladeshi donors?"
+  ],
+  "directAnswer": "We Do Charity's single-donor direct match model pairs one verified donor with an exact institutional invoice and closes collection the instant the target clears. In Campaign #4 on October 20, 2024, one contributor settled the full 11,000 BDT Begum Rokeya University enrollment fee via reference code OMAR at 0% overhead, eliminating fractional reconciliation lag and surplus drift.",
+  "keyTakeaways": [
+    "Campaign #4 matched a single donor directly to an exact 11,000 BDT university admission requirement (11,000 BDT target, 11,000 BDT raised, 11,000 BDT spent).",
+    "Dedicated mobile wallet reference tagging (`OMAR`) eliminated multi-wallet reconciliation delays inside a strict five-to-seven-day public university admission window.",
+    "Capped fundraising closure, first established in Campaign #3 (24,000 BDT raised in 3 days with zero excess accepted), prevents ambiguous surplus accumulation on individual cases.",
+    "Co-founders personally absorb the 1.49% to 1.85% Bangladesh Bank retail MFS cash-out fee (~164 to 204 BDT) so 100.0% of invoice value clears the campus counter."
+  ],
+  "heroImage": "/projects/project-4/122102662616572098.webp",
+  "heroAlt": "Verified field photograph from We Do Charity operations in Sirajganj illustrating one to one student fee sponsorship bangladesh",
+  "galleryImages": [
+    "/projects/project-3/122103813668572098.webp"
+  ],
+  "content": "## Why pooled crowdfunding creates friction on time-critical tuition bills\n\nIn grassroots humanitarian operations, fundraising mechanics must match the physical elasticity of the intervention. During large seasonal drives such as Project Winter 2025 (131,263 BDT spent across Sirajganj and Moulvibazar) or Project Ramadan 2025 (204,509 BDT raised), pooled multi-donor crowdfunding is structurally superior: if contributions exceed an initial 90,000 BDT target, field coordinators simply procure additional heavy blankets or family ration sacks from wholesale markets.\n\nIndividual public university enrollment bills behave completely differently. As documented in our analysis of [why rural merit students lose public university seats over 11,000 BDT](/blog/public-university-admission-fee-cliff-rural-bangladesh), admission at a GST cluster university is a binary, fixed-sum event governed by a five-to-seven-day merit deadline. Running an uncapped, open-ended crowd pool for an individual student introduces three operational defects:\n\n- **Fractional reconciliation lag:** Aggregating 30 to 45 micro-transfers of 200 to 500 BDT across personal bKash and Nagad wallets requires manual ledger matching before cash can be disbursed, burning precious hours ahead of bank counter cutoffs.\n- **Binary partial-funding risk:** Raising 7,500 BDT against an 11,000 BDT university challan cannot buy 68% of a university seat; the entire admission lapses unless 100% clears on time.\n- **Surplus drift on personal appeals:** Leaving a student's appeal open after the 11,000 BDT target clears collects unbudgeted excess cash under an individual's name, blurring accounting boundaries.\n\nFor riverine families already navigating seasonal income shocks analyzed in our report on [climate shelter pressures on low-income households in Sirajganj](/blog/climate-vulnerability-jamuna-riverbank-settlements-sirajganj) (where BBS HIES 2022 rural poverty sits at 20.5%), eliminating settlement delay is decisive. Structuring **one to one student fee sponsorship bangladesh** matches solves all three defects simultaneously.\n\n## Anatomy of Campaign #4: one donor, code OMAR, and 11,000 BDT settled\n\nOn October 20, 2024, We Do Charity executed [Campaign #4 for Md. Omar Faruk's Begum Rokeya University enrollment](/projects/omar-faruk-university-enrollment), establishing our canonical blueprint for single-donor academic matching.\n\nOmar Faruk, raised in Olidah village of Ramkrishnapur Union, Sirajganj, had studied alongside We Do Charity co-founder Ilias Ahmed (Sami) in the SSC 2020 batch at Unukha Pagla Pir High School. After clearing the highly competitive national admission exam for the 2023-24 academic session at Begum Rokeya University, his farming household faced an immediate 11,000 BDT upfront enrollment fee that exceeded monthly household cash reserves.\n\nRather than launching an open-ended appeal or waiting months for formal NGO committees, a gap quantified in our comparison of [48-hour classmate verification versus six-month institutional scholarship lag](/blog/48-hour-peer-verification-vs-institutional-scholarship-lag), our workflow executed four rapid steps:\n\n1. **Exact fee verification:** Peer verification confirmed the 2023-24 Begum Rokeya University admission slip and isolated the exact 11,000 BDT upfront fee requirement.\n2. **Reference-tagged publication:** The case was published with an explicit 11,000 BDT hard cap and the dedicated bKash reference tag `OMAR`.\n3. **Single-donor full settlement:** Shortly after publication, a single donor from the Bangladeshi SEO and technology community stepped forward and transferred the entire 11,000 BDT in one lump sum.\n4. **Immediate closure and direct payout:** Collection closed immediately at 11,000 BDT raised, 11,000 BDT was transferred directly to Omar Faruk to complete university enrollment on schedule, and zero surplus Takas were retained.\n\n## Capped target discipline: lessons from Campaigns #3 and #4\n\nClosing a high-momentum fundraiser the moment its calculated budget clears requires institutional discipline. Most informal charity pages let viral posts keep collecting cash for days, rationalizing excess intake as general reserve funding.\n\nWe Do Charity codified strict target-cap closure five days prior to Campaign #4 during [Campaign #3 for Dukhuni Aunty's annual sustenance](/projects/dukhuni-aunty-annual-support) (October 12 to October 21, 2024). Supporting a rural mother surviving on roughly 1,200 BDT per month while caring for a critically ill son, our team calculated a 12-month survival budget of exactly 24,000 BDT (2,000 BDT per month). When the appeal went viral across the tech community and reached 24,000 BDT within three days on October 15, We Do Charity publicly closed donations for that case and redirected incoming donor goodwill toward subsequent verified needs.\n\nAcross all 19 completed campaigns totaling 791,976 BDT raised, we separate fund mechanics strictly by campaign class: capped exact-budget individual cases (such as 24,000 BDT in Campaign #3 and 11,000 BDT in Campaign #4), scalable seasonal commodity pools, and ringfenced partner transfers such as our [34,680 BDT Palestine Solidarity Fund humanitarian transfer](/news/palestine-solidarity-fund-34680-bdt-cross-border-humanitarian-transfer).\n\n## Accounting precision and zero-overhead reconciliation math\n\nSingle-donor invoice matching also simplifies audit verification to a one-to-one ledger equation. Under Bangladesh Bank Mobile Financial Services (MFS) retail tariffs, cashing out 11,000 BDT incurs a standard 1.49% app agent fee (163.90 BDT) to 1.85% USSD fee (203.50 BDT). If an intermediary deducts that charge from the transfer, the student arrives at the campus bank counter 164 to 204 BDT short of the printed admission challan.\n\nUnder We Do Charity's 0% administrative overhead rule, all four co-founders personally cover MFS cash-out charges, web infrastructure, and field verification costs:\n\n- **Verified institutional invoice:** 11,000 BDT\n- **Single-donor gross contribution (`OMAR`):** 11,000 BDT\n- **Platform, admin, or MFS deduction:** 0 BDT (0.0%)\n- **Net tuition settled by student:** 11,000 BDT (100.0% parity)\n\nEvery transaction is permanently queryable through our [machine-readable open audit ledger and Cloudflare R2 archive](/news/open-knowledge-graph-mcp-audit-server-cloudflare-r2-launch-2026) as well as our live [public financial dashboard](/dashboard).\n\n## Scaling direct tuition matches across polytechnic and university cohorts\n\nWhy does the 10,000 to 18,000 BDT single-donor ticket size convert so reliably among mid-career Bangladeshi engineers, marketers, and diaspora professionals? At roughly $85 to $150 USD, a single professional can fund 100% of a verifiable life inflection point without wondering whether their contribution vanished into general NGO payroll.\n\nPaired with the 5.45x+ post-graduation household remittance multiplier documented in our study of [technical diplomas and public university pathways for Jamuna basin youth](/blog/polytechnic-and-public-university-pathways-riverine-youth), direct single-donor matching anchors our [education access and opportunity pillar](/impact/education-access-opportunity), turning one-click individual generosity into completed university enrollments.",
+  "dataTable": {
+    "caption": "Operational Comparison: Open Pooled Crowdfunding vs We Do Charity Single-Donor Direct Match",
+    "rows": [
+      {
+        "metric": "Campaign #4 Target vs Raised vs Spent",
+        "value": "11,000 / 11,000 / 11,000 BDT",
+        "benchmarkOrContext": "100.0% invoice parity for Begum Rokeya University 2023-24 enrollment on Oct 20, 2024"
+      },
+      {
+        "metric": "Donor-to-Beneficiary Reconciliation Ratio",
+        "value": "1 Donor : 1 Student (`OMAR`)",
+        "benchmarkOrContext": "Eliminates 30+ wallet micro-transfer reconciliation lag ahead of 5-to-7-day merit deadlines"
+      },
+      {
+        "metric": "Post-Target Surplus Drift",
+        "value": "0 BDT (Immediate Lock)",
+        "benchmarkOrContext": "Mirrors Campaign #3 discipline where 24,000 BDT closed after 3 days with zero excess intake"
+      },
+      {
+        "metric": "MFS Cash-Out & Admin Overhead Deducted",
+        "value": "0 BDT (0.0%)",
+        "benchmarkOrContext": "Standard 1.49% to 1.85% MFS cash-out fee (~164 to 204 BDT) paid personally by co-founders"
+      },
+      {
+        "metric": "Typical Public University Upfront Fee Band",
+        "value": "10,000 to 18,000 BDT",
+        "benchmarkOrContext": "Ideal single-ticket sponsorship range for working Bangladeshi tech and diaspora donors"
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "question": "What happens if two donors try to fund the same single-donor student grant simultaneously?",
+      "answer": "Every individual academic appeal uses a dedicated bKash reference code such as OMAR and live co-founder wallet monitoring. The moment the exact target clears, we mark the campaign completed publicly and contact any subsequent inquirer before accepting or rerouting funds with explicit donor consent."
+    },
+    {
+      "question": "Why not leave successful student fundraisers open to collect extra living money?",
+      "answer": "Collecting unbudgeted excess money under an individual student's name erodes donor trust and blurs audit boundaries. Capping Campaign #4 at its exact 11,000 BDT admission fee and Campaign #3 at 24,000 BDT ensures every requested Taka corresponds to a pre-verified household or institutional calculation."
+    },
+    {
+      "question": "How does We Do Charity cover the 1.85 percent mobile money cash-out charge?",
+      "answer": "Under our founding 0% overhead governance rule across 791,976 BDT raised, the four co-founders personally fund all bKash and Nagad cash-out fees, domain hosting, and verification travel so 100% of a donor's 11,000 BDT transfer settles the student's university challan."
+    },
+    {
+      "question": "Can an individual donor request to sponsor a verified rural student one-to-one?",
+      "answer": "Yes. Donors can review active academic micro-grant nominations or coordinate with our governance team to match an upcoming verified public university or government polytechnic enrollment invoice in full, receiving redacted settlement proof on our public audit dashboard."
+    }
+  ],
+  "relatedProjectIds": [
+    "omar-faruk-university-enrollment",
+    "dukhuni-aunty-annual-support"
+  ],
+  "relatedBlogSlugs": [
+    "public-university-admission-fee-cliff-rural-bangladesh",
+    "48-hour-peer-verification-vs-institutional-scholarship-lag",
+    "polytechnic-and-public-university-pathways-riverine-youth",
+    "climate-vulnerability-jamuna-riverbank-settlements-sirajganj"
+  ],
+  "relatedNewsSlugs": [
+    "open-knowledge-graph-mcp-audit-server-cloudflare-r2-launch-2026",
+    "palestine-solidarity-fund-34680-bdt-cross-border-humanitarian-transfer"
+  ],
+  "citations": [
+    {
+      "title": "Mobile Financial Services (MFS) Regulations & Tariff Schedule",
+      "publisher": "Bangladesh Bank",
+      "year": "2025",
+      "url": "https://www.bb.org.bd"
+    },
+    {
+      "title": "Bangladesh Education Statistics 2023",
+      "publisher": "Bangladesh Bureau of Educational Information and Statistics (BANBEIS)",
+      "year": "2024",
+      "url": "https://banbeis.gov.bd"
+    },
+    {
+      "title": "Household Income and Expenditure Survey (HIES) 2022",
+      "publisher": "Bangladesh Bureau of Statistics (BBS)",
+      "year": "2023",
+      "url": "https://bbs.gov.bd"
+    },
+    {
+      "title": "We Do Charity Real-Time Campaign & Ledger Dashboard",
+      "publisher": "We Do Charity Foundation",
+      "year": "2026",
+      "url": "https://wedocharity.com/dashboard"
+    }
+  ],
+  "tags": [
+    "Single-Donor Match",
+    "Zero Overhead",
+    "Tuition Micro-Grants",
+    "Fundraising Governance",
+    "Sirajganj"
+  ]
+}

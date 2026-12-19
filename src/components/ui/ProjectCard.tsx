@@ -1,71 +1,97 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Image as ImageIcon } from "lucide-react";
+import { ArrowUpRight, Image as ImageIcon } from "lucide-react";
 import { Project } from "@/types/project";
 import LazyVideo from "@/components/ui/LazyVideo";
+import SpatialTiltCard from "@/components/ui/SpatialTiltCard";
 
 interface ProjectCardProps {
   project: Project;
 }
 
 export default function ProjectCard({ project }: ProjectCardProps) {
+  // Prefer a crisp .webp photo as primary card thumbnail so galleries stay lightweight
+  const photoAsset =
+    project.images?.find((src) => !/\.(mp4|mov)$/i.test(src)) || project.images?.[0];
+
   return (
-    <div 
-      className="group border border-gray-200 dark:border-gray-800 rounded-3xl overflow-hidden bg-white dark:bg-black hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 h-full flex flex-col"
-    >
-      <div className="relative h-48 w-full bg-gray-100 dark:bg-gray-900 flex items-center justify-center overflow-hidden">
-        {project.images && project.images.length > 0 ? (
-          project.images[0].match(/\.(mp4|mov)$/i) ? (
-            <LazyVideo
-              src={project.images[0]}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
+    <SpatialTiltCard className="h-full min-w-0">
+      <article className="group surface-card rounded-3xl p-2 h-full min-w-0 flex flex-col transition-shadow duration-500 hover:shadow-[var(--shadow-floating)]">
+        {/* Nested radius rule: outer 24px (rounded-3xl) - 8px (p-2) = 16px (rounded-2xl) */}
+        <Link
+          href={`/projects/${project.id}`}
+          className="relative h-52 w-full rounded-2xl bg-[var(--surface-subtle)] overflow-hidden block"
+        >
+          {photoAsset ? (
+            /\.(mp4|mov)$/i.test(photoAsset) ? (
+              <LazyVideo
+                src={photoAsset}
+                className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+              />
+            ) : (
+              <Image
+                src={photoAsset}
+                alt={`${project.name} verified field documentation`}
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+              />
+            )
           ) : (
-            <Image
-              src={project.images[0]}
-              alt={project.name}
-              fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-          )
-        ) : (
-          <div className="text-gray-400 flex flex-col items-center justify-center opacity-50">
-            <ImageIcon className="h-12 w-12 mb-2" />
-            <span className="text-xs uppercase font-semibold tracking-wider">No Media</span>
+            <div className="w-full h-full flex flex-col items-center justify-center text-[var(--ink-tertiary)]">
+              <ImageIcon className="h-8 w-8 mb-1.5" />
+              <span className="caption-4">Verified Record</span>
+            </div>
+          )}
+
+          <div className="absolute top-3 left-3 glass-island rounded-full px-2.5 py-1 caption-4 font-mono text-[var(--ink-primary)]">
+            #{project.project_number}
           </div>
-        )}
-      </div>
-      <div className="p-6 flex flex-col flex-grow">
-        <div className="flex justify-between items-start mb-4">
-          <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
-            {project.date_range}
+          <div className="absolute top-3 right-3 glass-island rounded-full px-2.5 py-1 caption-4 text-[var(--accent-emerald)]">
+            100% Direct
+          </div>
+        </Link>
+
+        <div className="p-4 pt-5 flex flex-col flex-grow min-w-0">
+          <div className="flex items-center justify-between gap-2 mb-2 text-[var(--ink-tertiary)] caption-4 min-w-0">
+            <span className="truncate">{project.geography}</span>
+            <span className="truncate max-w-[46%] font-mono text-right">
+              {String(project.date_range || "").split("(")[0].trim()}
+            </span>
+          </div>
+
+          <h3 className="title-2 text-[var(--ink-primary)] mb-2 line-clamp-2">
+            <Link
+              href={`/projects/${project.id}`}
+              className="hover:text-[var(--accent-emerald)] transition-colors"
+            >
+              {project.name}
+            </Link>
+          </h3>
+
+          <p className="body-6 text-[var(--ink-secondary)] mb-5 line-clamp-3">
+            {project.outcome ||
+              project.need ||
+              "Verified zero-overhead mutual aid campaign across rural Bangladesh."}
           </p>
-          {project.geography && (
-            <p className="text-xs font-semibold uppercase tracking-wider text-gray-500 line-clamp-1 max-w-[50%] text-right">
-              {project.geography}
-            </p>
-          )}
+
+          <div className="mt-auto pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between">
+            <div>
+              <span className="caption-5 text-[var(--ink-tertiary)] block">Disbursed</span>
+              <span className="body-4 font-mono text-[var(--ink-primary)]">
+                ৳{(Number(project.spent_bdt || project.raised_bdt) || 0).toLocaleString()} BDT
+              </span>
+            </div>
+
+            <Link
+              href={`/projects/${project.id}`}
+              className="inline-flex items-center gap-1 button-sm px-3.5 py-2 rounded-xl bg-[var(--surface-subtle)] text-[var(--ink-primary)] group-hover:bg-[var(--ink-primary)] group-hover:text-[var(--surface-card)] transition-colors duration-300"
+            >
+              Audit Case <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
-        <h3 className="text-xl font-bold mb-3 line-clamp-2">{project.name}</h3>
-        <p className="text-gray-600 dark:text-gray-400 mb-6 line-clamp-3">
-          {project.outcome || project.need || "Providing essential aid to vulnerable communities."}
-        </p>
-        
-        <div className="flex items-center justify-between mt-auto pt-4 border-t border-gray-100 dark:border-gray-900">
-          {project.raised_bdt ? (
-            <span className="font-bold text-lg">{project.raised_bdt.toLocaleString()} BDT</span>
-          ) : (
-            <span className="text-gray-500 text-sm font-semibold uppercase">{project.status}</span>
-          )}
-          <Link
-            href={`/projects/${project.id}`}
-            className="flex items-center text-black dark:text-white font-bold hover:underline"
-          >
-            Read More <ArrowRight className="ml-1 h-4 w-4" />
-          </Link>
-        </div>
-      </div>
-    </div>
+      </article>
+    </SpatialTiltCard>
   );
 }

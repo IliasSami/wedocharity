@@ -45,9 +45,12 @@ function SuccessContent({ projects }: { projects: Project[] }) {
     }
   }, [amount, trxId, projectId, projects]);
 
+  const [copied, setCopied] = useState(false);
+
   const copyTrxId = () => {
     navigator.clipboard.writeText(trxId);
-    alert("Transaction ID copied to clipboard!");
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   return (
@@ -85,8 +88,9 @@ function SuccessContent({ projects }: { projects: Project[] }) {
               <span className="text-gray-400">Transaction ID:</span>
               <div className="flex items-center gap-2 font-mono font-bold text-gray-800 dark:text-gray-200">
                 <span>{trxId}</span>
-                <button onClick={copyTrxId} className="text-gray-400 hover:text-black dark:hover:text-white" title="Copy TrxID">
+                <button onClick={copyTrxId} className="text-gray-400 hover:text-black dark:hover:text-white inline-flex items-center gap-1" title="Copy TrxID">
                   <Clipboard className="h-3.5 w-3.5" />
+                  {copied && <span className="text-[10px] text-emerald-500">Copied</span>}
                 </button>
               </div>
             </div>

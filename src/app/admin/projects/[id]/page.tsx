@@ -242,7 +242,7 @@ export default function ProjectFormPage() {
         outcome: formData.outcome.trim() || undefined,
         notes: formData.notes.trim() || undefined,
         cost_per_package_bdt: formData.cost_per_package_bdt ? Number(formData.cost_per_package_bdt) : undefined,
-        url: `/projects/project-${isNew ? formData.id.trim() : idParam}`,
+        url: `/projects/${isNew ? formData.id.trim() : idParam}`,
         images: imagesArray,
         stories: storiesVal,
         sub_projects: subProjectsVal,
@@ -251,7 +251,10 @@ export default function ProjectFormPage() {
       const url = isNew ? "/api/admin/projects/create" : "/api/admin/projects/edit";
       const res = await fetch(url, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${sessionToken}`,
+        },
         body: JSON.stringify({
           projectData: projectPayload,
           githubToken,

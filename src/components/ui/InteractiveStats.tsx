@@ -1,29 +1,22 @@
 "use client";
 
-import { useState } from "react";
-import { 
-  CheckCircle2, BookOpen, Home as HomeIcon, Snowflake, Moon, ArrowRight 
-} from "lucide-react";
+import React, { useState } from "react";
 import Link from "next/link";
-
-interface StatItem {
-  label: string;
-  value: string;
-  description: string;
-}
+import { ArrowUpRight, BookOpen, Home as HomeIcon, Snowflake, HeartHandshake, Check } from "lucide-react";
 
 interface CategoryData {
   id: string;
   name: string;
+  pillarUrl: string;
   icon: any;
   tagline: string;
   raised: number;
   spent: number;
-  stats: StatItem[];
+  stats: Array<{ label: string; value: string; description: string }>;
   achievements: string[];
   featuredProject: {
     name: string;
-    id: string;
+    slug: string;
     description: string;
   };
 }
@@ -31,215 +24,215 @@ interface CategoryData {
 const CATEGORIES: CategoryData[] = [
   {
     id: "winter",
-    name: "Winter Relief",
+    name: "Winter & Climate",
+    pillarUrl: "/impact/climate-resilience-housing",
     icon: Snowflake,
-    tagline: "Distributing warm clothing & heavy blankets during peak winter seasons.",
+    tagline: "Heavy thermal blankets and winter food rations across northern cold-wave zones.",
     raised: 174463,
-    spent: 174463,
+    spent: 175503,
     stats: [
-      { label: "Total Warm Packages", value: "189 Kits", description: "Food ration + winter clothing packages" },
-      { label: "Heavy Blankets", value: "35 units", description: "Distributed to homeless & elderly widows" },
-      { label: "Target Regions", value: "Sylhet & Sirajganj", description: "Identified high-need cold areas" }
+      { label: "Warmth Packages", value: "271 Kits", description: "Sirajganj & Moulvibazar drives" },
+      { label: "Heavy Blankets", value: "35+ Units", description: "Elderly widows & riverine poor" },
+      { label: "Primary Hubs", value: "2 Divisions", description: "Rajshahi & Sylhet corridors" },
     ],
     achievements: [
-      "100% direct verification of every winter parcel recipient by student teams",
-      "Bulk purchase of high-gauge blankets directly from wholesale manufacturers",
-      "Zero overhead distribution - delivery cost paid from personal founder budgets"
+      "Door-to-door poverty-indexed beneficiary verification ahead of January cold snaps",
+      "Direct wholesale blanket procurement with zero middleman fees",
+      "Transport and logistics paid personally by co-founders",
     ],
     featuredProject: {
       name: "Project Winter 2025",
-      id: "project-16",
-      description: "Distributed 151 warmth packages in Sirajganj and 50 packages in Sylhet region."
-    }
+      slug: "project-winter-2025",
+      description: "151 winter packages + 35 blankets in Sirajganj and 50 packages in Moulvibazar.",
+    },
   },
   {
     id: "education",
-    name: "Education Support",
+    name: "Education & Madrasas",
+    pillarUrl: "/impact/community-development-education",
     icon: BookOpen,
-    tagline: "Empowering children and students through books, tuition, and infrastructure.",
-    raised: 60680,
-    spent: 61130,
+    tagline: "University enrollment bridges, bookshelves, bedding, LED lighting, and PA systems.",
+    raised: 117100,
+    spent: 117550,
     stats: [
-      { label: "Students Sponsored", value: "29 Students", description: "Full tuition, textbooks & clothing support" },
-      { label: "Madrasa Facilities", value: "3 Institutions", description: "Bookshelves, beds, loudspeakers & lights" },
-      { label: "University Admissions", value: "1 Scholar", description: "Full admission fee & books covered" }
+      { label: "Campaigns", value: "7 Completed", description: "Sirajganj & Kushtia institutions" },
+      { label: "University Rescue", value: "Begum Rokeya", description: "On-time merit admission fee" },
+      { label: "Upgrades", value: "LED + PA + Beds", description: "Installed directly in study halls" },
     ],
     achievements: [
-      "Secured university enrollment for Omar Faruk, an orphan student from Olidah village",
-      "Installed high-efficiency LED lights and loudspeaker setups for Hifz study rooms",
-      "Provided full study bookshelf, bedding, and celebratory feast for student dorms"
+      "Prevented public university admission dropout for rural merit scholar Omar Faruk",
+      "Upgraded Hifzkhana acoustics, LED lighting, timber bookshelves, and student bedding",
+      "Co-hosted orphan Iftar and Eid gift drive with SSC 2020 classmates",
     ],
     featuredProject: {
-      name: "Omar Faruk Enrollment",
-      id: "project-4",
-      description: "Funded university enrollment fees and books for a promising student facing crisis."
-    }
+      name: "Omar Faruk — University Enrollment",
+      slug: "omar-faruk-university-enrollment",
+      description: "Emergency enrollment bridge grant securing admission at Begum Rokeya University.",
+    },
   },
   {
     id: "shelter",
-    name: "Shelter & Sanitation",
+    name: "Shelter & WASH",
+    pillarUrl: "/impact/health-sanitation-wellbeing",
     icon: HomeIcon,
-    tagline: "Building sanitary toilets, concrete floors, and corrugated iron roofs.",
-    raised: 114754,
-    spent: 115324,
+    tagline: "Pond-bank house stabilization, corrugated tin roofs, and enclosed sanitary latrines.",
+    raised: 91190,
+    spent: 91760,
     stats: [
-      { label: "Sanitary Toilets", value: "3 Built", description: "Concrete slab double-ring systems" },
-      { label: "House Rehabilitations", value: "3 Houses", description: "Structural repairs, tin post installs" },
-      { label: "Concrete Foundations", value: "1 Built", description: "Complete house construction near pond" }
+      { label: "Homes Rebuilt", value: "3 Households", description: "Moulvibazar & Sirajganj" },
+      { label: "Sanitary Latrines", value: "Ring-Slab", description: "Flood-safe private enclosures" },
+      { label: "Recipient Focus", value: "Widows & Caregivers", description: "100% privacy-protected" },
     ],
     achievements: [
-      "Constructed a dual-ring concrete sanitary toilet for Tara Banu in Moulvibazar",
-      "Built concrete slab, wooden support columns, and high-gauge tin roofing for Rahela Chachi",
-      "Upgraded Backyard sanitation and concrete flooring for Reshna Begum's home"
+      "Stabilized Tara Banu's pond-edge house and built an enclosed sanitary toilet",
+      "Constructed durable corrugated-tin home for elderly widow Rahela Chachi",
+      "Rebuilt collapsed backyard roof porch for Reshna Begum's household",
     ],
     featuredProject: {
-      name: "Rahela Chachi House Construction",
-      id: "project-17",
-      description: "Built a complete concrete foundation tin house for an elderly widow in Sirajganj."
-    }
+      name: "Tara Banu — House Repair & Sanitary Toilet",
+      slug: "tara-banu-house-repair-sanitary-toilet",
+      description: "Structural floor and foundation stabilization paired with a hygienic latrine.",
+    },
   },
   {
     id: "ramadan",
-    name: "Ramadan & Eid Support",
-    icon: Moon,
-    tagline: "Feeding families and dressing orphans for Eid celebrations.",
-    raised: 346729,
-    spent: 256929,
+    name: "Ramadan & Mutual Aid",
+    pillarUrl: "/impact/economic-empowerment-mutual-aid",
+    icon: HeartHandshake,
+    tagline: "Calibrated Zakat food rations, bereaved family stipends, and emergency solidarity.",
+    raised: 382533,
+    spent: 292733,
     stats: [
-      { label: "Families Fed", value: "12 Families", description: "Month-long Sadaqah food parcels" },
-      { label: "Eid Panjabi Outfits", value: "35 Outfits", description: "Custom-tailored sets for orphans & teachers" },
-      { label: "Solidarity Funds", value: "৳34,680", description: "Palestine emergency bread aid contribution" }
+      { label: "Ramadan Drives", value: "2025 & 2026", description: "Day-1 fasting door-to-door delivery" },
+      { label: "Ration Design", value: "Big & Mini", description: "৳3,350 multi-gen & ৳770 small family" },
+      { label: "Annual Stipends", value: "12-Month Care", description: "Bereaved & disabled breadwinners" },
     ],
     achievements: [
-      "Purchased 130 gauge white fabric and hired local tailors for orphan children Panjabis",
-      "Carried forward 89,800 BDT surplus from Ramadan 2025 to fund immediate housing support",
-      "Partnered with SSC 2020 Batch to organize orphan iftar feasts and distribute Eid gifts"
+      "Engineered 20-item Big Packages including dates, protein staples, ORS saline, and clothing",
+      "Reallocated wholesale procurement savings directly into monthly bereaved-family stipends",
+      "Maintained 100% Zakat segregation with public line-item accounting",
     ],
     featuredProject: {
-      name: "Project Ramadan 2025",
-      id: "project-10",
-      description: "Raised 204,509 BDT. Covered Iftar packs, tailored clothing for 33 students, and Tara Banu toilet."
-    }
-  }
+      name: "Project Ramadan 2026",
+      slug: "project-ramadan-2026",
+      description: "৳85,800 Zakat food & clothing distribution on Day 1 of Ramadan in Sirajganj.",
+    },
+  },
 ];
 
 export default function InteractiveStats() {
-  const [activeTab, setActiveTab] = useState("winter");
-  
-  const currentData = CATEGORIES.find(c => c.id === activeTab) || CATEGORIES[0];
-  const IconComponent = currentData.icon;
+  const [activeId, setActiveId] = useState<string>("winter");
+  const current = CATEGORIES.find((c) => c.id === activeId) || CATEGORIES[0];
 
   return (
-    <div className="bg-white dark:bg-black border border-gray-200 dark:border-gray-800 rounded-3xl p-6 md:p-10 shadow-xl max-w-6xl mx-auto">
-      <div className="mb-8">
-        <span className="text-xs font-bold uppercase tracking-widest text-gray-400 block mb-2">Live Impact Metrics</span>
-        <h3 className="text-3xl md:text-4xl uppercase tracking-tight">Interactive Impact Dashboard</h3>
-        <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">Select a category below to explore live ledger summaries, verification logs, and featured case studies.</p>
-      </div>
-
-      {/* Tabs list */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8" role="tablist" aria-label="Impact Categories">
+    <div className="space-y-8">
+      {/* Apple Segmented Pill Track */}
+      <div className="flex flex-wrap justify-center gap-2">
         {CATEGORIES.map((cat) => {
-          const CatIcon = cat.icon;
-          const isActive = cat.id === activeTab;
+          const Icon = cat.icon;
+          const active = cat.id === activeId;
           return (
-              <button
+            <button
               key={cat.id}
-              role="tab"
-              aria-selected={isActive}
-              aria-controls="impact-tabpanel"
-              id={`tab-${cat.id}`}
-              onClick={() => setActiveTab(cat.id)}
-              className={`flex items-center gap-3 p-4 rounded-2xl border text-left transition-all focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white ${
-                isActive 
-                  ? "bg-black text-white dark:bg-white dark:text-black border-black dark:border-white shadow-md scale-[1.02]"
-                  : "bg-gray-50/50 dark:bg-gray-900/20 border-gray-200 dark:border-gray-800/80 hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300"
+              type="button"
+              onClick={() => setActiveId(cat.id)}
+              className={`px-4 py-2.5 rounded-full button-sm flex items-center gap-2 transition-all duration-300 ${
+                active
+                  ? "bg-[var(--ink-primary)] text-[var(--surface-card)] shadow-sm"
+                  : "surface-card text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
               }`}
             >
-              <CatIcon className={`h-5 w-5 ${isActive ? "text-white dark:text-black" : "text-gray-400"}`} aria-hidden="true" />
-              <span className="font-bold text-xs uppercase tracking-wider">{cat.name}</span>
+              <Icon className="h-4 w-4" />
+              <span>{cat.name}</span>
             </button>
           );
         })}
       </div>
 
-      {/* Tab panel content */}
-      <div 
-        className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start min-h-[600px] lg:min-h-[450px]"
-        role="tabpanel"
-        id="impact-tabpanel"
-        aria-labelledby={`tab-${activeTab}`}
-      >
-        {/* Left col: ledger numbers & key achievements (7 cols) */}
+      {/* Bento Detail Card */}
+      <div className="surface-card rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-7 space-y-6">
-          <div className="bg-gray-50 dark:bg-gray-900/30 border border-gray-200 dark:border-gray-800 p-6 rounded-2xl hover:border-gray-300 dark:hover:border-gray-700 transition-colors">
-            <h4 className="text-sm uppercase tracking-wider text-gray-500 mb-4 flex items-center gap-2">
-              <IconComponent className="h-4 w-4 text-black dark:text-white" aria-hidden="true" /> {currentData.name} Overview
-            </h4>
-            <p className="text-sm leading-relaxed mb-6 font-medium text-gray-700 dark:text-gray-300">
-              {currentData.tagline}
-            </p>
-
-            <div className="grid grid-cols-2 gap-4 border-t border-gray-200 dark:border-gray-800 pt-6">
-              <div>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Total Verified Raised</span>
-                <p className="text-2xl md:text-3xl font-black tracking-tight text-black dark:text-white">
-                  ৳{currentData.raised.toLocaleString()}
-                </p>
-              </div>
-              <div>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Total Spent in Field</span>
-                <p className="text-2xl md:text-3xl font-black tracking-tight text-black dark:text-white">
-                  ৳{currentData.spent.toLocaleString()}
-                </p>
-              </div>
+          <div>
+            <div className="flex items-center gap-3 mb-2">
+              <span className="caption-3 uppercase tracking-wider text-[var(--accent-emerald)]">
+                Verified Portfolio Breakdown
+              </span>
+              <Link
+                href={current.pillarUrl}
+                className="caption-3 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] underline underline-offset-4"
+              >
+                Explore Pillar Hub →
+              </Link>
             </div>
+            <h3 className="heading-4 text-[var(--ink-primary)]">{current.name}</h3>
+            <p className="body-3 text-[var(--ink-secondary)] mt-2">{current.tagline}</p>
           </div>
 
-          <div className="space-y-3">
-            <h5 className="text-xs uppercase tracking-widest text-gray-400">Verified Impact Highlights</h5>
-            <ul className="space-y-3">
-              {currentData.achievements.map((ach, idx) => (
-                <li key={idx} className="flex gap-3 text-xs leading-relaxed text-gray-600 dark:text-gray-400 items-start">
-                  <CheckCircle2 className="h-4 w-4 text-green-600 dark:text-green-400 shrink-0 mt-0.5" />
-                  <span>{ach}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        {/* Right col: key stats and featured project card (5 cols) */}
-        <div className="lg:col-span-5 space-y-6">
-          <div className="grid grid-cols-1 gap-4">
-            {currentData.stats.map((s, idx) => (
-              <div key={idx} className="p-4 border border-gray-200 dark:border-gray-800/60 bg-gray-50/20 dark:bg-gray-900/10 rounded-2xl flex items-center justify-between gap-4 hover:bg-gray-100/50 dark:hover:bg-gray-800/50 transition-colors">
-                <div>
-                  <h6 className="text-[10px] uppercase tracking-widest text-gray-400">{s.label}</h6>
-                  <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">{s.description}</p>
-                </div>
-                <span className="font-extrabold text-lg uppercase tracking-tight text-black dark:text-white text-right shrink-0">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {current.stats.map((s) => (
+              <div
+                key={s.label}
+                className="rounded-2xl bg-[var(--surface-subtle)] border border-[var(--border-subtle)] p-4"
+              >
+                <span className="caption-4 text-[var(--ink-tertiary)] block">{s.label}</span>
+                <span className="title-1 font-mono text-[var(--ink-primary)] mt-1 block">
                   {s.value}
+                </span>
+                <span className="caption-5 text-[var(--ink-secondary)] mt-1 block">
+                  {s.description}
                 </span>
               </div>
             ))}
           </div>
 
-          {/* Featured campaign card */}
-          <div className="bg-black text-white dark:bg-white dark:text-black p-6 rounded-2xl flex flex-col justify-between min-h-[160px] shadow-md hover:shadow-lg transition-shadow">
+          <ul className="space-y-2.5">
+            {current.achievements.map((item) => (
+              <li key={item} className="flex items-start gap-2.5 body-6 text-[var(--ink-secondary)]">
+                <Check className="h-4 w-4 text-[var(--accent-emerald)] shrink-0 mt-0.5" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="lg:col-span-5 rounded-2xl bg-[var(--surface-subtle)] border border-[var(--border-subtle)] p-6 space-y-5">
+          <div className="grid grid-cols-2 gap-4 pb-5 border-b border-[var(--border-subtle)]">
             <div>
-              <span className="text-[9px] font-bold uppercase tracking-widest text-gray-400 dark:text-gray-600 block mb-1">Featured Initiative</span>
-              <h5 className="text-lg uppercase tracking-tight leading-snug">{currentData.featuredProject.name}</h5>
-              <p className="text-[11px] text-gray-400 dark:text-gray-600 mt-2 line-clamp-2 leading-relaxed">
-                {currentData.featuredProject.description}
-              </p>
+              <span className="caption-4 text-[var(--ink-tertiary)] block">Total Raised</span>
+              <span className="title-1 font-mono text-[var(--ink-primary)] mt-1 block">
+                ৳{current.raised.toLocaleString()}
+              </span>
             </div>
-            <Link 
-              href={`/projects/${currentData.featuredProject.id}`}
-              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase mt-6 hover:underline group text-white dark:text-black focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black dark:focus:ring-white dark:focus:ring-offset-black rounded"
-              aria-label={`Verify case outcome for ${currentData.featuredProject.name}`}
+            <div>
+              <span className="caption-4 text-[var(--ink-tertiary)] block">Field Disbursed</span>
+              <span className="title-1 font-mono text-[var(--accent-emerald)] mt-1 block">
+                ৳{current.spent.toLocaleString()}
+              </span>
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <span className="caption-3 uppercase tracking-wider text-[var(--ink-tertiary)]">
+              Anchor Case Study
+            </span>
+            <h4 className="title-2 text-[var(--ink-primary)]">{current.featuredProject.name}</h4>
+            <p className="caption-2 text-[var(--ink-secondary)]">
+              {current.featuredProject.description}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-3 pt-2">
+            <Link
+              href={`/projects/${current.featuredProject.slug}`}
+              className="button-sm px-4 py-2.5 rounded-xl bg-[var(--ink-primary)] text-[var(--surface-card)] inline-flex items-center gap-1.5"
             >
-              Verify Case outcome <ArrowRight className="h-3 w-3 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+              Read Audit Report <ArrowUpRight className="h-4 w-4" />
+            </Link>
+            <Link
+              href={current.pillarUrl}
+              className="button-sm px-4 py-2.5 rounded-xl border border-[var(--border-strong)] text-[var(--ink-primary)] inline-flex items-center gap-1.5"
+            >
+              Pillar Overview
             </Link>
           </div>
         </div>

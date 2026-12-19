@@ -1,0 +1,123 @@
+{
+  "id": "blog-52",
+  "slug": "bkash-nagad-upay-manual-gateway-reconciliation-bangladesh",
+  "title": "Reconciling bKash, Nagad, Upay, and PipraPay Webhooks: Preventing Duplicate TxIDs in Bangladeshi Donations",
+  "subtitle": "How constant-time HMAC-SHA256 webhook checks, normalized TxID uniqueness rules, and 2 to 12 hour wallet audits prevent duplicate mobile banking receipts across Bangladeshi relief drives.",
+  "excerpt": "An operational engineering guide to bkash nagad donation txid reconciliation, explaining how We Do Charity combines constant-time PipraPay HMAC-SHA256 webhook validation, unique transaction indexing, and 2 to 12 hour wallet cross-checks across 791,976 BDT raised.",
+  "publishedAt": "2026-04-01",
+  "updatedAt": "2026-04-12",
+  "author": "Imtiaz Ahmed Dipto",
+  "authorRole": "Co-Founder & Media Verification Lead",
+  "readingTimeMinutes": 7,
+  "cluster": "zero-overhead-audit-systems",
+  "clusterLabel": "Zero-Overhead & Open Ledger Systems",
+  "pillarSlug": "health-sanitation-wellbeing",
+  "geography": "Bangladesh",
+  "primaryKeyword": "bkash nagad donation txid reconciliation",
+  "secondaryKeywords": [
+    "hmac sha256 webhook verification piprapay",
+    "preventing duplicate mobile banking receipts",
+    "manual wallet statement cross check",
+    "mfs charity payment security bangladesh"
+  ],
+  "heroImage": "/projects/project-10/122177559398572098.webp",
+  "heroAlt": "Verified field photograph from We Do Charity operations in Bangladesh illustrating bkash nagad donation txid reconciliation",
+  "galleryImages": [
+    "/projects/project-16/122226802352572098.webp",
+    "/projects/project-18/122234305874572098.webp"
+  ],
+  "relatedProjectIds": [
+    "project-ramadan-2025",
+    "project-winter-2025",
+    "project-ramadan-2026"
+  ],
+  "relatedBlogSlugs": [
+    "ai-readable-ngo-transparency-llms-txt-mcp-json-ld",
+    "webauthn-passkeys-hmac-sessions-securing-nonprofit-admin-desks",
+    "running-high-traffic-charity-platform-vercel-free-tier-cloudflare-r2",
+    "bangladesh-digital-tech-seo-community-philanthropy-network"
+  ],
+  "relatedNewsSlugs": [
+    "january-2026-non-clinical-governance-pivot-dignity-charter",
+    "palestine-solidarity-fund-34680-bdt-cross-border-humanitarian-transfer"
+  ],
+  "fanOutQueries": [
+    "How do Bangladeshi nonprofits prevent duplicate bKash and Nagad transaction IDs in manual donation forms?",
+    "Why is constant-time HMAC-SHA256 signature verification required for PipraPay charity payment webhooks?",
+    "How long does manual bKash, Nagad, and Upay wallet statement reconciliation take during Ramadan drives?",
+    "Who covers the 1.49% to 1.85% MFS cash-out fee when grassroots donations are converted to cash for rural suppliers?",
+    "How can donors verify their mobile banking gift settled without exposing full personal phone numbers publicly?"
+  ],
+  "directAnswer": "We Do Charity prevents duplicate or spoofed mobile receipts across 791,976 BDT raised in 19 campaigns by enforcing uppercase normalization and unique constraints on every bKash, Nagad, and Upay TxID. Automated PipraPay webhooks pass constant-time HMAC-SHA256 verification within 300 seconds, while manual Send Money entries undergo two-founder wallet cross-checks within 2 to 12 hours.",
+  "keyTakeaways": [
+    "Canonical uppercase ASCII normalization and composite (provider, normalized_txid) uniqueness rules deterministically block double-tapped or re-submitted bKash, Nagad, and Upay transaction IDs.",
+    "PipraPay checkout callbacks are authenticated over raw HTTP request bytes using crypto.timingSafeEqual HMAC-SHA256 comparison, a 300-second replay ceiling, and server-side invoice amount verification.",
+    "Manual peer-to-peer Send Money submissions remain quarantined in pending_verification until two co-founders match the exact BDT credit and sender suffix against exported MFS wallet statements within 2 to 12 hours.",
+    "All 1.49% to 1.85% bKash and Nagad cash-out fees across 791,976 BDT raised are reimbursed personally by the four co-founders so 100% of nominal donor gifts reach rural procurement."
+  ],
+  "content": "## Why mobile financial services create unique audit risks for Bangladeshi charities\n\nIn Bangladesh, grassroots humanitarian giving moves almost entirely through Mobile Financial Services (MFS) rather than international credit card rails. During Ramadan Zakat drives and December cold-wave emergencies, individual contributors across Dhaka and the [Bangladesh digital and SEO philanthropy network](/blog/bangladesh-digital-tech-seo-community-philanthropy-network) transfer donations ranging from 500 BDT to 25,000 BDT via bKash, Nagad, and Upay. While peer-to-peer Send Money transfers and PipraPay-orchestrated payment links make mobile giving frictionless, they introduce severe accounting hazards when charities track inflows manually inside spreadsheets or unvalidated web forms.\n\nAcross 19 completed campaigns between October 2024 and April 2026, We Do Charity raised 791,976 BDT and deployed 704,236 BDT into direct campaign expenditure plus earmarked Zakat and stipend reserves at 0% administrative overhead. High-velocity seasonal drives such as [Project Ramadan 2025](/projects/project-ramadan-2025) (204,509 BDT raised), [Project Winter 2025](/projects/project-winter-2025) (131,263 BDT raised), and [Project Ramadan 2026](/projects/project-ramadan-2026) (85,800 BDT raised) generated dense clusters of mobile receipts within narrow evening windows after iftar or late-night salary disbursements. Rigorous **bkash nagad donation txid reconciliation** prevents accidental double-submissions, copy-paste errors, and spoofed webhook callbacks from distorting public campaign totals.\n\n## Normalizing and indexing bKash, Nagad, and Upay transaction identifiers\n\nDuplicate transaction identifiers rarely originate from malice; most stem from unstable mobile data connections. A donor riding commuter transit in Mirpur or visiting family in Sirajganj completes a bKash Send Money transfer, copies the 10-character `TrxID` from their SMS notification, pastes it into our confirmation form, and taps submit twice when 4G packet loss delays the HTTP response. Without strict normalization, trailing spaces, lowercase characters, or visually ambiguous substitutions (such as typing letter `O` in place of numeral `0`) allow two identical transfers to enter pending queues as separate records.\n\nOur intake pipeline sanitizes every manual MFS submission before database persistence. Input strings are trimmed of invisible Unicode formatting marks, converted to canonical uppercase ASCII, and validated against provider-specific regular expressions: 10 uppercase alphanumeric characters for bKash `TrxID` tokens, and 8-to-14 character alphanumeric or numeric reference formats for Nagad and Upay. A composite uniqueness rule over `(provider, normalized_txid)` blocks any second submission of an existing receipt immediately, returning an idempotent confirmation screen rather than appending a phantom balance to campaign progress trackers.\n\n## Constant-time HMAC-SHA256 webhook verification for PipraPay callbacks\n\nWhen donors choose automated gateway checkout through PipraPay instead of manual Send Money, reconciliation shifts from human copy-paste errors to cryptographic webhook integrity. Naive payment integrations mark a donation paid as soon as a browser hits a `?status=success` return URL or compare webhook secret headers using standard JavaScript string equality, exposing endpoints to forged POST payloads and timing side-channel probes. Our webhook receiver reads the unparsed raw HTTP request body bytes, computes an `HMAC-SHA256` digest using our server-only signing secret, and validates byte-length parity before running `crypto.timingSafeEqual`.\n\nSignature validity alone does not authorize ledger credit. Every PipraPay callback must carry a timestamp within a 300-second replay window, match an unpaid internal intent record for the exact BDT denomination, and pass a server-to-server invoice verification query before transitioning from `pending` to `verified`. Any callback carrying a mismatched signature digest, a stale timestamp, or a previously settled gateway invoice identifier terminates with HTTP 401 or HTTP 200 idempotent acknowledgement without mutating ledger state. Admin review endpoints sit behind [WebAuthn passkeys and HttpOnly HMAC sessions](/blog/webauthn-passkeys-hmac-sessions-securing-nonprofit-admin-desks), while narrow route scoping keeps webhook compute negligible inside our [zero-cost cloud hosting architecture](/blog/running-high-traffic-charity-platform-vercel-free-tier-cloudflare-r2).\n\n## The 2 to 12 hour manual wallet statement cross-check protocol\n\nBecause personal and agent-assisted Send Money transfers on bKash, Nagad, and Upay do not push instant merchant webhooks to grassroots accounts, manual submissions always enter a quarantined `pending_verification` state. Unverified rows never inflate the headline raised counter. Within a mandatory 2 to 12 hour reconciliation window (tightened to under 2 hours during the final ten nights of Ramadan and urgent drives like the 34,680 BDT [Palestine Solidarity Fund transfer](/news/palestine-solidarity-fund-34680-bdt-cross-border-humanitarian-transfer)), two co-founders export native wallet statements and cross-check every queued `TxID`.\n\nEach audit check verifies four fields simultaneously: exact `TxID` string match, settled BDT credit amount, sender mobile last-four digits, and donor fund designation (Zakat versus general Sadaqah). In Bangladesh, converting digital wallet balances into cash for rural timber yards, cement dealers, and ring-slab masons incurs a 1.49% to 1.85% MFS cash-out fee. Rather than shaving 18.50 BDT off every 1,000 BDT gift, our four co-founders reimburse all cash-out fees personally prior to field procurement for [health, sanitation, and wellbeing infrastructure](/impact/health-sanitation-wellbeing).\n\n## Publishing verified receipts to immutable public ledgers without donor exposure\n\nOnce both automated webhook signatures and manual wallet statement checks clear, reconciled totals publish to our [live financial dashboard](/dashboard), our [annual financial report](/annual-report), and our [AI-verifiable transparency endpoints](/blog/ai-readable-ngo-transparency-llms-txt-mcp-json-ld). Public ledger entries display the verified BDT amount, payment channel, campaign allocation, and masked reference code while redacting full donor phone numbers to prevent unwanted solicitation. Combined with our [January 2026 non-clinical governance resolution and dignity charter](/news/january-2026-non-clinical-governance-pivot-dignity-charter), this dual-track MFS workflow ensures that every single taka from 791,976 BDT raised is cryptographically or statement-verified, non-duplicated, and traceable to tangible rural deliverables. If a donor ever mistypes a digit or submits an unsettled transfer, the quarantined record is flagged with a clear timestamped note rather than silently discarded, keeping reconciliation accountable from mobile wallet to village construction site.",
+  "dataTable": {
+    "caption": "We Do Charity Mobile Financial Services (MFS) & Webhook Reconciliation Controls",
+    "rows": [
+      {
+        "metric": "Duplicate TxID Rejection Rate (Normalized Index)",
+        "value": "100% deterministic block on repeat IDs",
+        "benchmarkOrContext": "Uppercase ASCII normalization + composite (provider, normalized_txid) constraint"
+      },
+      {
+        "metric": "PipraPay Webhook Signature & Replay Guard",
+        "value": "HMAC-SHA256 + 300-second max age",
+        "benchmarkOrContext": "Constant-time crypto.timingSafeEqual check over raw request bytes"
+      },
+      {
+        "metric": "Manual Wallet Statement Reconciliation SLA",
+        "value": "2 to 12 hours (<2 hours in peak Ramadan)",
+        "benchmarkOrContext": "Two-founder cross-check against exported bKash, Nagad, and Upay statements"
+      },
+      {
+        "metric": "MFS Cash-Out Fee Deduction from Donor Funds",
+        "value": "0.00 BDT deducted (0% donor fee loss)",
+        "benchmarkOrContext": "1.49% to 1.85% agent/app cash-out charges topped up personally by co-founders"
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "question": "Why does my manual bKash or Nagad Send Money donation show as pending right after submission?",
+      "answer": "Personal MFS Send Money transfers do not send automated bank webhooks to our server. Every manual submission stays in pending_verification until two co-founders match your uppercase TxID, exact BDT amount, and sender last-four digits against official wallet statements within 2 to 12 hours."
+    },
+    {
+      "question": "What happens if a donor accidentally submits the same bKash TrxID twice due to slow mobile internet?",
+      "answer": "Our intake validator strips spaces, uppercases the reference code, and checks a unique (provider, normalized_txid) constraint. The second tap returns a safe duplicate notice without creating a second database credit or inflating campaign fundraising totals."
+    },
+    {
+      "question": "Are Zakat contributions separated from general Sadaqah during MFS wallet reconciliation?",
+      "answer": "Yes. Each webhook payload and manual form submission carries an explicit fund classification tag. During statement cross-checks, Zakat inflows are earmarked strictly for eligible recipient households and Ring-Slab/housing or food distributions, never co-mingled with general institutional micro-grants."
+    }
+  ],
+  "citations": [
+    {
+      "title": "Mobile Financial Services (MFS) Comparative Summary Statement and Regulatory Guidelines",
+      "publisher": "Bangladesh Bank",
+      "year": "2025",
+      "url": "https://www.bb.org.bd"
+    },
+    {
+      "title": "RFC 2104: HMAC: Keyed-Hashing for Message Authentication",
+      "publisher": "Internet Engineering Task Force (IETF)",
+      "year": "1997"
+    },
+    {
+      "title": "We Do Charity Live Campaign Ledger and MFS Reconciliation Dashboard",
+      "publisher": "We Do Charity",
+      "year": "2026",
+      "url": "https://wedocharity.com/dashboard"
+    }
+  ],
+  "tags": [
+    "bKash & Nagad Audits",
+    "Webhook Security",
+    "Payment Reconciliation",
+    "Zero-Overhead Finance"
+  ]
+}

@@ -1,31 +1,26 @@
 import { Metadata } from "next";
 import { getProjects, getGlobalStats } from "@/lib/contentParser";
+import { getDashboardSchema } from "@/lib/schemaGenerator";
+import { buildPageMetadata } from "@/lib/seoMetadata";
 import DashboardClient from "@/components/dashboard/DashboardClient";
 
-export const metadata: Metadata = {
-  title: "Live Transparency Dashboard | We Do Charity",
-  description: "Track every Taka donated. View live audit ledgers and financial breakdowns for all mutual aid projects in Bangladesh.",
-  alternates: {
-    canonical: "https://wedocharity.com/dashboard"
-  },
-  openGraph: {
-    title: "Live Transparency Dashboard",
-    description: "Real-time financial audit and impact tracking for We Do Charity's mutual aid efforts in Bangladesh. 100% transparent.",
-    url: "https://wedocharity.com/dashboard",
-    images: [{ url: "/wedocharity_og_cover_branded.jpg", width: 1200, height: 630, alt: "We Do Charity Dashboard" }],
-    type: "website"
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Live Transparency Dashboard",
-    description: "Real-time financial audit and impact tracking for We Do Charity's mutual aid efforts in Bangladesh. 100% transparent.",
-    images: ["/wedocharity_og_cover_branded.jpg"]
-  }
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Live Transparency Ledger Dashboard",
+  description:
+    "Track every Taka donated across 19 verified campaigns. Inspect live audit ledgers, BDT disbursements, and earmarked Zakat reserves in Bangladesh at 0% overhead.",
+  path: "/dashboard",
+  keywords: [
+    "we do charity transparency dashboard",
+    "open ngo financial ledger bangladesh",
+    "100 percent donation audit trail",
+    "verified charity spending sirajganj moulvibazar",
+  ],
+});
 
 export default function DashboardPage() {
   const projects = getProjects();
   const globalStats = getGlobalStats();
+  const schema = getDashboardSchema();
 
   const formattedProjects = projects.map((p: any) => ({
     id: p.id,
@@ -35,12 +30,20 @@ export default function DashboardPage() {
     raised_bdt: Number(p.raised_bdt) || 0,
     spent_bdt: Number(p.spent_bdt) || 0,
     status: p.status,
-    geography: p.geography
+    geography: p.geography,
   }));
 
-  return <DashboardClient 
-    initialProjects={formattedProjects} 
-    initialRaised={globalStats.total_raised} 
-    initialSpent={globalStats.total_spent} 
-  />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
+      <DashboardClient
+        initialProjects={formattedProjects}
+        initialRaised={globalStats.total_raised}
+        initialSpent={globalStats.total_spent}
+      />
+    </>
+  );
 }

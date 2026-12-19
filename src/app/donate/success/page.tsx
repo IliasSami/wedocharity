@@ -3,12 +3,12 @@ import { getProjects } from "@/lib/contentParser";
 import SuccessClient from "./SuccessClient";
 
 export const metadata: Metadata = {
-  title: "Donation Successful | We Do Charity",
-  description: "Thank you for your generous donation to We Do Charity.",
+  title: "Donation Submitted",
+  description: "Thank you for your 100% direct contribution to We Do Charity Foundation.",
   robots: {
     index: false,
-    follow: false
-  }
+    follow: false,
+  },
 };
 
 export default function SuccessPage() {

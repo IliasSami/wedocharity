@@ -9,22 +9,18 @@ export interface Donation {
   amount: number;
   projectId: string;
   projectName: string;
-  paymentMethod: "bkash" | "nagad" | "upay" | "bank";
+  paymentMethod: "bkash" | "nagad" | "upay" | "bank" | "piprapay";
   transactionId: string;
   screenshotFile?: string;
   status: "pending" | "approved" | "rejected";
   timestamp: string;
 }
 
-// Storage strategy: In local dev, we use the local filesystem. 
-// On Vercel, the filesystem is ephemeral (/tmp). 
-// TODO: Implement Vercel KV or Postgres database for production.
 const isVercel = process.env.VERCEL === "1";
 const dbFolder = isVercel ? "/tmp" : path.join(process.cwd(), "src/data");
 const dbPath = isVercel ? "/tmp/donationsDb.json" : path.join(dbFolder, "donationsDb.json");
 const dbScreenshotsFolder = isVercel ? "/tmp/screenshots" : path.join(dbFolder, "screenshots");
 
-// Ensure database file exists with initial empty array
 function ensureDbExists() {
   if (!fs.existsSync(dbFolder)) {
     fs.mkdirSync(dbFolder, { recursive: true });
@@ -41,7 +37,8 @@ export function getDonations(): Donation[] {
   try {
     ensureDbExists();
     const data = fs.readFileSync(dbPath, "utf-8");
-    return JSON.parse(data);
+    const parsed = JSON.parse(data);
+    return Array.isArray(parsed) ? parsed : [];
   } catch (err) {
     console.error("Error reading donations database:", err);
     return [];
@@ -59,10 +56,16 @@ export function saveDonations(donations: Donation[]): boolean {
   }
 }
 
+function sanitizeId(id: string): string {
+  return id.replace(/[^a-zA-Z0-9_-]/g, "");
+}
+
 export function saveScreenshot(id: string, base64Data: string): string | null {
   try {
     ensureDbExists();
-    const fileName = `${id}.txt`;
+    const safeId = sanitizeId(id);
+    if (!safeId) return null;
+    const fileName = `${safeId}.txt`;
     const filePath = path.join(dbScreenshotsFolder, fileName);
     fs.writeFileSync(filePath, base64Data, "utf-8");
     return fileName;
@@ -74,7 +77,8 @@ export function saveScreenshot(id: string, base64Data: string): string | null {
 
 export function getScreenshot(fileName: string): string | null {
   try {
-    const filePath = path.join(dbScreenshotsFolder, fileName);
+    const safeName = path.basename(fileName);
+    const filePath = path.join(dbScreenshotsFolder, safeName);
     if (fs.existsSync(filePath)) {
       return fs.readFileSync(filePath, "utf-8");
     }
@@ -86,7 +90,8 @@ export function getScreenshot(fileName: string): string | null {
 
 export function deleteScreenshot(fileName: string): boolean {
   try {
-    const filePath = path.join(dbScreenshotsFolder, fileName);
+    const safeName = path.basename(fileName);
+    const filePath = path.join(dbScreenshotsFolder, safeName);
     if (fs.existsSync(filePath)) {
       fs.unlinkSync(filePath);
       return true;
