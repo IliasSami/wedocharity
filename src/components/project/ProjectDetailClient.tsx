@@ -611,6 +611,7 @@ export default function ProjectDetailClient({
                           {/\.(mp4|mov)$/i.test(img) ? (
                             <LazyVideo
                               src={img}
+                              poster={heroPhoto && !/\.(mp4|mov)$/i.test(heroPhoto) ? heroPhoto : undefined}
                               controls
                               className="w-full h-full object-cover"
                             />

@@ -158,7 +158,7 @@
     "galleryImages": [
       "/projects/project-5/122111856626572098.webp",
       "/projects/project-7/122125305662572098.webp",
-      "/projects/project-11/cover.jpg",
+      "/projects/project-11/field-frame.jpg",
       "/projects/project-17/122226534944572098.webp"
     ],
     "metrics": [
@@ -220,10 +220,10 @@
       "preventive community health bangladesh",
       "ors hydration nutrition aid"
     ],
-    "heroImage": "/projects/project-11/cover.jpg",
+    "heroImage": "/projects/project-11/field-frame.jpg",
     "heroAlt": "House stabilization and sanitary toilet installation supported by We Do Charity",
     "galleryImages": [
-      "/projects/project-11/cover.jpg",
+      "/projects/project-11/field-frame.jpg",
       "/projects/project-2/122095358510572098.webp",
       "/projects/project-18/122233984802572098.webp"
     ],
@@ -289,7 +289,7 @@
     "galleryImages": [
       "/projects/project-3/122103745184572098.webp",
       "/projects/project-9/122142093020572098.webp",
-      "/projects/project-11/cover.jpg",
+      "/projects/project-11/field-frame.jpg",
       "/projects/project-17/122226534944572098.webp"
     ],
     "metrics": [
@@ -356,8 +356,8 @@
     "galleryImages": [
       "/projects/project-10/122177916644572098.webp",
       "/projects/project-18/122234305370572098.webp",
-      "/projects/project-12/cover.jpg",
-      "/projects/project-13/cover.jpg"
+      "/projects/project-12/field-frame.jpg",
+      "/projects/project-13/field-frame.jpg"
     ],
     "metrics": [
       { "label": "Ramadan & Mutual Aid Raised", "value": "৳358,533", "detail": "Across Campaigns #9, #10, #12, #13 & #18" },

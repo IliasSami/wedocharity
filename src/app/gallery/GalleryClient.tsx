@@ -15,7 +15,7 @@ export default function GalleryClient({
   lead = "Inspect 320+ real field photographs and HD video dispatches across all 19 audited campaigns in Sirajganj, Moulvibazar, Kushtia, Gopalganj, and Dhaka.",
   auditLabel = "Inspect Audit",
 }: {
-  allMedia: { src: string; projectName: string; projectId: string }[];
+  allMedia: { src: string; poster?: string; projectName: string; projectId: string }[];
   locale?: LocaleCode;
   h1?: string;
   lead?: string;
@@ -88,29 +88,30 @@ export default function GalleryClient({
           </div>
         </div>
 
-        <div className="columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {displayed.map((media, idx) => (
             <div
               key={`${media.src}-${idx}`}
-              className="break-inside-avoid surface-card rounded-3xl p-2 group"
+              className="surface-card rounded-3xl p-2 group flex flex-col"
             >
-              <div className="relative rounded-2xl overflow-hidden bg-[var(--surface-subtle)]">
+              <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[var(--surface-subtle)]">
                 {media.isVideo ? (
                   <LazyVideo
                     src={media.src}
+                    poster={media.poster}
                     controls
                     autoPlay={false}
-                    className="w-full h-56"
+                    className="w-full h-full object-cover"
                   />
                 ) : (
                   <Image
                     src={media.src}
                     alt={media.projectName}
-                    width={640}
-                    height={480}
-                    loading="lazy"
+                    fill
+                    priority={idx < 6}
+                    loading={idx < 6 ? "eager" : "lazy"}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                   />
                 )}
               </div>

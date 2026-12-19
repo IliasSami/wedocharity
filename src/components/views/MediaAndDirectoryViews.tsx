@@ -67,13 +67,16 @@ export function getGalleryMetadata(locale: LocaleCode = "en"): Metadata {
 export function GalleryView({ locale = "en" }: { locale?: LocaleCode }) {
   const dict = getSiteDictionary(locale);
   const projects = getProjects().map((p) => getLocalizedProject(p, locale));
-  const allMedia = projects.flatMap((project) =>
-    (project.images || []).map((img: string) => ({
+  const allMedia = projects.flatMap((project) => {
+    const fallbackPoster =
+      (project.images || []).find((s: string) => !/\.(mp4|mov)$/i.test(s)) || "";
+    return (project.images || []).map((img: string) => ({
       src: img,
+      poster: /\.(mp4|mov)$/i.test(img) ? fallbackPoster : undefined,
       projectName: project.name,
       projectId: project.id,
-    }))
-  );
+    }));
+  });
   const gallerySchema = getGallerySchema(locale);
 
   return (
