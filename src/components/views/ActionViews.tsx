@@ -134,6 +134,7 @@ export function ZakatView({ locale = "en" }: { locale?: LocaleCode }) {
                     src="/projects/project-10/122177916374572098.webp"
                     alt="Wholesale Zakat food ration packing in Sirajganj"
                     fill
+                    priority
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
                   />
@@ -154,7 +155,7 @@ export function ZakatView({ locale = "en" }: { locale?: LocaleCode }) {
             </div>
 
             <div className="lg:col-span-6">
-              <TransparencyCalculator />
+              <TransparencyCalculator locale={locale} />
             </div>
           </div>
 
@@ -182,7 +183,7 @@ export function getApplyMetadata(locale: LocaleCode = "en"): Metadata {
     description: dict.pages.apply.lead,
     path: "/apply",
     locale,
-    ogImage: "/projects/project-5/122142663042572098.webp",
+    ogImage: "/projects/project-5/122111856674572098.webp",
     keywords: [
       "apply for housing wash aid bangladesh",
       "nominate poor family charity sirajganj",
@@ -231,7 +232,7 @@ export function ApplyView({ locale = "en" }: { locale?: LocaleCode }) {
               <div className="surface-card rounded-3xl p-2">
                 <div className="relative h-48 w-full rounded-2xl overflow-hidden bg-[var(--surface-subtle)]">
                   <Image
-                    src="/projects/project-5/122142663042572098.webp"
+                    src="/projects/project-5/122111856674572098.webp"
                     alt="Verified rural house repair and sanitation build in Moulvibazar"
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"
@@ -401,7 +402,7 @@ export function getVolunteerMetadata(locale: LocaleCode = "en"): Metadata {
     description: dict.pages.volunteer.lead,
     path: "/volunteer",
     locale,
-    ogImage: "/projects/project-7/122146995276572098.webp",
+    ogImage: "/projects/project-7/122132438828572098.webp",
     keywords: [
       "charity volunteer network bangladesh",
       "campus charity chapter sirajganj dhaka",
@@ -443,7 +444,7 @@ export function VolunteerView({ locale = "en" }: { locale?: LocaleCode }) {
             <div className="lg:col-span-5 surface-card rounded-3xl p-2">
               <div className="relative h-56 w-full rounded-2xl overflow-hidden bg-[var(--surface-subtle)]">
                 <Image
-                  src="/projects/project-7/122146995276572098.webp"
+                  src="/projects/project-7/122132438828572098.webp"
                   alt="Student and community volunteers distributing winter warmth in Sirajganj"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"

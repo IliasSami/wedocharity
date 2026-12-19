@@ -108,7 +108,7 @@ export default function LazyVideo({
           href={youtubeHdUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="absolute top-3 end-3 z-20 px-3 py-1.5 rounded-full bg-black/75 hover:bg-black text-white caption-4 backdrop-blur-md border border-white/15 transition-colors"
+          className="absolute bottom-14 end-3 z-20 px-3 py-1.5 rounded-full bg-black/80 hover:bg-black text-white caption-4 backdrop-blur-md border border-white/15 transition-colors"
         >
           {youtubeHdLabel} ↗
         </a>

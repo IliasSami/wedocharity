@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 import { BarChart3, Layers, Scale } from "lucide-react";
+import type { LocaleCode } from "@/lib/i18n/config";
+import { getUiMicroStrings } from "@/lib/i18n/uiStrings";
 
 export interface VisualCampaignPoint {
   id: string;
@@ -16,12 +18,15 @@ export default function ArticleVisualFigure({
   figureSubtitle,
   campaigns,
   dataRows = [],
+  locale = "en",
 }: {
   figureTitle: string;
   figureSubtitle: string;
   campaigns: VisualCampaignPoint[];
   dataRows?: Array<{ metric: string; value: string; benchmarkOrContext: string }>;
+  locale?: LocaleCode;
 }) {
+  const ms = getUiMicroStrings(locale);
   const [viewMode, setViewMode] = useState<"telemetry" | "overhead">("telemetry");
   const [currency, setCurrency] = useState<"BDT" | "USD">("BDT");
   const [activeBarIdx, setActiveBarIdx] = useState<number>(0);
@@ -82,9 +87,9 @@ export default function ArticleVisualFigure({
         <div className="space-y-1">
           <span className="caption-4 font-mono uppercase tracking-wider text-[var(--accent-emerald)] inline-flex items-center gap-1.5">
             <BarChart3 className="h-3.5 w-3.5" />
-            <span>Audited Visual Telemetry</span>
+            <span>{ms.telemetryEyebrow}</span>
           </span>
-          <h3 className="title-1 text-[var(--ink-primary)]">{figureTitle}</h3>
+          <h2 className="title-1 text-[var(--ink-primary)]">{figureTitle}</h2>
           <p className="caption-2 text-[var(--ink-secondary)]">{figureSubtitle}</p>
         </div>
 
@@ -99,7 +104,7 @@ export default function ArticleVisualFigure({
                   : "text-[var(--ink-secondary)]"
               }`}
             >
-              Ledger Bars
+              {ms.ledgerBars}
             </button>
             <button
               type="button"
@@ -110,7 +115,7 @@ export default function ArticleVisualFigure({
                   : "text-[var(--ink-secondary)]"
               }`}
             >
-              0% vs 12.5% Split
+              {ms.overheadSplit}
             </button>
           </div>
 
@@ -127,7 +132,7 @@ export default function ArticleVisualFigure({
       {viewMode === "telemetry" ? (
         <div className="space-y-4">
           {/* Pure SSR SVG Chart — 100% readable without client JS */}
-          <div className="rounded-2xl bg-[var(--surface-subtle)] p-4 overflow-x-auto">
+          <div className="rounded-2xl bg-[var(--surface-subtle)] p-4 overflow-x-auto" dir="ltr">
             <svg
               role="img"
               aria-label={`Audited BDT campaign telemetry for ${figureTitle}`}
@@ -228,7 +233,7 @@ export default function ArticleVisualFigure({
                       fontFamily="var(--font-geist-mono), monospace"
                       fontSize="12"
                       fontWeight="600"
-                      fill="#10B981"
+                      fill="var(--accent-emerald)"
                     >
                       {formatMoney(c.raisedBdt)}
                     </text>

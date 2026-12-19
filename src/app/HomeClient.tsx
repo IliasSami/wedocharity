@@ -26,6 +26,7 @@ import FieldWitnessVoices from "@/components/interactive/FieldWitnessVoices";
 import HumanitarianAuditChallenge from "@/components/interactive/HumanitarianAuditChallenge";
 import { OFFICIAL_YOUTUBE_VIDEOS } from "@/lib/entityNetwork";
 import { localizeHref, type LocaleCode } from "@/lib/i18n/config";
+import { getUiMicroStrings } from "@/lib/i18n/uiStrings";
 import type { SiteDictionary } from "@/lib/i18n/dictionaries";
 import type { Project } from "@/types/project";
 import type { BlogArticle, ImpactPillar, NewsItem } from "@/types/content";
@@ -75,9 +76,23 @@ export default function HomeClient({
 }) {
   const hp = dict.pages.home;
   const common = dict.ui.common;
+  const ms = getUiMicroStrings(locale);
   const totalRaised =
     stats?.total_raised ||
     projects.reduce((sum, p) => sum + (Number(p.raised_bdt) || 0), 0);
+
+  const renderBiDiSafe = (text: string) => {
+    const parts = text.split(/(৳[\d,]+(?:\s*BDT)?|\b\d+(?:\.\d+)?%)/g);
+    return parts.map((part, idx) =>
+      /^(?:৳[\d,]+|\d+(?:\.\d+)?%)/.test(part) ? (
+        <bdi key={idx} dir="ltr">
+          {part}
+        </bdi>
+      ) : (
+        <React.Fragment key={idx}>{part}</React.Fragment>
+      )
+    );
+  };
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -115,7 +130,9 @@ export default function HomeClient({
               </Link>
             </div>
 
-            <p className="caption-2 text-[var(--ink-tertiary)] font-mono">{hp.proofLine}</p>
+            <p className="caption-2 text-[var(--ink-tertiary)] font-mono text-balance">
+              {renderBiDiSafe(hp.proofLine)}
+            </p>
           </div>
 
           {/* Spatial Bento Hero Stage — Crisp 1280x720 HD R2 Stream + 2048px WebP Field Frames */}
@@ -131,7 +148,7 @@ export default function HomeClient({
                   autoPlay={false}
                   className="w-full h-full object-cover"
                 />
-                <div className="pointer-events-none absolute top-4 start-4 end-4 flex flex-wrap items-center justify-between gap-2">
+                <div className="pointer-events-none absolute top-4 start-4 end-4 z-20 flex flex-wrap items-center justify-between gap-2">
                   <div className="pointer-events-auto glass-island rounded-full px-3.5 py-1.5 caption-3 text-[var(--ink-primary)]">
                     {hp.heroVideoCaption}
                   </div>
@@ -177,7 +194,7 @@ export default function HomeClient({
                 <div className="flex items-center justify-between">
                   <ShieldCheck className="h-6 w-6 text-[var(--accent-emerald)]" />
                   <span className="caption-4 font-mono px-2.5 py-1 rounded-full bg-[var(--surface-subtle)] text-[var(--ink-secondary)]">
-                    0% {common.overhead.toUpperCase()}
+                    <bdi dir="ltr">0%</bdi> {common.overhead.toUpperCase()}
                   </span>
                 </div>
                 <div className="my-4">
@@ -185,7 +202,8 @@ export default function HomeClient({
                     100%
                   </p>
                   <p className="caption-1 text-[var(--ink-secondary)] mt-1">
-                    ৳{totalRaised.toLocaleString()} BDT • {projects.length} {common.campaigns}
+                    <bdi dir="ltr">৳{totalRaised.toLocaleString()} BDT</bdi> • {projects.length}{" "}
+                    {common.campaigns}
                   </p>
                 </div>
                 <Link
@@ -210,7 +228,7 @@ export default function HomeClient({
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="max-w-2xl space-y-2">
               <span className="caption-3 uppercase tracking-wider text-[var(--ink-tertiary)]">
-                Spatial Operations Topology
+                {ms.spatialTopology}
               </span>
               <h2 className="heading-2 text-[var(--ink-primary)]">{hp.dioramaTitle}</h2>
               <p className="body-3 text-[var(--ink-secondary)]">{hp.dioramaSubtitle}</p>
@@ -225,6 +243,7 @@ export default function HomeClient({
           </div>
 
           <BangladeshImpactDiorama3D
+            locale={locale}
             projects={projects.map((p) => ({
               id: p.id,
               project_number: p.project_number,
@@ -302,11 +321,11 @@ export default function HomeClient({
       {/* 5. INTERACTIVE PORTFOLIO BREAKDOWN & 100% CALCULATOR + GAMIFIED STEWARDSHIP CHALLENGE */}
       <section className="py-20 sm:py-24 px-6">
         <div className="mx-auto max-w-6xl space-y-20">
-          <InteractiveStats />
+          <InteractiveStats locale={locale} />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-6">
-              <TransparencyCalculator />
+              <TransparencyCalculator locale={locale} />
             </div>
             <div className="lg:col-span-6">
               <HumanitarianAuditChallenge locale={locale} title={hp.challengeTitle} />
@@ -350,8 +369,8 @@ export default function HomeClient({
 
           <EntityMediaProofHub
             videos={OFFICIAL_YOUTUBE_VIDEOS.slice(0, 4)}
-            heading="Official YouTube Dispatches, Facebook Feed & Mirpur HQ Verification"
-            contextLabel="Connected Entity Network (@wedocharitywork)"
+            heading={ms.officialMediaHeading}
+            contextLabel={ms.connectedEntityNetwork}
           />
         </div>
       </section>
@@ -366,9 +385,14 @@ export default function HomeClient({
                   <div className="space-y-2 max-w-2xl">
                     <span className="caption-3 uppercase tracking-wider text-[var(--ink-tertiary)] flex items-center gap-1.5">
                       <BookOpen className="h-3.5 w-3.5 text-[var(--accent-emerald)]" />
-                      <span>64 Studies • Empirical Field Corpus</span>
+                      <span>{ms.studiesCorpus}</span>
                     </span>
                     <h2 className="heading-3 text-[var(--ink-primary)]">{hp.researchTitle}</h2>
+                    {locale !== "en" && (
+                      <p className="caption-2 text-[var(--ink-tertiary)]">
+                        {common.englishPrimaryNote}
+                      </p>
+                    )}
                   </div>
                   <Link
                     href={localizeHref("/blog", locale)}
@@ -460,7 +484,7 @@ export default function HomeClient({
         <div className="mx-auto max-w-3xl space-y-10">
           <div className="text-center space-y-2">
             <span className="caption-3 uppercase tracking-wider text-[var(--ink-tertiary)]">
-              Verified Governance &amp; Zakat Answers
+              {ms.verifiedFaqEyebrow}
             </span>
             <h2 className="heading-3 text-[var(--ink-primary)]">{hp.faqTitle}</h2>
           </div>
@@ -490,7 +514,9 @@ export default function HomeClient({
         <div className="mx-auto max-w-4xl surface-card rounded-3xl p-8 sm:p-14 text-center space-y-6">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--surface-subtle)] caption-3 text-[var(--ink-secondary)]">
             <CheckCircle2 className="h-4 w-4 text-[var(--accent-emerald)]" />
-            <span>0% {common.overhead} • 2-12h Statement Verification</span>
+            <span>
+              <bdi dir="ltr">0%</bdi> {common.overhead} • {ms.statementVerification}
+            </span>
           </div>
           <h2 className="heading-2 text-[var(--ink-primary)] max-w-[620px] mx-auto">
             {dict.pages.donate.h1}

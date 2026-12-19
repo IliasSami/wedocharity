@@ -207,6 +207,37 @@ export function localizeHref(href: string, locale: LocaleCode): string {
 }
 
 /**
+ * Resolves the best destination URL when a user clicks a language switcher link.
+ * For fully localized routes, returns the exact translated route.
+ * For English-only deep articles (/blog/[slug], /news/[slug], /updates/[slug]),
+ * routes non-English selections to that language's parent hub (/bn/blog, /ar/news, etc.)
+ * rather than looping back to the unlocalized English article URL.
+ */
+export function getLanguageSwitchTarget(
+  basePath: string,
+  targetLocale: LocaleCode
+): string {
+  const normalized = basePath === "/" ? "/" : basePath.replace(/\/+$/, "");
+  if (isFullyLocalizedBasePath(normalized)) {
+    return localizeHref(normalized, targetLocale);
+  }
+  if (targetLocale === "en") {
+    return normalized;
+  }
+  if (normalized.startsWith("/blog/")) {
+    return localizeHref("/blog", targetLocale);
+  }
+  if (
+    normalized.startsWith("/news/") ||
+    normalized === "/updates" ||
+    normalized.startsWith("/updates/")
+  ) {
+    return localizeHref("/news", targetLocale);
+  }
+  return localizeHref("/", targetLocale);
+}
+
+/**
  * Builds the canonical absolute URL for a (basePath, locale) pair.
  */
 export function getCanonicalUrl(basePath: string, locale: LocaleCode = "en"): string {

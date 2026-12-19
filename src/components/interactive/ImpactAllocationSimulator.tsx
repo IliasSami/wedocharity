@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Calculator, ShieldCheck } from "lucide-react";
 import SpatialTiltCard from "@/components/ui/SpatialTiltCard";
+import { localizeHref, type LocaleCode } from "@/lib/i18n/config";
+import { getUiMicroStrings } from "@/lib/i18n/uiStrings";
 
 interface PillarUnitSpec {
   unitName: string;
@@ -67,16 +69,19 @@ const PILLAR_SPECS: Record<string, PillarUnitSpec> = {
 
 export default function ImpactAllocationSimulator({
   pillarSlug,
+  locale = "en",
 }: {
   pillarSlug: string;
+  locale?: LocaleCode;
 }) {
+  const ms = getUiMicroStrings(locale);
   const spec =
     PILLAR_SPECS[pillarSlug] || PILLAR_SPECS["economic-empowerment-mutual-aid"];
   const [amountBdt, setAmountBdt] = useState<number>(spec.presets[2] || 11000);
 
   const primaryUnits = (amountBdt / spec.unitCostBdt).toFixed(1);
   const secondaryUnits = (amountBdt / spec.secondaryCostBdt).toFixed(1);
-  const savedFromOverhead = Math.round(amountBdt * 0.1435); // 12.5% NGO admin + 1.85% MFS cashout fee absorbed by founders
+  const savedFromOverhead = Math.round(amountBdt * 0.1435);
 
   return (
     <SpatialTiltCard className="surface-card rounded-3xl p-5 sm:p-7 space-y-5">
@@ -84,14 +89,14 @@ export default function ImpactAllocationSimulator({
         <div className="space-y-1">
           <span className="caption-4 font-mono uppercase tracking-wider text-[var(--accent-emerald)] inline-flex items-center gap-1.5">
             <Calculator className="h-3.5 w-3.5" />
-            <span>Interactive Field Unit Simulator</span>
+            <span>{ms.simulatorEyebrow}</span>
           </span>
-          <h3 className="title-1 text-[var(--ink-primary)]">
-            Simulate 100% Direct Field Purchasing Power
-          </h3>
+          <h2 className="title-1 text-[var(--ink-primary)]">
+            {ms.simulatorTitle}
+          </h2>
         </div>
         <span className="px-3 py-1 rounded-full bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)] caption-4 font-mono self-start">
-          0% OVERHEAD • FOUNDERS PAY FEES
+          {ms.zeroOverheadBadge}
         </span>
       </div>
 
@@ -105,11 +110,11 @@ export default function ImpactAllocationSimulator({
               onClick={() => setAmountBdt(preset)}
               className={`px-3.5 py-1.5 rounded-full caption-3 font-mono transition-colors cursor-pointer ${
                 amountBdt === preset
-                  ? "bg-[var(--accent-emerald)] text-white"
+                  ? "cta-emerald"
                   : "bg-[var(--surface-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
               }`}
             >
-              ৳{preset.toLocaleString()}
+              <bdi dir="ltr">৳{preset.toLocaleString()}</bdi>
             </button>
           ))}
         </div>
@@ -117,9 +122,9 @@ export default function ImpactAllocationSimulator({
         <div className="space-y-1.5">
           <div className="flex items-center justify-between caption-2">
             <label htmlFor={`sim-range-${pillarSlug}`} className="text-[var(--ink-secondary)]">
-              Contribution Amount (BDT)
+              {ms.contributionAmountBdt}
             </label>
-            <span className="font-mono font-semibold text-[var(--ink-primary)]">
+            <span className="font-mono font-semibold text-[var(--ink-primary)]" dir="ltr">
               ৳{amountBdt.toLocaleString()} (~${Math.round(amountBdt / 120)} USD)
             </span>
           </div>
@@ -163,14 +168,14 @@ export default function ImpactAllocationSimulator({
         </div>
 
         <div className="p-4 rounded-2xl bg-[var(--accent-emerald-soft)] space-y-1">
-          <span className="heading-4 font-mono text-[var(--accent-emerald)] block">
+          <span className="heading-4 font-mono text-[var(--accent-emerald)] block" dir="ltr">
             +৳{savedFromOverhead.toLocaleString()}
           </span>
           <span className="caption-2 text-[var(--ink-primary)] block font-medium">
-            Extra Field Goods Preserved
+            {ms.extraGoodsPreserved}
           </span>
           <span className="caption-5 text-[var(--ink-secondary)] block">
-            Founders absorb 12.5% admin + 1.85% cash-out fees
+            {ms.foundersAbsorbNote}
           </span>
         </div>
       </div>
@@ -181,10 +186,10 @@ export default function ImpactAllocationSimulator({
           <span>{spec.benchmarkCite}</span>
         </p>
         <Link
-          href="/donate"
-          className="button-sm px-4 py-2 rounded-full bg-[var(--accent-emerald)] text-white inline-flex items-center gap-1.5 self-start shrink-0"
+          href={localizeHref("/donate", locale)}
+          className="button-sm px-4 py-2 rounded-full cta-emerald inline-flex items-center gap-1.5 self-start shrink-0"
         >
-          <span>Deploy 100% Directly</span>
+          <span>{ms.deployDirectlyBtn}</span>
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>

@@ -151,11 +151,21 @@ const nextConfig: NextConfig = {
         statusCode: 301,
       },
 
-      // 1. Exact Legacy WordPress Slugs (from GSC Pages.csv & git history)
+      // 1. Exact Legacy WordPress & Intuitive Alias Slugs (from GSC Pages.csv & navigation aliases)
       { source: "/sample-page", destination: "/", statusCode: 301 },
       { source: "/sample-page/", destination: "/", statusCode: 301 },
       { source: "/team", destination: "/about/team", statusCode: 301 },
       { source: "/team/", destination: "/about/team", statusCode: 301 },
+      { source: "/about/impact", destination: "/impact", statusCode: 301 },
+      { source: "/about/impact/", destination: "/impact", statusCode: 301 },
+      { source: "/impact/housing-wash-infrastructure", destination: "/impact/climate-resilience-housing", statusCode: 301 },
+      { source: "/impact/housing-wash-infrastructure/", destination: "/impact/climate-resilience-housing", statusCode: 301 },
+      { source: "/apply/emergency-aid", destination: "/apply", statusCode: 301 },
+      { source: "/apply/emergency-aid/", destination: "/apply", statusCode: 301 },
+      { source: "/apply/education-grants", destination: "/apply/micro-grants", statusCode: 301 },
+      { source: "/apply/education-grants/", destination: "/apply/micro-grants", statusCode: 301 },
+      { source: "/apply/daily-grants", destination: "/apply/micro-grants", statusCode: 301 },
+      { source: "/grants", destination: "/apply/micro-grants", statusCode: 301 },
       { source: "/glossary", destination: "/faq", statusCode: 301 },
       { source: "/glossary/", destination: "/faq", statusCode: 301 },
       { source: "/author/:slug*", destination: "/about/team", statusCode: 301 },

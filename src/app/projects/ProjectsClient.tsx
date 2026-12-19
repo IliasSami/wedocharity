@@ -6,6 +6,7 @@ import Link from "next/link";
 import ProjectCard from "@/components/ui/ProjectCard";
 import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import { localizeHref, type LocaleCode } from "@/lib/i18n/config";
+import { getUiMicroStrings } from "@/lib/i18n/uiStrings";
 import type { Project } from "@/types/project";
 
 const getProjectCategories = (p: { id: string; name: string }) => {
@@ -86,6 +87,7 @@ export default function ProjectsClient({
 }) {
   const router = useRouter();
   const pathname = usePathname();
+  const ms = getUiMicroStrings(locale);
   const [activeFilter, setActiveFilter] = useState("all-projects");
 
   const handleFilterChange = (filterId: string) => {
@@ -104,11 +106,11 @@ export default function ProjectsClient({
 
   const filters = [
     { id: "all-projects", label: `${filterAllLabel} (${projects.length})` },
-    { id: "winter", label: "Winter" },
-    { id: "education", label: "Education & Madrasa" },
-    { id: "shelter", label: "Shelter & WASH" },
-    { id: "ramadan", label: "Ramadan & Zakat" },
-    { id: "family", label: "Household" },
+    { id: "winter", label: ms.filterWinter },
+    { id: "education", label: ms.filterEducation },
+    { id: "shelter", label: ms.filterShelter },
+    { id: "ramadan", label: ms.filterRamadan },
+    { id: "family", label: ms.filterFamily },
   ];
 
   return (
@@ -121,7 +123,7 @@ export default function ProjectsClient({
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-3">
             <span className="caption-3 uppercase tracking-wider text-[var(--ink-tertiary)]">
-              Verified Field Archive
+              {ms.verifiedFieldArchive}
             </span>
             <h1 className="heading-1 text-[var(--ink-primary)]">{h1}</h1>
             <p className="body-3 text-[var(--ink-secondary)]">{lead}</p>
@@ -136,7 +138,7 @@ export default function ProjectsClient({
                 {governanceTitle} <ArrowUpRight className="h-3.5 w-3.5" />
               </span>
               <span className="caption-5 text-[var(--ink-secondary)] block mt-0.5">
-                100% direct policy • Alias dignity protection • Non-clinical scope
+                {ms.governanceBadgeSub}
               </span>
             </div>
           </Link>

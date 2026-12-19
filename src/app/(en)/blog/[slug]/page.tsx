@@ -212,7 +212,7 @@ export default async function BlogDetailPage({
               {/* Front-Loaded Direct Answer Block (~40-65 words for AI Overviews & Answer Engines) */}
               <section
                 aria-label="Executive summary"
-                className="surface-card rounded-3xl p-6 sm:p-8 space-y-4 border-l-4 border-l-[var(--accent-emerald)]"
+                className="surface-card rounded-3xl p-6 sm:p-8 space-y-4 border-s-4 border-s-[var(--accent-emerald)]"
               >
                 <div className="flex items-center gap-2 caption-3 uppercase tracking-wider text-[var(--accent-emerald)]">
                   <Sparkles className="h-4 w-4" />
@@ -443,7 +443,7 @@ export default async function BlogDetailPage({
                 </p>
                 <Link
                   href="/donate"
-                  className="w-full button-sm py-3 rounded-xl bg-[var(--accent-emerald)] text-white text-center block"
+                  className="w-full button-sm py-3 rounded-xl cta-emerald text-center block"
                 >
                   Contribute Directly
                 </Link>

@@ -3,13 +3,20 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Box, ChevronDown, Menu, Moon, Search, Sun, X } from "lucide-react";
+import { Box, ChevronDown, Globe, Menu, Moon, Search, Sun, X } from "lucide-react";
 import WordmarkLogo from "@/components/ui/WordmarkLogo";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import AccessibilityControls from "@/components/ui/AccessibilityControls";
 import SpotlightCommandModal, { SearchableEntity } from "@/components/ui/SpotlightCommandModal";
 import { useTheme } from "@/context/ThemeContext";
-import { localizeHref, stripLocaleFromPath, type LocaleCode } from "@/lib/i18n/config";
+import {
+  LOCALE_MAP,
+  SUPPORTED_LOCALES,
+  isFullyLocalizedBasePath,
+  localizeHref,
+  stripLocaleFromPath,
+  type LocaleCode,
+} from "@/lib/i18n/config";
 import type { SiteDictionary } from "@/lib/i18n/dictionaries";
 
 export default function Navbar({
@@ -23,6 +30,7 @@ export default function Navbar({
 }) {
   const pathname = usePathname() || "/";
   const { basePath } = stripLocaleFromPath(pathname);
+  const targetBaseForLang = isFullyLocalizedBasePath(basePath) ? basePath : "/";
   const { theme, toggleTheme } = useTheme();
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -34,6 +42,9 @@ export default function Navbar({
         if (basePath === "/atlas") return;
         e.preventDefault();
         setSpotlightOpen((prev) => !prev);
+      } else if (e.key === "Escape") {
+        setMobileOpen(false);
+        setOpenDropdown(null);
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -76,7 +87,7 @@ export default function Navbar({
             <WordmarkLogo label={ui.brandName} />
           </Link>
 
-          {/* Desktop Navigation Links (SSR rendered + CSS group-hover AND JS focus/hover support) */}
+          {/* Desktop Navigation Links */}
           <div className="hidden lg:flex items-center gap-0.5 whitespace-nowrap">
             {navGroups.map((group) => {
               const active = isActive(group.href);
@@ -104,7 +115,6 @@ export default function Navbar({
                     />
                   </Link>
 
-                  {/* Pure CSS group-hover + JS state ensures links exist in SSR DOM and open even without JS! */}
                   <div
                     className={`absolute start-0 top-full pt-2 w-80 z-50 ${
                       isOpen ? "block" : "hidden group-hover:block group-focus-within:block"
@@ -168,26 +178,28 @@ export default function Navbar({
             </Link>
           </div>
 
-          {/* Right Utility Controls */}
-          <div className="flex items-center gap-1.5">
+          {/* Right Utility Controls — Compact on < sm (375-390px) so ZERO clipping ever happens! */}
+          <div className="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               onClick={() => setSpotlightOpen(true)}
-              className="p-2 sm:px-2.5 sm:py-1.5 rounded-full bg-[var(--surface-subtle)] border border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="hidden sm:flex p-2 sm:px-2.5 sm:py-1.5 rounded-full bg-[var(--surface-subtle)] border border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] items-center gap-1.5 transition-colors cursor-pointer"
               aria-label={ui.nav.searchAria}
             >
               <Search className="h-3.5 w-3.5" />
               <span className="hidden xl:inline caption-4 font-mono">⌘K</span>
             </button>
 
-            <LanguageSwitcher locale={locale} label={ui.nav.languageLabel} />
+            <div className="hidden sm:block">
+              <LanguageSwitcher locale={locale} label={ui.nav.languageLabel} />
+            </div>
 
             <AccessibilityControls strings={ui.a11y} />
 
             <button
               type="button"
               onClick={toggleTheme}
-              className="p-2 rounded-full bg-[var(--surface-subtle)] border border-[var(--border-subtle)] text-[var(--ink-primary)] hover:opacity-80 transition-opacity cursor-pointer"
+              className="hidden sm:inline-flex p-2 rounded-full bg-[var(--surface-subtle)] border border-[var(--border-subtle)] text-[var(--ink-primary)] hover:opacity-80 transition-opacity cursor-pointer"
               aria-label={theme === "dark" ? ui.nav.switchLight : ui.nav.switchDark}
             >
               {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
@@ -195,7 +207,7 @@ export default function Navbar({
 
             <Link
               href={localizeHref("/donate", locale)}
-              className="cta-emerald button-sm whitespace-nowrap shrink-0 px-3.5 py-2 rounded-full transition-colors duration-200 active:scale-[0.98]"
+              className="cta-emerald button-sm whitespace-nowrap shrink-0 px-3 sm:px-3.5 py-2 rounded-full transition-colors duration-200 active:scale-[0.98]"
             >
               {ui.nav.donate}
             </Link>
@@ -203,7 +215,7 @@ export default function Navbar({
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="lg:hidden p-2 rounded-full bg-[var(--surface-subtle)] text-[var(--ink-primary)] cursor-pointer"
+              className="lg:hidden p-2 rounded-full bg-[var(--surface-subtle)] border border-[var(--border-subtle)] text-[var(--ink-primary)] cursor-pointer shrink-0"
               aria-expanded={mobileOpen}
               aria-label={mobileOpen ? ui.nav.closeMenu : ui.nav.openMenu}
             >
@@ -215,20 +227,79 @@ export default function Navbar({
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-40 lg:hidden bg-[var(--glass-bg-strong)] backdrop-blur-2xl pt-20 pb-10 px-6 overflow-y-auto">
+        <div className="fixed inset-0 z-40 lg:hidden bg-[var(--glass-bg-strong)] backdrop-blur-2xl pt-20 pb-24 px-5 overflow-y-auto">
           <div className="mx-auto max-w-lg space-y-6">
-            <div className="grid grid-cols-2 gap-2">
+            {/* Mobile Search + Theme Bar */}
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  setSpotlightOpen(true);
+                }}
+                className="flex-1 surface-card rounded-2xl px-4 py-3 flex items-center gap-2.5 caption-1 text-[var(--ink-secondary)] text-start cursor-pointer"
+              >
+                <Search className="h-4 w-4 text-[var(--accent-emerald)] shrink-0" />
+                <span className="truncate">{ui.nav.searchAria}</span>
+              </button>
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label={theme === "dark" ? ui.nav.switchLight : ui.nav.switchDark}
+                className="surface-card rounded-2xl p-3 text-[var(--ink-primary)] cursor-pointer shrink-0"
+              >
+                {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              </button>
+            </div>
+
+            {/* Mobile 8-Language Selector Grid */}
+            <div className="surface-card rounded-2xl p-3 space-y-2">
+              <span className="caption-4 text-[var(--ink-tertiary)] flex items-center gap-1.5 px-1">
+                <Globe className="h-3.5 w-3.5 text-[var(--accent-emerald)]" />
+                <span>{ui.nav.languageLabel}</span>
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {SUPPORTED_LOCALES.map((code) => {
+                  const def = LOCALE_MAP[code];
+                  const active = code === locale;
+                  return (
+                    <Link
+                      key={code}
+                      href={localizeHref(targetBaseForLang, code)}
+                      hrefLang={def.hreflang}
+                      lang={def.htmlLang}
+                      className={`px-3 py-1.5 rounded-xl caption-3 transition-colors ${
+                        active
+                          ? "bg-[var(--ink-primary)] text-[var(--surface-card)]"
+                          : "bg-[var(--surface-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                      }`}
+                    >
+                      {def.nativeLabel}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Quick Hubs */}
+            <div className="grid grid-cols-3 gap-2">
               <Link
                 href={localizeHref("/projects", locale)}
-                className="surface-card rounded-2xl p-3.5 title-4 text-[var(--ink-primary)]"
+                className="surface-card rounded-2xl p-3 title-4 text-center text-[var(--ink-primary)]"
               >
-                {ui.nav.projects} (19)
+                {ui.nav.projects}
               </Link>
               <Link
                 href={localizeHref("/dashboard", locale)}
-                className="surface-card rounded-2xl p-3.5 title-4 text-[var(--ink-primary)]"
+                className="surface-card rounded-2xl p-3 title-4 text-center text-[var(--ink-primary)]"
               >
                 {ui.nav.ledger}
+              </Link>
+              <Link
+                href={localizeHref("/atlas", locale)}
+                className="surface-card rounded-2xl p-3 title-4 text-center text-[var(--accent-emerald)]"
+              >
+                {ui.nav.atlas}
               </Link>
             </div>
 
@@ -258,7 +329,7 @@ export default function Navbar({
               href={localizeHref("/contact", locale)}
               className="block text-center button-md py-3.5 rounded-2xl border border-[var(--border-strong)] text-[var(--ink-primary)]"
             >
-              {ui.nav.aboutItems[0]?.title || "Contact"}
+              {ui.footer.colFoundation} • ilias@wedocharity.com
             </Link>
           </div>
         </div>

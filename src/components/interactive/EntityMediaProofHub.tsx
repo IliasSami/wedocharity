@@ -57,7 +57,7 @@ export default function EntityMediaProofHub({
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="space-y-1">
-          <span className="caption-4 font-mono uppercase tracking-wider text-[var(--accent-emerald)]">
+          <span className="caption-4 font-mono uppercase tracking-wider text-[var(--ink-tertiary)]">
             {contextLabel}
           </span>
           <h2 className="title-1 text-[var(--ink-primary)]">{heading}</h2>
@@ -102,8 +102,8 @@ export default function EntityMediaProofHub({
                   aria-label={`Play official YouTube field dispatch: ${activeVideo.title}`}
                   className="absolute inset-0 flex flex-col items-center justify-center gap-3 group cursor-pointer p-4 text-center"
                 >
-                  <span className="h-16 w-16 rounded-full bg-[var(--accent-emerald)] text-white flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-105">
-                    <Play className="h-7 w-7 fill-current ml-0.5" />
+                  <span className="h-16 w-16 rounded-full cta-emerald flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-105">
+                    <Play className="h-7 w-7 fill-current ms-0.5" />
                   </span>
                   <span className="px-3.5 py-1.5 rounded-full bg-black/70 text-white caption-3 backdrop-blur-md">
                     Watch Official Field Video ({activeVideo.geography} • {activeVideo.publishedAt})
@@ -139,7 +139,7 @@ export default function EntityMediaProofHub({
                     setSelectedIdx(idx);
                     setIsPlaying(false);
                   }}
-                  className={`px-3 py-1.5 rounded-xl caption-4 text-left transition-colors ${
+                  className={`px-3 py-1.5 rounded-xl caption-4 text-start transition-colors cursor-pointer ${
                     idx === selectedIdx
                       ? "bg-[var(--ink-primary)] text-[var(--surface-canvas)]"
                       : "bg-[var(--surface-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
@@ -195,7 +195,7 @@ export default function EntityMediaProofHub({
           <button
             type="button"
             onClick={() => setShowMap((prev) => !prev)}
-            className="p-3.5 rounded-2xl bg-[var(--surface-subtle)] hover:border-[var(--border-strong)] border border-transparent transition-colors flex items-start justify-between gap-2 text-left cursor-pointer"
+            className="p-3.5 rounded-2xl bg-[var(--surface-subtle)] hover:border-[var(--border-strong)] border border-transparent transition-colors flex items-start justify-between gap-2 text-start cursor-pointer"
           >
             <div className="space-y-1">
               <span className="inline-flex items-center gap-1.5 caption-3 text-[var(--ink-primary)]">

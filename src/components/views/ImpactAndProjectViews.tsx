@@ -61,7 +61,7 @@ export function getImpactHubMetadata(locale: LocaleCode = "en"): Metadata {
     description: dict.pages.impactHub.lead,
     path: "/impact",
     locale,
-    ogImage: "/projects/project-5/122142663042572098.webp",
+    ogImage: "/projects/project-5/122111856626572098.webp",
     keywords: [
       "we do charity impact pillars",
       "bangladesh grassroots development areas",
@@ -433,10 +433,11 @@ export function ImpactPillarView({
                 figureTitle={`${pillar.shortTitle}: ${dict.ui.nav.ledger}`}
                 figureSubtitle={pillar.evidenceNote}
                 campaigns={visualCampaigns}
+                locale={locale}
               />
             </div>
             <div className="lg:col-span-5">
-              <ImpactAllocationSimulator pillarSlug={pillar.slug} />
+              <ImpactAllocationSimulator pillarSlug={pillar.slug} locale={locale} />
             </div>
           </div>
 
@@ -469,6 +470,7 @@ export function ImpactPillarView({
             centerTitle={pillar.shortTitle}
             centerKind="Pillar Hub"
             nodes={graphNodes}
+            locale={locale}
           />
 
           {blogs.length > 0 && (
@@ -735,6 +737,7 @@ export function ProjectDetailView({
             centerTitle={`#${project.project_number} ${project.name}`}
             centerKind="Campaign"
             nodes={graphNodes}
+            locale={locale}
           />
 
           {localizedPillars.length > 0 && (

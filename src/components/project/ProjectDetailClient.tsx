@@ -20,7 +20,6 @@ import {
 } from "lucide-react";
 import { Project } from "@/types/project";
 import LazyVideo from "@/components/ui/LazyVideo";
-import { useLanguage } from "@/context/LanguageContext";
 import { localizeHref, type LocaleCode } from "@/lib/i18n/config";
 
 interface DonationItem {
@@ -107,7 +106,44 @@ const localTexts = {
     equivalentOutcome: "সমতুল্য প্রভাব",
     btnGeneral: "১০০% সরাসরি অনুদান দিন",
   },
-};
+  ar: {
+    backToProjects: "جميع الحملات الموثقة",
+    alternativeIdentity: "الاسم المستعار: ",
+    allTab: "العرض الكامل للتدقيق",
+    storyTab: "القصة والنتائج",
+    financeTab: "السجل المالي",
+    mediaTab: "التوثيق الميداني",
+    coreNeed: "الاحتياج الميداني الموثق",
+    impactCreated: "النتيجة المدققة",
+    spotlight: "ملف الحالة المستفيدة",
+    financeTitle: "السجل المالي التفصيلي",
+    financeDesc: "كل تاكا مصروفة موثقة أدناه بدون أي خصم إداري أو رسوم بوابات دفع.",
+    expenseItem: "البند",
+    disbursement: "المصروف (تاكا)",
+    totalDisbursed: "إجمالي المصروف",
+    subInitiatives: "التخصيصات الفرعية للحملة",
+    target: "المستهدف",
+    raised: "المجموع",
+    familiesServed: "الأسر المستفيدة",
+    beneficiaries: "المستفيدون",
+    packageContents: "محتويات الحزمة الموثقة",
+    assessmentNote: "ملاحظة المنسق الميداني",
+    mediaTitle: "التوثيق المرئي الميداني بالصور والفيديو",
+    mediaDesc: "سجلات ميدانية حقيقية موثقة وفق ميثاق كرامة المستفيدين.",
+    mediaHash: "سجل #",
+    auditTitle: "ملخص تدقيق الحملة",
+    fundraisingTarget: "الهدف الأولي",
+    totalDeployments: "المبلغ الموثق",
+    beneficiariesAssisted: "المستفيدون",
+    fieldGeography: "نطاق العمليات",
+    timeline: "فترة التنفيذ",
+    contextImpact: "محاكي القوة الشرائية الميدانية",
+    calcDesc: "حرك المؤشر لمعرفة ما يحققه التبرع المباشر بنسبة 100% على أرض الواقع.",
+    contributionSize: "قيمة المساهمة",
+    equivalentOutcome: "الأثر الميداني المكافئ",
+    btnGeneral: "ساهم بنسبة 100% مباشرة",
+  },
+} as const;
 
 export default function ProjectDetailClient({
   project: initialProject,
@@ -118,8 +154,12 @@ export default function ProjectDetailClient({
   locale?: LocaleCode;
   donateLabel?: string;
 }) {
-  const { language, translateObject } = useLanguage();
-  const t = locale === "bn" ? localTexts.bn : localTexts.en;
+  const t =
+    locale === "bn"
+      ? localTexts.bn
+      : locale === "ar"
+      ? localTexts.ar
+      : localTexts.en;
 
   const [currentProject, setCurrentProject] = useState<Project>(initialProject);
   // Default to "all" so 100% of Story, Financial Ledger, Sub-Projects, and Media are present in SSR HTML!
@@ -160,7 +200,7 @@ export default function ProjectDetailClient({
     fetchProjectDonations();
   }, [initialProject]);
 
-  const project = locale === "bn" ? translateObject(currentProject) : currentProject;
+  const project = currentProject;
 
   useEffect(() => {
     let rafId = 0;
@@ -191,8 +231,8 @@ export default function ProjectDetailClient({
     null;
 
   const getContextImpact = (amount: number) => {
-    const nameLower = project.name.toLowerCase();
-    const isBn = language === "bn";
+    const nameLower = `${project.id} ${project.name}`.toLowerCase();
+    const isBn = locale === "bn";
 
     if (nameLower.includes("winter") || nameLower.includes("শীত")) {
       const items = Math.max(1, Math.floor(amount / 556));
@@ -230,7 +270,7 @@ export default function ProjectDetailClient({
     <div className="pt-24 sm:pt-32 pb-16">
       {/* Reading Progress Bar */}
       <div
-        className="fixed top-0 left-0 right-0 z-50 h-0.5 bg-[var(--accent-emerald)] origin-left transition-transform duration-150"
+        className="fixed top-0 left-0 right-0 z-50 h-0.5 bg-[var(--accent-emerald)] origin-left rtl:origin-right transition-transform duration-150"
         style={{ transform: `scaleX(${readProgress / 100})` }}
       />
 
@@ -353,7 +393,7 @@ export default function ProjectDetailClient({
                     )}
 
                     {project.outcome && (
-                      <div className="surface-card rounded-3xl p-6 space-y-2.5 border-l-4 border-l-[var(--accent-emerald)]">
+                      <div className="surface-card rounded-3xl p-6 space-y-2.5 border-s-4 border-s-[var(--accent-emerald)]">
                         <h2 className="caption-3 uppercase tracking-wider text-[var(--accent-emerald)] flex items-center gap-2">
                           <CheckCircle className="h-4 w-4" />
                           <span>{t.impactCreated}</span>
@@ -366,7 +406,7 @@ export default function ProjectDetailClient({
 
                 {typeof project.full_story_html === "string" && project.full_story_html.length > 0 && (
                   <div
-                    className="surface-card rounded-3xl p-6 sm:p-8 prose dark:prose-invert max-w-none text-[var(--ink-secondary)] prose-headings:text-[var(--ink-primary)] prose-strong:text-[var(--ink-primary)]"
+                    className="surface-card rounded-3xl p-6 sm:p-8 wdc-prose max-w-none text-[var(--ink-secondary)]"
                     dangerouslySetInnerHTML={{ __html: project.full_story_html }}
                   />
                 )}
@@ -405,11 +445,11 @@ export default function ProjectDetailClient({
 
                   {project.expense_breakdown &&
                   Object.keys(project.expense_breakdown).length > 0 ? (
-                    <table className="w-full text-left border-collapse">
+                    <table className="w-full text-start border-collapse">
                       <thead>
                         <tr className="bg-[var(--surface-subtle)] border-b border-[var(--border-subtle)] caption-4 text-[var(--ink-secondary)]">
                           <th className="p-4">{t.expenseItem}</th>
-                          <th className="p-4 text-right">{t.disbursement}</th>
+                          <th className="p-4 text-end">{t.disbursement}</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[var(--border-subtle)] caption-1">
@@ -418,7 +458,7 @@ export default function ProjectDetailClient({
                             <td className="p-4 text-[var(--ink-primary)] capitalize">
                               {item.replace(/_/g, " ")}
                             </td>
-                            <td className="p-4 text-right font-mono text-[var(--accent-emerald)]">
+                            <td className="p-4 text-end font-mono text-[var(--accent-emerald)]" dir="ltr">
                               ৳{typeof cost === "number" ? cost.toLocaleString() : String(cost)}
                             </td>
                           </tr>
@@ -430,7 +470,7 @@ export default function ProjectDetailClient({
                             <td className="p-4 title-4 text-[var(--ink-primary)]">
                               {t.totalDisbursed}
                             </td>
-                            <td className="p-4 text-right font-mono title-3 text-[var(--accent-emerald)]">
+                            <td className="p-4 text-end font-mono title-3 text-[var(--accent-emerald)]" dir="ltr">
                               ৳{Number(project.spent_bdt).toLocaleString()}
                             </td>
                           </tr>
@@ -543,10 +583,10 @@ export default function ProjectDetailClient({
                 )}
 
                 {project.notes && (
-                  <div className="surface-card rounded-3xl p-6 border-l-4 border-l-amber-500 flex gap-3.5 items-start">
+                  <div className="surface-card rounded-3xl p-6 border-s-4 border-s-amber-500 flex gap-3.5 items-start">
                     <AlertCircle className="h-5 w-5 text-amber-500 shrink-0 mt-0.5" />
                     <div className="space-y-1">
-                      <h4 className="title-4 text-[var(--ink-primary)]">{t.assessmentNote}</h4>
+                      <h3 className="title-4 text-[var(--ink-primary)]">{t.assessmentNote}</h3>
                       <p className="body-6 text-[var(--ink-secondary)]">{project.notes}</p>
                     </div>
                   </div>
@@ -608,9 +648,9 @@ export default function ProjectDetailClient({
           {/* Right Audit Sidebar */}
           <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
             <div className="surface-card rounded-3xl p-6 space-y-5">
-              <h3 className="title-2 text-[var(--ink-primary)] pb-3 border-b border-[var(--border-subtle)]">
+              <h2 className="title-2 text-[var(--ink-primary)] pb-3 border-b border-[var(--border-subtle)]">
                 {t.auditTitle}
-              </h3>
+              </h2>
 
               <ul className="space-y-4">
                 {project.target_bdt && (
@@ -682,10 +722,10 @@ export default function ProjectDetailClient({
             </div>
 
             <div className="surface-card rounded-3xl p-6 space-y-4">
-              <h4 className="title-3 text-[var(--ink-primary)] flex items-center gap-2">
+              <h3 className="title-3 text-[var(--ink-primary)] flex items-center gap-2">
                 <BookOpen className="h-4 w-4 text-[var(--accent-emerald)]" />
                 <span>{t.contextImpact}</span>
-              </h4>
+              </h3>
               <p className="caption-2 text-[var(--ink-secondary)]">{t.calcDesc}</p>
 
               <div className="space-y-2">

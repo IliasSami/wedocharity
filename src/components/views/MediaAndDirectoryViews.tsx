@@ -149,7 +149,7 @@ export function BlogHubView({ locale = "en" }: { locale?: LocaleCode }) {
             )}
           </div>
 
-          <BlogHubClient blogs={blogs} pillars={pillars} />
+          <BlogHubClient blogs={blogs} pillars={pillars} locale={locale} />
         </div>
       </div>
     </>

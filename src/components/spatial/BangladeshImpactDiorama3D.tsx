@@ -5,6 +5,7 @@ import Link from "next/link";
 import * as THREE from "three";
 import { useTheme } from "@/context/ThemeContext";
 import { ArrowUpRight, Compass, Layers, RotateCcw } from "lucide-react";
+import { localizeHref, type LocaleCode } from "@/lib/i18n/config";
 
 export interface DioramaCampaignNode {
   id: string;
@@ -28,15 +29,189 @@ interface HubCluster {
   totalRaised: number;
 }
 
-function classifyHubKey(geography: string): string {
+const PROJECT_HUB_MAP: Record<string, string> = {
+  "sirajganj-family-madrasa-eid-packages": "sirajganj",
+  "mr-benjamin-s-family-eye-surgery": "dhaka",
+  "dukhuni-aunty-annual-support": "moulvibazar",
+  "omar-faruk-university-enrollment": "sirajganj",
+  "reshna-begum-backyard-renovation": "moulvibazar",
+  "madrasa-second-support-kushtia": "kushtia",
+  "project-winter-2024": "sirajganj",
+  "sirajganj-madrasa-bookshelf-bedding-feast": "sirajganj",
+  "mill-driver-family-annual-support": "sirajganj",
+  "project-ramadan-2025": "sirajganj",
+  "tara-banu-house-repair-sanitary-toilet": "moulvibazar",
+  "project-mira": "gopalganj",
+  "palestine-solidarity-fund": "solidarity",
+  "madrasa-led-lights-eid-ul-adha-children": "sirajganj",
+  "madrasa-loudspeaker-for-hifz": "sirajganj",
+  "project-winter-2025": "sirajganj",
+  "rahela-chachi-house-construction": "sirajganj",
+  "project-ramadan-2026": "sirajganj",
+  "orphan-iftar-eid-gifts-ssc-2020-batch-collaboration": "sirajganj",
+};
+
+function classifyHubKey(id: string, geography: string): string {
+  if (PROJECT_HUB_MAP[id]) return PROJECT_HUB_MAP[id];
   const g = (geography || "").toLowerCase();
-  if (g.includes("sirajganj")) return "sirajganj";
-  if (g.includes("moulvibazar") || g.includes("sylhet")) return "moulvibazar";
-  if (g.includes("kushtia")) return "kushtia";
-  if (g.includes("gopalganj")) return "gopalganj";
-  if (g.includes("gaza") || g.includes("palestine")) return "solidarity";
+  if (/sirajganj|সিরাজগঞ্জ|سراج|सिराजगंज|锡拉杰甘杰/.test(g)) return "sirajganj";
+  if (/moulvibazar|sylhet|মৌলভীবাজার|সিলেট|مولفي|मौलवीबाज़ार|莫尔维巴扎尔/.test(g)) return "moulvibazar";
+  if (/kushtia|কুষ্টিয়া|كوشتيا|कुश्तिया|库什蒂亚/.test(g)) return "kushtia";
+  if (/gopalganj|গোপালগঞ্জ|غوبالغانج|गोपालगंज|戈帕尔甘杰/.test(g)) return "gopalganj";
+  if (/gaza|palestine|গাজা|ফিলিস্তিন|غزة|فلسطين|गाज़ा|फ़िलिस्तीन|加沙|巴勒斯坦/.test(g)) return "solidarity";
   return "dhaka";
 }
+
+const LOCALIZED_HUB_TEXT: Record<
+  LocaleCode,
+  {
+    hud: string;
+    atlasBtn: string;
+    activeLabel: string;
+    campaigns: string;
+    raised: string;
+    auditBtn: string;
+    graphLink: string;
+    hubs: Record<string, [string, string]>;
+  }
+> = {
+  en: {
+    hud: "3D Regional Operations",
+    atlasBtn: "Full Atlas",
+    activeLabel: "Active Regional Hub",
+    campaigns: "Campaigns",
+    raised: "Verified Raised",
+    auditBtn: "Inspect Audit",
+    graphLink: "Explore Knowledge Graph (129 Nodes)",
+    hubs: {
+      dhaka: ["Dhaka HQ & National", "Mirpur Operations & Multi-District"],
+      sirajganj: ["Sirajganj Hub", "Jamuna Riverine & Madrasa Network"],
+      moulvibazar: ["Moulvibazar Hub", "Sylhet Division Shelter & WASH"],
+      kushtia: ["Kushtia Hub", "Western Community Madrasas"],
+      gopalganj: ["Gopalganj Outreach", "Southern Rural Household Aid"],
+      solidarity: ["Humanitarian Solidarity", "Emergency Cross-Border Relief"],
+    },
+  },
+  bn: {
+    hud: "ত্রিমাত্রিক আঞ্চলিক কার্যক্রম",
+    atlasBtn: "পূর্ণ অ্যাটলাস",
+    activeLabel: "সক্রিয় আঞ্চলিক কেন্দ্র",
+    campaigns: "ক্যাম্পেইন",
+    raised: "যাচাইকৃত সংগৃহীত",
+    auditBtn: "অডিট দেখুন",
+    graphLink: "নলেজ গ্রাফ অন্বেষণ করুন (১২৯টি নোড)",
+    hubs: {
+      dhaka: ["ঢাকা সদর দপ্তর ও জাতীয়", "মিরপুর অপারেশনস ও আন্তঃজেলা"],
+      sirajganj: ["সিরাজগঞ্জ কেন্দ্র", "যমুনা নদীবেষ্টিত ও মাদ্রাসা নেটওয়ার্ক"],
+      moulvibazar: ["মৌলভীবাজার কেন্দ্র", "সিলেট বিভাগ বাসস্থান ও স্যানিটেশন"],
+      kushtia: ["কুষ্টিয়া কেন্দ্র", "পশ্চিমাঞ্চলীয় কমিউনিটি মাদ্রাসা"],
+      gopalganj: ["গোপালগঞ্জ কার্যক্রম", "দক্ষিণাঞ্চলীয় গ্রামীণ পরিবার সহায়তা"],
+      solidarity: ["মানবিক সংহতি তহবিল", "জরুরি আন্তঃসীমান্ত ত্রাণ"],
+    },
+  },
+  ar: {
+    hud: "العمليات الإقليمية ثلاثية الأبعاد",
+    atlasBtn: "الأطلس الكامل",
+    activeLabel: "المركز الإقليمي النشط",
+    campaigns: "الحملات",
+    raised: "التبرعات الموثقة",
+    auditBtn: "فحص التدقيق",
+    graphLink: "استكشاف الرسم البياني المعرفي (129 عقدة)",
+    hubs: {
+      dhaka: ["مقر دكا والعمليات الوطنية", "مركز ميربور والتنسيق المركزي"],
+      sirajganj: ["مركز سراج غانج", "حوض نهر جامونا والمدارس المجتمعية"],
+      moulvibazar: ["مركز مولفيبازار", "المأوى والصرف الصحي في سيلهيت"],
+      kushtia: ["مركز كوشتيا", "المدارس المجتمعية الغربية"],
+      gopalganj: ["مكتب غوبالغانج", "رعاية الأسر الريفية الجنوبية"],
+      solidarity: ["التضامن الإنساني", "الإغاثة الإنسانية العاجلة"],
+    },
+  },
+  es: {
+    hud: "Operaciones Regionales 3D",
+    atlasBtn: "Atlas Completo",
+    activeLabel: "Centro Regional Activo",
+    campaigns: "Campañas",
+    raised: "Recaudación Verificada",
+    auditBtn: "Ver Auditoría",
+    graphLink: "Explorar Grafo de Conocimiento (129 nodos)",
+    hubs: {
+      dhaka: ["Sede Daca y Nacional", "Operaciones Mirpur"],
+      sirajganj: ["Centro Sirajganj", "Cuenca del Jamuna y Escuelas"],
+      moulvibazar: ["Centro Moulvibazar", "Vivienda y Saneamiento Sylhet"],
+      kushtia: ["Centro Kushtia", "Escuelas Comunitarias del Oeste"],
+      gopalganj: ["Alcance Gopalganj", "Apoyo Familiar del Sur"],
+      solidarity: ["Solidaridad Humanitaria", "Ayuda Transfronteriza"],
+    },
+  },
+  fr: {
+    hud: "Opérations Régionales 3D",
+    atlasBtn: "Atlas Complet",
+    activeLabel: "Pôle Régional Actif",
+    campaigns: "Campagnes",
+    raised: "Collecte Vérifiée",
+    auditBtn: "Voir l'Audit",
+    graphLink: "Explorer le Graphe de Connaissances (129 nœuds)",
+    hubs: {
+      dhaka: ["Siège Dhaka & National", "Opérations Mirpur"],
+      sirajganj: ["Pôle Sirajganj", "Bassin de la Jamuna & Écoles"],
+      moulvibazar: ["Pôle Moulvibazar", "Habitat & Assainissement Sylhet"],
+      kushtia: ["Pôle Kushtia", "Écoles Communautaires de l'Ouest"],
+      gopalganj: ["Antenne Gopalganj", "Aide Familiale du Sud"],
+      solidarity: ["Solidarité Humanitaire", "Secours d'Urgence"],
+    },
+  },
+  zh: {
+    hud: "3D 区域行动分布",
+    atlasBtn: "完整图谱",
+    activeLabel: "当前区域中心",
+    campaigns: "审计项目",
+    raised: "核实筹款",
+    auditBtn: "查看审计",
+    graphLink: "探索知识图谱 (129 个节点)",
+    hubs: {
+      dhaka: ["达卡总部及全国协调", "米尔布尔运营中心"],
+      sirajganj: ["锡拉杰甘杰中心", "贾木纳河流域与社区学校"],
+      moulvibazar: ["莫尔维巴扎尔中心", "锡尔赫特住房与卫生设施"],
+      kushtia: ["库什蒂亚中心", "西部社区学堂支持"],
+      gopalganj: ["戈帕尔甘杰站点", "南部农村家庭援助"],
+      solidarity: ["国际人道声援", "跨境紧急救援"],
+    },
+  },
+  hi: {
+    hud: "3D क्षेत्रीय संचालन",
+    atlasBtn: "पूर्ण एटलस",
+    activeLabel: "सक्रिय क्षेत्रीय केंद्र",
+    campaigns: "अभियान",
+    raised: "सत्यापित राशि",
+    auditBtn: "ऑडिट देखें",
+    graphLink: "नॉलेज ग्राफ़ देखें (129 नोड्स)",
+    hubs: {
+      dhaka: ["ढाका मुख्यालय एवं राष्ट्रीय", "मिरपुर संचालन केंद्र"],
+      sirajganj: ["सिराजगंज केंद्र", "जमुना नदी क्षेत्र और मदरसा नेटवर्क"],
+      moulvibazar: ["मौलवीबाज़ार केंद्र", "सिलहट आवास एवं स्वच्छता"],
+      kushtia: ["कुश्तिया केंद्र", "पश्चिमी सामुदायिक मदरसे"],
+      gopalganj: ["गोपालगंज केंद्र", "दक्षिणी ग्रामीण परिवार सहायता"],
+      solidarity: ["मानवीय एकजुटता", "आपातकालीन राहत"],
+    },
+  },
+  pt: {
+    hud: "Operações Regionais 3D",
+    atlasBtn: "Atlas Completo",
+    activeLabel: "Polo Regional Ativo",
+    campaigns: "Campanhas",
+    raised: "Arrecadação Verificada",
+    auditBtn: "Ver Auditoria",
+    graphLink: "Explorar Grafo de Conhecimento (129 nós)",
+    hubs: {
+      dhaka: ["Sede Daca e Nacional", "Operações Mirpur"],
+      sirajganj: ["Polo Sirajganj", "Bacia do Jamuna e Escolas"],
+      moulvibazar: ["Polo Moulvibazar", "Habitação e Saneamento Sylhet"],
+      kushtia: ["Polo Kushtia", "Escolas Comunitárias do Oeste"],
+      gopalganj: ["Núcleo Gopalganj", "Apoio Familiar do Sul"],
+      solidarity: ["Solidariedade Humanitária", "Auxílio Emergencial"],
+    },
+  },
+};
 
 const HUB_DEFINITIONS: Array<{
   key: string;
@@ -58,9 +233,12 @@ const GOLDEN_ANGLE = 2.399963229728653;
 
 export default function BangladeshImpactDiorama3D({
   projects,
+  locale = "en",
 }: {
   projects: DioramaCampaignNode[];
+  locale?: LocaleCode;
 }) {
+  const lt = LOCALIZED_HUB_TEXT[locale] || LOCALIZED_HUB_TEXT.en;
   const mountRef = useRef<HTMLDivElement | null>(null);
   const { theme } = useTheme();
   const [webglReady, setWebglReady] = useState(true);
@@ -76,20 +254,23 @@ export default function BangladeshImpactDiorama3D({
   } | null>(null);
   const resetCamRef = useRef<(() => void) | null>(null);
 
-  // Group projects deterministically into regional hubs using explicit loops (zero spread)
+  // Group projects deterministically by immutable project ID + multilingual fallback
   const hubs: HubCluster[] = React.useMemo(() => {
     const map = new Map<string, HubCluster>();
     for (let i = 0; i < HUB_DEFINITIONS.length; i++) {
       const def = HUB_DEFINITIONS[i];
+      const pair = lt.hubs[def.key] || [def.label, def.regionSubtitle];
       map.set(def.key, {
         ...def,
+        label: pair[0],
+        regionSubtitle: pair[1],
         projects: [],
         totalRaised: 0,
       });
     }
     for (let i = 0; i < projects.length; i++) {
       const p = projects[i];
-      const key = classifyHubKey(p.geography);
+      const key = classifyHubKey(p.id, p.geography);
       const hub = map.get(key) || map.get("dhaka")!;
       hub.projects.push(p);
       hub.totalRaised += Number(p.raised_bdt) || 0;
@@ -97,7 +278,7 @@ export default function BangladeshImpactDiorama3D({
     const list: HubCluster[] = [];
     map.forEach((v) => list.push(v));
     return list;
-  }, [projects]);
+  }, [projects, lt]);
 
   const activeHub = hubs.find((h) => h.key === selectedHubKey) || hubs[0];
 
@@ -395,7 +576,7 @@ export default function BangladeshImpactDiorama3D({
         const proj = projects[pIdx];
         if (proj) {
           setSelectedProject(proj);
-          setSelectedHubKey(classifyHubKey(proj.geography));
+          setSelectedHubKey(classifyHubKey(proj.id, proj.geography));
           return;
         }
       }
@@ -436,15 +617,17 @@ export default function BangladeshImpactDiorama3D({
 
     const renderLoop = (now: number) => {
       animId = window.requestAnimationFrame(renderLoop);
+      const motionPaused =
+        prefersReduced || document.documentElement.dataset.reduceMotion === "true";
 
-      if (autoRotate && !prefersReduced) {
+      if (autoRotate && !motionPaused) {
         targetRotY += 0.0016;
       }
       currentRotY += (targetRotY - currentRotY) * 0.08;
       worldGroup.rotation.y = currentRotY;
 
       // Gentle float on crystals without allocating per-frame objects
-      if (!prefersReduced) {
+      if (!motionPaused) {
         const t = now * 0.0018;
         for (let i = 0; i < crystalCursor; i++) {
           tmpMat.copy(crystalBaseMatrices[i]);
@@ -549,47 +732,46 @@ export default function BangladeshImpactDiorama3D({
             </div>
           )}
 
-          {/* Top-Left Floating Glass HUD Badge */}
-          <div className="pointer-events-none absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+          {/* Top Floating Glass HUD Badge */}
+          <div className="pointer-events-none absolute top-4 inset-x-4 flex items-center justify-between gap-2">
             <div className="glass-island pointer-events-auto rounded-full px-3.5 py-1.5 flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
-              <span className="caption-3 text-[var(--ink-primary)]">
-                Spatial Operations Diorama • Drag to Orbit • Click Crystal to Inspect
-              </span>
+              <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" />
+              <span className="caption-3 text-[var(--ink-primary)] truncate">{lt.hud}</span>
             </div>
 
-            <div className="flex items-center gap-2 pointer-events-auto">
+            <div className="flex items-center gap-2 pointer-events-auto shrink-0">
               <button
                 type="button"
                 onClick={() => resetCamRef.current?.()}
-                className="glass-island rounded-full p-2 text-[var(--ink-primary)] hover:opacity-80 transition-opacity"
+                className="glass-island rounded-full p-2 text-[var(--ink-primary)] hover:opacity-80 transition-opacity cursor-pointer"
                 aria-label="Reset 3D camera orientation"
-                title="Reset view"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
               </button>
               <Link
-                href="/atlas"
+                href={localizeHref("/atlas", locale)}
                 className="glass-island rounded-full px-3.5 py-1.5 caption-3 text-[var(--ink-primary)] hover:text-[var(--accent-emerald)] transition-colors flex items-center gap-1"
               >
-                Full Screen Atlas <ArrowUpRight className="h-3.5 w-3.5" />
+                <span>{lt.atlasBtn}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           </div>
 
-          {/* Bottom-Left Hub Selector Pills */}
-          <div className="absolute bottom-4 left-4 right-4 flex flex-wrap gap-1.5 pointer-events-auto">
+          {/* Bottom Hub Selector Pills */}
+          <div className="absolute bottom-4 inset-x-4 flex flex-wrap gap-1.5 pointer-events-auto">
             {hubs.map((h) => {
               const active = h.key === selectedHubKey;
               return (
                 <button
                   key={h.key}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => {
                     setSelectedHubKey(h.key);
                     if (h.projects[0]) setSelectedProject(h.projects[0]);
                   }}
-                  className={`px-3 py-1.5 rounded-full caption-3 transition-all duration-300 ${
+                  className={`px-3 py-1.5 rounded-full caption-3 transition-all duration-300 cursor-pointer ${
                     active
                       ? "bg-[var(--ink-primary)] text-[var(--surface-card)] shadow-sm"
                       : "glass-island text-[var(--ink-primary)] hover:opacity-90"
@@ -624,8 +806,8 @@ export default function BangladeshImpactDiorama3D({
         <div className="lg:col-span-4 rounded-2xl bg-[var(--surface-canvas)] p-6 flex flex-col justify-between border border-[var(--border-subtle)]">
           <div className="space-y-5">
             <div>
-              <span className="caption-3 uppercase tracking-wider text-[var(--accent-emerald)]">
-                Active Regional Hub
+              <span className="caption-3 uppercase tracking-wider text-[var(--ink-tertiary)]">
+                {lt.activeLabel}
               </span>
               <h3 className="heading-5 mt-1 text-[var(--ink-primary)]">{activeHub.label}</h3>
               <p className="caption-2 text-[var(--ink-secondary)] mt-1">
@@ -635,14 +817,14 @@ export default function BangladeshImpactDiorama3D({
 
             <div className="grid grid-cols-2 gap-3">
               <div className="rounded-xl bg-[var(--surface-card)] border border-[var(--border-subtle)] p-3.5">
-                <span className="caption-4 text-[var(--ink-tertiary)]">Campaigns</span>
-                <p className="title-1 font-mono text-[var(--ink-primary)] mt-0.5">
+                <span className="caption-4 text-[var(--ink-tertiary)]">{lt.campaigns}</span>
+                <p className="title-1 font-mono text-[var(--ink-primary)] mt-0.5" dir="ltr">
                   {activeHub.projects.length}
                 </p>
               </div>
               <div className="rounded-xl bg-[var(--surface-card)] border border-[var(--border-subtle)] p-3.5">
-                <span className="caption-4 text-[var(--ink-tertiary)]">Verified Raised</span>
-                <p className="title-2 font-mono text-[var(--accent-emerald)] mt-0.5">
+                <span className="caption-4 text-[var(--ink-tertiary)]">{lt.raised}</span>
+                <p className="title-2 font-mono text-[var(--accent-emerald)] mt-0.5" dir="ltr">
                   ৳{activeHub.totalRaised.toLocaleString()}
                 </p>
               </div>
@@ -650,9 +832,9 @@ export default function BangladeshImpactDiorama3D({
 
             {selectedProject && (
               <div className="rounded-2xl bg-[var(--surface-card)] border border-[var(--border-subtle)] p-4 space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="caption-3 font-mono text-[var(--ink-tertiary)]">
-                    CAMPAIGN #{selectedProject.project_number}
+                <div className="flex items-center justify-between gap-2">
+                  <span className="caption-3 font-mono text-[var(--ink-tertiary)]" dir="ltr">
+                    #{selectedProject.project_number}
                   </span>
                   <span className="caption-4 px-2 py-0.5 rounded-full bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)]">
                     {selectedProject.status}
@@ -662,21 +844,22 @@ export default function BangladeshImpactDiorama3D({
                 <p className="caption-2 text-[var(--ink-secondary)]">
                   {selectedProject.geography} • {selectedProject.date_range}
                 </p>
-                <div className="pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between">
-                  <span className="caption-3 font-mono text-[var(--ink-primary)]">
+                <div className="pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2">
+                  <span className="caption-3 font-mono text-[var(--ink-primary)]" dir="ltr">
                     ৳{(Number(selectedProject.raised_bdt) || 0).toLocaleString()} BDT
                   </span>
                   <Link
-                    href={`/projects/${selectedProject.id}`}
-                    className="caption-3 text-[var(--accent-emerald)] hover:underline flex items-center gap-1"
+                    href={localizeHref(`/projects/${selectedProject.id}`, locale)}
+                    className="caption-3 text-[var(--accent-emerald)] hover:underline flex items-center gap-1 shrink-0"
                   >
-                    Audit Report <ArrowUpRight className="h-3.5 w-3.5" />
+                    <span>{lt.auditBtn}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
               </div>
             )}
 
-            <div className="space-y-1.5 max-h-[145px] overflow-y-auto pr-1">
+            <div className="space-y-1.5 max-h-[145px] overflow-y-auto pe-1">
               {activeHub.projects.map((p) => {
                 const isSel = selectedProject?.id === p.id;
                 return (
@@ -684,16 +867,16 @@ export default function BangladeshImpactDiorama3D({
                     key={p.id}
                     type="button"
                     onClick={() => setSelectedProject(p)}
-                    className={`w-full text-left px-3 py-2 rounded-xl flex items-center justify-between transition-colors ${
+                    className={`w-full text-start px-3 py-2 rounded-xl flex items-center justify-between transition-colors cursor-pointer ${
                       isSel
                         ? "bg-[var(--surface-card)] border border-[var(--border-strong)]"
                         : "hover:bg-[var(--surface-card)]/60"
                     }`}
                   >
-                    <span className="caption-1 truncate pr-2 text-[var(--ink-primary)]">
+                    <span className="caption-1 truncate pe-2 text-[var(--ink-primary)]">
                       #{p.project_number} {p.name}
                     </span>
-                    <span className="caption-4 font-mono text-[var(--ink-secondary)] shrink-0">
+                    <span className="caption-4 font-mono text-[var(--ink-secondary)] shrink-0" dir="ltr">
                       ৳{(Number(p.raised_bdt) || 0).toLocaleString()}
                     </span>
                   </button>
@@ -704,10 +887,11 @@ export default function BangladeshImpactDiorama3D({
 
           <div className="pt-4 mt-4 border-t border-[var(--border-subtle)] flex items-center justify-between">
             <Link
-              href="/atlas"
+              href={localizeHref("/atlas", locale)}
               className="caption-3 text-[var(--ink-primary)] hover:text-[var(--accent-emerald)] flex items-center gap-1.5"
             >
-              <Layers className="h-3.5 w-3.5" /> Explore Knowledge Graph (100+ Nodes)
+              <Layers className="h-3.5 w-3.5" />
+              <span>{lt.graphLink}</span>
             </Link>
           </div>
         </div>

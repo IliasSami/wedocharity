@@ -184,7 +184,7 @@ export default function ContactClient({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full button-md py-3.5 rounded-xl bg-[var(--accent-emerald)] hover:bg-[var(--accent-emerald-hover)] text-white transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                  className="w-full button-md py-3.5 rounded-xl cta-emerald transition-colors disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Send className="h-4 w-4" />
                   <span>{loading ? "Submitting Inquiry..." : "Send to Co-Founder Desk"}</span>

@@ -8,6 +8,7 @@ import { ArrowUpRight } from "lucide-react";
 import {
   LOCALE_MAP,
   SUPPORTED_LOCALES,
+  getLanguageSwitchTarget,
   getMarkdownSiblingPath,
   localizeHref,
   stripLocaleFromPath,
@@ -35,7 +36,7 @@ export default function Footer({
 
   return (
     <footer className="border-t border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--ink-primary)]">
-      <div className="mx-auto max-w-6xl px-6 py-16 lg:py-20">
+      <div className="mx-auto max-w-6xl px-6 pt-16 pb-24 sm:py-16 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-[var(--border-subtle)]">
           {/* Brand & Zero-Overhead Mandate */}
           <div className="lg:col-span-4 space-y-4">
@@ -193,7 +194,7 @@ export default function Footer({
             return (
               <Link
                 key={code}
-                href={localizeHref(basePath, code)}
+                href={getLanguageSwitchTarget(basePath, code)}
                 hrefLang={def.hreflang}
                 lang={def.htmlLang}
                 className={

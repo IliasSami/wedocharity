@@ -6,6 +6,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { Search, BookOpen, ArrowUpRight } from "lucide-react";
 import type { BlogArticle, ImpactPillar } from "@/types/content";
+import type { LocaleCode } from "@/lib/i18n/config";
+import { getUiMicroStrings } from "@/lib/i18n/uiStrings";
 
 function PillarQuerySyncer({ onPillar }: { onPillar: (p: string) => void }) {
   const searchParams = useSearchParams();
@@ -20,11 +22,14 @@ export default function BlogHubClient({
   blogs,
   pillars,
   initialPillar = "all",
+  locale = "en",
 }: {
   blogs: BlogArticle[];
   pillars: ImpactPillar[];
   initialPillar?: string;
+  locale?: LocaleCode;
 }) {
+  const ms = getUiMicroStrings(locale);
   const [selectedPillar, setSelectedPillar] = useState<string>(initialPillar);
   const [query, setQuery] = useState<string>("");
 
@@ -51,13 +56,14 @@ export default function BlogHubClient({
       {/* Search + Pillar Filter Controls */}
       <div className="surface-card rounded-3xl p-4 sm:p-6 space-y-4">
         <div className="relative">
-          <Search className="h-4 w-4 text-[var(--ink-tertiary)] absolute left-4 top-3.5" />
+          <Search className="h-4 w-4 text-[var(--ink-tertiary)] absolute start-4 top-3.5" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search research articles by topic, district, campaign, or keyword..."
-            className="w-full pl-11 pr-4 py-3 rounded-2xl bg-[var(--surface-subtle)] border border-[var(--border-subtle)] text-sm text-[var(--ink-primary)]"
+            placeholder={ms.searchBlogPlaceholder}
+            aria-label={ms.searchBlogPlaceholder}
+            className="w-full ps-11 pe-4 py-3 rounded-2xl bg-[var(--surface-subtle)] border border-[var(--border-subtle)] text-sm text-[var(--ink-primary)]"
           />
         </div>
 
@@ -65,13 +71,13 @@ export default function BlogHubClient({
           <button
             type="button"
             onClick={() => setSelectedPillar("all")}
-            className={`px-3.5 py-1.5 rounded-full caption-3 transition-all ${
+            className={`px-3.5 py-1.5 rounded-full caption-3 transition-all cursor-pointer ${
               selectedPillar === "all"
                 ? "bg-[var(--ink-primary)] text-[var(--surface-card)]"
                 : "bg-[var(--surface-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
             }`}
           >
-            All Research ({blogs.length})
+            {ms.allResearch} ({blogs.length})
           </button>
           {pillars.map((p) => {
             const count = blogs.filter((b) => b.pillarSlug === p.slug).length;
@@ -98,9 +104,9 @@ export default function BlogHubClient({
       {filtered.length === 0 ? (
         <div className="surface-card rounded-3xl p-12 text-center space-y-2">
           <BookOpen className="h-7 w-7 text-[var(--ink-tertiary)] mx-auto" />
-          <p className="title-3 text-[var(--ink-primary)]">No matching articles found</p>
+          <p className="title-3 text-[var(--ink-primary)]">{ms.noArticlesFound}</p>
           <p className="caption-2 text-[var(--ink-secondary)]">
-            Clear your search filter or select another impact pillar above.
+            {ms.clearSearchHint}
           </p>
         </div>
       ) : (
@@ -121,7 +127,7 @@ export default function BlogHubClient({
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
-                <span className="absolute top-3 left-3 glass-island rounded-full px-2.5 py-1 caption-4 text-[var(--ink-primary)]">
+                <span className="absolute top-3 start-3 glass-island rounded-full px-2.5 py-1 caption-4 text-[var(--ink-primary)]">
                   {b.clusterLabel}
                 </span>
               </Link>
@@ -129,7 +135,9 @@ export default function BlogHubClient({
               <div className="p-5 flex flex-col flex-grow">
                 <div className="flex items-center justify-between caption-4 font-mono text-[var(--ink-tertiary)] mb-2">
                   <span>{b.publishedAt}</span>
-                  <span>{b.readingTimeMinutes} min read</span>
+                  <span>
+                    {b.readingTimeMinutes} {ms.minRead}
+                  </span>
                 </div>
 
                 <h2 className="title-2 text-[var(--ink-primary)] group-hover:text-[var(--accent-emerald)] transition-colors line-clamp-2 mb-2">
@@ -141,7 +149,7 @@ export default function BlogHubClient({
                 </p>
 
                 <div className="mt-auto pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between">
-                  <span className="caption-4 text-[var(--ink-tertiary)] truncate pr-2">
+                  <span className="caption-4 text-[var(--ink-tertiary)] truncate pe-2">
                     {b.geography}
                   </span>
                   <Link

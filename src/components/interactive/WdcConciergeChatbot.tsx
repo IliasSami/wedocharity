@@ -623,12 +623,12 @@ export default function WdcConciergeChatbot({
   };
 
   return (
-    <div className="fixed bottom-5 end-5 z-50 flex flex-col items-end">
+    <div className="fixed bottom-4 end-4 z-40 flex flex-col items-end">
       {isOpen && (
         <section
           role="dialog"
           aria-label={strings.title}
-          className="mb-3 w-[calc(100vw-2.5rem)] sm:w-[410px] max-h-[78vh] surface-card rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-[var(--border-strong)]"
+          className="mb-3 w-[calc(100vw-2rem)] sm:w-[400px] max-h-[calc(100dvh-6rem)] surface-card rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-[var(--border-strong)]"
         >
           {/* Header */}
           <div className="px-5 py-4 border-b border-[var(--border-subtle)] bg-[var(--surface-subtle)] flex items-center justify-between gap-2">
@@ -785,13 +785,13 @@ export default function WdcConciergeChatbot({
           </div>
 
           {/* Quick Suggestion Chips */}
-          <div className="px-4 py-2 border-t border-[var(--border-subtle)] flex gap-1.5 overflow-x-auto">
+          <div className="px-4 py-2.5 border-t border-[var(--border-subtle)] flex flex-wrap gap-1.5">
             {strings.quickPrompts.map((qp) => (
               <button
                 key={qp}
                 type="button"
                 onClick={() => submitQuery(qp)}
-                className="shrink-0 px-2.5 py-1 rounded-full bg-[var(--surface-subtle)] hover:bg-[var(--surface-elevated)] border border-[var(--border-subtle)] caption-5 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer"
+                className="px-2.5 py-1 rounded-full bg-[var(--surface-subtle)] hover:bg-[var(--surface-elevated)] border border-[var(--border-subtle)] caption-5 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer text-start"
               >
                 {qp}
               </button>
@@ -813,7 +813,7 @@ export default function WdcConciergeChatbot({
               onChange={(e) => setInput(e.target.value)}
               placeholder={strings.placeholder}
               aria-label={strings.placeholder}
-              className="flex-1 px-3.5 py-2 rounded-xl bg-[var(--surface-subtle)] border border-[var(--border-subtle)] caption-2 text-[var(--ink-primary)] placeholder:text-[var(--ink-tertiary)]"
+              className="flex-1 min-w-0 px-3.5 py-2 rounded-xl bg-[var(--surface-subtle)] border border-[var(--border-subtle)] text-base sm:text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-tertiary)]"
             />
             <button
               type="submit"
@@ -831,10 +831,11 @@ export default function WdcConciergeChatbot({
         onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
         aria-label={strings.launcherLabel}
-        className="cta-emerald px-4 py-3 rounded-full shadow-xl inline-flex items-center gap-2 button-sm cursor-pointer transition-transform active:scale-95"
+        title={strings.launcherLabel}
+        className="cta-emerald h-12 w-12 xl:h-auto xl:w-auto xl:px-4 xl:py-2.5 rounded-full shadow-xl inline-flex items-center justify-center gap-2 button-sm cursor-pointer transition-transform active:scale-95"
       >
-        <MessageCircle className="h-4 w-4" />
-        <span className="hidden sm:inline">{strings.launcherLabel}</span>
+        <MessageCircle className="h-5 w-5 xl:h-4 xl:w-4" />
+        <span className="hidden xl:inline">{strings.launcherLabel}</span>
       </button>
     </div>
   );

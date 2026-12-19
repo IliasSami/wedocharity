@@ -6,6 +6,7 @@ import Image from "next/image";
 import { ArrowUpRight, Film, Image as ImageIcon } from "lucide-react";
 import LazyVideo from "@/components/ui/LazyVideo";
 import { localizeHref, type LocaleCode } from "@/lib/i18n/config";
+import { getUiMicroStrings } from "@/lib/i18n/uiStrings";
 
 export default function GalleryClient({
   allMedia,
@@ -22,6 +23,7 @@ export default function GalleryClient({
 }) {
   const [filter, setFilter] = useState<"all" | "photos" | "videos">("all");
   const [visibleCount, setVisibleCount] = useState(48);
+  const ms = getUiMicroStrings(locale);
 
   const normalizedMedia = useMemo(
     () =>
@@ -47,23 +49,23 @@ export default function GalleryClient({
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-4">
             <span className="caption-3 uppercase tracking-wider text-[var(--ink-tertiary)]">
-              Dignity-First Visual Evidence
+              {ms.dignityVisualEvidence}
             </span>
             <h1 className="heading-1 text-[var(--ink-primary)]">{h1}</h1>
             <p className="body-3 text-[var(--ink-secondary)]">{lead}</p>
           </div>
 
-          <div className="inline-flex items-center p-1 rounded-full surface-card self-start">
+          <div className="inline-flex flex-wrap items-center p-1 rounded-full surface-card self-start">
             {(
               [
-                { id: "all", label: `All (${normalizedMedia.length})` },
+                { id: "all", label: `${ms.tabAll} (${normalizedMedia.length})` },
                 {
                   id: "photos",
-                  label: `Photos (${normalizedMedia.filter((m) => !m.isVideo).length})`,
+                  label: `${ms.tabPhotos} (${normalizedMedia.filter((m) => !m.isVideo).length})`,
                 },
                 {
                   id: "videos",
-                  label: `Videos (${normalizedMedia.filter((m) => m.isVideo).length})`,
+                  label: `${ms.tabVideos} (${normalizedMedia.filter((m) => m.isVideo).length})`,
                 },
               ] as const
             ).map((tab) => (
@@ -140,7 +142,7 @@ export default function GalleryClient({
               onClick={() => setVisibleCount((prev) => prev + 48)}
               className="button-md px-6 py-3 rounded-full surface-card text-[var(--ink-primary)] hover:border-[var(--border-strong)] cursor-pointer"
             >
-              Load More Records ({filtered.length - visibleCount} remaining)
+              {ms.loadMore} ({filtered.length - visibleCount})
             </button>
           </div>
         )}

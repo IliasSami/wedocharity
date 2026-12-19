@@ -169,7 +169,7 @@ export default async function NewsDetailPage({
 
           <section
             aria-label="Dispatch summary"
-            className="surface-card rounded-3xl p-6 sm:p-8 space-y-4 border-l-4 border-l-[var(--accent-emerald)]"
+            className="surface-card rounded-3xl p-6 sm:p-8 space-y-4 border-s-4 border-s-[var(--accent-emerald)]"
           >
             <span className="caption-3 uppercase tracking-wider text-[var(--accent-emerald)]">
               Dispatch Summary • {item.dateline}

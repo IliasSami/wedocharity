@@ -394,11 +394,11 @@ function DonateFormContent({
                 
                 {/* Step indicator header */}
                 {step < 4 && (
-                  <div className="flex justify-between items-center mb-10 pb-6 border-b border-gray-100 dark:border-zinc-800">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                  <div className="flex justify-between items-center mb-10 pb-6 border-b border-[var(--border-subtle)]">
+                    <span className="caption-4 font-mono uppercase tracking-wider text-[var(--ink-tertiary)]">
                       {t.step.replace("{step}", step.toString())}
                     </span>
-                    <div className="flex space-x-2">
+                    <div className="flex gap-2">
                       {[1, 2, 3].map((s) => (
                         <span
                           key={s}
@@ -469,8 +469,8 @@ function DonateFormContent({
                           ))}
                         </div>
 
-                        <div className="relative">
-                          <span className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 font-bold text-xl">৳</span>
+                        <div className="relative" dir="ltr">
+                          <span className="absolute left-5 top-1/2 -translate-y-1/2 text-[var(--ink-tertiary)] font-bold text-xl">৳</span>
                           <input
                             id="donate-amount"
                             name="amount"
@@ -519,9 +519,9 @@ function DonateFormContent({
 
                       <div className="space-y-5">
                         <div>
-                          <label htmlFor="donate-name" className="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-2">{t.donorName}</label>
+                          <label htmlFor="donate-name" className="block caption-4 font-bold uppercase tracking-wider text-[var(--ink-secondary)] mb-2">{t.donorName}</label>
                           <div className="relative">
-                            <User className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
+                            <User className="absolute start-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[var(--ink-tertiary)]" />
                             <input
                               id="donate-name"
                               name="donorName"
@@ -531,15 +531,15 @@ function DonateFormContent({
                               value={name}
                               onChange={(e) => setName(e.target.value)}
                               placeholder={isBn ? "আনিসুর রহমান" : "Anisur Rahman"}
-                              className="w-full pl-12 pr-5 py-4 text-sm rounded-2xl border border-gray-200 dark:border-zinc-800 bg-white/50 dark:bg-black/50 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
+                              className="w-full ps-12 pe-5 py-4 text-sm rounded-2xl border border-gray-200 dark:border-zinc-800 bg-white/50 dark:bg-black/50 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
                             />
                           </div>
                         </div>
 
                         <div>
-                          <label htmlFor="donate-email" className="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-2">{t.emailAddr}</label>
+                          <label htmlFor="donate-email" className="block caption-4 font-bold uppercase tracking-wider text-[var(--ink-secondary)] mb-2">{t.emailAddr}</label>
                           <div className="relative">
-                            <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
+                            <Mail className="absolute start-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[var(--ink-tertiary)]" />
                             <input
                               id="donate-email"
                               name="donorEmail"
@@ -549,15 +549,15 @@ function DonateFormContent({
                               value={email}
                               onChange={(e) => setEmail(e.target.value)}
                               placeholder="anis@example.com"
-                              className="w-full pl-12 pr-5 py-4 text-sm rounded-2xl border border-gray-200 dark:border-zinc-800 bg-white/50 dark:bg-black/50 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
+                              className="w-full ps-12 pe-5 py-4 text-sm rounded-2xl border border-gray-200 dark:border-zinc-800 bg-white/50 dark:bg-black/50 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
                             />
                           </div>
                         </div>
 
                         <div>
-                          <label htmlFor="donate-phone" className="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-2">{t.mobileNum}</label>
+                          <label htmlFor="donate-phone" className="block caption-4 font-bold uppercase tracking-wider text-[var(--ink-secondary)] mb-2">{t.mobileNum}</label>
                           <div className="relative">
-                            <Phone className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
+                            <Phone className="absolute start-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[var(--ink-tertiary)]" />
                             <input
                               id="donate-phone"
                               name="donorPhone"
@@ -568,7 +568,7 @@ function DonateFormContent({
                               onChange={(e) => setPhone(e.target.value)}
                               placeholder="e.g. 01726021267"
                               maxLength={11}
-                              className="w-full pl-12 pr-5 py-4 text-sm rounded-2xl border border-gray-200 dark:border-zinc-800 bg-white/50 dark:bg-black/50 focus:outline-none focus:border-black dark:focus:border-white transition-colors font-mono"
+                              className="w-full ps-12 pe-5 py-4 text-sm rounded-2xl border border-gray-200 dark:border-zinc-800 bg-white/50 dark:bg-black/50 focus:outline-none focus:border-black dark:focus:border-white transition-colors font-mono"
                             />
                           </div>
                         </div>
@@ -627,8 +627,9 @@ function DonateFormContent({
                             </div>
                             <button 
                               type="button"
+                              aria-label="Copy official wallet number"
                               onClick={() => copyToClipboard("01726021267", "Wallet Number")}
-                              className="bg-white dark:bg-black border border-gray-200 dark:border-zinc-700 p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-zinc-800 transition-colors shadow-sm"
+                              className="bg-white dark:bg-black border border-gray-200 dark:border-zinc-700 p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-zinc-800 transition-colors shadow-sm cursor-pointer"
                             >
                               <Clipboard className="h-5 w-5" />
                             </button>
@@ -654,7 +655,7 @@ function DonateFormContent({
                               <span className="text-gray-400">{t.accNumber}</span>
                               <div className="flex items-center gap-2">
                                 <span className="font-bold text-lg text-gray-900 dark:text-white">2304640992001</span>
-                                <button type="button" onClick={() => copyToClipboard("2304640992001", "Account Number")} className="bg-white dark:bg-black border border-gray-200 dark:border-zinc-700 p-1.5 rounded-md hover:bg-gray-50 dark:hover:bg-zinc-800"><Clipboard className="h-3 w-3 text-gray-500" /></button>
+                                <button type="button" aria-label="Copy City Bank account number" onClick={() => copyToClipboard("2304640992001", "Account Number")} className="bg-white dark:bg-black border border-gray-200 dark:border-zinc-700 p-1.5 rounded-md hover:bg-gray-50 dark:hover:bg-zinc-800 cursor-pointer"><Clipboard className="h-3 w-3 text-gray-500" /></button>
                               </div>
                             </div>
                             <div className="flex justify-between items-center"><span className="text-gray-400">{t.bankLabel}</span><span className="font-semibold">City Bank Ltd.</span></div>
@@ -667,11 +668,11 @@ function DonateFormContent({
 
                       {/* Transaction ID input */}
                       <div className="space-y-3">
-                        <label htmlFor="donate-trxid" className="block text-xs font-bold uppercase tracking-wider text-gray-500">
+                        <label htmlFor="donate-trxid" className="block text-xs font-bold uppercase tracking-wider text-[var(--ink-secondary)]">
                           {paymentMethod === "bank" ? t.trxIdLabelBank : t.trxIdLabelMobile}
                         </label>
                         <div className="relative">
-                          <Hash className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
+                          <Hash className="absolute start-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[var(--ink-tertiary)]" />
                           <input
                             id="donate-trxid"
                             name="transactionId"
@@ -681,35 +682,37 @@ function DonateFormContent({
                             value={transactionId}
                             onChange={(e) => setTransactionId(e.target.value)}
                             placeholder={paymentMethod === "bank" ? "e.g. REF-893271" : "e.g. BLK98231AA"}
-                            className="w-full pl-12 pr-5 py-4 rounded-2xl border border-gray-200 dark:border-zinc-700 bg-white/50 dark:bg-black/50 focus:outline-none focus:border-black dark:focus:border-white font-mono text-base uppercase tracking-wider shadow-sm transition-colors"
+                            className="w-full ps-12 pe-5 py-4 rounded-2xl border border-gray-200 dark:border-zinc-700 bg-white/50 dark:bg-black/50 focus:outline-none focus:border-black dark:focus:border-white font-mono text-base uppercase tracking-wider shadow-sm transition-colors"
                           />
                         </div>
                       </div>
 
                       {/* Screenshot Upload */}
                       <div className="space-y-3">
-                        <span className="block text-xs font-bold uppercase tracking-wider text-gray-500">
+                        <span className="block text-xs font-bold uppercase tracking-wider text-[var(--ink-secondary)]">
                           {t.screenshotLabel}
                         </span>
-                        <label htmlFor="dropzone-file" className={`relative flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-2xl cursor-pointer transition-colors ${screenshot ? 'border-green-500 bg-green-50/20 dark:bg-green-900/10' : 'border-gray-300 dark:border-zinc-700 hover:border-gray-400 dark:hover:border-zinc-500 bg-white/30 dark:bg-black/30'}`}>
-                          <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                            {screenshot ? (
-                              <>
-                                <ImageIcon className="w-8 h-8 mb-2 text-green-500" />
-                                <p className="mb-2 text-sm font-semibold text-green-600 dark:text-green-400">{t.imageAttached}</p>
-                                <p className="text-xs text-gray-500 dark:text-gray-400">{screenshotName}</p>
-                              </>
-                            ) : (
-                              <>
-                                <Upload className="w-8 h-8 mb-3 text-gray-400" />
-                                <p className="mb-2 text-sm text-gray-500 dark:text-gray-400"><span className="font-semibold">{t.clickToUpload}</span>{t.dragDrop}</p>
-                                <p className="text-xs text-gray-400 dark:text-gray-500">{t.processedName}</p>
-                              </>
-                            )}
-                          </div>
-                          <input id="dropzone-file" type="file" accept="image/*" onChange={handleFileChange} className="hidden" required />
-                        </label>
-                        <p className="text-[10px] text-gray-400 text-center">{t.processedWarning}</p>
+                        <div className="relative">
+                          <input id="dropzone-file" type="file" accept="image/*" onChange={handleFileChange} className="sr-only peer" required />
+                          <label htmlFor="dropzone-file" className={`relative flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-2xl cursor-pointer transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--accent-emerald)] ${screenshot ? 'border-green-500 bg-green-50/20 dark:bg-green-900/10' : 'border-gray-300 dark:border-zinc-700 hover:border-gray-400 dark:hover:border-zinc-500 bg-white/30 dark:bg-black/30'}`}>
+                            <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                              {screenshot ? (
+                                <>
+                                  <ImageIcon className="w-8 h-8 mb-2 text-green-500" />
+                                  <p className="mb-2 text-sm font-semibold text-green-600 dark:text-green-400">{t.imageAttached}</p>
+                                  <p className="text-xs text-gray-500 dark:text-gray-400">{screenshotName}</p>
+                                </>
+                              ) : (
+                                <>
+                                  <Upload className="w-8 h-8 mb-3 text-[var(--ink-tertiary)]" />
+                                  <p className="mb-2 text-sm text-[var(--ink-secondary)]"><span className="font-semibold">{t.clickToUpload}</span>{t.dragDrop}</p>
+                                  <p className="text-xs text-[var(--ink-tertiary)]">{t.processedName}</p>
+                                </>
+                              )}
+                            </div>
+                          </label>
+                        </div>
+                        <p className="caption-5 text-[var(--ink-tertiary)] text-center">{t.processedWarning}</p>
                       </div>
 
                       <div className="flex gap-4 pt-6">
@@ -844,8 +847,8 @@ function DonateFormContent({
                     open={idx === 0}
                     className="group surface-card rounded-2xl overflow-hidden"
                   >
-                    <summary className="list-none p-5 flex justify-between items-center text-left cursor-pointer">
-                      <span className="title-4 text-[var(--ink-primary)] pr-4">{faq.q}</span>
+                    <summary className="list-none p-5 flex justify-between items-center text-start cursor-pointer">
+                      <span className="title-4 text-[var(--ink-primary)] pe-4">{faq.q}</span>
                       <ChevronDown className="h-4 w-4 text-[var(--ink-tertiary)] transition-transform shrink-0 group-open:rotate-180" />
                     </summary>
                     <div className="px-5 pb-5 pt-2 border-t border-[var(--border-subtle)] body-6 text-[var(--ink-secondary)]">

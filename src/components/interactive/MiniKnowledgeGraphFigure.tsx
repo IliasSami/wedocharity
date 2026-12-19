@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Network } from "lucide-react";
+import { localizeHref, type LocaleCode } from "@/lib/i18n/config";
+import { getUiMicroStrings } from "@/lib/i18n/uiStrings";
 
 export interface ConstellationNode {
   id: string;
@@ -13,22 +15,25 @@ export interface ConstellationNode {
 }
 
 const KIND_COLORS: Record<ConstellationNode["kind"], string> = {
-  Pillar: "#10B981",
-  Campaign: "#059669",
-  Study: "#3B82F6",
-  Dispatch: "#F59E0B",
-  External: "#8B5CF6",
+  Pillar: "#059669",
+  Campaign: "#047857",
+  Study: "#2563EB",
+  Dispatch: "#D97706",
+  External: "#7C3AED",
 };
 
 export default function MiniKnowledgeGraphFigure({
   centerTitle,
   centerKind = "Current Node",
   nodes,
+  locale = "en",
 }: {
   centerTitle: string;
   centerKind?: string;
   nodes: ConstellationNode[];
+  locale?: LocaleCode;
 }) {
+  const ms = getUiMicroStrings(locale);
   const capped = nodes.slice(0, 8);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
@@ -45,23 +50,23 @@ export default function MiniKnowledgeGraphFigure({
         <div className="space-y-0.5">
           <span className="caption-4 font-mono uppercase tracking-wider text-[var(--accent-emerald)] inline-flex items-center gap-1.5">
             <Network className="h-3.5 w-3.5" />
-            <span>Entity Knowledge Graph Neighborhood</span>
+            <span>{ms.kgEyebrow}</span>
           </span>
-          <h3 className="title-2 text-[var(--ink-primary)]">
-            Connected Pillars, Audited Campaigns &amp; Corroborating Entities
-          </h3>
+          <h2 className="title-2 text-[var(--ink-primary)]">
+            {ms.kgTitle}
+          </h2>
         </div>
         <Link
-          href="/atlas"
+          href={localizeHref("/atlas", locale)}
           className="caption-3 text-[var(--accent-emerald)] hover:underline inline-flex items-center gap-1 self-start"
         >
-          <span>Open Full 3D Atlas</span>
+          <span>{ms.openFullAtlas}</span>
           <ArrowUpRight className="h-3.5 w-3.5" />
         </Link>
       </div>
 
       {/* SSR Clickable SVG Constellation */}
-      <div className="rounded-2xl bg-[var(--surface-subtle)] p-3 overflow-x-auto">
+      <div className="rounded-2xl bg-[var(--surface-subtle)] p-3 overflow-x-auto" dir="ltr">
         <svg
           role="img"
           aria-label={`Entity Knowledge Graph links for ${centerTitle}`}
@@ -102,8 +107,8 @@ export default function MiniKnowledgeGraphFigure({
 
           {/* Center Entity Hub */}
           <g>
-            <circle cx={cx} cy={cy} r="36" fill="#10B981" fillOpacity="0.14" />
-            <circle cx={cx} cy={cy} r="24" fill="#10B981" />
+            <circle cx={cx} cy={cy} r="36" fill="#047857" fillOpacity="0.16" />
+            <circle cx={cx} cy={cy} r="24" fill="#047857" />
             <text
               x={cx}
               y={cy - 2}
@@ -194,7 +199,7 @@ export default function MiniKnowledgeGraphFigure({
             rel={activeNode.external ? "noopener noreferrer" : undefined}
             className="text-[var(--accent-emerald)] hover:underline shrink-0 inline-flex items-center gap-1"
           >
-            <span>Inspect Node</span>
+            <span>{ms.inspectNode}</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
         </figcaption>

@@ -300,7 +300,7 @@ export function getTeamMetadata(locale: LocaleCode = "en"): Metadata {
     description: dict.pages.team.lead,
     path: "/about/team",
     locale,
-    ogImage: "/founders/ilias-ahmed.jpg",
+    ogImage: "/founders/ilias.webp",
     keywords: [
       "we do charity founders",
       "ilias sami rabbi miah mahin dipto",
@@ -347,7 +347,7 @@ export function TeamView({ locale = "en" }: { locale?: LocaleCode }) {
             <div className="lg:col-span-5 surface-card rounded-3xl p-2">
               <div className="relative h-56 w-full rounded-2xl overflow-hidden bg-[var(--surface-subtle)]">
                 <Image
-                  src="/projects/project-7/122146995276572098.webp"
+                  src="/projects/project-7/122125305662572098.webp"
                   alt="We Do Charity regional field distribution crew in northern Bangladesh"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
@@ -441,7 +441,7 @@ export function TeamView({ locale = "en" }: { locale?: LocaleCode }) {
 
           <EntityMediaProofHub
             videos={OFFICIAL_YOUTUBE_VIDEOS.slice(0, 3)}
-            heading="Mirpur Operations Headquarters & Official Channels"
+            heading={dict.ui.common.verifiedFieldMedia}
             contextLabel="Google Business Profile • YouTube • Facebook"
             showGbpMapDefault={true}
           />
@@ -592,7 +592,7 @@ export function getGovernanceMetadata(locale: LocaleCode = "en"): Metadata {
     description: dict.pages.governance.lead,
     path: "/about/governance",
     locale,
-    ogImage: "/projects/project-11/122179923564572098.webp",
+    ogImage: "/projects/project-5/122111856626572098.webp",
     keywords: [
       "beneficiary dignity charter bangladesh",
       "100 percent donation covenant",
@@ -637,7 +637,7 @@ export function GovernanceView({ locale = "en" }: { locale?: LocaleCode }) {
             <div className="lg:col-span-5 surface-card rounded-3xl p-2">
               <div className="relative h-56 w-full rounded-2xl overflow-hidden bg-[var(--surface-subtle)]">
                 <Image
-                  src="/projects/project-11/122179923564572098.webp"
+                  src="/projects/project-5/122111856626572098.webp"
                   alt="Structural shelter and concrete sanitary toilet documentation without exploitative close-ups"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
@@ -716,7 +716,7 @@ export function getAnnualReportMetadata(locale: LocaleCode = "en"): Metadata {
     description: dict.pages.annualReport.lead,
     path: "/annual-report",
     locale,
-    ogImage: "/projects/project-17/122230033822572098.webp",
+    ogImage: "/projects/project-17/122226534944572098.webp",
     keywords: [
       "we do charity annual report 2026",
       "bangladesh charity financial audit",
@@ -758,7 +758,7 @@ export function AnnualReportView({ locale = "en" }: { locale?: LocaleCode }) {
             <div className="lg:col-span-5 surface-card rounded-3xl p-2">
               <div className="relative h-52 w-full rounded-2xl overflow-hidden bg-[var(--surface-subtle)]">
                 <Image
-                  src="/projects/project-17/122230033822572098.webp"
+                  src="/projects/project-17/122226534944572098.webp"
                   alt="Audited rural house reconstruction in Sirajganj (Campaign #17)"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
@@ -808,6 +808,7 @@ export function AnnualReportView({ locale = "en" }: { locale?: LocaleCode }) {
           <ArticleVisualFigure
             figureTitle={arp.scheduleHeading}
             figureSubtitle={arp.lead}
+            locale={locale}
             campaigns={[...projects]
               .sort((a, b) => (Number(b.raised_bdt) || 0) - (Number(a.raised_bdt) || 0))
               .slice(0, 8)

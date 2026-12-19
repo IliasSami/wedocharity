@@ -150,7 +150,7 @@ export default function AccessibilityControls({
         <div
           role="dialog"
           aria-label={strings.panelTitle}
-          className="absolute end-0 top-full mt-2.5 w-72 sm:w-80 surface-card rounded-2xl p-4 shadow-2xl z-50 space-y-4"
+          className="fixed inset-x-3 top-18 sm:absolute sm:inset-x-auto sm:end-0 sm:top-full sm:mt-2.5 sm:w-80 surface-card rounded-2xl p-4 shadow-2xl z-50 space-y-4"
         >
           <div className="flex items-center justify-between pb-2.5 border-b border-[var(--border-subtle)]">
             <span className="title-4 text-[var(--ink-primary)]">{strings.panelTitle}</span>

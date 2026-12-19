@@ -1,23 +1,17 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Check, Globe } from "lucide-react";
 import {
   LOCALE_MAP,
   SUPPORTED_LOCALES,
-  isFullyLocalizedBasePath,
-  localizeHref,
+  getLanguageSwitchTarget,
   stripLocaleFromPath,
   type LocaleCode,
 } from "@/lib/i18n/config";
 
-/**
- * 100% SSR-compatible 8-language subfolder switcher using native <details> disclosure
- * and real <Link hrefLang="..."> anchor links so crawlers and JS-disabled browsers
- * can navigate between / (EN), /bn, /ar, /es, /fr, /zh, /hi, and /pt seamlessly.
- */
 export default function LanguageSwitcher({
   locale = "en",
   label = "Language",
@@ -28,14 +22,32 @@ export default function LanguageSwitcher({
   const pathname = usePathname() || "/";
   const detailsRef = useRef<HTMLDetailsElement | null>(null);
   const { basePath } = stripLocaleFromPath(pathname);
-  const targetBase = isFullyLocalizedBasePath(basePath) ? basePath : "/";
   const activeDef = LOCALE_MAP[locale] || LOCALE_MAP.en;
+
+  useEffect(() => {
+    const onPointerDown = (e: MouseEvent) => {
+      if (detailsRef.current?.open && !detailsRef.current.contains(e.target as Node)) {
+        detailsRef.current.open = false;
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && detailsRef.current?.open) {
+        detailsRef.current.open = false;
+      }
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, []);
 
   return (
     <details ref={detailsRef} className="relative group">
       <summary
         aria-label={`${label}: ${activeDef.nativeLabel}`}
-        className="px-2.5 py-1.5 rounded-full bg-[var(--surface-subtle)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] caption-3 text-[var(--ink-primary)] inline-flex items-center gap-1.5 cursor-pointer select-none transition-colors"
+        className="list-none px-2.5 py-1.5 rounded-full bg-[var(--surface-subtle)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] caption-3 text-[var(--ink-primary)] inline-flex items-center gap-1.5 cursor-pointer select-none transition-colors"
       >
         <Globe className="h-3.5 w-3.5 text-[var(--accent-emerald)]" />
         <span>{activeDef.code === "bn" ? "বাংলা" : activeDef.code.toUpperCase()}</span>
@@ -44,11 +56,11 @@ export default function LanguageSwitcher({
       <div
         role="menu"
         aria-label={label}
-        className="absolute end-0 top-full mt-2 w-52 surface-card rounded-2xl p-1.5 shadow-2xl z-50 space-y-0.5"
+        className="fixed inset-x-3 top-18 sm:absolute sm:inset-x-auto sm:end-0 sm:top-full sm:mt-2 sm:w-52 surface-card rounded-2xl p-1.5 shadow-2xl z-50 space-y-0.5"
       >
         {SUPPORTED_LOCALES.map((code) => {
           const def = LOCALE_MAP[code];
-          const href = localizeHref(targetBase, code);
+          const href = getLanguageSwitchTarget(basePath, code);
           const isCurrent = code === locale;
 
           return (

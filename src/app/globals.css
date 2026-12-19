@@ -32,8 +32,8 @@
   --surface-subtle: #efeff4;
   --surface-elevated: #ffffff;
 
-  --glass-bg: rgba(255, 255, 255, 0.82);
-  --glass-bg-strong: rgba(255, 255, 255, 0.95);
+  --glass-bg: rgba(255, 255, 255, 0.91);
+  --glass-bg-strong: rgba(255, 255, 255, 0.97);
   --glass-border: rgba(15, 23, 42, 0.09);
 
   --ink-primary: #0a0a0a;
@@ -65,8 +65,8 @@
   --surface-subtle: #1f1f23;
   --surface-elevated: #27272a;
 
-  --glass-bg: rgba(22, 22, 24, 0.82);
-  --glass-bg-strong: rgba(31, 31, 35, 0.95);
+  --glass-bg: rgba(16, 16, 19, 0.91);
+  --glass-bg-strong: rgba(24, 24, 27, 0.97);
   --glass-border: rgba(255, 255, 255, 0.12);
 
   --ink-primary: #fafafa;
@@ -271,18 +271,33 @@ html[data-reduce-motion="true"] *::after {
 }
 
 .hero-ink-gradient {
-  background-image: linear-gradient(90deg, #09090b 0%, #3f3f46 100%);
+  background-image: linear-gradient(90deg, #09090b 0%, #27272a 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
+html[dir="rtl"] .hero-ink-gradient {
+  background-image: linear-gradient(270deg, #09090b 0%, #27272a 100%);
+}
+
 .dark .hero-ink-gradient,
 [data-theme="dark"] .hero-ink-gradient {
-  background-image: linear-gradient(90deg, #ffffff 0%, #a1a1aa 100%);
+  background-image: linear-gradient(90deg, #ffffff 0%, #e4e4e7 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+html[dir="rtl"].dark .hero-ink-gradient,
+html[dir="rtl"][data-theme="dark"] .hero-ink-gradient {
+  background-image: linear-gradient(270deg, #ffffff 0%, #e4e4e7 100%);
+}
+
+html[dir="rtl"] .lucide-arrow-right,
+html[dir="rtl"] .lucide-arrow-left,
+html[dir="rtl"] .lucide-send {
+  transform: scaleX(-1);
 }
 
 .glass-island {

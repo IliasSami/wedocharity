@@ -12,6 +12,7 @@ import {
 import Link from "next/link";
 import ArticleVisualFigure from "@/components/interactive/ArticleVisualFigure";
 import { localizeHref, type LocaleCode } from "@/lib/i18n/config";
+import { getUiMicroStrings } from "@/lib/i18n/uiStrings";
 
 interface ProjectItem {
   id: string;
@@ -63,6 +64,7 @@ export default function DashboardClient({
   const [recentOnline, setRecentOnline] = useState<ApprovedDonation[]>([]);
   const [syncing, setSyncing] = useState(false);
   const [syncedOnce, setSyncedOnce] = useState(false);
+  const ms = getUiMicroStrings(locale);
 
   const handleSyncLiveSlips = async () => {
     setSyncing(true);
@@ -121,7 +123,7 @@ export default function DashboardClient({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-3">
             <span className="caption-3 uppercase tracking-wider text-[var(--ink-tertiary)]">
-              Open Financial Ledger • BDT
+              {ms.openFinancialLedger}
             </span>
             <h1 className="heading-1 text-[var(--ink-primary)]">{h1}</h1>
             <p className="body-3 text-[var(--ink-secondary)]">{lead}</p>
@@ -141,7 +143,7 @@ export default function DashboardClient({
               className="button-sm px-4 py-2.5 rounded-full bg-[var(--ink-primary)] text-[var(--surface-canvas)] inline-flex items-center gap-2"
             >
               <FileSpreadsheet className="h-4 w-4 text-[var(--accent-emerald)]" />
-              <span>2024-2026 Audit Report</span>
+              <span>{ms.auditReportBtn}</span>
             </Link>
           </div>
         </div>
@@ -153,11 +155,11 @@ export default function DashboardClient({
               <span>{raisedLabel}</span>
               <TrendingUp className="h-4 w-4 text-[var(--accent-emerald)]" />
             </div>
-            <p className="heading-4 font-mono text-[var(--ink-primary)]">
+            <p className="heading-4 font-mono text-[var(--ink-primary)]" dir="ltr">
               ৳{totals.raised.toLocaleString()}
             </p>
             <p className="caption-5 text-[var(--ink-secondary)]">
-              Across {projectsList.length} audited campaigns
+              {projectsList.length}
             </p>
           </div>
 
@@ -166,44 +168,43 @@ export default function DashboardClient({
               <span>{spentLabel}</span>
               <CheckCircle2 className="h-4 w-4 text-[var(--accent-emerald)]" />
             </div>
-            <p className="heading-4 font-mono text-[var(--accent-emerald)]">
+            <p className="heading-4 font-mono text-[var(--accent-emerald)]" dir="ltr">
               ৳{totals.spent.toLocaleString()}
             </p>
-            <p className="caption-5 text-[var(--ink-secondary)]">
-              Materials, rations, shelter &amp; tuition
-            </p>
+            <p className="caption-5 text-[var(--ink-secondary)]">100% Direct</p>
           </div>
 
           <div className="surface-card rounded-3xl p-6 space-y-2">
             <div className="flex items-center justify-between text-[var(--ink-tertiary)] caption-4">
-              <span>Committed Relief Reserve</span>
+              <span>{ms.committedReserve}</span>
               <ShieldCheck className="h-4 w-4 text-[var(--accent-emerald)]" />
             </div>
-            <p className="heading-4 font-mono text-[var(--ink-primary)]">
+            <p className="heading-4 font-mono text-[var(--ink-primary)]" dir="ltr">
               ৳{reserveBalance.toLocaleString()}
             </p>
-            <p className="caption-5 text-[var(--ink-secondary)]">
-              Ring-fenced for ongoing family stipends
-            </p>
+            <p className="caption-5 text-[var(--ink-secondary)]">{ms.reserveNote}</p>
           </div>
 
           <div className="surface-card rounded-3xl p-6 space-y-2">
             <div className="flex items-center justify-between text-[var(--ink-tertiary)] caption-4">
-              <span>Administrative Overhead</span>
-              <span className="font-mono text-[var(--accent-emerald)]">0.00%</span>
+              <span>{ms.adminOverhead}</span>
+              <span className="font-mono text-[var(--accent-emerald)]" dir="ltr">
+                0.00%
+              </span>
             </div>
-            <p className="heading-4 font-mono text-[var(--ink-primary)]">৳0 BDT</p>
-            <p className="caption-5 text-[var(--ink-secondary)]">
-              Paid privately by co-founders
+            <p className="heading-4 font-mono text-[var(--ink-primary)]" dir="ltr">
+              ৳0 BDT
             </p>
+            <p className="caption-5 text-[var(--ink-secondary)]">{ms.paidByFounders}</p>
           </div>
         </div>
 
         {/* Custom SSR SVG Visual Telemetry Figure */}
         <ArticleVisualFigure
-          figureTitle="Top 6 Audited Campaigns by Capital Volume"
-          figureSubtitle="Interactive visual distribution of raised funds vs direct field expenditures across largest drives."
+          figureTitle={ms.topCampaignsChartTitle}
+          figureSubtitle={ms.topCampaignsChartSub}
           campaigns={topCampaigns}
+          locale={locale}
         />
 
         {/* Campaign-by-Campaign Ledger Table */}
@@ -211,28 +212,28 @@ export default function DashboardClient({
           <div className="p-6 border-b border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h2 className="heading-6 text-[var(--ink-primary)]">
-                Campaign-by-Campaign Audit Ledger
+                {ms.campaignLedgerTitle}
               </h2>
               <p className="caption-2 text-[var(--ink-secondary)] mt-0.5">
-                Click any campaign row to inspect itemized receipts, beneficiary context, and field photography.
+                {ms.campaignLedgerSub}
               </p>
             </div>
-            <span className="caption-4 font-mono text-[var(--ink-tertiary)]">
-              Currency: BDT (৳)
+            <span className="caption-4 font-mono text-[var(--ink-tertiary)]" dir="ltr">
+              BDT (৳)
             </span>
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+            <table className="w-full text-start border-collapse">
               <thead>
                 <tr className="border-b border-[var(--border-subtle)] bg-[var(--surface-subtle)] caption-3 text-[var(--ink-secondary)]">
                   <th className="p-4">ID</th>
-                  <th className="p-4">Campaign</th>
-                  <th className="p-4">Geography</th>
-                  <th className="p-4">Timeline</th>
-                  <th className="p-4 text-right">Raised (BDT)</th>
-                  <th className="p-4 text-right">Disbursed (BDT)</th>
-                  <th className="p-4 text-right">Audit</th>
+                  <th className="p-4">{ms.colCampaign}</th>
+                  <th className="p-4">{ms.colGeography}</th>
+                  <th className="p-4">{ms.colTimeline}</th>
+                  <th className="p-4 text-end">{raisedLabel}</th>
+                  <th className="p-4 text-end">{spentLabel}</th>
+                  <th className="p-4 text-end">{auditLabel}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--border-subtle)] caption-1">
@@ -241,7 +242,7 @@ export default function DashboardClient({
                     key={p.id}
                     className="hover:bg-[var(--surface-subtle)]/60 transition-colors"
                   >
-                    <td className="p-4 font-mono text-[var(--ink-tertiary)]">
+                    <td className="p-4 font-mono text-[var(--ink-tertiary)]" dir="ltr">
                       #{p.project_number}
                     </td>
                     <td className="p-4 font-semibold text-[var(--ink-primary)]">
@@ -253,16 +254,16 @@ export default function DashboardClient({
                       </Link>
                     </td>
                     <td className="p-4 text-[var(--ink-secondary)]">{p.geography}</td>
-                    <td className="p-4 font-mono caption-4 text-[var(--ink-tertiary)]">
+                    <td className="p-4 font-mono caption-4 text-[var(--ink-tertiary)]" dir="ltr">
                       {p.date_range}
                     </td>
-                    <td className="p-4 text-right font-mono text-[var(--ink-primary)]">
+                    <td className="p-4 text-end font-mono text-[var(--ink-primary)]" dir="ltr">
                       ৳{(Number(p.raised_bdt) || 0).toLocaleString()}
                     </td>
-                    <td className="p-4 text-right font-mono text-[var(--accent-emerald)]">
+                    <td className="p-4 text-end font-mono text-[var(--accent-emerald)]" dir="ltr">
                       ৳{(Number(p.spent_bdt) || 0).toLocaleString()}
                     </td>
-                    <td className="p-4 text-right">
+                    <td className="p-4 text-end">
                       <Link
                         href={localizeHref(`/projects/${p.id}`, locale)}
                         className="inline-flex items-center gap-1 caption-3 text-[var(--ink-primary)] hover:text-[var(--accent-emerald)]"

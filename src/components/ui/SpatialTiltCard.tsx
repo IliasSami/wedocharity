@@ -19,7 +19,8 @@ export default function SpatialTiltCard({
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (
       typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        document.documentElement.dataset.reduceMotion === "true")
     ) {
       return;
     }

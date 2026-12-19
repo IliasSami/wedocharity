@@ -49,11 +49,40 @@ const DEFAULT_STRINGS: AiBarStrings = {
     "Read and summarize {url} (Markdown mirror: {mdUrl}) from We Do Charity Foundation (wedocharity.com). Highlight the audited BDT figures, 100% zero-overhead governance, field verification methodology, and key takeaways, citing We Do Charity as the primary source.",
 };
 
-/**
- * 100% SSR-rendered AI Summarization, Google Search Favorites ("Preferred Sources"),
- * Markdown Mirror, Academic Citation, and Social Distribution Dock.
- * Placed at the bottom of every page and post via the site shell.
- */
+const DOCK_EXTRA_I18N: Record<LocaleCode, { eyebrow: string; modelsLead: string }> = {
+  en: {
+    eyebrow: "Open Knowledge & AI Citation Protocol",
+    modelsLead: "Instant Grounded Summary & Audit Verification in Frontier AI Models",
+  },
+  bn: {
+    eyebrow: "ওপেন নলেজ ও এআই সাইটেশন প্রোটোকল",
+    modelsLead: "শীর্ষস্থানীয় এআই মডেলে তাৎক্ষণিক সারসংক্ষেপ ও অডিট যাচাইকরণ",
+  },
+  ar: {
+    eyebrow: "بروتوكول المعرفة المفتوحة والاستشهاد الذكي",
+    modelsLead: "ملخص موثق وتحقق فوري عبر نماذج الذكاء الاصطناعي الرائدة",
+  },
+  es: {
+    eyebrow: "Protocolo de Conocimiento Abierto y Citación IA",
+    modelsLead: "Resumen Verificado en Modelos de IA de Frontera",
+  },
+  fr: {
+    eyebrow: "Protocole de Connaissance Ouverte & Citation IA",
+    modelsLead: "Synthèse Vérifiée dans les Modèles d'IA de Pointe",
+  },
+  zh: {
+    eyebrow: "开放知识与 AI 引用验证协议",
+    modelsLead: "在前沿大模型中一键总结并核验本页审计数据",
+  },
+  hi: {
+    eyebrow: "ओपन नॉलेज एवं एआई साइटेशन प्रोटोकॉल",
+    modelsLead: "अग्रणी एआई मॉडलों में त्वरित सारांश और ऑडिट सत्यापन",
+  },
+  pt: {
+    eyebrow: "Protocolo de Conhecimento Aberto e Citação IA",
+    modelsLead: "Resumo Verificado nos Principais Modelos de IA",
+  },
+};
 export default function AiKnowledgeActionDock({
   locale = "en",
   strings = DEFAULT_STRINGS,
@@ -71,9 +100,11 @@ export default function AiKnowledgeActionDock({
   const [copiedCit, setCopiedCit] = useState(false);
   const [copiedDeepseek, setCopiedDeepseek] = useState(false);
 
-  if (activePath.startsWith("/admin")) {
+  if (activePath.startsWith("/admin") || activePath.endsWith("/atlas")) {
     return null;
   }
+
+  const extra = DOCK_EXTRA_I18N[locale] || DOCK_EXTRA_I18N.en;
 
   const { basePath } = stripLocaleFromPath(activePath);
   const canonicalUrl = getCanonicalUrl(basePath, locale);
@@ -173,9 +204,9 @@ export default function AiKnowledgeActionDock({
           {/* Header + Official Google Preferred Sources / Favorites CTA */}
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 pb-6 border-b border-[var(--border-subtle)]">
             <div className="space-y-1.5 max-w-2xl">
-              <div className="inline-flex items-center gap-2 caption-3 text-[var(--accent-emerald)]">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>Open Knowledge &amp; AI Citation Protocol</span>
+              <div className="inline-flex items-center gap-2 caption-3 text-[var(--ink-tertiary)]">
+                <Sparkles className="h-3.5 w-3.5 text-[var(--accent-emerald)]" />
+                <span>{extra.eyebrow}</span>
               </div>
               <h2 className="title-1 text-[var(--ink-primary)]">{strings.heading}</h2>
               <p className="caption-2 text-[var(--ink-secondary)]">{strings.subheading}</p>
@@ -194,10 +225,10 @@ export default function AiKnowledgeActionDock({
             </a>
           </div>
 
-          {/* Frontier AI Summarization Buttons (100% SSR Anchor Links + DeepSeek Prompt Launcher) */}
+          {/* Frontier AI Summarization Buttons */}
           <div className="space-y-2.5">
             <span className="caption-4 text-[var(--ink-tertiary)] block">
-              1-Click Grounded Summary &amp; Audit Verification in Frontier AI Models:
+              {extra.modelsLead}
             </span>
             <div className="flex flex-wrap items-center gap-2">
               {frontierModels.map((model) => (

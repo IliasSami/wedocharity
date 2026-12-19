@@ -958,8 +958,8 @@ export default function SpatialAtlasStudio({ seeds }: { seeds: RawAtlasSeedNode[
         )}
 
         {/* Bottom-Left Telemetry Pill & Right Slide-Over Inspector */}
-        <div className="flex items-end justify-between gap-4">
-          <div className="pointer-events-auto glass-island rounded-full px-4 py-2 font-mono caption-4 text-[var(--ink-secondary)] flex items-center gap-3">
+        <div className="flex flex-col-reverse sm:flex-row sm:items-end justify-between gap-3 sm:gap-4">
+          <div className="pointer-events-auto glass-island rounded-full px-4 py-2 font-mono caption-4 text-[var(--ink-secondary)] flex items-center gap-3 self-start">
             <span>{arena.length.toLocaleString()} nodes</span>
             <span>•</span>
             <span>{filteredIds.length.toLocaleString()} visible</span>
@@ -972,7 +972,7 @@ export default function SpatialAtlasStudio({ seeds }: { seeds: RawAtlasSeedNode[
           </div>
 
           {selectedNode && (
-            <aside className="pointer-events-auto glass-island rounded-3xl p-5 w-full max-w-sm space-y-3.5 select-text">
+            <aside className="pointer-events-auto glass-island rounded-3xl p-4 sm:p-5 w-full max-w-sm space-y-3 sm:space-y-3.5 select-text max-h-[44dvh] overflow-y-auto">
               <div className="flex items-center justify-between gap-2">
                 <span className="caption-3 px-2.5 py-0.5 rounded-full bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)]">
                   {selectedNode.metricLabel}
@@ -997,7 +997,7 @@ export default function SpatialAtlasStudio({ seeds }: { seeds: RawAtlasSeedNode[
                     <button
                       type="button"
                       onClick={() => setSelectedId(b.id)}
-                      className="hover:text-[var(--ink-primary)] underline-offset-2 hover:underline"
+                      className="hover:text-[var(--ink-primary)] underline-offset-2 hover:underline cursor-pointer"
                     >
                       {b.title.length > 28 ? `${b.title.slice(0, 27)}…` : b.title}
                     </button>
@@ -1010,14 +1010,14 @@ export default function SpatialAtlasStudio({ seeds }: { seeds: RawAtlasSeedNode[
                   <button
                     type="button"
                     onClick={() => setFocusRootId(selectedNode.id)}
-                    className="px-3 py-2 rounded-xl bg-[var(--surface-subtle)] caption-3 text-[var(--ink-primary)] hover:opacity-80"
+                    className="px-3 py-2 rounded-xl bg-[var(--surface-subtle)] caption-3 text-[var(--ink-primary)] hover:opacity-80 cursor-pointer"
                   >
                     Dive Into Subtree
                   </button>
                 )}
                 <Link
                   href={selectedNode.url}
-                  className="ml-auto px-3.5 py-2 rounded-xl bg-[var(--accent-emerald)] text-white caption-3 flex items-center gap-1 hover:bg-[var(--accent-emerald-hover)] transition-colors"
+                  className="ms-auto px-3.5 py-2 rounded-xl cta-emerald caption-3 flex items-center gap-1 transition-colors"
                 >
                   Open Page <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
