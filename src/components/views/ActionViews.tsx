@@ -166,8 +166,9 @@ export function ZakatView({ locale = "en" }: { locale?: LocaleCode }) {
 
           <EntityMediaProofHub
             videos={zakatVideos}
+            locale={locale}
             heading={`Zakat • ${dict.ui.common.verifiedFieldMedia}`}
-            contextLabel="YouTube • Facebook • GBP Verification"
+            contextLabel="YouTube • Facebook • GBP"
           />
         </div>
       </div>
@@ -225,7 +226,7 @@ export function ApplyView({ locale = "en" }: { locale?: LocaleCode }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-7 surface-card rounded-3xl p-6 sm:p-10">
               <h2 className="heading-5 text-[var(--ink-primary)] mb-6">{ap.formHeading}</h2>
-              <ApplyNominationForm />
+              <ApplyNominationForm locale={locale} />
             </div>
 
             <div className="lg:col-span-5 space-y-6">
@@ -471,7 +472,7 @@ export function VolunteerView({ locale = "en" }: { locale?: LocaleCode }) {
             <div className="lg:col-span-8 space-y-3">
               <div className="flex items-center gap-2 caption-3 text-[var(--accent-emerald)]">
                 <Users className="h-4 w-4" />
-                <span>Volunteer Code</span>
+                <span>{vp.metaTitle}</span>
               </div>
               <h2 className="heading-5 text-[var(--ink-primary)]">{vp.conductTitle}</h2>
               <ul className="space-y-2 body-6 text-[var(--ink-secondary)]">

@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { Project } from "@/types/project";
 import { localizeHref, type LocaleCode } from "@/lib/i18n/config";
+import { getDonateStrings } from "@/lib/i18n/donateStrings";
 
 interface ManualDonationResult {
   id: string;
@@ -34,147 +35,6 @@ const fileToBase64 = (file: File): Promise<string> => {
   });
 };
 
-const localTexts = {
-  en: {
-    title: "Support Community Impact",
-    description: "Choose a campaign, complete the transfer manually in your app, and enter your reference ID. Zero administrative cuts.",
-    step: "Step {step} of 3",
-    campaignLabel: "Select Campaign Target",
-    generalFund: "General Support Fund (Distributed by Need)",
-    selectAmount: "Select Amount (BDT)",
-    customAmountPlaceholder: "Or enter custom amount in BDT",
-    directFieldImpact: "Direct Field Impact",
-    btnNextContact: "Next: Contact details",
-    billingTitle: "Billing & Contact Information",
-    billingDesc: "Please provide your details so we can send your verified email receipt.",
-    donorName: "Donor Name",
-    emailAddr: "Email Address",
-    mobileNum: "Mobile Number",
-    btnBack: "Back",
-    btnNextPayment: "Next: Payment",
-    transferSubmitTitle: "Transfer & Submit",
-    transferSubmitDesc: "Complete the transfer manually and upload the screenshot below.",
-    walletLabel: "Official Wallet Number",
-    walletInstructions: "Please complete a <strong>Send Money</strong> or <strong>Cash In</strong> of <strong>৳{amount} BDT</strong> to the {method} number above.",
-    bankAccountDetails: "City Bank Account Details",
-    accName: "Account Name:",
-    accNumber: "Account Number:",
-    bankLabel: "Bank:",
-    branchName: "Branch Name:",
-    routingCode: "Routing Code:",
-    swiftCode: "Swift Code:",
-    trxIdLabelBank: "Bank Reference / Receipt Number",
-    trxIdLabelMobile: "Mobile Transaction ID (TrxID)",
-    screenshotLabel: "Attach Screenshot",
-    clickToUpload: "Click to upload",
-    dragDrop: " or drag and drop",
-    imageAttached: "Image Attached",
-    processedName: "PNG, JPG, JPEG (Max 5MB)",
-    processedWarning: "Note: Your screenshot will be automatically deleted from our servers once verified.",
-    btnConfirm: "Confirm Donation",
-    registeredTitle: "Donation Registered",
-    pendingAudit: "Pending Manual Audit",
-    registeredDesc: "Thank you! Your transaction reference and screenshot have been securely logged. Our co-founders will verify this against our live statements.",
-    receiptId: "Receipt ID:",
-    trxIdRef: "TrxID/Ref:",
-    methodLabel: "Method:",
-    targetAllocation: "Target allocation:",
-    bdtAmount: "BDT Amount:",
-    btnDashboard: "Transparency dashboard",
-    btnDonateAgain: "Donate Again",
-    trustCheckpoints: "Trust checkpoints",
-    coFounderAudit: "Co-founder Audit",
-    coFounderAuditDesc: "Your donation and screenshot are verified directly by our founders against bank statements before public logging.",
-    zeroAdmin: "0% Administration Cuts",
-    zeroAdminDesc: "Operating fees are fully covered by the founders. Every Taka reaches the field.",
-    manualFaqs: "Manual Verification FAQs",
-    walletCopied: "Wallet Number copied to clipboard!",
-    accNumCopied: "Account Number copied to clipboard!",
-    errSelectAmount: "Please select or enter a valid amount.",
-    errContactDetails: "Please fill out your contact details.",
-    errValidPhone: "Please enter a valid 11-digit Bangladeshi mobile number.",
-    errTrxId: "Please enter the transaction reference / ID.",
-    errScreenshot: "Please attach a screenshot of your transaction for verification.",
-    errLargeFile: "File is too large. Please select an image under 5MB.",
-    errProcessFile: "Failed to process image.",
-    errConnectPortal: "Failed connecting to submission portal.",
-    presetDefault: "Select or enter an amount to see the direct field impact.",
-    presetLow: "৳{amount} BDT secures emergency food rations (rice, lentils, oil) for a vulnerable family for 1 week.",
-    presetMedium: "৳{amount} BDT funds winter blankets and warm jackets for multiple families or covers a year of study books.",
-    presetHigh: "৳{amount} BDT secures major structural materials (iron sheets, cement posts) to rehabilitate a broken house.",
-    presetHuge: "৳{amount} BDT covers critical grassroots sanitization work, like building a concrete sanitary toilet unit."
-  },
-  bn: {
-    title: "অনুদানে পাশে দাঁড়ান",
-    description: "একটি নির্দিষ্ট ক্যাম্পেইন নির্বাচন করুন, আপনার মোবাইল অ্যাপ বা ব্যাংক থেকে ম্যানুয়ালি অর্থ পাঠান এবং ট্রানজেকশন রেফারেন্স/আইডি দিন। কোনো প্রশাসনিক চার্জ কাটা হবে না।",
-    step: "ধাপ {step} (সর্বমোট ৩)",
-    campaignLabel: "সাহায্যের খাত নির্বাচন করুন",
-    generalFund: "সাধারণ সহায়তা তহবিল (প্রয়োজন অনুযায়ী বণ্টন)",
-    selectAmount: "অনুদানের পরিমাণ নির্বাচন করুন (টাকা)",
-    customAmountPlaceholder: "অথবা কাস্টম পরিমাণ টাইপ করুন (টাকা)",
-    directFieldImpact: "মাঠ পর্যায়ে সরাসরি প্রভাব",
-    btnNextContact: "পরবর্তী ধাপ: যোগাযোগের তথ্য",
-    billingTitle: "অনুদাতা ও যোগাযোগের তথ্য",
-    billingDesc: "অনুগ্রহ করে আপনার তথ্য দিন যাতে আমরা আপনার ইমেইলে ভেরিফাইড রসিদ পাঠাতে পারি।",
-    donorName: "অনুদাতার নাম",
-    emailAddr: "ইমেইল ঠিকানা",
-    mobileNum: "মোবাইল নম্বর",
-    btnBack: "পূর্ববর্তী",
-    btnNextPayment: "পরবর্তী ধাপ: পেমেন্ট ও ভেরিফিকেশন",
-    transferSubmitTitle: "অর্থ প্রেরণ ও সাবমিট",
-    transferSubmitDesc: "নিচের নম্বরে অর্থ পাঠিয়ে ট্রানজেকশন স্ক্রিনশট এবং রেফারেন্স আইডি দিন।",
-    walletLabel: "অফিসিয়াল ওয়ালেট নম্বর",
-    walletInstructions: "অনুগ্রহ করে উপরের নম্বরে <strong>৳{amount}</strong> টাকা <strong>Send Money</strong> বা <strong>Cash In</strong> করুন।",
-    bankAccountDetails: "সিটি ব্যাংক অ্যাকাউন্ট বিবরণ",
-    accName: "অ্যাকাউন্টের নাম:",
-    accNumber: "অ্যাকাউন্ট নম্বর:",
-    bankLabel: "ব্যাংক:",
-    branchName: "শাখার নাম:",
-    routingCode: "রাউটিং কোড:",
-    swiftCode: "সুইফট কোড:",
-    trxIdLabelBank: "ব্যাংক রেফারেন্স / রসিদ নম্বর",
-    trxIdLabelMobile: "মোবাইল ট্রানজেকশন আইডি (TrxID)",
-    screenshotLabel: "স্ক্রিনশট আপলোড করুন",
-    clickToUpload: "আপলোড করতে ক্লিক করুন",
-    dragDrop: " অথবা ড্র্যাগ করে ছেড়ে দিন",
-    imageAttached: "স্ক্রিনশট সংযুক্ত হয়েছে",
-    processedName: "PNG, JPG, JPEG (সর্বোচ্চ ৫ মেগাবাইট)",
-    processedWarning: "নোট: অনুদান ভেরিফাই হওয়া মাত্রই আপনার আপলোড করা স্ক্রিনশট সার্ভার থেকে স্থায়ীভাবে মুছে ফেলা হবে।",
-    btnConfirm: "অনুদানের সত্যতা নিশ্চিত করুন",
-    registeredTitle: "অনুদানের তথ্য সফলভাবে জমা হয়েছে",
-    pendingAudit: "অডিট ও ভেরিফিকেশন পেন্ডিং",
-    registeredDesc: "ধন্যবাদ! আপনার ট্রানজেকশন রেফারেন্স এবং স্ক্রিনশট সফলভাবে সংরক্ষণ করা হয়েছে। আমাদের সহ-প্রতিষ্ঠাতারা ব্যাংক স্টেটমেন্টের সাথে এটি যাচাই করবেন।",
-    receiptId: "রসিদ আইডি:",
-    trxIdRef: "TrxID/রেফারেন্স:",
-    methodLabel: "মাধ্যম:",
-    targetAllocation: "সাহায্যের লক্ষ্যবস্তু:",
-    bdtAmount: "টাকার পরিমাণ:",
-    btnDashboard: "লেজার ড্যাশবোর্ড দেখুন",
-    btnDonateAgain: "আবার অনুদান দিন",
-    trustCheckpoints: "নিরাপত্তা ও বিশ্বস্ততা",
-    coFounderAudit: "প্রতিষ্ঠাতাদের দ্বারা সরাসরি অডিট",
-    coFounderAuditDesc: "আপনার অনুদান এবং স্ক্রিনশটটি সরাসরি আমাদের সহ-প্রতিষ্ঠাতারা ব্যাংক বিবরণীর সাথে মিলিয়ে লেজারে যুক্ত করেন।",
-    zeroAdmin: "০% প্রশাসনিক খরচ",
-    zeroAdminDesc: "যাবতীয় প্রশাসনিক বা পরিচালনা খরচ সহ-প্রতিষ্ঠাতারা ব্যক্তিগত তহবিল থেকে বহন করেন। অনুদানের প্রতিটি টাকা মাঠ পর্যায়ে পৌঁছায়।",
-    manualFaqs: "ভেরিফিকেশন সংক্রান্ত সাধারণ জিজ্ঞাসা",
-    walletCopied: "ওয়ালেট নম্বর ক্লিপবোর্ডে কপি করা হয়েছে!",
-    accNumCopied: "অ্যাকাউন্ট নম্বর ক্লিপবোর্ডে কপি করা হয়েছে!",
-    errSelectAmount: "অনুগ্রহ করে একটি সঠিক অনুদানের পরিমাণ নির্বাচন বা টাইপ করুন।",
-    errContactDetails: "অনুগ্রহ করে আপনার যোগাযোগের তথ্য পূরণ করুন।",
-    errValidPhone: "অনুগ্রহ করে একটি সঠিক ১১-ডিজিটের বাংলাদেশী মোবাইল নম্বর দিন।",
-    errTrxId: "অনুগ্রহ করে ট্রানজেকশন রেফারেন্স বা আইডি দিন।",
-    errScreenshot: "অনুগ্রহ করে যাচাইকরণের জন্য আপনার লেনদেনের স্ক্রিনশট যুক্ত করুন।",
-    errLargeFile: "ফাইল সাইজ খুব বড়। অনুগ্রহ করে ৫ মেগাবাইটের নিচের ছবি সিলেক্ট করুন।",
-    errProcessFile: "ছবি প্রসেস করতে ব্যর্থ হয়েছে।",
-    errConnectPortal: "সাবমিশন পোর্টালের সাথে সংযোগ স্থাপন করা যাচ্ছে না।",
-    presetDefault: "মাঠ পর্যায়ে অনুদানের প্রভাব দেখতে একটি পরিমাণ নির্বাচন করুন।",
-    presetLow: "৳{amount} টাকা দিয়ে একটি অসহায় পরিবারকে ১ সপ্তাহের জরুরি খাদ্য সামগ্রী (চাল, ডাল, তেল) দেওয়া সম্ভব।",
-    presetMedium: "৳{amount} টাকা দিয়ে কয়েকটি পরিবারের জন্য শীতের কম্বল ও সোয়েটার অথবা ১ বছরের পড়াশোনার বই কেনা সম্ভব।",
-    presetHigh: "৳{amount} টাকা দিয়ে গৃহহারা একটি পরিবারের ঘর মেরামতের জন্য মূল সামগ্রী (টিন, সিমেন্টের পিলার) কেনা সম্ভব।",
-    presetHuge: "৳{amount} টাকা দিয়ে মাঠ পর্যায়ে একটি পাকা স্যানিটারি টয়লেট বা রি-হ্যাবিলিটেশন ইউনিট নির্মাণ করা সম্ভব।"
-  }
-};
-
 function ProjectQuerySyncer({ onProject }: { onProject: (pid: string) => void }) {
   const searchParams = useSearchParams();
   const p = searchParams.get("projectId");
@@ -195,8 +55,7 @@ function DonateFormContent({
   headingTitle?: string;
   headingLead?: string;
 }) {
-  const t = locale === "bn" ? localTexts.bn : localTexts.en;
-  const isBn = locale === "bn";
+  const t = getDonateStrings(locale);
 
   // Form states
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
@@ -313,7 +172,7 @@ function DonateFormContent({
         setSuccessData(data.donation);
         setStep(4);
       } else {
-        setInlineNotice({ kind: "err", msg: data.error || "Submission failed. Please check your entries." });
+        setInlineNotice({ kind: "err", msg: data.error || t.errGenericSubmit });
       }
     } catch {
       setInlineNotice({ kind: "err", msg: t.errConnectPortal });
@@ -322,26 +181,7 @@ function DonateFormContent({
     }
   };
 
-  const faqs = [
-    {
-      q: isBn ? "অনুদানের সত্যতা কেন ম্যানুয়ালি যাচাই করা হয়?" : "Why is donation verification manual?",
-      a: isBn 
-        ? "অনুদানের প্রতিটি টাকার শতভাগ সঠিকতা বজায় রাখতে এবং বিভিন্ন পেমেন্ট গেটওয়ের অতিরিক্ত ফি পরিহার করতে আমাদের সহ-প্রতিষ্ঠাতারা সরাসরি ব্যাংক বা ওয়ালেট বিবরণীর সাথে আপনার আইডি মিলিয়ে সত্যতা যাচাই করেন এবং লেজারে যুক্ত করেন।" 
-        : "To ensure absolute accuracy and bypass expensive merchant integration fees, our co-founders manually match each submitted Transaction ID against our live wallet/bank statements before approving and publishing to the public ledger."
-    },
-    {
-      q: isBn ? "১০০% প্রশাসনিক খরচ-মুক্ত নীতি কী?" : "What is your 100% donation overhead-free policy?",
-      a: isBn 
-        ? "উই ডু চ্যারিটি অনুদানের টাকা থেকে কোনো সার্ভার বিল, ব্যাংক থেকে টাকা তোলার ফি, প্রশাসনিক কোনো খরচ বা স্বেচ্ছাসেবকদের যাতায়াত খরচ কাটে না। আপনার দান করা প্রতিটি টাকা সরাসরি নির্মাণ সামগ্রী বা মাঠ পর্যায়ের ত্রাণ সামগ্রী কিনতে ব্যয় করা হয়। যাবতীয় খরচ প্রতিষ্ঠাতারা ব্যক্তিগত পকেট থেকে দেন।" 
-        : "We Do Charity does not deduct server bills, bank withdrawal fees, administrative salaries, or travel costs from donations. 100% of every Taka you send goes directly to purchasing supplies and construction labor on the ground."
-    },
-    {
-      q: isBn ? "আমার দেওয়া অনুদান কখন ড্যাশবোর্ডে প্রকাশিত হবে?" : "When will my contribution appear on the public ledger?",
-      a: isBn 
-        ? "আপনার অনুদানের তথ্য ও স্ক্রিনশট সাবমিট করার পর আমাদের টিম ২-১২ ঘণ্টার মধ্যে তা ব্যাংক স্টেটমেন্টের সাথে যাচাই করে অনুমোদন করে। অনুমোদিত হওয়া মাত্রই আপনার ইমেইলে ভেরিফাইড রসিদ চলে যাবে এবং আমাদের লাইভ লেজার ড্যাশবোর্ডে আপনার নামটি যুক্ত হবে।" 
-        : "Once you submit your transaction slip, our team verifies it within 2–12 hours. Upon approval, you will receive a Resend receipt email, and your contribution will instantly light up on our live ledger dashboard."
-    }
-  ];
+  const faqs = t.faqs;
 
   const variants: Variants = {
     hidden: { opacity: 1, y: 0 },
@@ -361,7 +201,7 @@ function DonateFormContent({
         <div className="mx-auto max-w-3xl text-center space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full surface-card caption-3 text-[var(--ink-secondary)]">
             <Heart className="h-4 w-4 text-[var(--accent-emerald)]" />
-            <span>100% Direct Disbursement • 0% Admin Fee</span>
+            <span>{t.badgeTop}</span>
           </div>
           <h1 className="heading-1 text-[var(--ink-primary)]">
             {headingTitle || t.title}
@@ -530,7 +370,7 @@ function DonateFormContent({
                               required
                               value={name}
                               onChange={(e) => setName(e.target.value)}
-                              placeholder={isBn ? "আনিসুর রহমান" : "Anisur Rahman"}
+                              placeholder={t.namePlaceholder}
                               className="w-full ps-12 pe-5 py-4 text-sm rounded-2xl border border-gray-200 dark:border-zinc-800 bg-white/50 dark:bg-black/50 focus:outline-none focus:border-black dark:focus:border-white transition-colors"
                             />
                           </div>
@@ -612,7 +452,7 @@ function DonateFormContent({
                                 : "border-gray-200 dark:border-zinc-800 bg-white/50 dark:bg-black/50 hover:border-black/50 dark:hover:border-white/50"
                             }`}
                           >
-                            {method === "bank" ? (isBn ? "ব্যাংক" : "Bank") : method}
+                            {method === "bank" ? t.bankMethodLabel : method}
                           </button>
                         ))}
                       </div>
@@ -627,18 +467,24 @@ function DonateFormContent({
                             </div>
                             <button 
                               type="button"
-                              aria-label="Copy official wallet number"
+                              aria-label={t.copyWalletAria}
                               onClick={() => copyToClipboard("01726021267", "Wallet Number")}
                               className="bg-white dark:bg-black border border-gray-200 dark:border-zinc-700 p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-zinc-800 transition-colors shadow-sm cursor-pointer"
                             >
                               <Clipboard className="h-5 w-5" />
                             </button>
                           </div>
-                          <p className="text-xs text-gray-500 leading-relaxed border-t border-gray-200 dark:border-zinc-700 pt-4" dangerouslySetInnerHTML={{
-                            __html: t.walletInstructions
-                              .replace("{amount}", Number(amount).toLocaleString())
-                              .replace("{method}", paymentMethod)
-                          }} />
+                          <p className="text-xs text-gray-500 leading-relaxed border-t border-gray-200 dark:border-zinc-700 pt-4">
+                            {t.walletInstructionLead.replace("{method}", paymentMethod)}{" "}
+                            <strong className="text-[var(--ink-primary)]">{t.walletInstructionSend}</strong>{" "}
+                            {t.walletInstructionOr}{" "}
+                            <strong className="text-[var(--ink-primary)]">{t.walletInstructionCashIn}</strong>{" "}
+                            {t.walletInstructionOf}{" "}
+                            <strong className="text-[var(--ink-primary)]" dir="ltr">
+                              ৳{Number(amount).toLocaleString()} BDT
+                            </strong>{" "}
+                            {t.walletInstructionTo.replace("{method}", paymentMethod)}
+                          </p>
                         </motion.div>
                       )}
 
@@ -655,7 +501,7 @@ function DonateFormContent({
                               <span className="text-gray-400">{t.accNumber}</span>
                               <div className="flex items-center gap-2">
                                 <span className="font-bold text-lg text-gray-900 dark:text-white">2304640992001</span>
-                                <button type="button" aria-label="Copy City Bank account number" onClick={() => copyToClipboard("2304640992001", "Account Number")} className="bg-white dark:bg-black border border-gray-200 dark:border-zinc-700 p-1.5 rounded-md hover:bg-gray-50 dark:hover:bg-zinc-800 cursor-pointer"><Clipboard className="h-3 w-3 text-gray-500" /></button>
+                                <button type="button" aria-label={t.copyAccountAria} onClick={() => copyToClipboard("2304640992001", "Account Number")} className="bg-white dark:bg-black border border-gray-200 dark:border-zinc-700 p-1.5 rounded-md hover:bg-gray-50 dark:hover:bg-zinc-800 cursor-pointer"><Clipboard className="h-3 w-3 text-gray-500" /></button>
                               </div>
                             </div>
                             <div className="flex justify-between items-center"><span className="text-gray-400">{t.bankLabel}</span><span className="font-semibold">City Bank Ltd.</span></div>
@@ -800,7 +646,7 @@ function DonateFormContent({
                   />
                 </div>
                 <p className="p-3.5 caption-4 text-[var(--ink-secondary)]">
-                  100% direct procurement • Campaign #18 Day-1 Ramadan Zakat Rations (Sirajganj)
+                  {t.photoCaption}
                 </p>
               </div>
 

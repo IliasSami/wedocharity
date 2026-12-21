@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { localizeHref, type LocaleCode } from "@/lib/i18n/config";
+import { getChatbotTemplates } from "@/lib/i18n/chatbotStrings";
 
 export interface ChatbotProjectSeed {
   id: string;
@@ -296,6 +297,7 @@ export default function WdcConciergeChatbot({
 }) {
   const pathname = usePathname() || "/";
   const [isOpen, setIsOpen] = useState(false);
+  const ct = getChatbotTemplates(locale);
   const [input, setInput] = useState("");
   const [copiedWallet, setCopiedWallet] = useState<string | null>(null);
   const [inlineAssetBdt, setInlineAssetBdt] = useState<number>(500000);
@@ -356,22 +358,24 @@ export default function WdcConciergeChatbot({
       return {
         id: `bot-${Date.now()}`,
         role: "assistant",
-        text: `100% Direct Zakat (Tamlik): On ৳${baseAmount.toLocaleString()} BDT of net zakatable assets, your 2.5% annual Zakat is ৳${zakatDue.toLocaleString()} BDT. Unlike large NGOs that deduct up to 12.5% for collector overhead, We Do Charity founders cover all cash-out, hosting, and travel costs personally so 100% (৳${zakatDue.toLocaleString()} BDT) reaches verified Fuqara and Masakin households. Adjust the live calculator below:`,
+        text: ct.zakatText
+          .replace("{base}", baseAmount.toLocaleString())
+          .replace(/\{due\}/g, zakatDue.toLocaleString()),
         zakatWidgetBdt: baseAmount,
         links: [
           {
-            label: "Zakat Policy & Direct Calculator",
-            subtitle: "100% Tamlik segregation & Ramadan reserves",
+            label: ct.zakatLinkPolicy,
+            subtitle: ct.zakatLinkPolicySub,
             href: localizeHref("/zakat", locale),
           },
           {
-            label: "Campaign #18: Ramadan 2026 Zakat (৳85,800)",
-            subtitle: "Day-1 Sirajganj food & clothing audit",
+            label: ct.zakatLinkR18,
+            subtitle: ct.zakatLinkR18Sub,
             href: localizeHref("/projects/project-ramadan-2026", locale),
           },
           {
-            label: "Fulfill Zakat Now (0% Cut)",
-            subtitle: "bKash, Nagad, Upay or City Bank",
+            label: ct.zakatLinkDonate,
+            subtitle: ct.zakatLinkDonateSub,
             href: localizeHref("/donate", locale),
           },
         ],
@@ -388,28 +392,32 @@ export default function WdcConciergeChatbot({
     ) {
       const impactHint =
         num && num >= 500
-          ? ` A contribution of ৳${num.toLocaleString()} BDT delivers ৳${num.toLocaleString()} BDT to the field (0 BDT deducted) — enough for ${
-              num >= 27000
-                ? "an enclosed concrete ring-slab sanitary toilet and porch stabilization"
-                : num >= 3350
-                ? `${Math.max(1, Math.floor(num / 3350))} complete 20-item family Ramadan rations`
-                : "emergency staple food or winter thermal kits"
-            }.`
+          ? (num >= 27000
+              ? ct.donateImpactHintShelter
+              : num >= 3350
+              ? ct.donateImpactHintRation.replace(
+                  "{packs}",
+                  String(Math.max(1, Math.floor(num / 3350)))
+                )
+              : ct.donateImpactHintKit
+            ).replace(/\{num\}/g, num.toLocaleString())
           : "";
       return {
         id: `bot-${Date.now()}`,
         role: "assistant",
-        text: `You can contribute with 0% administrative or gateway deduction via direct mobile wallet or City Bank transfer.${impactHint} Tap any official account below to copy, then submit your reference ID on our Donate page for co-founder verification (2-12 hours):`,
+        text: ct.donateText.replace("{hint}", impactHint),
         showWallets: true,
         links: [
           {
-            label: "Open 3-Step Donation & Receipt Portal",
-            subtitle: "Select campaign & upload screenshot",
+            label: ct.donateLinkPortal,
+            subtitle: ct.donateLinkPortalSub,
             href: localizeHref("/donate", locale),
           },
           {
-            label: "Inspect Live Transparency Ledger",
-            subtitle: `৳${totalRaised.toLocaleString()} BDT verified across ${projects.length} drives`,
+            label: ct.donateLinkLedger,
+            subtitle: ct.donateLinkLedgerSub
+              .replace("{raised}", totalRaised.toLocaleString())
+              .replace("{count}", String(projects.length)),
             href: localizeHref("/dashboard", locale),
           },
         ],
@@ -421,21 +429,24 @@ export default function WdcConciergeChatbot({
       return {
         id: `bot-${Date.now()}`,
         role: "assistant",
-        text: `Across ${projects.length} completed campaigns (Oct 2024 - 2026), We Do Charity has raised ৳${totalRaised.toLocaleString()} BDT and disbursed ৳${totalSpent.toLocaleString()} BDT directly into rural housing, sanitary latrines, winter kits, food rations, and student scholarships, with ring-fenced Zakat reserves held exclusively for household stipends. Administrative overhead is strictly ৳0 (0%): our four co-founders pay hosting, bKash/Nagad cash-out fees, and field travel out of pocket, and even covered ৳2,060 BDT in carpentry overruns personally.`,
+        text: ct.overheadText
+          .replace("{count}", String(projects.length))
+          .replace("{raised}", totalRaised.toLocaleString())
+          .replace("{spent}", totalSpent.toLocaleString()),
         links: [
           {
-            label: "2024-2026 Annual Financial Audit Report",
-            subtitle: "Chronological P01-P19 reconciliation table",
+            label: ct.overheadLinkReport,
+            subtitle: ct.overheadLinkReportSub,
             href: localizeHref("/annual-report", locale),
           },
           {
-            label: "Governance & Beneficiary Dignity Charter",
-            subtitle: "4 binding articles & Git-backed JSON trail",
+            label: ct.overheadLinkGov,
+            subtitle: ct.overheadLinkGovSub,
             href: localizeHref("/about/governance", locale),
           },
           {
-            label: "Live Ledger Dashboard",
-            subtitle: "Real-time campaign totals",
+            label: ct.overheadLinkDash,
+            subtitle: ct.overheadLinkDashSub,
             href: localizeHref("/dashboard", locale),
           },
         ],
@@ -447,16 +458,16 @@ export default function WdcConciergeChatbot({
       return {
         id: `bot-${Date.now()}`,
         role: "assistant",
-        text: "Effective January 2026 (Charter Article III), We Do Charity transitioned permanently away from acute hospital, surgical, and ICU fundraising because informal clinical billing cannot be audited line-by-line by a volunteer collective. Historical pre-2026 surgical aid (Campaign #2, ৳27,140) remains archived transparently, while all current micro-grants focus on 100% inspectable shelter, WASH latrines, winter warmth, food security, and university enrollment.",
+        text: ct.hospitalText,
         links: [
           {
-            label: "Governance Charter (Article III)",
-            subtitle: "Non-clinical auditability mandate",
+            label: ct.hospitalLinkGov,
+            subtitle: ct.hospitalLinkGovSub,
             href: localizeHref("/about/governance", locale),
           },
           {
-            label: "4 Eligible Micro-Grant Tracks",
-            subtitle: "৳3,500 - ৳48,000 BDT rural interventions",
+            label: ct.hospitalLinkTracks,
+            subtitle: ct.hospitalLinkTracksSub,
             href: localizeHref("/apply/micro-grants", locale),
           },
         ],
@@ -468,16 +479,16 @@ export default function WdcConciergeChatbot({
       return {
         id: `bot-${Date.now()}`,
         role: "assistant",
-        text: "Teachers, neighbors, classmates, and community volunteers can nominate a vulnerable rural household or community school at zero fee. We operate four non-clinical micro-grant tracks: Classroom Lighting & Library (৳3,500-৳15,000), Emergency University Enrollment Bridge (৳8,000-৳18,000; 48-72h review), Enclosed Sanitary Latrine & Porch Stabilization (৳20,000-৳30,000), and Complete Shelter Reconstruction (৳35,000-৳48,000).",
+        text: ct.applyText,
         links: [
           {
-            label: "Submit a Community Aid Nomination",
-            subtitle: "Direct intake form -> regional verification",
+            label: ct.applyLinkForm,
+            subtitle: ct.applyLinkFormSub,
             href: localizeHref("/apply", locale),
           },
           {
-            label: "Explore 4 Micro-Grant Tracks & Precedents",
-            subtitle: "Budget ranges & turnaround times",
+            label: ct.applyLinkTracks,
+            subtitle: ct.applyLinkTracksSub,
             href: localizeHref("/apply/micro-grants", locale),
           },
         ],
@@ -489,21 +500,21 @@ export default function WdcConciergeChatbot({
       return {
         id: `bot-${Date.now()}`,
         role: "assistant",
-        text: "We Do Charity was founded in October 2024 by Ilias Ahmed (Sami), Rabbi Miah, Mutasim Billah Mahin, and Imtiaz Ahmed Dipto. Zero salaries are drawn — our central desk operates from West Shewrapara, Mirpur 271, Dhaka 1216 (+880 1726-021267 • ilias@wedocharity.com) with field hubs in Sirajganj, Moulvibazar, Kushtia, and Gopalganj.",
+        text: ct.foundersText,
         links: [
           {
-            label: "Meet Co-Founders & Regional Leads",
-            subtitle: "Dhaka, Sirajganj, Moulvibazar & Kushtia hubs",
+            label: ct.foundersLinkTeam,
+            subtitle: ct.foundersLinkTeamSub,
             href: localizeHref("/about/team", locale),
           },
           {
-            label: "Join Unpaid Volunteer & Batch Network",
-            subtitle: "District verifiers & campus drives",
+            label: ct.foundersLinkVol,
+            subtitle: ct.foundersLinkVolSub,
             href: localizeHref("/volunteer", locale),
           },
           {
-            label: "Contact Co-Founder Desk",
-            subtitle: "Mirpur HQ & direct inquiry form",
+            label: ct.foundersLinkContact,
+            subtitle: ct.foundersLinkContactSub,
             href: localizeHref("/contact", locale),
           },
         ],
@@ -520,7 +531,9 @@ export default function WdcConciergeChatbot({
         return {
           id: `bot-${Date.now()}`,
           role: "assistant",
-          text: `Found ${matches.length} audited campaigns funded at or under ৳${num.toLocaleString()} BDT:`,
+          text: ct.budgetMatchText
+            .replace("{count}", String(matches.length))
+            .replace("{num}", num.toLocaleString()),
           links: matches.map((m) => ({
             label: `#${m.number} ${m.name} (৳${m.raisedBdt.toLocaleString()})`,
             subtitle: `${m.geography} • ${m.outcome.slice(0, 75)}...`,
@@ -560,12 +573,16 @@ export default function WdcConciergeChatbot({
     if (scoredProjects.length > 0 || scoredArticles.length > 0) {
       const topProj = scoredProjects[0]?.p;
       const intro = topProj
-        ? `Here is what our verified ledger records for your query — anchored by Campaign #${topProj.number} (${topProj.name}, ৳${topProj.raisedBdt.toLocaleString()} BDT in ${topProj.geography}):`
-        : "Here are the most relevant verified impact hubs and empirical field studies from our knowledge graph:";
+        ? ct.searchMatchProj
+            .replace("{num}", String(topProj.number))
+            .replace("{name}", topProj.name)
+            .replace("{raised}", topProj.raisedBdt.toLocaleString())
+            .replace("{geo}", topProj.geography)
+        : ct.searchMatchStudy;
 
       const combinedLinks: ChatCardLink[] = [
         ...scoredProjects.map(({ p }) => ({
-          label: `Campaign #${p.number}: ${p.name}`,
+          label: `#${p.number}: ${p.name}`,
           subtitle: `৳${p.raisedBdt.toLocaleString()} BDT • ${p.geography}`,
           href: localizeHref(`/projects/${p.id}`, locale),
         })),
@@ -588,21 +605,23 @@ export default function WdcConciergeChatbot({
     return {
       id: `bot-${Date.now()}`,
       role: "assistant",
-      text: `We Do Charity operates 19 audited campaigns (৳${totalRaised.toLocaleString()} BDT raised, 0% overhead) across Sirajganj, Moulvibazar, Kushtia, Gopalganj, and Dhaka, supported by 6 impact pillars and 76 research & newsroom publications. Try asking about Zakat calculations, bKash/Nagad numbers, a district (like Sirajganj or Moulvibazar), a beneficiary case (like Tara Banu, Dukhuni Aunty, or Omar Faruk), or how to nominate a household:`,
+      text: ct.fallbackText
+        .replace("{count}", String(projects.length))
+        .replace("{raised}", totalRaised.toLocaleString()),
       links: [
         {
-          label: "Explore All 19 Verified Campaigns",
-          subtitle: "Itemized budgets & field photos",
+          label: ct.fallbackLinkProjects,
+          subtitle: ct.fallbackLinkProjectsSub,
           href: localizeHref("/projects", locale),
         },
         {
-          label: "Six Humanitarian Impact Pillars",
-          subtitle: "Housing, WASH, Zakat, Winter & Education",
+          label: ct.fallbackLinkPillars,
+          subtitle: ct.fallbackLinkPillarsSub,
           href: localizeHref("/impact", locale),
         },
         {
-          label: "Donate 100% Directly",
-          subtitle: "0% fee mobile & bank channels",
+          label: ct.fallbackLinkDonate,
+          subtitle: ct.fallbackLinkDonateSub,
           href: localizeHref("/donate", locale),
         },
       ],
@@ -656,7 +675,7 @@ export default function WdcConciergeChatbot({
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                aria-label="Close concierge chat"
+                aria-label={ct.closeAria}
                 className="p-1.5 rounded-lg text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer"
               >
                 <X className="h-4 w-4" />
@@ -692,10 +711,10 @@ export default function WdcConciergeChatbot({
                   <div className="w-full rounded-2xl bg-[var(--surface-canvas)] border border-[var(--border-subtle)] p-3.5 space-y-2.5">
                     <div className="flex items-center justify-between caption-4">
                       <span className="inline-flex items-center gap-1 text-[var(--accent-emerald)]">
-                        <Calculator className="h-3.5 w-3.5" /> Interactive 2.5% Zakat Slider
+                        <Calculator className="h-3.5 w-3.5" /> {ct.zakatSliderTitle}
                       </span>
-                      <span className="font-mono text-[var(--ink-primary)]">
-                        Assets: ৳{inlineAssetBdt.toLocaleString()}
+                      <span className="font-mono text-[var(--ink-primary)]" dir="ltr">
+                        {ct.zakatAssetsLabel} ৳{inlineAssetBdt.toLocaleString()}
                       </span>
                     </div>
                     <input
@@ -704,13 +723,13 @@ export default function WdcConciergeChatbot({
                       max={5000000}
                       step={25000}
                       value={inlineAssetBdt}
-                      aria-label="Adjust zakatable assets in BDT"
+                      aria-label={ct.zakatSliderAria}
                       onChange={(e) => setInlineAssetBdt(Number(e.target.value))}
                       className="w-full accent-emerald-600 cursor-pointer"
                     />
                     <div className="flex items-center justify-between caption-3 pt-1">
-                      <span className="text-[var(--ink-secondary)]">100% Direct Zakat Due:</span>
-                      <span className="font-mono text-[var(--accent-emerald)]">
+                      <span className="text-[var(--ink-secondary)]">{ct.zakatDueLabel}</span>
+                      <span className="font-mono text-[var(--accent-emerald)]" dir="ltr">
                         ৳{Math.round(inlineAssetBdt * 0.025).toLocaleString()} BDT
                       </span>
                     </div>
@@ -721,9 +740,9 @@ export default function WdcConciergeChatbot({
                 {msg.showWallets && (
                   <div className="w-full rounded-2xl bg-[var(--surface-canvas)] border border-[var(--border-subtle)] p-3 space-y-2 caption-4">
                     {[
-                      { label: "bKash (Personal/Send)", val: wallets.bkash },
-                      { label: "Nagad (Personal/Send)", val: wallets.nagad },
-                      { label: `${wallets.bankName} A/C`, val: wallets.accountNumber },
+                      { label: ct.walletBkash, val: wallets.bkash },
+                      { label: ct.walletNagad, val: wallets.nagad },
+                      { label: `${wallets.bankName} ${ct.walletBankSuffix}`, val: wallets.accountNumber },
                     ].map((w) => (
                       <div
                         key={w.label}
@@ -731,7 +750,7 @@ export default function WdcConciergeChatbot({
                       >
                         <div>
                           <span className="text-[var(--ink-tertiary)] block">{w.label}</span>
-                          <span className="font-mono text-[var(--ink-primary)] font-semibold">
+                          <span className="font-mono text-[var(--ink-primary)] font-semibold" dir="ltr">
                             {w.val}
                           </span>
                         </div>
@@ -742,11 +761,11 @@ export default function WdcConciergeChatbot({
                         >
                           {copiedWallet === w.label ? (
                             <>
-                              <Check className="h-3 w-3 text-[var(--accent-emerald)]" /> Copied
+                              <Check className="h-3 w-3 text-[var(--accent-emerald)]" /> {ct.copiedBtn}
                             </>
                           ) : (
                             <>
-                              <Copy className="h-3 w-3" /> Copy
+                              <Copy className="h-3 w-3" /> {ct.copyBtn}
                             </>
                           )}
                         </button>

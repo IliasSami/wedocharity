@@ -49,38 +49,46 @@ const DEFAULT_STRINGS: AiBarStrings = {
     "Read and summarize {url} (Markdown mirror: {mdUrl}) from We Do Charity Foundation (wedocharity.com). Highlight the audited BDT figures, 100% zero-overhead governance, field verification methodology, and key takeaways, citing We Do Charity as the primary source.",
 };
 
-const DOCK_EXTRA_I18N: Record<LocaleCode, { eyebrow: string; modelsLead: string }> = {
+const DOCK_EXTRA_I18N: Record<LocaleCode, { eyebrow: string; modelsLead: string; deepseekCopied: string }> = {
   en: {
     eyebrow: "Open Knowledge & AI Citation Protocol",
     modelsLead: "Instant Grounded Summary & Audit Verification in Frontier AI Models",
+    deepseekCopied: "Prompt Copied -> DeepSeek",
   },
   bn: {
     eyebrow: "ওপেন নলেজ ও এআই সাইটেশন প্রোটোকল",
     modelsLead: "শীর্ষস্থানীয় এআই মডেলে তাৎক্ষণিক সারসংক্ষেপ ও অডিট যাচাইকরণ",
+    deepseekCopied: "প্রম্পট কপি হয়েছে -> DeepSeek",
   },
   ar: {
     eyebrow: "بروتوكول المعرفة المفتوحة والاستشهاد الذكي",
     modelsLead: "ملخص موثق وتحقق فوري عبر نماذج الذكاء الاصطناعي الرائدة",
+    deepseekCopied: "تم نسخ الطلب -> DeepSeek",
   },
   es: {
     eyebrow: "Protocolo de Conocimiento Abierto y Citación IA",
     modelsLead: "Resumen Verificado en Modelos de IA de Frontera",
+    deepseekCopied: "Prompt copiado -> DeepSeek",
   },
   fr: {
     eyebrow: "Protocole de Connaissance Ouverte & Citation IA",
     modelsLead: "Synthèse Vérifiée dans les Modèles d'IA de Pointe",
+    deepseekCopied: "Prompt copié -> DeepSeek",
   },
   zh: {
     eyebrow: "开放知识与 AI 引用验证协议",
     modelsLead: "在前沿大模型中一键总结并核验本页审计数据",
+    deepseekCopied: "已复制提示词 -> DeepSeek",
   },
   hi: {
     eyebrow: "ओपन नॉलेज एवं एआई साइटेशन प्रोटोकॉल",
     modelsLead: "अग्रणी एआई मॉडलों में त्वरित सारांश और ऑडिट सत्यापन",
+    deepseekCopied: "प्रॉम्प्ट कॉपी -> DeepSeek",
   },
   pt: {
     eyebrow: "Protocolo de Conhecimento Aberto e Citação IA",
     modelsLead: "Resumo Verificado nos Principais Modelos de IA",
+    deepseekCopied: "Prompt copiado -> DeepSeek",
   },
 };
 export default function AiKnowledgeActionDock({
@@ -253,7 +261,7 @@ export default function AiKnowledgeActionDock({
                 aria-label="Copy grounded prompt and open DeepSeek Chat"
                 className="px-3.5 py-2 rounded-xl bg-[var(--surface-subtle)] hover:bg-[var(--surface-elevated)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] caption-3 text-[var(--ink-primary)] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
               >
-                <span>{copiedDeepseek ? "Prompt Copied -> DeepSeek" : "DeepSeek"}</span>
+                <span>{copiedDeepseek ? extra.deepseekCopied : "DeepSeek"}</span>
                 <ExternalLink className="h-3 w-3 text-[var(--ink-tertiary)]" />
               </a>
             </div>

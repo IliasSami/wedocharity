@@ -441,6 +441,7 @@ export function TeamView({ locale = "en" }: { locale?: LocaleCode }) {
 
           <EntityMediaProofHub
             videos={OFFICIAL_YOUTUBE_VIDEOS.slice(0, 3)}
+            locale={locale}
             heading={dict.ui.common.verifiedFieldMedia}
             contextLabel="Google Business Profile • YouTube • Facebook"
             showGbpMapDefault={true}

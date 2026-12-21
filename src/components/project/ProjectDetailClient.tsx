@@ -21,129 +21,12 @@ import {
 import { Project } from "@/types/project";
 import LazyVideo from "@/components/ui/LazyVideo";
 import { localizeHref, type LocaleCode } from "@/lib/i18n/config";
+import { getProjectDetailStrings } from "@/lib/i18n/projectDetailStrings";
 
 interface DonationItem {
   projectId: string;
   amount: number;
 }
-
-const localTexts = {
-  en: {
-    backToProjects: "All Verified Campaigns",
-    alternativeIdentity: "Beneficiary Alias: ",
-    allTab: "Full Audit View",
-    storyTab: "Story & Outcomes",
-    financeTab: "Financial Ledger",
-    mediaTab: "Field Media",
-    coreNeed: "Verified Field Need",
-    impactCreated: "Audited Outcome",
-    spotlight: "Beneficiary Case Record",
-    financeTitle: "Itemized Financial Ledger",
-    financeDesc:
-      "Every Taka disbursed is reconciled below. Zero administrative or gateway overhead was deducted.",
-    expenseItem: "Line Item",
-    disbursement: "Disbursed (BDT)",
-    totalDisbursed: "Total Disbursed",
-    subInitiatives: "Campaign Sub-Allocations",
-    target: "Target",
-    raised: "Raised",
-    familiesServed: "Families Served",
-    beneficiaries: "Beneficiaries",
-    packageContents: "Verified Package Contents",
-    assessmentNote: "Field Coordinator Note",
-    mediaTitle: "On-Ground Photographic & Video Evidence",
-    mediaDesc:
-      "Authentic field records documented by regional coordinators under our Dignity Charter.",
-    mediaHash: "Record #",
-    auditTitle: "Campaign Audit Summary",
-    fundraisingTarget: "Initial Target",
-    totalDeployments: "Verified Raised",
-    beneficiariesAssisted: "Beneficiaries Reached",
-    fieldGeography: "Operations Geography",
-    timeline: "Execution Window",
-    contextImpact: "Field Purchasing Power Simulator",
-    calcDesc:
-      "Adjust the slider to inspect what an equivalent 100% direct contribution funds on the ground.",
-    contributionSize: "Contribution Size",
-    equivalentOutcome: "Field Equivalent",
-    btnGeneral: "Contribute 100% Directly",
-  },
-  bn: {
-    backToProjects: "সকল যাচাইকৃত প্রকল্প",
-    alternativeIdentity: "বিকল্প নাম: ",
-    allTab: "সম্পূর্ণ অডিট ভিউ",
-    storyTab: "বিবরণ ও ফলাফল",
-    financeTab: "আর্থিক হিসাব",
-    mediaTab: "মাঠ পর্যায়ের চিত্র",
-    coreNeed: "মূল প্রয়োজনীয়তা",
-    impactCreated: "বাস্তবায়িত ফলাফল",
-    spotlight: "কেস বিবরণী",
-    financeTitle: "বিস্তারিত আর্থিক লেজার",
-    financeDesc:
-      "প্রতিটি টাকার হিসাব নিচে স্বচ্ছভাবে দেওয়া হলো। কোনো পরিচালনা ব্যয় কাটা হয়নি।",
-    expenseItem: "খরচের খাত",
-    disbursement: "বিতরণ (টাকা)",
-    totalDisbursed: "সর্বমোট ব্যয়",
-    subInitiatives: "উপ-উদ্যোগসমূহ",
-    target: "লক্ষ্যমাত্রা",
-    raised: "সংগৃহীত",
-    familiesServed: "উপকারভোগী পরিবার",
-    beneficiaries: "সুবিধাভোগী",
-    packageContents: "প্যাকেজের উপাদানসমূহ",
-    assessmentNote: "মাঠ সমন্বয়কারীর নোট",
-    mediaTitle: "মাঠ পর্যায়ের প্রমাণাদি",
-    mediaDesc: "আমাদের আঞ্চলিক স্বেচ্ছাসেবকদের দ্বারা সংগৃহীত বাস্তব ছবি ও ভিডিও।",
-    mediaHash: "রেকর্ড #",
-    auditTitle: "অডিট সারসংক্ষেপ",
-    fundraisingTarget: "লক্ষ্যমাত্রা",
-    totalDeployments: "মোট সংগৃহীত",
-    beneficiariesAssisted: "সহায়তাপ্রাপ্ত ব্যক্তি",
-    fieldGeography: "এলাকা",
-    timeline: "সময়কাল",
-    contextImpact: "মাঠ পর্যায়ের ক্রয়ক্ষমতা",
-    calcDesc: "সমপরিমাণ ১০০% সরাসরি অনুদান মাঠ পর্যায়ে কী প্রভাব ফেলে তা দেখুন।",
-    contributionSize: "অনুদানের পরিমাণ",
-    equivalentOutcome: "সমতুল্য প্রভাব",
-    btnGeneral: "১০০% সরাসরি অনুদান দিন",
-  },
-  ar: {
-    backToProjects: "جميع الحملات الموثقة",
-    alternativeIdentity: "الاسم المستعار: ",
-    allTab: "العرض الكامل للتدقيق",
-    storyTab: "القصة والنتائج",
-    financeTab: "السجل المالي",
-    mediaTab: "التوثيق الميداني",
-    coreNeed: "الاحتياج الميداني الموثق",
-    impactCreated: "النتيجة المدققة",
-    spotlight: "ملف الحالة المستفيدة",
-    financeTitle: "السجل المالي التفصيلي",
-    financeDesc: "كل تاكا مصروفة موثقة أدناه بدون أي خصم إداري أو رسوم بوابات دفع.",
-    expenseItem: "البند",
-    disbursement: "المصروف (تاكا)",
-    totalDisbursed: "إجمالي المصروف",
-    subInitiatives: "التخصيصات الفرعية للحملة",
-    target: "المستهدف",
-    raised: "المجموع",
-    familiesServed: "الأسر المستفيدة",
-    beneficiaries: "المستفيدون",
-    packageContents: "محتويات الحزمة الموثقة",
-    assessmentNote: "ملاحظة المنسق الميداني",
-    mediaTitle: "التوثيق المرئي الميداني بالصور والفيديو",
-    mediaDesc: "سجلات ميدانية حقيقية موثقة وفق ميثاق كرامة المستفيدين.",
-    mediaHash: "سجل #",
-    auditTitle: "ملخص تدقيق الحملة",
-    fundraisingTarget: "الهدف الأولي",
-    totalDeployments: "المبلغ الموثق",
-    beneficiariesAssisted: "المستفيدون",
-    fieldGeography: "نطاق العمليات",
-    timeline: "فترة التنفيذ",
-    contextImpact: "محاكي القوة الشرائية الميدانية",
-    calcDesc: "حرك المؤشر لمعرفة ما يحققه التبرع المباشر بنسبة 100% على أرض الواقع.",
-    contributionSize: "قيمة المساهمة",
-    equivalentOutcome: "الأثر الميداني المكافئ",
-    btnGeneral: "ساهم بنسبة 100% مباشرة",
-  },
-} as const;
 
 export default function ProjectDetailClient({
   project: initialProject,
@@ -154,12 +37,7 @@ export default function ProjectDetailClient({
   locale?: LocaleCode;
   donateLabel?: string;
 }) {
-  const t =
-    locale === "bn"
-      ? localTexts.bn
-      : locale === "ar"
-      ? localTexts.ar
-      : localTexts.en;
+  const t = getProjectDetailStrings(locale);
 
   const [currentProject, setCurrentProject] = useState<Project>(initialProject);
   // Default to "all" so 100% of Story, Financial Ledger, Sub-Projects, and Media are present in SSR HTML!
@@ -232,13 +110,10 @@ export default function ProjectDetailClient({
 
   const getContextImpact = (amount: number) => {
     const nameLower = `${project.id} ${project.name}`.toLowerCase();
-    const isBn = locale === "bn";
 
     if (nameLower.includes("winter") || nameLower.includes("শীত")) {
       const items = Math.max(1, Math.floor(amount / 556));
-      return isBn
-        ? `প্রায় ${items}টি উচ্চ-জিএসএম কম্বল বা শীতবস্ত্র প্যাকেজ বিতরণ করা সম্ভব।`
-        : `Funds approximately ${items} high-GSM winter thermal packages (@ ৳556 audited benchmark).`;
+      return t.ctxWinter.replace("{n}", String(items));
     } else if (
       nameLower.includes("ramadan") ||
       nameLower.includes("eid") ||
@@ -246,24 +121,18 @@ export default function ProjectDetailClient({
       nameLower.includes("ঈদ")
     ) {
       const packs = (amount / 980).toFixed(1);
-      return isBn
-        ? `প্রায় ${packs}টি পরিবারের পূর্ণাঙ্গ ইফতার/রমজান রেশন প্যাকেজ নিশ্চিত করে।`
-        : `Provides ${packs} wholesale family staple & hydration rations (@ ৳980 audited unit cost).`;
+      return t.ctxRamadan.replace("{n}", packs);
     } else if (
       nameLower.includes("madrasa") ||
       nameLower.includes("enrollment") ||
       nameLower.includes("মাদ্রাসা")
     ) {
       const bulbs = Math.max(1, Math.floor(amount / 600));
-      return isBn
-        ? `মাদ্রাসার শিক্ষার্থীদের জন্য প্রায় ${bulbs}টি রিচার্জেবল ব্যাকআপ এলইডি লাইট বা শিক্ষা উপকরণ নিশ্চিত করে।`
-        : `Equips rural study halls with ${bulbs} rechargeable backup LED units or direct student fee coverage.`;
+      return t.ctxEducation.replace("{n}", String(bulbs));
     }
     const raised = Number(project.raised_bdt) || 25000;
     const percent = Math.min(Math.round((amount / raised) * 100), 100);
-    return isBn
-      ? `এই মানের একটি সম্পূর্ণ গ্রামীণ গৃহ বা স্যানিটেশন প্রকল্পের প্রায় ${Math.max(1, percent)}% উপকরণ ব্যয় বহন করে।`
-      : `Covers ${Math.max(1, percent)}% of a comparable rural shelter or concrete ring-slab sanitation build at 0% overhead.`;
+    return t.ctxShelter.replace("{n}", String(Math.max(1, percent)));
   };
 
   return (
@@ -288,7 +157,7 @@ export default function ProjectDetailClient({
 
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="px-3 py-1 rounded-full bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)] caption-4 font-mono">
-                CAMPAIGN #{project.project_number} • {project.status}
+                {t.campaignTag} #{project.project_number} • {project.status}
               </span>
               <span className="caption-3 font-mono text-[var(--ink-tertiary)]">
                 {project.geography} • {project.date_range}
@@ -326,10 +195,11 @@ export default function ProjectDetailClient({
               </div>
               <figcaption className="px-4 py-2.5 caption-4 text-[var(--ink-tertiary)] flex flex-wrap items-center justify-between gap-2">
                 <span>
-                  Verified Campaign #{project.project_number} Documentation • {project.geography}
+                  {t.verifiedDocPrefix.replace("{num}", String(project.project_number))} •{" "}
+                  {project.geography}
                 </span>
                 <span className="font-mono text-[var(--accent-emerald)]">
-                  100% DIRECT DISBURSEMENT • 0% ADMIN DEDUCTION
+                  {t.zeroFeeBanner}
                 </span>
               </figcaption>
             </figure>
@@ -481,25 +351,25 @@ export default function ProjectDetailClient({
                     <div className="p-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
                       <div className="p-4 rounded-2xl bg-[var(--surface-subtle)]">
                         <span className="caption-4 text-[var(--ink-tertiary)] block">
-                          Verified Raised
+                          {t.verifiedRaisedLabel}
                         </span>
-                        <span className="title-2 font-mono text-[var(--accent-emerald)]">
+                        <span className="title-2 font-mono text-[var(--accent-emerald)]" dir="ltr">
                           ৳{(Number(project.raised_bdt) || 0).toLocaleString()}
                         </span>
                       </div>
                       <div className="p-4 rounded-2xl bg-[var(--surface-subtle)]">
                         <span className="caption-4 text-[var(--ink-tertiary)] block">
-                          Direct Field Spend
+                          {t.directFieldSpendLabel}
                         </span>
-                        <span className="title-2 font-mono text-[var(--ink-primary)]">
+                        <span className="title-2 font-mono text-[var(--ink-primary)]" dir="ltr">
                           ৳{(Number(project.spent_bdt) || Number(project.raised_bdt) || 0).toLocaleString()}
                         </span>
                       </div>
                       <div className="p-4 rounded-2xl bg-[var(--surface-subtle)]">
                         <span className="caption-4 text-[var(--ink-tertiary)] block">
-                          Admin Overhead
+                          {t.adminOverheadLabel}
                         </span>
-                        <span className="title-2 font-mono text-[var(--accent-emerald)]">
+                        <span className="title-2 font-mono text-[var(--accent-emerald)]" dir="ltr">
                           ৳0 (0.0%)
                         </span>
                       </div>
@@ -530,7 +400,7 @@ export default function ProjectDetailClient({
                             {(sub.raised_bdt || sub.cost_bdt) && (
                               <div className="p-3 rounded-xl bg-[var(--surface-subtle)]">
                                 <span className="caption-5 text-[var(--ink-tertiary)] block">
-                                  {sub.raised_bdt ? t.raised : "Audited Cost"}
+                                  {sub.raised_bdt ? t.raised : t.auditedCostLabel}
                                 </span>
                                 <span className="caption-1 font-mono text-[var(--accent-emerald)]">
                                   ৳{Number(sub.raised_bdt || sub.cost_bdt).toLocaleString()}
@@ -639,7 +509,7 @@ export default function ProjectDetailClient({
                       onClick={() => setActiveTab("media")}
                       className="button-sm px-5 py-2.5 rounded-full surface-card text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] cursor-pointer"
                     >
-                      Inspect All {project.images.length} Field Records →
+                      {t.inspectAllMedia.replace("{count}", String(project.images.length))} →
                     </button>
                   )}
                 </div>

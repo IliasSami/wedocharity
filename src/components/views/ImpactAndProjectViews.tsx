@@ -443,6 +443,7 @@ export function ImpactPillarView({
 
           <EntityMediaProofHub
             videos={pillarVideos}
+            locale={locale}
             heading={`${pillar.shortTitle} • ${dict.ui.common.verifiedFieldMedia}`}
             contextLabel="YouTube • Facebook • Google Business Profile"
           />
@@ -727,6 +728,7 @@ export function ProjectDetailView({
         <div className="mx-auto max-w-6xl space-y-12">
           <EntityMediaProofHub
             videos={projectVideos}
+            locale={locale}
             heading={`#${project.project_number} • ${dict.ui.common.verifiedFieldMedia}`}
             contextLabel={`#${project.project_number} • ${project.geography}`}
           />

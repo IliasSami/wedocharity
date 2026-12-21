@@ -31,18 +31,23 @@ import {
   getYoutubeWatchUrl,
   type OfficialYoutubeVideo,
 } from "@/lib/entityNetwork";
+import type { LocaleCode } from "@/lib/i18n/config";
+import { MEDIA_PROOF_STRINGS } from "@/lib/i18n/auditChallengeStrings";
 
 export default function EntityMediaProofHub({
   videos,
   heading = "Verified Field Video & Connected Entity Proof",
   contextLabel = "Cross-Platform Verification",
   showGbpMapDefault = false,
+  locale = "en",
 }: {
   videos: OfficialYoutubeVideo[];
   heading?: string;
   contextLabel?: string;
   showGbpMapDefault?: boolean;
+  locale?: LocaleCode;
 }) {
+  const mp = MEDIA_PROOF_STRINGS[locale] || MEDIA_PROOF_STRINGS.en;
   const safeVideos = videos.length > 0 ? videos : [];
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -99,14 +104,14 @@ export default function EntityMediaProofHub({
                 <button
                   type="button"
                   onClick={() => setIsPlaying(true)}
-                  aria-label={`Play official YouTube field dispatch: ${activeVideo.title}`}
+                  aria-label={`${mp.playAriaPrefix} ${activeVideo.title}`}
                   className="absolute inset-0 flex flex-col items-center justify-center gap-3 group cursor-pointer p-4 text-center"
                 >
                   <span className="h-16 w-16 rounded-full cta-emerald flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-105">
                     <Play className="h-7 w-7 fill-current ms-0.5" />
                   </span>
                   <span className="px-3.5 py-1.5 rounded-full bg-black/70 text-white caption-3 backdrop-blur-md">
-                    Watch Official Field Video ({activeVideo.geography} • {activeVideo.publishedAt})
+                    {mp.watchFieldVideo} ({activeVideo.geography} • {activeVideo.publishedAt})
                   </span>
                 </button>
               </>
@@ -124,7 +129,7 @@ export default function EntityMediaProofHub({
               rel="noopener noreferrer"
               className="caption-3 text-[var(--accent-emerald)] hover:underline shrink-0 inline-flex items-center gap-1"
             >
-              <span>Open on YouTube</span>
+              <span>{mp.openOnYoutube}</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </figcaption>
@@ -165,10 +170,10 @@ export default function EntityMediaProofHub({
             <div className="space-y-1">
               <span className="inline-flex items-center gap-1.5 caption-3 text-[var(--ink-primary)]">
                 <FacebookMark className="h-3.5 w-3.5 text-[var(--accent-emerald)]" />
-                Facebook Community
+                {mp.fbTitle}
               </span>
               <p className="caption-4 text-[var(--ink-secondary)]">
-                Live campaign posts, receipts &amp; donor updates at /wedocharitywork
+                {mp.fbDesc}
               </p>
             </div>
             <ArrowUpRight className="h-3.5 w-3.5 text-[var(--ink-tertiary)] shrink-0" />
@@ -183,10 +188,10 @@ export default function EntityMediaProofHub({
             <div className="space-y-1">
               <span className="inline-flex items-center gap-1.5 caption-3 text-[var(--ink-primary)]">
                 <MapPin className="h-3.5 w-3.5 text-[var(--accent-emerald)]" />
-                Google Business Profile
+                {mp.gbpTitle}
               </span>
               <p className="caption-4 text-[var(--ink-secondary)]">
-                Verified Mirpur 1216 Dhaka HQ • CID #36110182563957955
+                {mp.gbpDesc}
               </p>
             </div>
             <ArrowUpRight className="h-3.5 w-3.5 text-[var(--ink-tertiary)] shrink-0" />
@@ -200,10 +205,10 @@ export default function EntityMediaProofHub({
             <div className="space-y-1">
               <span className="inline-flex items-center gap-1.5 caption-3 text-[var(--ink-primary)]">
                 <Globe2 className="h-3.5 w-3.5 text-[var(--accent-emerald)]" />
-                {showMap ? "Hide Embedded GBP Map" : "Inspect Live GBP Map"}
+                {showMap ? mp.hideMap : mp.showMap}
               </span>
               <p className="caption-4 text-[var(--ink-secondary)]">
-                West Shewrapara, Mirpur 271, Dhaka 1216, BD
+                {mp.addressShort}
               </p>
             </div>
             <CheckCircle2 className="h-3.5 w-3.5 text-[var(--accent-emerald)] shrink-0" />
@@ -214,7 +219,7 @@ export default function EntityMediaProofHub({
           <div className="rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--surface-subtle)] h-64">
             <iframe
               src={OFFICIAL_ENTITY_PROFILES.gbpEmbedUrl}
-              title="We Do Charity Verified Google Business Profile Map (Mirpur, Dhaka)"
+              title={mp.mapIframeTitle}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               className="w-full h-full border-0"

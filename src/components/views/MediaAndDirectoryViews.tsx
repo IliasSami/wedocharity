@@ -205,7 +205,7 @@ export function NewsHubView({ locale = "en" }: { locale?: LocaleCode }) {
           <div className="max-w-3xl space-y-4">
             <span className="caption-3 uppercase tracking-wider text-[var(--ink-tertiary)] flex items-center gap-1.5">
               <Newspaper className="h-3.5 w-3.5 text-[var(--accent-emerald)]" />
-              <span>Official Dispatches</span>
+              <span>{dict.ui.nav.researchNews}</span>
             </span>
             <h1 className="heading-1 text-[var(--ink-primary)]">{np.h1}</h1>
             <p className="body-3 text-[var(--ink-secondary)]">{np.lead}</p>

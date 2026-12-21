@@ -369,6 +369,7 @@ export default function HomeClient({
 
           <EntityMediaProofHub
             videos={OFFICIAL_YOUTUBE_VIDEOS.slice(0, 4)}
+            locale={locale}
             heading={ms.officialMediaHeading}
             contextLabel={ms.connectedEntityNetwork}
           />
