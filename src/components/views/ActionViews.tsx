@@ -132,7 +132,7 @@ export function ZakatView({ locale = "en" }: { locale?: LocaleCode }) {
                 <div className="relative h-56 w-full rounded-2xl overflow-hidden bg-[var(--surface-subtle)]">
                   <Image
                     src="/projects/project-10/122177916374572098.webp"
-                    alt="Wholesale Zakat food ration packing in Sirajganj"
+                    alt={zp.h1}
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 50vw"
@@ -217,7 +217,7 @@ export function ApplyView({ locale = "en" }: { locale?: LocaleCode }) {
         <div className="mx-auto max-w-6xl space-y-16">
           <div className="max-w-3xl space-y-4">
             <span className="caption-3 uppercase tracking-wider text-[var(--ink-tertiary)]">
-              Community Referral Intake
+              {ap.metaTitle}
             </span>
             <h1 className="heading-1 text-[var(--ink-primary)]">{ap.h1}</h1>
             <p className="body-3 text-[var(--ink-secondary)]">{ap.lead}</p>
@@ -234,7 +234,7 @@ export function ApplyView({ locale = "en" }: { locale?: LocaleCode }) {
                 <div className="relative h-48 w-full rounded-2xl overflow-hidden bg-[var(--surface-subtle)]">
                   <Image
                     src="/projects/project-5/122111856674572098.webp"
-                    alt="Verified rural house repair and sanitation build in Moulvibazar"
+                    alt={ap.h1}
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"
                     className="object-cover"

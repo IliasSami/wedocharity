@@ -406,7 +406,7 @@ function DonateFormContent({
                               required
                               value={phone}
                               onChange={(e) => setPhone(e.target.value)}
-                              placeholder="e.g. 01726021267"
+                              placeholder="01726021267"
                               maxLength={11}
                               className="w-full ps-12 pe-5 py-4 text-sm rounded-2xl border border-gray-200 dark:border-zinc-800 bg-white/50 dark:bg-black/50 focus:outline-none focus:border-black dark:focus:border-white transition-colors font-mono"
                             />
@@ -527,7 +527,7 @@ function DonateFormContent({
                             required
                             value={transactionId}
                             onChange={(e) => setTransactionId(e.target.value)}
-                            placeholder={paymentMethod === "bank" ? "e.g. REF-893271" : "e.g. BLK98231AA"}
+                            placeholder={paymentMethod === "bank" ? "REF-893271" : "BLK98231AA"}
                             className="w-full ps-12 pe-5 py-4 rounded-2xl border border-gray-200 dark:border-zinc-700 bg-white/50 dark:bg-black/50 focus:outline-none focus:border-black dark:focus:border-white font-mono text-base uppercase tracking-wider shadow-sm transition-colors"
                           />
                         </div>
@@ -639,7 +639,7 @@ function DonateFormContent({
                 <div className="relative h-56 w-full rounded-2xl overflow-hidden bg-[var(--surface-subtle)]">
                   <Image
                     src="/projects/project-18/122233984802572098.webp"
-                    alt="Verified Ramadan Zakat and field distribution in Sirajganj"
+                    alt={t.photoCaption}
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"
                     className="object-cover"

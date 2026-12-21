@@ -642,12 +642,12 @@ export default function WdcConciergeChatbot({
   };
 
   return (
-    <div className="fixed bottom-4 end-4 z-40 flex flex-col items-end">
+    <div className="fixed bottom-4 end-4 z-[60] flex flex-col items-end">
       {isOpen && (
         <section
           role="dialog"
           aria-label={strings.title}
-          className="mb-3 w-[calc(100vw-2rem)] sm:w-[400px] max-h-[calc(100dvh-6rem)] surface-card rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-[var(--border-strong)]"
+          className="mb-3 w-[calc(100vw-2rem)] sm:w-[400px] max-h-[min(640px,calc(100dvh-5.5rem))] surface-card rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-[var(--border-strong)]"
         >
           {/* Header */}
           <div className="px-5 py-4 border-b border-[var(--border-subtle)] bg-[var(--surface-subtle)] flex items-center justify-between gap-2">
@@ -687,7 +687,7 @@ export default function WdcConciergeChatbot({
           <div
             ref={scrollRef}
             aria-live="polite"
-            className="p-4 space-y-4 overflow-y-auto flex-1 max-h-[48vh]"
+            className="p-4 space-y-4 overflow-y-auto flex-1 min-h-0"
           >
             {messages.map((msg) => (
               <div
@@ -714,7 +714,7 @@ export default function WdcConciergeChatbot({
                         <Calculator className="h-3.5 w-3.5" /> {ct.zakatSliderTitle}
                       </span>
                       <span className="font-mono text-[var(--ink-primary)]" dir="ltr">
-                        {ct.zakatAssetsLabel} ৳{inlineAssetBdt.toLocaleString()}
+                        {ct.zakatAssetsLabel} <bdi dir="ltr">৳{inlineAssetBdt.toLocaleString()}</bdi>
                       </span>
                     </div>
                     <input
@@ -804,7 +804,7 @@ export default function WdcConciergeChatbot({
           </div>
 
           {/* Quick Suggestion Chips */}
-          <div className="px-4 py-2.5 border-t border-[var(--border-subtle)] flex flex-wrap gap-1.5">
+          <div className="px-4 py-2 border-t border-[var(--border-subtle)] flex flex-wrap gap-1.5 max-h-[5.5rem] overflow-y-auto shrink-0">
             {strings.quickPrompts.map((qp) => (
               <button
                 key={qp}
