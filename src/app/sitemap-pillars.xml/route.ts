@@ -17,7 +17,7 @@ export async function GET() {
       loc: getCanonicalUrl(bp, "en"),
       lastmod: "2026-04-15",
       alternates: Object.entries(altMap).map(([hreflang, href]) => ({ hreflang, href })),
-      images: [p.heroImage, `/impact/${p.slug}/opengraph-image`].filter(Boolean),
+      images: [p.heroImage].filter(Boolean),
       videos: vids.map((v) => ({
         thumbnailLoc: `https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg`,
         title: v.title,

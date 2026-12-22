@@ -19,7 +19,6 @@ export async function GET() {
         { hreflang: "x-default", href: loc },
       ],
       images: [
-        `/blog/${b.slug}/opengraph-image`,
         b.heroImage,
         ...(b.galleryImages || []),
       ].filter(Boolean),

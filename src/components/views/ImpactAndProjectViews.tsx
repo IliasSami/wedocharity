@@ -254,7 +254,7 @@ export function getImpactPillarMetadata(
     description: pillar.summary,
     path: `/impact/${pillar.slug}`,
     locale,
-    ogImage: `/impact/${pillar.slug}/opengraph-image`,
+    ...(locale === "en" ? { useFileConventionOg: true } : { ogImage: pillar.heroImage }),
     ogAlt: pillar.title,
     extraFacts: pillar.metrics.map((m) => `${m.label}: ${m.value} (${m.detail})`),
     keywords: [pillar.primaryKeyword, ...pillar.secondaryKeywords],
@@ -634,13 +634,14 @@ export function getProjectDetailMetadata(
   const raw = getProjects().find((p) => p.id === id);
   if (!raw) return {};
   const proj = getLocalizedProject(raw, locale);
+  const firstPhoto = (raw.images || []).find((img) => !/\.(mp4|mov)$/i.test(img));
   return buildPageMetadata({
     title: `#${proj.project_number} ${proj.name}`,
     description: proj.outcome || proj.need || "Audited We Do Charity campaign in Bangladesh.",
     path: `/projects/${proj.id}`,
     locale,
     type: "article",
-    ogImage: `/projects/${proj.id}/opengraph-image`,
+    ...(locale === "en" ? { useFileConventionOg: true } : { ogImage: firstPhoto }),
     ogAlt: proj.name,
     extraFacts: [
       `Campaign #${proj.project_number}`,

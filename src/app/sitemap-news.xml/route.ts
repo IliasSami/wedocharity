@@ -20,7 +20,6 @@ export async function GET() {
           { hreflang: "x-default", href: loc },
         ],
         images: [
-          `/news/${n.slug}/opengraph-image`,
           n.heroImage,
           ...(n.galleryImages || []),
         ].filter(Boolean),

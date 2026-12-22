@@ -64,6 +64,7 @@ export function buildPageMetadata(opts: {
   extraFacts?: string[];
   keywords?: string[];
   ogImage?: string;
+  useFileConventionOg?: boolean;
   ogImageWidth?: number;
   ogImageHeight?: number;
   ogAlt?: string;
@@ -123,24 +124,28 @@ export function buildPageMetadata(opts: {
       publishedTime: opts.publishedTime,
       modifiedTime: opts.modifiedTime,
       authors: opts.authors,
-      images: [
-        {
-          url: imgUrl,
-          width,
-          height,
-          alt,
-        },
-        ...(imgUrl !== DEFAULT_OG
-          ? [
+      ...(opts.useFileConventionOg
+        ? {}
+        : {
+            images: [
               {
-                url: DEFAULT_OG,
-                width: 1376,
-                height: 768,
-                alt: "We Do Charity Foundation - 100% Direct Mutual Aid in Bangladesh",
+                url: imgUrl,
+                width,
+                height,
+                alt,
               },
-            ]
-          : []),
-      ],
+              ...(imgUrl !== DEFAULT_OG
+                ? [
+                    {
+                      url: DEFAULT_OG,
+                      width: 1376,
+                      height: 768,
+                      alt: "We Do Charity Foundation - 100% Direct Mutual Aid in Bangladesh",
+                    },
+                  ]
+                : []),
+            ],
+          }),
     },
     twitter: {
       card: "summary_large_image",
@@ -148,7 +153,7 @@ export function buildPageMetadata(opts: {
       creator: "@IliasSami_",
       title: opts.title,
       description: socialShortDescription,
-      images: [imgUrl],
+      ...(opts.useFileConventionOg ? {} : { images: [imgUrl] }),
     },
     other: {
       "ai-summary": opts.description,

@@ -54,7 +54,7 @@ export async function generateMetadata({
     publishedTime: article.publishedAt,
     modifiedTime: article.updatedAt,
     authors: [article.author],
-    ogImage: `/blog/${article.slug}/opengraph-image`,
+    useFileConventionOg: true,
     ogAlt: article.title,
     extraFacts: [
       `Cluster: ${article.clusterLabel}`,
