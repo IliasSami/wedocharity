@@ -12,7 +12,7 @@ export default function GalleryClient({
   allMedia,
   locale = "en",
   h1 = "Verified Field Media Archive",
-  lead = "Inspect 320+ real field photographs and HD video dispatches across all 19 audited campaigns in Sirajganj, Moulvibazar, Kushtia, Gopalganj, and Dhaka.",
+  lead = "Inspect 320+ real field photographs and HD video dispatches across all 20 audited campaigns in Sirajganj, Moulvibazar, Kushtia, Gopalganj, and Dhaka.",
   auditLabel = "Inspect Audit",
 }: {
   allMedia: { src: string; poster?: string; projectName: string; projectId: string }[];

@@ -21,7 +21,7 @@ const TOOLS = [
   },
   {
     name: "list_projects",
-    description: "List all 19 verified humanitarian and educational campaigns across Bangladesh.",
+    description: "List all 20 verified humanitarian and educational campaigns across Bangladesh.",
     inputSchema: { type: "object", properties: {} },
   },
   {

@@ -83,7 +83,8 @@ ${pillars.map((p) => `- **[${p.title}](/impact/${p.slug})**: ${p.tagline}`).join
 
 ## ${dict.pages.projectsHub.h1} (${projects.length})
 - **${dict.ui.common.raised}**: ${Number(stats.total_raised || 791976).toLocaleString()} BDT
-- **${dict.ui.common.spent}**: ${Number(stats.total_spent || 704236).toLocaleString()} BDT
+- **${dict.ui.common.spent}**: ${Number(stats.total_spent || 791976).toLocaleString()} BDT
+- **Reserve Balance**: ${Math.max(0, Number(stats.total_raised || 791976) - Number(stats.total_spent || 791976)).toLocaleString()} BDT
 - **${dict.ui.common.overhead}**: 0 BDT (0%)
 
 ${projects.slice(0, 8).map((p) => `- **[#${p.project_number} ${p.name}](/projects/${p.id})** (${p.geography}): ${p.outcome || p.need}`).join("\n")}
@@ -255,7 +256,8 @@ ${updates.map((u) => `- **[${u.title}](/updates/${u.slug})** (${u.date} • ${u.
     body = `# ${basePath === "/annual-report" ? dict.pages.annualReport.h1 : dict.pages.dashboard.h1}
 
 - **${dict.ui.common.raised}**: ${Number(stats.total_raised || 791976).toLocaleString()} BDT
-- **${dict.ui.common.spent}**: ${Number(stats.total_spent || 704236).toLocaleString()} BDT
+- **${dict.ui.common.spent}**: ${Number(stats.total_spent || 791976).toLocaleString()} BDT
+- **Reserve Balance**: ${Math.max(0, Number(stats.total_raised || 791976) - Number(stats.total_spent || 791976)).toLocaleString()} BDT
 - **${dict.ui.common.overhead}**: 0 BDT (0%)
 
 | # | Campaign | Geography | Raised (BDT) | Spent (BDT) |

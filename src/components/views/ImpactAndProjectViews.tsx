@@ -136,7 +136,7 @@ export function ImpactHubView({ locale = "en" }: { locale?: LocaleCode }) {
                 {dict.ui.common.spent}
               </span>
               <p className="heading-4 font-mono text-[var(--accent-emerald)] mt-1" dir="ltr">
-                ৳{(stats.total_spent || 704236).toLocaleString()}
+                ৳{(stats.total_spent || 791976).toLocaleString()}
               </p>
             </div>
             <div className="surface-card rounded-3xl p-6">

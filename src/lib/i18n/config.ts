@@ -163,7 +163,7 @@ export const STATIC_LOCALIZED_BASE_PATHS: readonly string[] = [
 ];
 
 /**
- * Checks whether a basePath has full 8-language SSR parity (static pages + all 6 pillars + all 19 projects).
+ * Checks whether a basePath has full 8-language SSR parity (static pages + all 6 pillars + all 20 projects).
  * Deep English primary research studies (/blog/[slug], /news/[slug], /updates/[slug]) stay strictly canonical in English
  * so no hreflang tag ever points to a non-existent or partially translated URL.
  */

@@ -10,7 +10,7 @@ export async function GET() {
         type: "application/mcp-server-card+json",
         url: "https://wedocharity.com/api/mcp/server-card",
         representativeQueries: [
-          "How much total BDT has We Do Charity raised and disbursed across its 19 campaigns?",
+          "How much total BDT has We Do Charity raised and disbursed across its 20 campaigns (and how much remains in reserve)?",
           "Show the audited expense breakdown for Project Ramadan 2026 or Tara Banu's sanitary toilet.",
           "Search We Do Charity field studies on rural sanitation, Zakat, and madrasa lighting.",
         ],

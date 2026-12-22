@@ -22,8 +22,8 @@
       "/projects/project-14/122194266440572098.webp"
     ],
     "metrics": [
-      { "label": "Campaigns Completed", "value": "6", "detail": "Sirajganj & Kushtia institutions" },
-      { "label": "Direct Capital Deployed", "value": "৳106,100", "detail": "100% material & meal disbursement" },
+      { "label": "Campaigns Completed", "value": "7", "detail": "Sirajganj & Kushtia institutions" },
+      { "label": "Direct Capital Deployed", "value": "৳193,840", "detail": "100% material, construction & meal spend" },
       { "label": "Students Reached", "value": "280+", "detail": "Residential & Hifz learners" }
     ],
     "challengeTitle": "Why rural community schools stall on small infrastructure gaps",
@@ -46,14 +46,15 @@
         "detail": "Hardware is installed on site and paired with communal meals or Eid gift distributions to preserve warmth and morale."
       }
     ],
-    "evidenceNote": "Grounded in Campaigns #1, #6, #8, #14, #15, and #19.",
+    "evidenceNote": "Grounded in Campaigns #1, #6, #8, #14, #15, #19, and #20.",
     "projectIds": [
       "sirajganj-family-madrasa-eid-packages",
       "madrasa-second-support-kushtia",
       "sirajganj-madrasa-bookshelf-bedding-feast",
       "madrasa-led-lights-eid-ul-adha-children",
       "madrasa-loudspeaker-for-hifz",
-      "orphan-iftar-eid-gifts-ssc-2020-batch-collaboration"
+      "orphan-iftar-eid-gifts-ssc-2020-batch-collaboration",
+      "madrasa-renovation-first-floor-extension"
     ],
     "clusterKey": "madrasa-community-education",
     "faqs": [

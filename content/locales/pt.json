@@ -177,10 +177,10 @@
     "chatbot": {
       "launcherLabel": "Pergunte à We Do Charity",
       "title": "Assistente de Campo We Do Charity",
-      "subtitle": "Respostas instantâneas sobre todas as 19 campanhas, cálculo de Zakat, contas digitais e indicações de auxílio",
+      "subtitle": "Respostas instantâneas sobre todas as 20 campanhas, cálculo de Zakat, contas digitais e indicações de auxílio",
       "placeholder": "Pergunte qualquer coisa (erros de digitação aceitos: ex. 'calcular zakat 200000', 'projetos sirajganj', 'número bkash')...",
       "send": "Enviar",
-      "welcome": "Assalamu Alaikum e boas-vindas! Conheço todos os valores auditados das nossas 19 campanhas (৳791,976 BDT arrecadados, 0% de custos administrativos), regras de Zakat, dados de bKash/Nagad/Banco, micro-subvenções e 76 publicações de pesquisa e notícias. Como posso ajudar você hoje?",
+      "welcome": "Assalamu Alaikum e boas-vindas! Conheço todos os valores auditados das nossas 20 campanhas (৳791,976 arrecadados, ৳791,976 desembolsados, ৳0 em reserva, 0% de taxas), regras de Zakat, dados de bKash/Nagad/Banco, micro-subvenções e 77 publicações. Como posso ajudar?",
       "quickPrompts": [
         "Como funciona a taxa administrativa de 0%?",
         "Calcular o Zakat sobre 500,000 BDT",
@@ -211,7 +211,7 @@
       "eyebrow": "Fundação Auditada com Zero Custos Administrativos • Fundada em Outubro de 2024",
       "h1": "Apoio mútuo comunitário 100% direto em todo o Bangladesh.",
       "lead": "Cada Taka doado financia reconstruções verificadas de moradias rurais, latrinas sanitárias fechadas, proteção térmica de inverno, cestas calibradas de Zakat no Ramadã e bolsas emergenciais de matrícula estudantil. Nossos quatro cofundadores pagam pessoalmente 100% dos custos administrativos, de hospedagem, taxas de saque e deslocamento.",
-      "proofLine": "৳791,976 BDT arrecadados • ৳704,236 desembolsados • 19 campanhas concluídas • 0% de dedução administrativa",
+      "proofLine": "৳791,976 BDT arrecadados • ৳791,976 desembolsados • ৳0 em reserva • 20 campanhas concluídas • 0% de dedução administrativa",
       "heroVideoCaption": "Relato de Campo em HD • Operações Rurais Verificadas em Sirajganj e Moulvibazar",
       "heroArchiveCta": "320+ Registros de Campo",
       "principleEyebrow": "Princípio Fundador",
@@ -258,7 +258,7 @@
       "metaTitle": "Sobre a We Do Charity | Modelo de Apoio Mútuo 100% Direto",
       "eyebrow": "Fundada em Outubro de 2024 • Dhaka e Sirajganj, Bangladesh",
       "h1": "Apoio mútuo comunitário construído sobre auditabilidade radical.",
-      "lead": "A Fundação We Do Charity é um coletivo sem fins lucrativos liderado por jovens em Bangladesh que opera sob um rigoroso pacto de doação 100% direta. Ao longo de 19 campanhas concluídas e ৳791,976 BDT arrecadados, zero taxas administrativas jamais foram descontadas das contribuições dos doadores.",
+      "lead": "A Fundação We Do Charity é um coletivo sem fins lucrativos liderado por jovens em Bangladesh sob um rigoroso pacto de doação 100% direta. Ao longo de 20 campanhas concluídas, ৳791,976 BDT foram arrecadados e integralmente desembolsados (৳0 em reserva) sem nenhuma taxa administrativa.",
       "pillarsHeading": "Três pilares fundamentais de apoio mútuo",
       "pillars": [
         {
@@ -285,7 +285,7 @@
     "team": {
       "metaTitle": "Nossa Equipe e Liderança Regional",
       "h1": "Operadores que financiam seus próprios custos operacionais.",
-      "lead": "A We Do Charity não emprega executivos assalariados. Nossos quatro cofundadores trabalham em tempo integral em busca digital, engenharia e operações, enquanto custeiam pessoalmente todas as despesas administrativas, de hospedagem web, taxas de saque e deslocamento de campo em todas as 19 campanhas auditadas.",
+      "lead": "A We Do Charity não emprega executivos assalariados. Nossos quatro cofundadores trabalham em tempo integral em busca digital, engenharia e operações, enquanto custeiam pessoalmente todas as despesas administrativas, de hospedagem web, taxas de saque e deslocamento de campo em todas as 20 campanhas auditadas.",
       "hubsHeading": "Como funciona a verificação regional em campo",
       "hubs": [
         {
@@ -366,30 +366,30 @@
       "lead": "Cada campanha vincula-se a um dos seis pilares humanitários duráveis e não clínicos, projetados para aquisição 100% direta e inspeção presencial em campo."
     },
     "projectsHub": {
-      "metaTitle": "19 Campanhas Beneficentes Concluídas e Auditadas em Bangladesh",
-      "h1": "19 Campanhas Verificadas de Apoio Mútuo",
+      "metaTitle": "20 Campanhas Beneficentes Concluídas e Auditadas em Bangladesh",
+      "h1": "20 Campanhas Verificadas de Apoio Mútuo",
       "lead": "Inspecione orçamentos detalhados, fotografias reais de campo, vídeos em HD e resultados para os beneficiários em todas as campanhas concluídas desde outubro de 2024.",
       "filterAll": "Todas as Campanhas"
     },
     "annualReport": {
       "metaTitle": "Relatório Anual de Impacto e Auditoria Financeira (2024-2026)",
       "h1": "Relatório Anual de Impacto e Auditoria Financeira",
-      "lead": "Conciliação financeira plurianual integral da Fundação We Do Charity abrangendo todas as 19 campanhas concluídas de outubro de 2024 até 2026.",
+      "lead": "Conciliação financeira plurianual integral da Fundação We Do Charity abrangendo todas as 20 campanhas concluídas de outubro de 2024 a dezembro de 2026 (৳0 em reserva).",
       "grossLabel": "Doações Públicas Brutas",
       "spentLabel": "Despesa Direta em Campo",
-      "reserveLabel": "Reserva Vinculada de Zakat",
+      "reserveLabel": "Reserva em Caixa Restante (৳0)",
       "overheadLabel": "Custos Operacionais Cobertos pelos Fundadores",
       "varianceHeading": "Como saldos excedentes e custos adicionais são liquidados",
       "varianceOverrunTitle": "1. Custos Excedentes de Campanhas Pagos pelos Cofundadores",
       "varianceOverrunBody": "Nas Campanhas #5 (+৳570), #7 (+৳1,040) e #8 (+৳450), os custos finais de carpintaria, transporte ou madeira superaram os valores arrecadados em cada campanha. Os cofundadores pagaram pessoalmente a diferença de ৳2,060 em vez de retirar recursos de outros fundos.",
       "varianceSurplusTitle": "2. Economias no Atacado e Reservas Vinculadas",
-      "varianceSurplusBody": "Na Campanha #10 (Ramadã de 2025: ৳204,509 arrecadados, ৳114,709 em gasto inicial com cestas de alimentos) e na Campanha #18 (Ramadã de 2026: ৳85,800 arrecadados, incluindo ৳27,840 alocados a auxílios para famílias enlutadas), as reservas obtidas em compras no atacado permanecem estritamente vinculadas ao sustento de famílias elegíveis ao Zakat.",
-      "scheduleHeading": "Tabela Cronológica de Auditoria das Campanhas (P01 -> P19)"
+      "varianceSurplusBody": "Após a Campanha #10 (Ramadã de 2025: ৳204,509 arrecadados, ৳114,709 gasto inicial, saldo ৳89,800) e o ajuste de ৳2,060 de excedentes iniciais, toda a reserva líquida de ৳87,740 foi totalmente desembolsada na Campanha #20 (Reforma e Ampliação da Madraza). O saldo atual é ৳0.",
+      "scheduleHeading": "Tabela Cronológica de Auditoria (P01 -> P20)"
     },
     "dashboard": {
       "metaTitle": "Painel do Livro-Razão de Transparência ao Vivo",
       "h1": "Livro-Razão de Transparência ao Vivo",
-      "lead": "Cada orçamento de campanha, despesa de aquisição e reserva vinculada de Zakat é conciliado publicamente com zero dedução administrativa.",
+      "lead": "Cada orçamento de campanha e despesa direta é conciliado publicamente com ৳0 em reserva e zero dedução administrativa.",
       "syncButton": "Verificar Comprovantes Online",
       "syncedButton": "Livro-Razão Verificado"
     },
@@ -405,7 +405,7 @@
       "points": [
         "Segregação dedicada do Zakat durante o Ramadã de 2025 (৳204,509) e o Ramadã de 2026 (৳85,800).",
         "Transferência direta de propriedade (Tamlik) de cestas básicas familiares de 20 itens, vestuário, materiais de habitação ou subsídios mensais para viúvas.",
-        "Os excedentes de compras no atacado nos mercados locais permanecem estritamente reservados para famílias elegíveis ao Zakat."
+        "Todas as economias anteriores de atacado (líquido ৳87,740) foram integralmente desembolsadas na Campanha #20 (Reforma e Ampliação da Madraza); a reserva atual é ৳0."
       ]
     },
     "apply": {
@@ -559,7 +559,7 @@
     "gallery": {
       "metaTitle": "Arquivo Verificado de Mídia de Campo (Fotos e Vídeos em HD)",
       "h1": "Arquivo Verificado de Mídia de Campo",
-      "lead": "Consulte 320+ fotografias reais de campo e registros em vídeo HD das 19 campanhas auditadas em Sirajganj, Moulvibazar, Kushtia, Gopalganj e Dhaka."
+      "lead": "Consulte 320+ fotografias reais de campo e registros em vídeo HD das 20 campanhas auditadas em Sirajganj, Moulvibazar, Kushtia, Gopalganj e Dhaka."
     },
     "blogHub": {
       "metaTitle": "Pesquisas, Estudos de Campo e Análises sobre Filantropia",
@@ -569,7 +569,7 @@
     "newsHub": {
       "metaTitle": "Sala de Imprensa da Fundação e Comunicados Oficiais",
       "h1": "Sala de Imprensa da Fundação",
-      "lead": "12 relatórios oficiais de auditoria, atualizações de governança, comunicados de campanhas sazonais e marcos de parcerias da Fundação We Do Charity."
+      "lead": "13 relatórios oficiais de auditoria, atualizações de governança, comunicados de campanhas sazonais e marcos de parcerias da Fundação We Do Charity."
     },
     "atlas": {
       "metaTitle": "Atlas de Impacto Espacial e Grafo de Conhecimento",
@@ -654,16 +654,16 @@
       "shortTitle": "Comunidade e Madrasas",
       "tagline": "Salas de estudo seguras, roupas de cama limpas, clareza acústica e estantes de biblioteca para estudantes rurais.",
       "summary": "A We Do Charity moderniza instituições comunitárias de ensino rural em Sirajganj e Kushtia por meio de microinfraestrutura direcionada: estantes de madeira maciça, colchonetes e roupas de cama para estudantes, iluminação LED de alta eficiência energética para salas de aula, sistemas de som para Hifzkhana e refeições nutritivas sazonais.",
-      "evidenceNote": "Baseado nas Campanhas #1, #6, #8, #14, #15 e #19.",
+      "evidenceNote": "Baseado nas Campanhas #1, #6, #8, #14, #15 e #19, #20.",
       "metrics": [
         {
           "label": "Campanhas Concluídas",
-          "value": "6",
+          "value": "7",
           "detail": "Instituições em Sirajganj e Kushtia"
         },
         {
           "label": "Capital Direto Aplicado",
-          "value": "৳106,100",
+          "value": "৳193,840",
           "detail": "100% destinado a materiais e refeições"
         },
         {
@@ -1158,6 +1158,15 @@
       "date_range": "2026-03-18",
       "need": "",
       "outcome": ""
+    },
+    "madrasa-renovation-first-floor-extension": {
+      "name": "Reforma da Madraza e Ampliação do Primeiro Andar",
+      "geography": "Bangladesh (Programa de Desenvolvimento de Estudantes de Madraza)",
+      "category": "Apoio Mútuo Direto",
+      "status": "COMPLETED",
+      "date_range": "2026-08-18 → 2026-12 (Reserva Totalmente Distribuída)",
+      "need": "Materiais de construção e mão de obra para reforma da madraza e ampliação do primeiro andar.",
+      "outcome": "100% da reserva líquida anterior de ৳87,740 foi desembolsada na construção e reforma da madraza (৳0 em reserva)."
     }
   }
 }

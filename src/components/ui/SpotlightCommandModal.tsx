@@ -104,7 +104,7 @@ export default function SpotlightCommandModal({
             aria-label="Search campaigns, research studies, and audit ledger"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search 19 projects, 64 research articles, 12 news dispatches, Zakat, audit ledger..."
+            placeholder="Search 20 projects, 64 research articles, 13 news dispatches, Zakat, audit ledger..."
             className="w-full bg-transparent text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-tertiary)] focus:outline-none"
           />
           <span className="caption-4 font-mono text-[var(--ink-tertiary)] shrink-0">

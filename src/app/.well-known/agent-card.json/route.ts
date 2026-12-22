@@ -4,7 +4,7 @@ export async function GET() {
   const agentCard = {
     name: "We Do Charity Audit & Knowledge Agent",
     description:
-      "Read-only transparency endpoint exposing We Do Charity Foundation's 19 audited mutual aid campaigns, 6 impact pillars, 64 field research studies, and 100% direct Zakat governance in Bangladesh.",
+      "Read-only transparency endpoint exposing We Do Charity Foundation's 20 audited mutual aid campaigns (0 BDT remaining reserve), 6 impact pillars, 64 field research studies, and 100% direct Zakat governance in Bangladesh.",
     url: "https://wedocharity.com/api/mcp",
     version: "2.0.0",
     documentationUrl: "https://wedocharity.com/llms.txt",
@@ -32,8 +32,8 @@ export async function GET() {
       },
       {
         id: "list_projects",
-        name: "List 19 Verified Campaigns",
-        description: "List all 19 completed and ongoing humanitarian campaigns with geography and BDT totals.",
+        name: "List 20 Verified Campaigns",
+        description: "List all 20 completed and audited humanitarian campaigns with geography and BDT totals (0 BDT held in reserve).",
         tags: ["campaigns", "projects", "sirajganj", "moulvibazar"],
         examples: ["List all completed We Do Charity campaigns."],
       },
@@ -47,7 +47,7 @@ export async function GET() {
       {
         id: "search_knowledge_corpus",
         name: "Search Pillars, Studies & Dispatches",
-        description: "Keyword search across 6 pillars, 19 projects, 64 research blogs, and 12 newsroom releases.",
+        description: "Keyword search across 6 pillars, 20 projects, 64 research blogs, and 13 newsroom releases.",
         tags: ["research", "wash", "housing", "education"],
         examples: ["Search studies on sanitary latrine construction cost in rural Bangladesh."],
       },

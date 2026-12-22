@@ -40,7 +40,7 @@ export default function DashboardClient({
   initialSpent,
   locale = "en",
   h1 = "Live Transparency Ledger",
-  lead = "Every campaign budget, procurement expenditure, and earmarked Zakat reserve is reconciled publicly with zero administrative deduction.",
+  lead = "Every campaign budget and direct expenditure is reconciled publicly with ৳0 held in reserve and zero administrative deduction.",
   syncLabel = "Verify Online Slips",
   syncedLabel = "Ledger Verified",
   raisedLabel = "Raised",

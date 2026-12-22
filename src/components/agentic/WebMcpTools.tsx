@@ -43,7 +43,7 @@ export default function WebMcpTools() {
         name: "search_knowledge_corpus",
         title: "Search Campaigns, Pillars & Field Studies",
         description:
-          "Search We Do Charity's 19 campaigns, 6 impact pillars, 64 research studies, and 12 newsroom dispatches by keyword or district.",
+          "Search We Do Charity's 20 campaigns, 6 impact pillars, 64 research studies, and 13 newsroom dispatches by keyword or district.",
         inputSchema: {
           type: "object",
           properties: {

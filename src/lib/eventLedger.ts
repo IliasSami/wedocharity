@@ -38,6 +38,7 @@ function estimateProjectBeneficiaries(project: Record<string, unknown>): number 
     "rahela-chachi-house-construction": 1,
     "project-ramadan-2026": 120,
     "orphan-iftar-eid-gifts-ssc-2020-batch-collaboration": 6,
+    "madrasa-renovation-first-floor-extension": 0,
   };
 
   const id = String(project.id || "");

@@ -108,7 +108,7 @@ export function buildAtlasSeeds(): RawAtlasSeedNode[] {
       title: "We Do Charity Foundation",
       kind: "root",
       url: "/",
-      subtitle: `100% Direct Mutual Aid Collective • ৳${(stats.total_raised || 791976).toLocaleString()} BDT Raised Across 19 Verified Campaigns`,
+      subtitle: `100% Direct Mutual Aid Collective • ৳${(stats.total_raised || 791976).toLocaleString()} BDT Raised & Disbursed Across ${projects.length} Verified Campaigns`,
       metricLabel: "FOUNDATION ROOT",
       amountBdt: stats.total_raised || 791976,
     },
@@ -156,7 +156,7 @@ export function buildAtlasSeeds(): RawAtlasSeedNode[] {
       url: "/annual-report",
       subtitle: "Full multi-year campaign ledger and Zakat reconciliation.",
       metricLabel: "AUDIT REPORT",
-      amountBdt: stats.total_spent || 704236,
+      amountBdt: stats.total_spent || 791976,
     },
     {
       key: "page:zakat",

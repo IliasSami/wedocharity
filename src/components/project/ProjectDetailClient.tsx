@@ -130,8 +130,8 @@ export default function ProjectDetailClient({
       const bulbs = Math.max(1, Math.floor(amount / 600));
       return t.ctxEducation.replace("{n}", String(bulbs));
     }
-    const raised = Number(project.raised_bdt) || 25000;
-    const percent = Math.min(Math.round((amount / raised) * 100), 100);
+    const base = Number(project.spent_bdt) || Number(project.raised_bdt) || 25000;
+    const percent = Math.min(Math.round((amount / base) * 100), 100);
     return t.ctxShelter.replace("{n}", String(Math.max(1, percent)));
   };
 
@@ -537,15 +537,15 @@ export default function ProjectDetailClient({
                     </div>
                   </li>
                 )}
-                {project.raised_bdt && (
+                {(Number(project.spent_bdt) > 0 || Number(project.raised_bdt) > 0) && (
                   <li className="flex items-start gap-3">
                     <Heart className="h-4 w-4 text-[var(--accent-emerald)] mt-1 shrink-0" />
                     <div>
                       <span className="caption-4 text-[var(--ink-tertiary)] block">
-                        {t.totalDeployments}
+                        {Number(project.raised_bdt) > 0 ? t.totalDeployments : t.directFieldSpendLabel}
                       </span>
                       <span className="title-3 font-mono text-[var(--accent-emerald)]">
-                        ৳{Number(project.raised_bdt).toLocaleString()}
+                        ৳{(Number(project.raised_bdt) > 0 ? Number(project.raised_bdt) : Number(project.spent_bdt)).toLocaleString()}
                       </span>
                     </div>
                   </li>

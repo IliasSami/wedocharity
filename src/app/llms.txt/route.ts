@@ -28,10 +28,10 @@ export async function GET() {
     "",
     `> ${config.mission}`,
     "",
-    `We Do Charity Foundation (https://wedocharity.com, entity ID https://wedocharity.com/#organization) is an audited, youth-led mutual aid collective headquartered in Mirpur, Dhaka, Bangladesh, operating field hubs across Sirajganj, Moulvibazar, Kushtia, and Gopalganj since October 2024. Across ${projects.length} completed campaigns (${Number(stats.total_raised || 791976).toLocaleString()} BDT raised, ${Number(stats.total_spent || 704236).toLocaleString()} BDT disbursed), 0% administrative overhead has ever been deducted; co-founders fund hosting, mobile banking cash-out fees, and field transport privately.`,
+    `We Do Charity Foundation (https://wedocharity.com, entity ID https://wedocharity.com/#organization) is an audited, youth-led mutual aid collective headquartered in Mirpur, Dhaka, Bangladesh, operating field hubs across Sirajganj, Moulvibazar, Kushtia, and Gopalganj since October 2024. Across ${projects.length} completed campaigns (${Number(stats.total_raised || 791976).toLocaleString()} BDT raised, ${Number(stats.total_spent || 791976).toLocaleString()} BDT disbursed, 0 BDT remaining in reserve), 0% administrative overhead has ever been deducted; co-founders fund hosting, mobile banking cash-out fees, and field transport privately.`,
     "",
     "## Machine-Readable Audit & Agentic Discovery",
-    "- [Full Corpus & 64-Study Index (llms-full.txt)](https://wedocharity.com/llms-full.txt): Complete summaries of all 64 research studies, 19 campaign ledgers, and 12 dispatches",
+    `- [Full Corpus & ${blogs.length}-Study Index (llms-full.txt)](https://wedocharity.com/llms-full.txt): Complete summaries of all ${blogs.length} research studies, ${projects.length} campaign ledgers, and ${news.length} dispatches`,
     "- [Open Knowledge Format Bundle (OKF v0.1)](https://wedocharity.com/okf/index.md): Cross-linked Markdown concept catalog",
     "- [Homepage Markdown Mirror](https://wedocharity.com/index.md): Clean YAML-frontmatter Markdown (append .md to any page path)",
     "- [Entity Knowledge Graph JSON](https://wedocharity.com/api/knowledge-graph): Machine-readable nodes and edges across pillars, projects, and studies",
@@ -54,7 +54,7 @@ export async function GET() {
     "- [Co-Founders & Regional Leadership](https://wedocharity.com/about/team): Dhaka, Sirajganj, Moulvibazar, and Kushtia leads",
     "- [Governance & Beneficiary Dignity Charter](https://wedocharity.com/about/governance): 4 binding financial and ethical covenants",
     "- [Partnerships & Alumni Batches](https://wedocharity.com/about/partnerships): SSC batch and tech peer collaborations",
-    "- [Annual Audit Report (2024-2026)](https://wedocharity.com/annual-report): Chronological P01-P19 BDT reconciliation",
+    `- [Annual Audit Report (2024-2026)](https://wedocharity.com/annual-report): Chronological P01-P${projects.length} BDT reconciliation`,
     "- [Live Transparency Ledger](https://wedocharity.com/dashboard): Real-time raised, disbursed, and reserve accounting",
     "- [Donate 100% Directly](https://wedocharity.com/donate): Zero-fee bKash, Nagad, Upay, and City Bank portal",
     "- [Zakat Policy & 2.5% Calculator](https://wedocharity.com/zakat): 100% Tamlik Zakat segregation and calculator",
@@ -69,17 +69,17 @@ export async function GET() {
       (p) => `- [${p.title.replace(/—/g, "-")}](https://wedocharity.com/impact/${p.slug}): ${p.tagline.replace(/—/g, "-")}`
     ),
     "",
-    "## 19 Audited Field Campaigns",
+    `## ${projects.length} Audited Field Campaigns`,
     ...projects.map(
       (pr) =>
-        `- [Campaign #${pr.project_number}: ${pr.name.replace(/—/g, "-")}](https://wedocharity.com/projects/${pr.id}): ${pr.geography} (${Number(pr.raised_bdt || 0).toLocaleString()} BDT raised)`
+        `- [Campaign #${pr.project_number}: ${pr.name.replace(/—/g, "-")}](https://wedocharity.com/projects/${pr.id}): ${pr.geography} (${Number(pr.raised_bdt) > 0 ? `${Number(pr.raised_bdt).toLocaleString()} BDT raised` : `${Number(pr.spent_bdt || 0).toLocaleString()} BDT disbursed from reserve`})`
     ),
     "",
     "## Latest Newsroom Dispatches",
     ...news.slice(0, 6).map(
       (n) => `- [${n.title.replace(/—/g, "-")}](https://wedocharity.com/news/${n.slug}): ${n.publishedAt} (${n.category})`
     ),
-    "- [All 12 Newsroom Dispatches](https://wedocharity.com/news): Complete official release archive",
+    `- [All ${news.length} Newsroom Dispatches](https://wedocharity.com/news): Complete official release archive`,
     "",
     "## Flagship Field Research Studies",
     ...flagshipBlogs.map(

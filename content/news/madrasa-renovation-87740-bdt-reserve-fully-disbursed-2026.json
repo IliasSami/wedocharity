@@ -1,0 +1,60 @@
+{
+  "id": "news-13",
+  "slug": "madrasa-renovation-87740-bdt-reserve-fully-disbursed-2026",
+  "title": "87,740 BDT Reserve Fully Disbursed Into Madrasa Renovation & First-Floor Extension: Remaining Cash Balance Now 0 BDT",
+  "subtitle": "Campaign #20 clears the entire historical net reserve into on-site construction materials and labor with zero double-counting and 0% overhead.",
+  "dateline": "DHAKA",
+  "location": "Bangladesh (Madrassah Student Development Program)",
+  "publishedAt": "2026-12-23",
+  "updatedAt": "2026-12-23",
+  "category": "Audit Notice",
+  "author": "Ilias Ahmed",
+  "pillarSlug": "community-development-education",
+  "primaryKeyword": "we do charity madrasa renovation 87740 reserve disbursement",
+  "secondaryKeywords": [
+    "zero reserve balance charity ledger bangladesh",
+    "madrasa first floor extension construction fund",
+    "campaign 20 reserve reconciliation 2026",
+    "zero double counting nonprofit accounting"
+  ],
+  "heroImage": "/projects/project-15/field-frame.jpg",
+  "heroAlt": "Students studying inside the rural Hifzkhana hall supported by We Do Charity",
+  "galleryImages": [
+    "/projects/project-15/field-frame.jpg",
+    "/projects/project-1/122097961358572098.webp"
+  ],
+  "relatedProjectIds": [
+    "madrasa-renovation-first-floor-extension",
+    "project-ramadan-2025",
+    "madrasa-loudspeaker-for-hifz"
+  ],
+  "relatedBlogSlugs": [
+    "git-backed-json-ledgers-immutable-ngo-accounting",
+    "founder-funded-zero-overhead-charity-architecture",
+    "rural-madrasa-classroom-lighting-load-shedding-bangladesh",
+    "reconciling-multi-project-beneficiary-counts-without-double-counting"
+  ],
+  "excerpt": "We Do Charity has disbursed its entire 87,740 BDT net reserve into Campaign #20 (Madrasa Renovation & First-Floor Extension), bringing lifetime raised and spent totals into exact 791,976 BDT parity (0 BDT remaining).",
+  "directSummary": "DHAKA: As of December 23, 2026, We Do Charity Foundation holds 0 BDT in reserve. The full 87,740 BDT historical net balance (791,976 BDT raised minus 704,236 BDT prior direct spend) has been logged under Campaign #20 (Madrasa Renovation & First-Floor Extension) with raised_bdt set to 0 BDT to prevent double-counting original donors, bringing total direct disbursement to 791,976 BDT across 20 campaigns.",
+  "highlights": [
+    "0 BDT held in reserve as of December 23, 2026: 791,976 BDT raised equals 791,976 BDT directly disbursed across 20 audited campaigns.",
+    "40,000 BDT initial deployment toward on-site labor and construction materials documented in the August 18, 2026 public Facebook update (0 BDT balance at that milestone).",
+    "47,740 BDT residual reserve balance logged per co-founder confirmation to close out the full 87,740 BDT reserve into the madrasa build.",
+    "Zero double-counting: Campaign #20 records 0 BDT in new funds raised because all 87,740 BDT originated from Campaign #10 Ramadan 2025 funds net of 2,060 BDT in early overrun offsets."
+  ],
+  "content": "We Do Charity Foundation has completed a full reconciliation of its historical net reserve under [Campaign #20: Madrasa Renovation & First-Floor Extension](/projects/madrasa-renovation-first-floor-extension). All **87,740 BDT** previously carried as an unspent balance across the ledger has been distributed toward madrasa renovation and first-floor extension construction. Consolidated foundation totals now stand at **791,976 BDT raised**, **791,976 BDT directly disbursed**, **0 BDT held in reserve**, and **0 BDT (0%) in administrative overhead**.\n\n## Exact arithmetic reconciling Campaigns #1 through #20\n\nEarlier audit snapshots across 19 campaigns reflected **791,976 BDT raised** and **704,236 BDT spent**, producing an **87,740 BDT** net reserve balance derived from [Project Ramadan 2025](/projects/project-ramadan-2025)'s remaining 89,800 BDT minus 2,060 BDT in early campaign overruns covered on Campaigns #5 (-570 BDT), #7 (-1,040 BDT), and #8 (-450 BDT).\n\nBy recording Campaign #20 as a reserve transfer with `raised_bdt: 0` and `spent_bdt: 87,740`, total lifetime donations remain accurately anchored at **791,976 BDT** without inflating totals through double-counting, while total field disbursement rises to **791,976 BDT** and the remaining reserve closes at **0 BDT**.\n\n## Public Facebook milestone and private group record note\n\nIn the August 18, 2026 public video update published under the [Project \"Madrassah Student Development\" Facebook album](https://www.facebook.com/media/set/?vanity=wedocharitywork&set=a.122194266038572098) ([video permalink](https://www.facebook.com/wedocharitywork/videos/2159789007939909/)), We Do Charity confirmed an initial **40,000 BDT** deployed 100% into on-site labor and construction materials for the madrasa renovation and first-floor extension, reporting a **0 BDT** available balance at that milestone. The remaining **47,740 BDT** reserve clearance is logged per December 2026 co-founder confirmation. Additional posts inside the private We Do Charity Facebook group are member-only; itemized vendor receipts can be appended to the open Git ledger whenever made public.\n\n## Full ledger verification\n\nAuditors and donors can verify the updated 20-campaign schedule on the [annual impact and financial audit report](/annual-report), the [live transparency ledger](/dashboard), or programmatically through `/api/knowledge-graph`, `/api/mcp`, and `/llms-full.txt`.",
+  "faqs": [
+    {
+      "question": "How much money does We Do Charity currently hold in reserve?",
+      "answer": "0 BDT. Following the disbursement of 87,740 BDT into Campaign #20 (Madrasa Renovation & First-Floor Extension), total raised (791,976 BDT) equals total disbursed (791,976 BDT)."
+    },
+    {
+      "question": "Why did total raised stay at 791,976 BDT when Campaign #20 was added?",
+      "answer": "Campaign #20 spent funds drawn from the previously held net reserve originating from Campaign #10 Ramadan 2025 rather than a separate new fundraiser. Recording raised_bdt as 0 BDT prevents double-counting donations."
+    },
+    {
+      "question": "Can further funds be contributed toward continuing madrasa construction?",
+      "answer": "Yes. Any new donations contributed for additional construction phases will be tracked cleanly as new raised and disbursed entries on the public ledger."
+    }
+  ]
+}

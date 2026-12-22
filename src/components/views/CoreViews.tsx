@@ -26,6 +26,7 @@ import {
 import { buildPageMetadata } from "@/lib/seoMetadata";
 import { OFFICIAL_YOUTUBE_VIDEOS } from "@/lib/entityNetwork";
 import { localizeHref, type LocaleCode } from "@/lib/i18n/config";
+import { getUiMicroStrings } from "@/lib/i18n/uiStrings";
 import {
   getLocalizedPillar,
   getLocalizedProject,
@@ -729,6 +730,7 @@ export function getAnnualReportMetadata(locale: LocaleCode = "en"): Metadata {
 
 export function AnnualReportView({ locale = "en" }: { locale?: LocaleCode }) {
   const dict = getSiteDictionary(locale);
+  const ms = getUiMicroStrings(locale);
   const arp = dict.pages.annualReport;
   const stats = getGlobalStats();
   const projects = [...getProjects()]
@@ -795,7 +797,9 @@ export function AnnualReportView({ locale = "en" }: { locale?: LocaleCode }) {
               <p className="heading-4 font-mono text-[var(--ink-primary)] mt-1" dir="ltr">
                 ৳{netReserve.toLocaleString()}
               </p>
-              <span className="caption-5 text-[var(--ink-secondary)]">Zakat Tamlik Pool</span>
+              <span className="caption-5 text-[var(--ink-secondary)]">
+                {netReserve === 0 ? ms.reserveNote : "Zakat Tamlik Pool"}
+              </span>
             </div>
             <div className="surface-card rounded-3xl p-6">
               <span className="caption-4 text-[var(--ink-tertiary)]">{arp.overheadLabel}</span>

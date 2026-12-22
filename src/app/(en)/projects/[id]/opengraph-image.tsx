@@ -28,7 +28,9 @@ export default async function Image({
       project?.need ||
       "100% direct grassroots mutual aid campaign verified on the ground in Bangladesh.",
     badgeLeft: project
-      ? `Raised: ৳${(Number(project.raised_bdt) || 0).toLocaleString()} BDT`
+      ? Number(project.raised_bdt) > 0
+        ? `Raised: ৳${(Number(project.raised_bdt) || 0).toLocaleString()} BDT`
+        : `Disbursed: ৳${(Number(project.spent_bdt) || 0).toLocaleString()} BDT (Reserve)`
       : "Open Ledger",
     badgeRight: `Status: ${project?.status || "VERIFIED"}`,
   });

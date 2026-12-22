@@ -49,6 +49,7 @@ const PROJECT_HUB_MAP: Record<string, string> = {
   "rahela-chachi-house-construction": "sirajganj",
   "project-ramadan-2026": "sirajganj",
   "orphan-iftar-eid-gifts-ssc-2020-batch-collaboration": "sirajganj",
+  "madrasa-renovation-first-floor-extension": "sirajganj",
 };
 
 function classifyHubKey(id: string, geography: string): string {
@@ -718,7 +719,7 @@ export default function BangladeshImpactDiorama3D({
               ref={mountRef}
               className="w-full h-full cursor-grab active:cursor-grabbing"
               role="img"
-              aria-label="Interactive 3D map of We Do Charity regional hubs and 19 verified campaigns across Bangladesh"
+              aria-label="Interactive 3D map of We Do Charity regional hubs and 20 verified campaigns across Bangladesh"
             />
           ) : (
             <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center">

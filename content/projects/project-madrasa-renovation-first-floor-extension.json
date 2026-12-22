@@ -1,0 +1,34 @@
+{
+  "id": "madrasa-renovation-first-floor-extension",
+  "project_number": 20,
+  "name": "Madrasa Renovation & First-Floor Extension",
+  "name_bn": "মাদ্রাসা সংস্কার ও দোতলা সম্প্রসারণ",
+  "date_range": "2026-08-18 → 2026-12 (Reserve Fully Disbursed)",
+  "date_range_bn": "১৮ আগস্ট ২০২৬ → ডিসেম্বর ২০২৬ (রিজার্ভ সম্পূর্ণ বিতরণকৃত)",
+  "raised_bdt": 0,
+  "reserve_transfer_bdt": 87740,
+  "public_fb_update_deployed_bdt": 40000,
+  "spent_bdt": 87740,
+  "status": "COMPLETED",
+  "geography": "Bangladesh (Madrassah Student Development program)",
+  "geography_bn": "বাংলাদেশ (মাদ্রাসা ছাত্র উন্নয়ন কার্যক্রম)",
+  "beneficiaries": "Resident and day madrasa students (no double-count against Campaigns #1, #8, #14, and #15)",
+  "beneficiaries_bn": "আবাসিক ও অনাবাসিক মাদ্রাসার শিক্ষার্থীবৃন্দ (প্রকল্প #১, #৮, #১৪ ও #১৫ এর সাথে দ্বৈত গণনা মুক্ত)",
+  "beneficiary_count": 0,
+  "need": "On-site construction materials and labor for madrasa renovation and first-floor extension.",
+  "need_bn": "মাদ্রাসা সংস্কার ও প্রথম তলার সম্প্রসারণের জন্য নির্মাণ সামগ্রী এবং শ্রম ব্যয়।",
+  "outcome": "100% of We Do Charity's previously held 87,740 BDT net reserve balance has been fully disbursed toward madrasa renovation and first-floor extension construction (0 BDT remaining in reserve, zero overhead).",
+  "outcome_bn": "উই ডু চ্যারিটির পূর্বের সংরক্ষিত ৮৭,৭৪০ টাকার সম্পূর্ণ নেট রিজার্ভ তহবিল মাদ্রাসা সংস্কার ও দোতলা সম্প্রসারণ কাজে ১০০% বিতরণ করা হয়েছে (বর্তমানে রিজার্ভ ০ টাকা, প্রশাসনিক ব্যয় ০%)।",
+  "source_facebook_post": "https://www.facebook.com/wedocharitywork/videos/2159789007939909/",
+  "source_facebook_album": "https://www.facebook.com/media/set/?vanity=wedocharitywork&set=a.122194266038572098",
+  "expense_breakdown": {
+    "aug_2026_public_fb_update_materials_and_labor": 40000,
+    "remaining_reserve_disbursed_to_madrasa_build": 47740
+  },
+  "accounting_note": "Funded 100% from We Do Charity's existing net reserve balance (89,800 BDT remaining from Campaign #10 Ramadan 2025 minus 2,060 BDT in founder-covered campaign overruns on Campaigns #5, #7, and #8 = 87,740 BDT). raised_bdt is recorded as 0 to prevent double-counting original donor contributions already counted in Campaign #10 (204,509 BDT). Net organizational reserve is now 0 BDT.",
+  "full_story_html": "\n<h2>Clearing the 87,740 BDT Reserve Into Madrasa Construction</h2>\n<p>We Do Charity Foundation has fully disbursed its entire remaining <strong>87,740 BDT net reserve balance</strong> into the renovation and first-floor extension of the madrasa under the <em>Project \"Madrassah Student Development\"</em> program. As of December 2026, <strong>0 BDT remains held in reserve</strong> across the foundation's consolidated ledger: <strong>791,976 BDT raised</strong> and <strong>791,976 BDT directly disbursed</strong> with 0% administrative overhead.</p>\n\n<h2>Why New Donations Show as 0 BDT (Zero Double-Counting)</h2>\n<p>Following standard transparent accounting, this campaign logs <code>raised_bdt: 0</code> and <code>spent_bdt: 87,740 BDT</code> because the cash deployed here came from donor funds previously counted under <a href=\"/projects/project-ramadan-2025\">Campaign #10: Project Ramadan 2025</a> (204,509 BDT raised, 114,709 BDT initial ration and tailoring spend, leaving 89,800 BDT) net of 2,060 BDT in early carpentry and delivery overruns absorbed on Campaigns #5 (570 BDT), #7 (1,040 BDT), and #8 (450 BDT). Recording a reserve transfer as a new raise would falsely inflate lifetime donations to 879,716 BDT; keeping lifetime raised at <strong>791,976 BDT</strong> keeps the ledger mathematically accurate to the single Taka.</p>\n\n<h2>Public Facebook Documentation &amp; Disbursement Summary</h2>\n<p>In the August 18, 2026 public video update inside the <a href=\"https://www.facebook.com/media/set/?vanity=wedocharitywork&amp;set=a.122194266038572098\" target=\"_blank\" rel=\"noopener noreferrer\">Project \"Madrassah Student Development\" Facebook album</a> (<a href=\"https://www.facebook.com/wedocharitywork/videos/2159789007939909/\" target=\"_blank\" rel=\"noopener noreferrer\">watch construction update video</a>), We Do Charity reported the initial milestone:</p>\n<ul class=\"list-disc pl-6 mb-6\">\n  <li><strong>August 18, 2026 public milestone:</strong> 40,000 BDT deployed directly toward on-site labor and construction materials (0 BDT available balance reported at that milestone).</li>\n  <li><strong>Remaining reserve deployment (co-founder confirmed, December 2026):</strong> 47,740 BDT from the residual reserve pool disbursed to complete the full 87,740 BDT reserve clearance into the madrasa build.</li>\n  <li><strong>Administrative overhead:</strong> 0 BDT (0%).</li>\n</ul>\n<p>Additional construction-phase notes shared inside the private <a href=\"https://www.facebook.com/groups/wedocharity/\" target=\"_blank\" rel=\"noopener noreferrer\">We Do Charity Facebook group</a> (570 members) are access-restricted to group members. Further itemized material and labor receipts can be attached directly to this Git-backed audit entry as they are published publicly. Any future building phases beyond the cleared reserve will be logged as separately funded appeals.</p>\n\n<h2>Frequently Asked Questions</h2>\n<div class=\"faq-section bg-gray-50 dark:bg-gray-900 p-6 rounded-2xl my-8\">\n  <h3 class=\"font-bold text-lg mb-2\">Does We Do Charity still hold any reserve balance?</h3>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: No. Following the 87,740 BDT madrasa renovation and first-floor extension disbursement, total funds raised (791,976 BDT) equal total funds disbursed (791,976 BDT), leaving a 0 BDT reserve balance.</p>\n\n  <h3 class=\"font-bold text-lg mb-2\">Why is Raised listed as 0 BDT while Disbursed is 87,740 BDT?</h3>\n  <p class=\"text-gray-600 dark:text-gray-400 mb-4\">A: Those 87,740 BDT were transferred from the previously collected Campaign #10 Ramadan 2025 pool (after accounting for 2,060 BDT in founder-covered overruns on Campaigns #5, #7, and #8). Listing 0 BDT in new funds raised avoids double-counting donors.</p>\n\n  <h3 class=\"font-bold text-lg mb-2\">How does this connect to earlier madrasa campaigns?</h3>\n  <p class=\"text-gray-600 dark:text-gray-400\">A: It continues our multi-year facility support documented in <a href=\"/projects/sirajganj-family-madrasa-eid-packages\">Campaign #1</a>, <a href=\"/projects/madrasa-second-support-kushtia\">Campaign #6</a>, <a href=\"/projects/sirajganj-madrasa-bookshelf-bedding-feast\">Campaign #8</a>, <a href=\"/projects/madrasa-led-lights-eid-ul-adha-children\">Campaign #14</a>, and <a href=\"/projects/madrasa-loudspeaker-for-hifz\">Campaign #15</a>.</p>\n</div>\n",
+  "url": "/projects/madrasa-renovation-first-floor-extension",
+  "images": [
+    "/projects/project-15/field-frame.jpg"
+  ]
+}

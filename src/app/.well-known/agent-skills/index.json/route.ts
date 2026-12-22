@@ -9,7 +9,7 @@ export async function GET() {
         name: "query-entity-knowledge-graph",
         type: "query",
         description:
-          "Retrieve the complete JSON-LD Entity Knowledge Graph linking all 19 audited campaigns, 6 impact pillars, regional hubs, 64 research articles, and 12 dispatches.",
+          "Retrieve the complete JSON-LD Entity Knowledge Graph linking all 20 audited campaigns, 6 impact pillars, regional hubs, 64 research articles, and 13 dispatches.",
         url: "https://wedocharity.com/api/knowledge-graph",
       },
       {

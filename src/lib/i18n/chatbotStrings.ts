@@ -77,7 +77,7 @@ export const CHATBOT_TEMPLATES: Record<LocaleCode, ChatbotReplyTemplates> = {
     zakatText:
       "100% Direct Zakat (Tamlik): On ৳{base} BDT of net zakatable assets, your 2.5% annual Zakat is ৳{due} BDT. Founders cover all cash-out, hosting, and travel costs personally so 100% (৳{due} BDT) reaches verified households. Adjust the live calculator below:",
     zakatLinkPolicy: "Zakat Policy & Direct Calculator",
-    zakatLinkPolicySub: "100% Tamlik segregation & Ramadan reserves",
+    zakatLinkPolicySub: "100% Tamlik segregation (৳0 held in reserve)",
     zakatLinkR18: "Campaign #18: Ramadan 2026 Zakat (৳85,800)",
     zakatLinkR18Sub: "Day-1 Sirajganj food & clothing audit",
     zakatLinkDonate: "Fulfill Zakat Now (0% Cut)",
@@ -95,9 +95,9 @@ export const CHATBOT_TEMPLATES: Record<LocaleCode, ChatbotReplyTemplates> = {
     donateLinkLedger: "Inspect Live Transparency Ledger",
     donateLinkLedgerSub: "৳{raised} BDT verified across {count} drives",
     overheadText:
-      "Across {count} completed campaigns (Oct 2024 - 2026), We Do Charity raised ৳{raised} BDT and disbursed ৳{spent} BDT directly with ring-fenced Zakat reserves. Administrative overhead is strictly ৳0 (0%): founders pay hosting, bKash/Nagad fees, and field travel privately, including ৳2,060 BDT in carpentry overruns.",
+      "Across {count} completed campaigns (Oct 2024 - 2026), We Do Charity raised ৳{raised} BDT and disbursed ৳{spent} BDT directly (৳0 held in reserve after Campaign #20 Madrasa Renovation). Administrative overhead is strictly ৳0 (0%): founders pay hosting, bKash/Nagad fees, and field travel privately, including ৳2,060 BDT in carpentry overruns.",
     overheadLinkReport: "2024-2026 Annual Financial Audit Report",
-    overheadLinkReportSub: "Chronological P01-P19 reconciliation table",
+    overheadLinkReportSub: "Chronological P01-P20 reconciliation table",
     overheadLinkGov: "Governance & Beneficiary Dignity Charter",
     overheadLinkGovSub: "4 binding articles & Git-backed JSON trail",
     overheadLinkDash: "Live Ledger Dashboard",
@@ -129,8 +129,8 @@ export const CHATBOT_TEMPLATES: Record<LocaleCode, ChatbotReplyTemplates> = {
     searchMatchStudy:
       "Most relevant verified impact hubs and empirical field studies from our knowledge graph:",
     fallbackText:
-      "We Do Charity runs {count} audited campaigns (৳{raised} BDT raised, 0% overhead) across Sirajganj, Moulvibazar, Kushtia, Gopalganj, and Dhaka, backed by 6 impact pillars and 76 studies/dispatches. Ask about Zakat, bKash/Nagad, districts, beneficiary cases (Tara Banu, Dukhuni Aunty, Omar Faruk), or nominations:",
-    fallbackLinkProjects: "Explore All 19 Verified Campaigns",
+      "We Do Charity runs {count} audited campaigns (৳{raised} BDT raised, 0% overhead) across Sirajganj, Moulvibazar, Kushtia, Gopalganj, and Dhaka, backed by 6 impact pillars and 77 studies/dispatches. Ask about Zakat, bKash/Nagad, districts, beneficiary cases (Tara Banu, Dukhuni Aunty, Omar Faruk), or nominations:",
+    fallbackLinkProjects: "Explore All 20 Verified Campaigns",
     fallbackLinkProjectsSub: "Itemized budgets & field photos",
     fallbackLinkPillars: "Six Humanitarian Impact Pillars",
     fallbackLinkPillarsSub: "Housing, WASH, Zakat, Winter & Education",
@@ -151,7 +151,7 @@ export const CHATBOT_TEMPLATES: Record<LocaleCode, ChatbotReplyTemplates> = {
     zakatText:
       "১০০% সরাসরি যাকাত (তামলিক): ৳{base} টাকা যাকাতযোগ্য সম্পদে আপনার ২.৫% বার্ষিক যাকাত ৳{due} টাকা। ক্যাশ-আউট, হোস্টিং ও যাতায়াত খরচ প্রতিষ্ঠাতারা নিজেরা বহন করেন, ফলে পুরো ৳{due} টাকাই যাচাইকৃত পরিবারের হাতে পৌঁছায়। নিচের স্লাইডারে হিসাব করুন:",
     zakatLinkPolicy: "যাকাত নীতিমালা ও সরাসরি ক্যালকুলেটর",
-    zakatLinkPolicySub: "১০০% তামলিক নীতি ও রমজান রিজার্ভ",
+    zakatLinkPolicySub: "১০০% তামলিক নীতি (রিজার্ভ ৳০)",
     zakatLinkR18: "ক্যাম্পেইন #১৮: রমজান ২০২৬ যাকাত (৳৮৫,৮০০)",
     zakatLinkR18Sub: "সিরাজগঞ্জে ১ম রমজানের খাদ্য ও বস্ত্র অডিট",
     zakatLinkDonate: "০% খরচে যাকাত পাঠান",
@@ -169,9 +169,9 @@ export const CHATBOT_TEMPLATES: Record<LocaleCode, ChatbotReplyTemplates> = {
     donateLinkLedger: "লাইভ স্বচ্ছতা লেজার দেখুন",
     donateLinkLedgerSub: "{count}টি প্রকল্পে ৳{raised} টাকা যাচাইকৃত",
     overheadText:
-      "{count}টি সম্পন্ন প্রকল্পে (অক্টোবর ২০২৪ - ২০২৬) উই ডু চ্যারিটি ৳{raised} টাকা সংগ্রহ ও ৳{spent} টাকা সরাসরি বিতরণ করেছে এবং যাকাত তহবিল সংরক্ষিত রেখেছে। প্রশাসনিক ব্যয় সম্পূর্ণ ৳০ (০%): হোস্টিং, ক্যাশ-আউট ফি, যাতায়াত ও ৳২,০৬০ টাকার অতিরিক্ত নির্মাণ ব্যয় প্রতিষ্ঠাতারা ব্যক্তিগতভাবে বহন করেন।",
+      "{count}টি সম্পন্ন প্রকল্পে (অক্টোবর ২০২৪ - ২০২৬) উই ডু চ্যারিটি ৳{raised} টাকা সংগ্রহ এবং ৳{spent} টাকা সরাসরি বিতরণ করেছে (প্রকল্প #২০ মাদ্রাসা নির্মাণে বিতরণের পর রিজার্ভ ৳০)। প্রশাসনিক ব্যয় সম্পূর্ণ ৳০ (০%): হোস্টিং, ক্যাশ-আউট ফি, যাতায়াত ও ৳২,০৬০ টাকার অতিরিক্ত নির্মাণ ব্যয় প্রতিষ্ঠাতারা ব্যক্তিগতভাবে বহন করেন।",
     overheadLinkReport: "২০২৪-২০২৬ বার্ষিক আর্থিক অডিট রিপোর্ট",
-    overheadLinkReportSub: "P01-P19 পূর্ণাঙ্গ হিসাব বিবরণী",
+    overheadLinkReportSub: "P01-P20 পূর্ণাঙ্গ হিসাব বিবরণী",
     overheadLinkGov: "গভর্ন্যান্স ও মর্যাদা সনদ",
     overheadLinkGovSub: "৪টি বাধ্যতামূলক নীতি ও গিট লেজার",
     overheadLinkDash: "লাইভ লেজার ড্যাশবোর্ড",
@@ -203,8 +203,8 @@ export const CHATBOT_TEMPLATES: Record<LocaleCode, ChatbotReplyTemplates> = {
     searchMatchStudy:
       "আমাদের নলেজ গ্রাফ থেকে সবচেয়ে প্রাসঙ্গিক যাচাইকৃত হাব ও গবেষণা প্রবন্ধ:",
     fallbackText:
-      "উই ডু চ্যারিটি {count}টি নিরীক্ষিত প্রকল্প (৳{raised} টাকা সংগৃহীত, ০% ওভারহেড), ৬টি ইমপ্যাক্ট পিলার ও ৭৬টি গবেষণা/নিউজ পরিচালনা করে। যাকাত, বিকাশ/নগদ, জেলা (সিরাজগঞ্জ, মৌলভীবাজার), তারা বানু, দুখুনি আন্টি, ওমর ফারুক বা মনোনয়ন সম্পর্কে জিজ্ঞাসা করুন:",
-    fallbackLinkProjects: "সকল ১৯টি যাচাইকৃত প্রকল্প দেখুন",
+      "উই ডু চ্যারিটি {count}টি নিরীক্ষিত প্রকল্প (৳{raised} টাকা সংগৃহীত, ০% ওভারহেড), ৬টি ইমপ্যাক্ট পিলার ও ৭৭টি গবেষণা/নিউজ পরিচালনা করে। যাকাত, বিকাশ/নগদ, জেলা (সিরাজগঞ্জ, মৌলভীবাজার), তারা বানু, দুখুনি আন্টি, ওমর ফারুক বা মনোনয়ন সম্পর্কে জিজ্ঞাসা করুন:",
+    fallbackLinkProjects: "সকল ২০টি যাচাইকৃত প্রকল্প দেখুন",
     fallbackLinkProjectsSub: "বিস্তারিত বাজেট ও মাঠের ছবি",
     fallbackLinkPillars: "৬টি মানবিক ইমপ্যাক্ট পিলার",
     fallbackLinkPillarsSub: "আবাসন, স্যানিটেশন, যাকাত ও শিক্ষা",
@@ -225,7 +225,7 @@ export const CHATBOT_TEMPLATES: Record<LocaleCode, ChatbotReplyTemplates> = {
     zakatText:
       "زكاة مباشرة 100% (تمليك): على أصول خاضعة للزكاة قدرها ৳{base} تاكا، تبلغ زكاتك السنوية 2.5% نحو ৳{due} تاكا. يتحمل المؤسسون جميع رسوم السحب والاستضافة والتنقل شخصياً ليصل كامل مبلغ ৳{due} إلى الأسر المستحقة:",
     zakatLinkPolicy: "سياسة الزكاة والحاسبة المباشرة",
-    zakatLinkPolicySub: "عزل كامل لأموال التمليك واحتياطيات رمضان",
+    zakatLinkPolicySub: "عزل كامل لأموال التمليك (الاحتياطي ৳0)",
     zakatLinkR18: "الحملة #18: زكاة رمضان 2026 (৳85,800)",
     zakatLinkR18Sub: "تدقيق طرود اليوم الأول في سراج غانج",
     zakatLinkDonate: "أدِّ زكاتك الآن (0% خصم)",
@@ -243,9 +243,9 @@ export const CHATBOT_TEMPLATES: Record<LocaleCode, ChatbotReplyTemplates> = {
     donateLinkLedger: "السجل المالي المفتوح",
     donateLinkLedgerSub: "৳{raised} تاكا موثقة عبر {count} حملة",
     overheadText:
-      "عبر {count} حملة مكتملة (أكتوبر 2024 - 2026)، جمعت المؤسسة ৳{raised} تاكا وصرفت ৳{spent} تاكا مباشرة مع احتياطي زكاة معزول. النفقات الإدارية ৳0 (0%) تماماً، إذ يغطي المؤسسون الاستضافة والرسوم والتنقل شخصياً بما في ذلك تجاوز نجارة قدره ৳2,060 تاكا.",
+      "عبر {count} حملة مكتملة (أكتوبر 2024 - 2026)، جمعت المؤسسة ৳{raised} تاكا وصرفت ৳{spent} تاكا مباشرة (الاحتياطي ৳0 بعد الحملة #20 لترميم وتوسعة المدرسة). النفقات الإدارية ৳0 (0%) تماماً، إذ يغطي المؤسسون الاستضافة والرسوم والتنقل شخصياً بما في ذلك تجاوز نجارة قدره ৳2,060 تاكا.",
     overheadLinkReport: "تقرير التدقيق المالي السنوي 2024-2026",
-    overheadLinkReportSub: "جدول المطابقة الزمنية P01-P19",
+    overheadLinkReportSub: "جدول المطابقة الزمنية P01-P20",
     overheadLinkGov: "ميثاق الحوكمة وكرامة المستفيدين",
     overheadLinkGovSub: "4 مواد ملزمة وسجل JSON مفتوح على Git",
     overheadLinkDash: "لوحة السجل المباشر",
@@ -275,7 +275,7 @@ export const CHATBOT_TEMPLATES: Record<LocaleCode, ChatbotReplyTemplates> = {
     searchMatchStudy: "أكثر المحاور والدراسات الميدانية صلة من رسم المعرفة:",
     fallbackText:
       "تدير We Do Charity عدد {count} حملة مدققة (৳{raised} تاكا، 0% نفقات إدارية) و6 محاور و76 دراسة ونشرة. اسأل عن الزكاة أو bKash/Nagad أو المناطق أو الحالات الموثقة أو ترشيح أسرة:",
-    fallbackLinkProjects: "استعرض جميع الحملات الـ 19",
+    fallbackLinkProjects: "استعرض جميع الحملات الـ 20",
     fallbackLinkProjectsSub: "الميزانيات التفصيلية والصور الميدانية",
     fallbackLinkPillars: "المحاور الإنسانية الستة",
     fallbackLinkPillarsSub: "المأوى والصرف الصحي والزكاة والتعليم",
@@ -296,7 +296,7 @@ export const CHATBOT_TEMPLATES: Record<LocaleCode, ChatbotReplyTemplates> = {
     zakatText:
       "Zakat 100% Directo (Tamlik): sobre ৳{base} BDT en activos netos, su Zakat anual (2.5%) es ৳{due} BDT. Los fundadores cubren comisiones, hosting y viajes para que el 100% (৳{due}) llegue a hogares verificados:",
     zakatLinkPolicy: "Política Zakat y Calculadora",
-    zakatLinkPolicySub: "Segregación Tamlik y reservas de Ramadán",
+    zakatLinkPolicySub: "Segregación Tamlik (৳0 en reserva)",
     zakatLinkR18: "Campaña #18: Zakat Ramadán 2026 (৳85,800)",
     zakatLinkR18Sub: "Auditoría de raciones Día 1 en Sirajganj",
     zakatLinkDonate: "Cumplir Zakat (0% Comisión)",
@@ -316,7 +316,7 @@ export const CHATBOT_TEMPLATES: Record<LocaleCode, ChatbotReplyTemplates> = {
     overheadText:
       "En {count} campañas completadas (oct 2024 - 2026), We Do Charity recaudó ৳{raised} BDT y desembolsó ৳{spent} BDT directamente. El gasto administrativo es ৳0 (0%): los fundadores pagan hosting, comisiones y viajes, incluso ৳2,060 BDT de sobrecosto de carpintería.",
     overheadLinkReport: "Informe Anual de Auditoría 2024-2026",
-    overheadLinkReportSub: "Conciliación cronológica P01-P19",
+    overheadLinkReportSub: "Conciliación cronológica P01-P20",
     overheadLinkGov: "Carta de Gobernanza y Dignidad",
     overheadLinkGovSub: "4 artículos vinculantes y registro Git",
     overheadLinkDash: "Panel del Libro en Vivo",
@@ -345,8 +345,8 @@ export const CHATBOT_TEMPLATES: Record<LocaleCode, ChatbotReplyTemplates> = {
     searchMatchProj: "Registro verificado anclado en Campaña #{num} ({name}, ৳{raised} BDT en {geo}):",
     searchMatchStudy: "Pilares y estudios verificados más relevantes del grafo de conocimiento:",
     fallbackText:
-      "We Do Charity gestiona {count} campañas auditadas (৳{raised} BDT, 0% gastos admin), 6 pilares y 76 publicaciones. Pregunte por Zakat, bKash/Nagad, distritos, casos (Tara Banu, Dukhuni Aunty, Omar Faruk) o nominaciones:",
-    fallbackLinkProjects: "Ver las 19 Campañas Verificadas",
+      "We Do Charity gestiona {count} campañas auditadas (৳{raised} BDT, 0% gastos admin), 6 pilares y 77 publicaciones. Pregunte por Zakat, bKash/Nagad, distritos, casos (Tara Banu, Dukhuni Aunty, Omar Faruk) o nominaciones:",
+    fallbackLinkProjects: "Ver las 20 Campañas Verificadas",
     fallbackLinkProjectsSub: "Presupuestos detallados y fotos",
     fallbackLinkPillars: "Seis Pilares de Impacto",
     fallbackLinkPillarsSub: "Vivienda, WASH, Zakat y Educación",
@@ -367,7 +367,7 @@ export const CHATBOT_TEMPLATES: Record<LocaleCode, ChatbotReplyTemplates> = {
     zakatText:
       "Zakat 100 % Directe (Tamlik) : sur ৳{base} BDT d'actifs nets, votre Zakat annuelle (2,5 %) est de ৳{due} BDT. Les fondateurs paient retraits, hébergement et déplacements pour que 100 % (৳{due}) atteigne les foyers vérifiés :",
     zakatLinkPolicy: "Politique Zakat & Calculateur",
-    zakatLinkPolicySub: "Séparation Tamlik et réserves Ramadan",
+    zakatLinkPolicySub: "Séparation Tamlik (৳0 en réserve)",
     zakatLinkR18: "Campagne #18 : Zakat Ramadan 2026 (৳85,800)",
     zakatLinkR18Sub: "Audit Jour 1 à Sirajganj",
     zakatLinkDonate: "Verser la Zakat (0 % Frais)",
@@ -387,7 +387,7 @@ export const CHATBOT_TEMPLATES: Record<LocaleCode, ChatbotReplyTemplates> = {
     overheadText:
       "Sur {count} campagnes achevées (oct 2024 - 2026), We Do Charity a collecté ৳{raised} BDT et versé ৳{spent} BDT directement. Les frais administratifs sont de ৳0 (0 %), pris en charge par les fondateurs, y compris ৳2,060 BDT de dépassement de menuiserie.",
     overheadLinkReport: "Rapport d'Audit Annuel 2024-2026",
-    overheadLinkReportSub: "Tableau chronologique P01-P19",
+    overheadLinkReportSub: "Tableau chronologique P01-P20",
     overheadLinkGov: "Charte de Gouvernance & Dignité",
     overheadLinkGovSub: "4 articles contraignants & trace Git",
     overheadLinkDash: "Tableau de Bord en Direct",
@@ -416,8 +416,8 @@ export const CHATBOT_TEMPLATES: Record<LocaleCode, ChatbotReplyTemplates> = {
     searchMatchProj: "Correspondance vérifiée, Campagne #{num} ({name}, ৳{raised} BDT à {geo}) :",
     searchMatchStudy: "Piliers et études vérifiés les plus pertinents :",
     fallbackText:
-      "We Do Charity mène {count} campagnes auditées (৳{raised} BDT, 0 % frais), 6 piliers et 76 études. Posez vos questions sur la Zakat, bKash/Nagad, les districts, les dossiers (Tara Banu, Dukhuni Aunty, Omar Faruk) ou les signalements :",
-    fallbackLinkProjects: "Explorer les 19 Campagnes Vérifiées",
+      "We Do Charity mène {count} campagnes auditées (৳{raised} BDT, 0 % frais), 6 piliers et 77 études. Posez vos questions sur la Zakat, bKash/Nagad, les districts, les dossiers (Tara Banu, Dukhuni Aunty, Omar Faruk) ou les signalements :",
+    fallbackLinkProjects: "Explorer les 20 Campagnes Vérifiées",
     fallbackLinkProjectsSub: "Budgets détaillés et photos",
     fallbackLinkPillars: "Six Piliers d'Impact",
     fallbackLinkPillarsSub: "Habitat, WASH, Zakat & Éducation",
@@ -438,7 +438,7 @@ export const CHATBOT_TEMPLATES: Record<LocaleCode, ChatbotReplyTemplates> = {
     zakatText:
       "100% 直达天课（Tamlik）：若净应税资产为 ৳{base} BDT，您每年 2.5% 天课为 ৳{due} BDT。创始人私人承担提现、托管及差旅费用，确保全部 ৳{due} BDT 到达受助家庭：",
     zakatLinkPolicy: "天课政策与直达计算器",
-    zakatLinkPolicySub: "Tamlik 专款隔离与斋月储备",
+    zakatLinkPolicySub: "Tamlik 专款隔离（储备金余额 ৳0）",
     zakatLinkR18: "项目 #18：2026 斋月天课（৳85,800）",
     zakatLinkR18Sub: "锡拉杰甘杰首日口粮审计",
     zakatLinkDonate: "立即履行天课（0% 扣除）",
@@ -458,7 +458,7 @@ export const CHATBOT_TEMPLATES: Record<LocaleCode, ChatbotReplyTemplates> = {
     overheadText:
       "在 {count} 个已完成项目（2024 年 10 月 - 2026）中，共筹集 ৳{raised} BDT 并直接发放 ৳{spent} BDT。行政管理费严格为 ৳0（0%）：主机、手续费、差旅及 ৳2,060 木工超支均由创始人私人承担。",
     overheadLinkReport: "2024-2026 年度财务审计报告",
-    overheadLinkReportSub: "P01-P19 按时间核对表",
+    overheadLinkReportSub: "P01-P20 按时间核对表",
     overheadLinkGov: "治理与受助者尊严宪章",
     overheadLinkGovSub: "4 项约束条款与 Git 公开日志",
     overheadLinkDash: "实时账本仪表盘",
@@ -487,8 +487,8 @@ export const CHATBOT_TEMPLATES: Record<LocaleCode, ChatbotReplyTemplates> = {
     searchMatchProj: "核实账本匹配项目 #{num}（{name}，{geo}，৳{raised} BDT）：",
     searchMatchStudy: "知识图谱中最相关的核实领域与实证研究：",
     fallbackText:
-      "We Do Charity 运营 {count} 个已审计项目（共 ৳{raised} BDT，0% 管理费）、6 大支柱及 76 篇研究。欢迎询问天课、bKash/Nagad、地区、个案（Tara Banu、Dukhuni Aunty、Omar Faruk）或提名流程：",
-    fallbackLinkProjects: "浏览全部 19 个核实项目",
+      "We Do Charity 运营 {count} 个已审计项目（共 ৳{raised} BDT，0% 管理费）、6 大支柱及 77 篇研究。欢迎询问天课、bKash/Nagad、地区、个案（Tara Banu、Dukhuni Aunty、Omar Faruk）或提名流程：",
+    fallbackLinkProjects: "浏览全部 20 个核实项目",
     fallbackLinkProjectsSub: "分项预算与现场照片",
     fallbackLinkPillars: "六大人道影响力支柱",
     fallbackLinkPillarsSub: "住房、卫生、天课与教育",
@@ -509,7 +509,7 @@ export const CHATBOT_TEMPLATES: Record<LocaleCode, ChatbotReplyTemplates> = {
     zakatText:
       "100% प्रत्यक्ष ज़कात (तमलीक): ৳{base} BDT की ज़कात योग्य संपत्ति पर आपका वार्षिक 2.5% ज़कात ৳{due} BDT है। संस्थापक सभी कैश-आउट, होस्टिंग व यात्रा शुल्क स्वयं भरते हैं ताकि 100% (৳{due}) पात्र परिवारों तक पहुँचे:",
     zakatLinkPolicy: "ज़कात नीति एवं कैलकुलेटर",
-    zakatLinkPolicySub: "100% तमलीक पृथक्करण व रमज़ान रिज़र्व",
+    zakatLinkPolicySub: "100% तमलीक पृथक्करण (आरक्षित शेष ৳0)",
     zakatLinkR18: "अभियान #18: रमज़ान 2026 ज़कात (৳85,800)",
     zakatLinkR18Sub: "सिराजगंज प्रथम दिवस राशन ऑडिट",
     zakatLinkDonate: "अभी ज़कात दें (0% शुल्क)",
@@ -529,7 +529,7 @@ export const CHATBOT_TEMPLATES: Record<LocaleCode, ChatbotReplyTemplates> = {
     overheadText:
       "{count} पूर्ण अभियानों (अक्टूबर 2024 - 2026) में ৳{raised} BDT जुटाए गए और ৳{spent} BDT सीधे वितरित हुए। प्रशासनिक व्यय ৳0 (0%) है; होस्टिंग, शुल्क, यात्रा और ৳2,060 की बढ़ईगीरी अतिरिक्त लागत संस्थापक स्वयं वहन करते हैं।",
     overheadLinkReport: "2024-2026 वार्षिक ऑडिट रिपोर्ट",
-    overheadLinkReportSub: "क्रमबद्ध P01-P19 मिलान तालिका",
+    overheadLinkReportSub: "क्रमबद्ध P01-P20 मिलान तालिका",
     overheadLinkGov: "गवर्नेंस एवं गरिमा चार्टर",
     overheadLinkGovSub: "4 बाध्यकारी अनुच्छेद व Git लेजर",
     overheadLinkDash: "लाइव लेजर डैशबोर्ड",
@@ -558,8 +558,8 @@ export const CHATBOT_TEMPLATES: Record<LocaleCode, ChatbotReplyTemplates> = {
     searchMatchProj: "सत्यापित लेजर मिलान: अभियान #{num} ({name}, {geo}, ৳{raised} BDT):",
     searchMatchStudy: "नॉलेज ग्राफ़ से सर्वाधिक प्रासंगिक हब व शोध:",
     fallbackText:
-      "We Do Charity {count} ऑडिटेड अभियान (৳{raised} BDT, 0% शुल्क), 6 स्तंभ व 76 लेख संचालित करती है। ज़कात, bKash/Nagad, ज़िले, मामलों (तारा बानू, दुखुनी आंटी, उमर फ़ारूक) या नामांकन के बारे में पूछें:",
-    fallbackLinkProjects: "सभी 19 सत्यापित अभियान देखें",
+      "We Do Charity {count} ऑडिटेड अभियान (৳{raised} BDT, 0% शुल्क), 6 स्तंभ व 77 लेख संचालित करती है। ज़कात, bKash/Nagad, ज़िले, मामलों (तारा बानू, दुखुनी आंटी, उमर फ़ारूक) या नामांकन के बारे में पूछें:",
+    fallbackLinkProjects: "सभी 20 सत्यापित अभियान देखें",
     fallbackLinkProjectsSub: "विस्तृत बजट व फ़ील्ड फ़ोटो",
     fallbackLinkPillars: "छह मानवीय प्रभाव स्तंभ",
     fallbackLinkPillarsSub: "आवास, स्वच्छता, ज़कात व शिक्षा",
@@ -580,7 +580,7 @@ export const CHATBOT_TEMPLATES: Record<LocaleCode, ChatbotReplyTemplates> = {
     zakatText:
       "Zakat 100% Direto (Tamlik): sobre ৳{base} BDT em ativos líquidos, seu Zakat anual (2,5%) é ৳{due} BDT. Os fundadores cobrem saques, hospedagem e viagens para que 100% (৳{due}) chegue às famílias verificadas:",
     zakatLinkPolicy: "Política Zakat e Calculadora",
-    zakatLinkPolicySub: "Segregação Tamlik e reservas do Ramadã",
+    zakatLinkPolicySub: "Segregação Tamlik (৳0 em reserva)",
     zakatLinkR18: "Campanha #18: Zakat Ramadã 2026 (৳85,800)",
     zakatLinkR18Sub: "Auditoria Dia 1 em Sirajganj",
     zakatLinkDonate: "Cumprir Zakat (0% Taxa)",
@@ -600,7 +600,7 @@ export const CHATBOT_TEMPLATES: Record<LocaleCode, ChatbotReplyTemplates> = {
     overheadText:
       "Em {count} campanhas concluídas (out 2024 - 2026), a We Do Charity arrecadou ৳{raised} BDT e repassou ৳{spent} BDT diretamente. O custo administrativo é ৳0 (0%): os fundadores pagam hospedagem, taxas e viagens, incluindo ৳2,060 BDT extras de carpintaria.",
     overheadLinkReport: "Relatório Anual de Auditoria 2024-2026",
-    overheadLinkReportSub: "Conciliação cronológica P01-P19",
+    overheadLinkReportSub: "Conciliação cronológica P01-P20",
     overheadLinkGov: "Carta de Governança e Dignidade",
     overheadLinkGovSub: "4 artigos vinculantes e registro Git",
     overheadLinkDash: "Painel do Razão ao Vivo",
@@ -629,8 +629,8 @@ export const CHATBOT_TEMPLATES: Record<LocaleCode, ChatbotReplyTemplates> = {
     searchMatchProj: "Registro verificado ancorado na Campanha #{num} ({name}, ৳{raised} BDT em {geo}):",
     searchMatchStudy: "Pilares e estudos verificados mais relevantes:",
     fallbackText:
-      "A We Do Charity conduz {count} campanhas auditadas (৳{raised} BDT, 0% taxa), 6 pilares e 76 publicações. Pergunte sobre Zakat, bKash/Nagad, distritos, casos (Tara Banu, Dukhuni Aunty, Omar Faruk) ou indicações:",
-    fallbackLinkProjects: "Explorar as 19 Campanhas Verificadas",
+      "A We Do Charity conduz {count} campanhas auditadas (৳{raised} BDT, 0% taxa), 6 pilares e 77 publicações. Pergunte sobre Zakat, bKash/Nagad, distritos, casos (Tara Banu, Dukhuni Aunty, Omar Faruk) ou indicações:",
+    fallbackLinkProjects: "Explorar as 20 Campanhas Verificadas",
     fallbackLinkProjectsSub: "Orçamentos detalhados e fotos",
     fallbackLinkPillars: "Seis Pilares de Impacto",
     fallbackLinkPillarsSub: "Habitação, WASH, Zakat e Educação",

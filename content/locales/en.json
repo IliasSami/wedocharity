@@ -177,10 +177,10 @@
     "chatbot": {
       "launcherLabel": "Ask We Do Charity",
       "title": "We Do Charity Field Concierge",
-      "subtitle": "Instant answers on all 19 campaigns, Zakat math, wallet numbers & aid referrals",
+      "subtitle": "Instant answers on all 20 campaigns, Zakat math, wallet numbers & aid referrals",
       "placeholder": "Ask anything (typos welcome: e.g. 'jakat calc 200000', 'sirajgonj projects', 'bkash number')...",
       "send": "Send",
-      "welcome": "Assalamu Alaikum and welcome! I know every audited figure across our 19 campaigns (৳791,976 BDT raised, 0% overhead), Zakat rules, bKash/Nagad/Bank details, micro-grants, and 76 research & news publications. How can I help you today?",
+      "welcome": "Assalamu Alaikum and welcome! I know every audited figure across our 20 campaigns (৳791,976 BDT raised, ৳791,976 disbursed, ৳0 held in reserve, 0% overhead), Zakat rules, bKash/Nagad/Bank details, micro-grants, and 77 research & news publications. How can I help you today?",
       "quickPrompts": [
         "How does 0% overhead work?",
         "Calculate Zakat on 500,000 BDT",
@@ -211,7 +211,7 @@
       "eyebrow": "Audited Zero-Overhead Foundation • Est. October 2024",
       "h1": "100% direct grassroots mutual aid across Bangladesh.",
       "lead": "Every single Taka contributed funds verified rural home reconstructions, enclosed sanitary latrines, winter thermal protection, calibrated Ramadan Zakat rations, and student enrollment bridges. Our four co-founders pay 100% of administrative, hosting, cash-out, and travel costs personally.",
-      "proofLine": "৳791,976 BDT raised • ৳704,236 disbursed • 19 completed campaigns • 0% admin deduction",
+      "proofLine": "৳791,976 BDT raised • ৳791,976 disbursed • ৳0 held in reserve • 20 completed campaigns • 0% admin deduction",
       "heroVideoCaption": "HD Field Dispatch • Verified Rural Operations Across Sirajganj & Moulvibazar",
       "heroArchiveCta": "320+ Field Records",
       "principleEyebrow": "Founding Principle",
@@ -258,7 +258,7 @@
       "metaTitle": "About We Do Charity | 100% Direct Mutual Aid Model",
       "eyebrow": "Established October 2024 • Dhaka & Sirajganj, Bangladesh",
       "h1": "Grassroots mutual aid built on radical auditability.",
-      "lead": "We Do Charity Foundation is a youth-led non-profit collective in Bangladesh operating under a strict 100% direct donation covenant. Across 19 completed campaigns and ৳791,976 BDT raised, zero administrative fees have ever been deducted from donor contributions.",
+      "lead": "We Do Charity Foundation is a youth-led non-profit collective in Bangladesh operating under a strict 100% direct donation covenant. Across 20 completed campaigns and ৳791,976 BDT raised and fully disbursed (৳0 reserve), zero administrative fees have ever been deducted from donor contributions.",
       "pillarsHeading": "Three foundational pillars of mutual aid",
       "pillars": [
         {
@@ -285,7 +285,7 @@
     "team": {
       "metaTitle": "Our Team & Regional Leadership",
       "h1": "Operators who fund their own overhead.",
-      "lead": "We Do Charity employs zero salaried executives. Our four co-founders work full-time in digital search, engineering, and operations while personally underwriting all administrative, web hosting, cash-out, and field travel expenses across all 19 audited campaigns.",
+      "lead": "We Do Charity employs zero salaried executives. Our four co-founders work full-time in digital search, engineering, and operations while personally underwriting all administrative, web hosting, cash-out, and field travel expenses across all 20 audited campaigns.",
       "hubsHeading": "How regional verification works on the ground",
       "hubs": [
         {
@@ -366,30 +366,30 @@
       "lead": "Every campaign maps to one of six durable, non-clinical humanitarian pillars engineered for 100% direct procurement and field inspection."
     },
     "projectsHub": {
-      "metaTitle": "19 Completed & Audited Charity Campaigns in Bangladesh",
-      "h1": "19 Verified Mutual Aid Campaigns",
+      "metaTitle": "20 Completed & Audited Charity Campaigns in Bangladesh",
+      "h1": "20 Verified Mutual Aid Campaigns",
       "lead": "Inspect itemized budgets, real field photography, HD video dispatches, and beneficiary outcomes across every completed drive since October 2024.",
       "filterAll": "All Campaigns"
     },
     "annualReport": {
       "metaTitle": "Annual Impact & Financial Audit Report (2024-2026)",
       "h1": "Annual Impact & Financial Audit Report",
-      "lead": "Unredacted multi-year financial reconciliation of We Do Charity Foundation across all 19 completed campaigns from October 2024 through 2026.",
+      "lead": "Unredacted multi-year financial reconciliation of We Do Charity Foundation across all 20 completed campaigns from October 2024 through December 2026 (৳0 held in reserve).",
       "grossLabel": "Gross Public Donations",
       "spentLabel": "Direct Field Expenditure",
-      "reserveLabel": "Ring-Fenced Zakat Reserve",
+      "reserveLabel": "Remaining Cash Reserve (৳0)",
       "overheadLabel": "Founder-Funded Overhead",
       "varianceHeading": "How surpluses and over-runs are settled",
       "varianceOverrunTitle": "1. Campaign Over-Runs Paid by Co-Founders",
       "varianceOverrunBody": "In Campaigns #5 (+৳570), #7 (+৳1,040), and #8 (+৳450), final carpentry, transport, or timber costs exceeded collected campaign totals. Co-founders paid the ৳2,060 difference personally rather than drawing from other pools.",
       "varianceSurplusTitle": "2. Wholesale Savings & Earmarked Reserves",
-      "varianceSurplusBody": "In Campaign #10 (Ramadan 2025: ৳204,509 raised, ৳114,709 initial ration spend) and Campaign #18 (Ramadan 2026: ৳85,800 raised, including ৳27,840 allocated to bereaved family stipends), wholesale reserves remain strictly ring-fenced for Zakat-eligible household sustenance.",
-      "scheduleHeading": "Chronological Campaign Audit Schedule (P01 -> P19)"
+      "varianceSurplusBody": "Following Campaign #10 (Ramadan 2025: ৳204,509 raised, ৳114,709 initial ration spend, leaving ৳89,800) and offsetting ৳2,060 in founder-covered early overruns, the entire net remaining ৳87,740 reserve was fully disbursed into Campaign #20 (Madrasa Renovation & First-Floor Extension). Current reserve balance is ৳0.",
+      "scheduleHeading": "Chronological Campaign Audit Schedule (P01 -> P20)"
     },
     "dashboard": {
       "metaTitle": "Live Transparency Ledger Dashboard",
       "h1": "Live Transparency Ledger",
-      "lead": "Every campaign budget, procurement expenditure, and earmarked Zakat reserve is reconciled publicly with zero administrative deduction.",
+      "lead": "Every campaign budget and direct expenditure is reconciled publicly with ৳0 held in reserve and zero administrative deduction.",
       "syncButton": "Verify Online Slips",
       "syncedButton": "Ledger Verified"
     },
@@ -405,7 +405,7 @@
       "points": [
         "Dedicated Zakat segregation across Ramadan 2025 (৳204,509) and Ramadan 2026 (৳85,800).",
         "Direct Tamlik ownership transfer of 20-item family food rations, clothing, shelter materials, or monthly widow stipends.",
-        "Wholesale bazar procurement surpluses remain strictly locked inside Zakat-eligible household reserves."
+        "All prior Ramadan wholesale savings (net ৳87,740) have been fully disbursed into Campaign #20 (Madrasa Renovation & First-Floor Extension); current reserve balance is ৳0."
       ]
     },
     "apply": {
@@ -559,7 +559,7 @@
     "gallery": {
       "metaTitle": "Verified Field Media Archive (Photos & HD Videos)",
       "h1": "Verified Field Media Archive",
-      "lead": "Inspect 320+ real field photographs and HD video dispatches across all 19 audited campaigns in Sirajganj, Moulvibazar, Kushtia, Gopalganj, and Dhaka."
+      "lead": "Inspect 320+ real field photographs and HD video dispatches across all 20 audited campaigns in Sirajganj, Moulvibazar, Kushtia, Gopalganj, and Dhaka."
     },
     "blogHub": {
       "metaTitle": "Research, Field Studies & Philanthropy Insights",
@@ -569,7 +569,7 @@
     "newsHub": {
       "metaTitle": "Foundation Newsroom & Official Dispatches",
       "h1": "Foundation Newsroom",
-      "lead": "12 official audit releases, governance updates, seasonal campaign dispatches, and partnership milestones from We Do Charity Foundation."
+      "lead": "13 official audit releases, governance updates, seasonal campaign dispatches, and partnership milestones from We Do Charity Foundation."
     },
     "atlas": {
       "metaTitle": "Spatial Impact & Knowledge Graph Atlas",
@@ -654,16 +654,16 @@
       "shortTitle": "Community & Madrasas",
       "tagline": "Safe study halls, clean bedding, acoustic clarity, and library shelves for rural learners.",
       "summary": "We Do Charity upgrades rural community learning institutions across Sirajganj and Kushtia through targeted micro-infrastructure: solid timber bookshelves, student floor bedding, energy-efficient LED classroom lighting, Hifzkhana PA systems, and seasonal nutritional feasts.",
-      "evidenceNote": "Grounded in Campaigns #1, #6, #8, #14, #15, and #19.",
+      "evidenceNote": "Grounded in Campaigns #1, #6, #8, #14, #15, and #19, #20.",
       "metrics": [
         {
           "label": "Campaigns Completed",
-          "value": "6",
+          "value": "7",
           "detail": "Sirajganj & Kushtia institutions"
         },
         {
           "label": "Direct Capital Deployed",
-          "value": "৳106,100",
+          "value": "৳193,840",
           "detail": "100% material & meal disbursement"
         },
         {
@@ -1158,6 +1158,15 @@
       "date_range": "2026-03-18",
       "need": "",
       "outcome": ""
+    },
+    "madrasa-renovation-first-floor-extension": {
+      "name": "Madrasa Renovation & First-Floor Extension",
+      "geography": "Bangladesh (Madrassah Student Development program)",
+      "category": "Direct Mutual Aid",
+      "status": "COMPLETED",
+      "date_range": "2026-08-18 → 2026-12 (Reserve Fully Disbursed)",
+      "need": "On-site construction materials and labor for madrasa renovation and first-floor extension.",
+      "outcome": "100% of We Do Charity's prior ৳87,740 net reserve disbursed into madrasa renovation and construction (৳0 held in reserve, zero overhead)."
     }
   }
 }
